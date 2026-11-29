@@ -60,9 +60,12 @@ def corpus_headword(aid):
         out.append(m.group(1))
     return out
 
-SPECIAL = {'wd:Q4120128': ['عني', 'مني', 'لازمني', 'لقيني', 'أجازني', 'أجاز لي', 'كتبت عنه', 'رأيته', 'صاحبنا', 'حضر عندي', 'سمعت منه', 'أخذت عنه'],
-           'wd:Q471116': ['شيخنا', 'ابن حجر'], '#AIND-D09211': ['ابن فهد', 'التقي بن فهد'], '#AIND-D05979': ['النجم بن فهد', 'ابن فهد'],
+SPECIAL = {'#AIND-D07578': ['عني', 'مني', 'لازمني', 'لقيني', 'أجازني', 'أجاز لي', 'كتبت عنه', 'رأيته', 'صاحبنا', 'حضر عندي', 'سمعت منه', 'أخذت عنه'],
+           '#AIND-D01068': ['شيخنا', 'ابن حجر'], '#AIND-D09211': ['ابن فهد', 'التقي بن فهد'], '#AIND-D05979': ['النجم بن فهد', 'ابن فهد'],
            '#AIND-D03985': ['العز بن فهد']}
+# al-Sakhawi himself: the text refers to him in the first person, never by the name in the heading of his
+# own entry, so that heading is not used as a candidate (it would match the nasab of other subjects)
+FIRST_PERSON = '#AIND-D07578'
 # ---------- coordinates for geonames refs (hand-coded gazetteer) ----------
 GN = {
  '104515': (21.4267, 39.8261), '360630': (30.0444, 31.2357), '170654': (33.5138, 36.2765), '109223': (24.4686, 39.6142),
@@ -408,7 +411,7 @@ def partner_names(ref):
     if not ref: return out
     out += SPECIAL.get(ref, [])
     r = ref.lstrip('#')
-    if r.startswith('AIND-') and r not in pnames:
+    if r.startswith('AIND-') and r not in pnames and ref != FIRST_PERSON:
         out += corpus_headword(r)
     if r in pnames:
         pn = pnames[r]
@@ -644,7 +647,7 @@ for f in files:
                     sp = nm in SPECIAL.get(ref, [])
                     found = match_name(stoks, nm, taken, min_single_len=(2 if sp else 4), src=src, use_stop=not sp)
                     if found: break
-            if not found and ref == 'wd:Q4120128':
+            if not found and ref == FIRST_PERSON:
                 for i in range(1, len(stoks)):
                     if stoks[i][0] == 'علي' and stoks[i-1][0] in FIRSTP_VERBS and not any(stoks[i][1] < te and stoks[i][2] > ts for ts, te in taken):
                         found = (stoks[i][1], stoks[i][2], 1); break
