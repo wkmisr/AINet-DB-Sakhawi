@@ -545,6 +545,56 @@ def registry_row(self, pid):
 Index.registry_row = registry_row
 
 
+# ---- out-of-scope list (guideline sec. 4.5) ----------------------------------------------------
+
+OOS_GROUNDS = ('death_before_801', 'early_figure', 'author_of_classic')
+
+
+def load_out_of_scope(path=None, statuses=('approved',)):
+    """authority/out_of_scope.tsv. Only rows that WK has approved are used unless `statuses` says otherwise."""
+    import csv
+    path = path or os.path.join(REPO, 'authority', 'out_of_scope.tsv')
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding='utf-8', newline='') as fh:
+        return [r for r in csv.DictReader(fh, delimiter='\t') if r['status'] in statuses]
+
+
+def use_out_of_scope(self, rows=None):
+    rows = load_out_of_scope() if rows is None else rows
+    self.oos = {r['id']: r for r in rows}
+    self.oos_forms = {}
+    for r in rows:
+        for f in (r.get('match_forms') or '').split('|'):
+            if f.strip():
+                self.oos_forms[' '.join(tokens(f))] = r
+    return self
+
+
+def out_of_scope_row(self, pid):
+    if not hasattr(self, 'oos'):
+        self.use_out_of_scope()
+    return self.oos.get(pid)
+
+
+def out_of_scope_match(self, words):
+    """The list row whose match form is the whole of `words` (after normalisation), or None.
+    A form that is only part of the mention, or a mention that is only part of a form, does not match."""
+    if not hasattr(self, 'oos'):
+        self.use_out_of_scope()
+    return self.oos_forms.get(' '.join(tokens(words)))
+
+
+def oos_label(r):
+    d = r['death_ah'] and f"d. {r['death_ah']} AH" or r['death_ce'] and f"d. {r['death_ce'][:4]} CE" or ''
+    return ' | '.join(x for x in (r['ground'], d) if x)
+
+
+Index.use_out_of_scope = use_out_of_scope
+Index.out_of_scope_row = out_of_scope_row
+Index.out_of_scope_match = out_of_scope_match
+
+
 # ---- full-text search (guideline sec. 6: names that occur only in the body of an entry) ------
 
 def text_search(self, words, k=20, exclude=None):

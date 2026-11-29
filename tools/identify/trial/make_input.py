@@ -11,6 +11,7 @@ A gold sheet: row 1 = ID, row 2 = text, row 3 = column heads, then one item per 
 import os, sys, re, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from toolbox import Toolbox
+import aind_names
 
 PARTS = [(10605, 'men by name'), (11135, 'men by kunya'), (11399, 'laqabs and by-names'), (12130, 'nisbas'),
          (12843, '«ابن X» names and unnamed men'), (13664, 'women by name'), (13851, 'women by kunya'), (99999, 'unnamed women')]
@@ -62,6 +63,9 @@ def build(tb, record, mentions, text=None):
     nb = lambda j: tb.head(ix.persons[j]['id']) if 0 <= j < len(ix.persons) else None
     pre = {}
     for m in mentions:
+        o = ix.out_of_scope_match(m['quote'])                       # the whole mention is a form of the list
+        if o:
+            m['out_of_scope_list'] = f"{o['id']} {o['name_ar']} ({aind_names.oos_label(o)})"
         res, _ = ix.presearch(record, m['quote'], kind=kin_of(m.get('role')), k=PRE_K)
         pre[m['id']] = [dict(tb.head(p), score=s, why=w) for p, s, w in res if s > 0]      # no name in the words: no list
     rev = ix.reverse(record)

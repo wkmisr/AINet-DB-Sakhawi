@@ -28,6 +28,18 @@ for rid, ms in SPEC.items():
     json.dump(inputs[rid], open(os.path.join(inp_dir, rid + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 msg = make_input.user_message(inputs['AIND-D06501'])
 assert 'AIND-D06500' in msg and 'neighbour:before' in msg, 'the pre-search must offer the entry before'
+# out-of-scope list: nothing is marked until WK approves a row; an approved form marks only a whole mention
+import aind_names
+oos_ms = lambda: [{'id': 'm1', 'quote': 'ابن أميلة', 'role': 'gave an ijaza'}, {'id': 'm2', 'quote': 'النشاوري', 'role': 'gave an ijaza'}]
+assert not any(m.get('out_of_scope_list') for m in make_input.build(tb, 'AIND-D00279', oos_ms())['mentions'])
+tb.ix.use_out_of_scope(aind_names.load_out_of_scope(statuses=('proposed', 'approved')))
+got = make_input.build(tb, 'AIND-D00279', oos_ms())
+assert got['mentions'][0]['out_of_scope_list'].startswith('TMP-P-000125 '), got['mentions'][0]
+assert 'out_of_scope_list' not in got['mentions'][1], 'a bare nisba has no match form'
+assert 'on the out-of-scope list: TMP-P-000125' in make_input.user_message(got)
+assert tb.ix.out_of_scope_match('وابن أميلة') and not tb.ix.out_of_scope_match('ابن أميلة السبكي')
+assert any(r.get('out_of_scope_list') for r in tb.call('authority', {'query': 'الصدر الميدومي'}))
+tb.ix.use_out_of_scope()
 print('inputs ok')
 
 system = run_identify.system_prompt(8)

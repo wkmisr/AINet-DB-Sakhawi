@@ -57,9 +57,10 @@ names.
   grandfather), set `propose_registry: true`.
 - `out_of_scope`: no entry is to be expected: prophets, Companions, Successors, founders of the
   schools, authors of the classical books, anyone whose death in or before 800 AH is stated or
-  beyond doubt. Give `ground`: `list` (the input marks the mention as on the out-of-scope list),
-  `death_before_801`, `early_figure`, `author_of_classic`. Only `list` may be given without
-  searching. Without a date, a teacher of someone born late in the eighth century is `not_found`,
+  beyond doubt. Give `ground`: `list` (the input marks the mention as on the out-of-scope list, or
+  `authority` returns the person with `out_of_scope_list`; give the `registry_id`),
+  `death_before_801`, `early_figure`, `author_of_classic`. Only a mention marked in the input may
+  be answered without searching; a list row found through `authority` still needs `names`. Without a date, a teacher of someone born late in the eighth century is `not_found`,
   not `out_of_scope`. Set the flag `durar_candidate` for a death in 701–800.
 - `extraction_error`: the mention is not usable. `ground`: `not_a_person`, `group`, `subject` (it
   is the subject of the biography), `span` (the words cover two persons or cut a name; say what
@@ -132,7 +133,7 @@ Steps, to be listed in `checks`:
 - `authority`: registry search.
 
 Before `not_found`: `names`, `variants`, `text`, `authority`, and `sections` or `kin` where they
-apply. Before `out_of_scope` on a ground other than `list`: `names`, `text`, `authority`.
+apply. Before `out_of_scope` on a ground other than `list`: `names`, `text`, `authority`; on `list` found through `authority`: `names`.
 
 You have at most {{MAX_CALLS}} tool calls per mention beyond the pre-search. If the limit is
 reached with required steps open, answer as the evidence stands and set `budget_exhausted`.

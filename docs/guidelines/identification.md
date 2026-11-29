@@ -157,10 +157,18 @@ as links in a chain of transmission; any person whose death in or before 800 AH 
 text or is beyond doubt. `ground` is one of `list` (the person is on the out-of-scope list),
 `death_before_801` (give the year and where it comes from), `early_figure`, `author_of_classic`.
 
-Only `list` may be given without searching. For the others the name and registry searches are
+Only a mention that the input marks as on the list may be answered without searching. For the others the name and registry searches are
 still made, because a man taken for an early figure has more than once turned out to have an entry.
 A teacher of someone born in the 770s may have died before or after 800: without a date, that is
 `not_found`, with a note, and not `out_of_scope`.
+
+The out-of-scope list is `authority/out_of_scope.tsv`: registry persons without an entry, each with
+its ground, the year of death and where the year comes from, and, for some, `match_forms`. The input
+marks a mention as on the list only when the whole mention is one of these forms; a form is given
+only where no person with an entry is called by it (so «ابن أميلة», but not «الحجار», «المزي» or
+«زينب ابنة الكمال», which are also persons with entries). A person on the list who is met under other
+words is found through `authority`, which shows the list row, and is then answered with ground `list`
+and the `registry_id`, after the name search has shown that no person with an entry fits.
 
 A person who died in or before 800 is a candidate for Ibn Ḥajar's *al-Durar al-kāmina*. Set the
 flag `durar_candidate` when the death falls in 701–800.
@@ -489,4 +497,7 @@ Open:
 - The index parts (about 1,780 headings, AIND-D11136 – D12843) are all `active` in the registry,
   whether they are a person's only entry, a pointer to a biography, or a list of several persons.
   Identification will meet them constantly (sec. 3.2).
-- The out-of-scope list (sec. 4.5) does not exist yet.
+- The out-of-scope list (sec. 4.5) is `authority/out_of_scope.tsv`. Its first version (2026-11-29, 40
+  persons) is `proposed` throughout; a row is used only after WK has set it to `approved`. Prophets,
+  Companions and the authors of the classical books are not persons in the registry and are not on
+  the list yet.

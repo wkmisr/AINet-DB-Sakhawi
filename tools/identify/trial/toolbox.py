@@ -52,8 +52,14 @@ class Toolbox:
                 r = ix.reverse(args['id'])
                 return {'xml_refs': r['xml'], 'text_hits': r['text'], 'text_patterns': r['text_patterns']}
             if name == 'authority':
-                return [{'id': i, 'score': s, 'name': n, 'aliases': al, 'note': nt} for i, s, n, al, nt in
-                        ix.authority_search(args['query'], k=k, include_aind=bool(args.get('include_entries')))]
+                out = []
+                for i, s, n, al, nt in ix.authority_search(args['query'], k=k, include_aind=bool(args.get('include_entries'))):
+                    d = {'id': i, 'score': s, 'name': n, 'aliases': al, 'note': nt}
+                    o = ix.out_of_scope_row(i)
+                    if o:
+                        d['out_of_scope_list'] = A.oos_label(o)
+                    out.append(d)
+                return out
             return {'error': f'unknown tool {name}'}
         except KeyError as e:
             return {'error': f'unknown ID or missing argument: {e}'}
