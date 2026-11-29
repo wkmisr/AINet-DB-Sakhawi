@@ -33,7 +33,32 @@
 
 指示文の例には、試行の10伝（`AIND_gold10_form`）の本文を使っていない。指針と指示文を書くときにも、10伝は見出しのほかは読んでいない（取り決め集の語が10伝に出るかどうかだけを機械で確かめた）。この README の例も10伝以外に替えた。
 
-まだないもの：三社を呼ぶ実行スクリプト（入力の組み立て、道具の呼び出しの記録、上限の管理）、採点スクリプト、対象外の一覧。
+## 試行の実行と採点（2026-11-29、`tools/identify/trial/`）
+
+設計書 第5版 第7節の手順を、次の順に動かす。作業用のファイル（入力、実行結果、裁定の票）は repo の外か `docs/_work/` に置く。
+
+| 手順 | コマンド | 出るもの |
+|---|---|---|
+| 1 入力を作る | `make_input.py from-gold 正解の様式.xlsx inputs/` | 伝記ごとの入力（言及に印を付けた本文、言及の一覧、事前検索、逆引き）。様式の「人物」の行が言及 `m<行>` になる。本文に見つからなかった語句は NOT MARKED と出る |
+| 2 中身を見る | `run_identify.py --dry-run inputs/AIND-D….json` | モデルに渡す指示文と入力の全文（何も呼ばない） |
+| 3 同定を走らせる | `run_identify.py --provider anthropic --model モデル名 --label A --out runs/A inputs/*.json` | 伝記ごとの結果（回答、スキーマ検査の結果、道具の呼び出しの記録、トークン数、秒数、来歴）。`--provider` は anthropic・openai・google。API キーは環境変数 `ANTHROPIC_API_KEY`・`OPENAI_API_KEY`・`GEMINI_API_KEY` |
+| 4 裁定の票を作る | `adjudication.py --inputs inputs --run A=runs/A --run B=runs/B --run C=runs/C --baseline runs/current --rate 0.3333 --seed 数 --out adjudication` | `adjudication.tsv`（社名を伏せ、選択肢の順を混ぜた票）、`.key.json`（どの社がどの選択肢か。裁定者には渡さない）、`.population.json`（全言及の層と重み） |
+| 5 採点する | `score.py --inputs inputs --run … --baseline runs/current --adjudication adjudication --close 2` | 測定項目の表、現行工程との足切り、主担当・検証役の順（設計書 7.5） |
+
+決まりごと：
+
+- **道具の呼び出しの上限**は `--max-calls`（既定 8）× 言及の数を、伝記ごとに数える。使い切ると道具は「上限に達した、いまの証拠で答えよ」と返す。
+- **回答の検査**：スキーマ、言及の過不足、そして「答えに出てくる番号が、この実行で道具が返したもの（か取り決め集にあるもの）か」。問題があれば一度だけ直させる。直らなければ `problems` に残る。
+- **裁定の票**：四者（三社＋現行工程）の結論が割れた言及は全件、そろった言及は `--rate` の確率で抜き取る。`--rate` と `--seed` は結果を見る前に研究代表者が決める。裁定者は、正しい選択肢の番号を `choose` に書くか、`truth_verdict`・`truth_id` に書く。
+- **採点**：裁定のない言及は数えない。抜き取ったそろいの言及は 1/rate 倍に数える。現行工程との比較は、現行工程が拾った言及だけで行う。`--close` は「差が小さい」の基準で、これも先に決める。
+- **現行工程の結果**（`runs/current/`）は、伝記ごとに `{"record": …, "results": [{"mention": "m3", "verdict": "identified", "id": "AIND-D…"}, …]}` の形で、現行工程が拾った言及の分だけ置く。現行工程の XML を正解の言及に対応づける作業はまだ手作業。
+- 伝記の途中でサービスが失敗した場合は、失敗として結果に残り、採点の分母に入る。やり直すときは `--redo`。
+
+確かめ方：`python3 tools/identify/trial/test_flow.py`。筋書きどおりに答える模擬のモデルで、入力づくりから採点までを通す（通信なし）。
+
+**三社の実物の API はまだ一度も呼んでいない**（2026-11-29 時点でキーがない）。`providers.py` の呼び出しの形は、同日に各社の文書で確かめた：Anthropic は Messages API、OpenAI は Responses API（新しいモデルは道具の呼び出しにこちらが要る）、Google は generateContent（道具の呼び出しでは thought signature を返し続ける必要があるので、モデルの返答をそのまま履歴に戻している）。最初の1伝は `--dry-run` のあと1社ずつ試し、エラーが出たらそこで直す。
+
+まだないもの：検証の実行（`verify_choice`、設計書 7.1 の手順5）、対象外の一覧、現行工程の XML を言及に対応づける道具、費用の円換算（トークン数までは出る）。
 
 
 ## 名前の扱い（検索用だけ）
