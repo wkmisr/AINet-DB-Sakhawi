@@ -470,9 +470,10 @@ third party can check the grounds, not that the run can be repeated bit for bit.
 Ruled by WK on 2026-11-29:
 
 1. A person with a biography is answered with the AIND number, which is the canonical ID; a
-   Wikidata number belongs in the registry's `same_as` column (sec. 3.3). The records up to now
-   use `wd:Q471116` for Ibn Ḥajar and `wd:Q4120128` for al-Sakhāwī; until the registry rows are
-   joined and the records re-pointed, scoring treats the two forms as equal.
+   Wikidata number belongs in the registry's `same_as` column (sec. 3.3). The records and the
+   registry were brought to this form on the same day (PR #146): Ibn Ḥajar is AIND-D01068 and
+   al-Sakhāwī AIND-D07578 throughout, and the Wikidata rows of persons with a biography are
+   merged into their AIND rows.
 2. `registry_id` on `not_found` and `out_of_scope`, and `propose_registry` (sec. 4.4, 4.5).
 3. `certainty: low` only by convention (sec. 4.1).
 4. An unnamed «السلطان» or «صاحب مكة» is identified only if the same passage fixes the year or
@@ -489,5 +490,3 @@ Open:
   whether they are a person's only entry, a pointer to a biography, or a list of several persons.
   Identification will meet them constantly (sec. 3.2).
 - The out-of-scope list (sec. 4.5) does not exist yet.
-- The registry's `wd:` rows for persons who have a biography are still to be joined to the AIND
-  rows (ruling 1).
