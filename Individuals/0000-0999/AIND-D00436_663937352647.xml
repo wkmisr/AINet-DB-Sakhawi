@@ -8,50 +8,62 @@
     <persName type="laqab" xml:lang="ar">شهاب الدين</persName>
     <persName type="shuhrah" xml:lang="ar">ابن الخباز</persName>
     <sex value="M"/>
-    <death when-custom="0801-03" when="1398-11">
-        <note xml:lang="en">Died in Rabīʿ al-Awwal in a year ending in 'one' (e.g., 801 H) at an age
-            of 'some eighty' years. Our shaykh (Ibn Ḥajar) stated this in his 『Inbāʾ
-            al-Ghumr』.</note>
+    <birth notBefore-custom="0712" notAfter-custom="0720" notBefore="1312" notAfter="1321" cert="low">
+        <note xml:lang="ja">逆算生年: 「مات … سنة إحدى عن بضع وثمانين سنة」＝801年に80数歳で没。بضع＝1〜9（WK 裁定 2026-11-22）→ 712〜720年頃（cert low）。712年初＝1312-05-17、720年末＝1321-02-07（h2g.py）。</note>
+    </birth>
+    <death when-custom="0801-03" when="1398-11" cert="medium">
+        <desc xml:lang="ar">ومات في ربيع الأول سنة إحدى عن بضع وثمانين سنة</desc>
+        <note xml:lang="ja">「سنة إحدى」＝一の位のみ → 801（cert medium、2026-09-24 裁定）。世紀の確認: イブン・ハジャル『إنباء الغمر』では801年の物故者の章の最初の項（独立校閲で確認。年は章立てで分かり、項の本文に年はない）。聴聞者 الأقفهسي（#AIND-D02915）は763年頃生。801年ラビーウ1月＝1398-11-19〜12-18（h2g.py、月精度 → 1398-11）。</note>
     </death>
     <listRelation>
+        <relation type="personal" subtype="father" active="#NEEDID" passive="#AIND-D00436">
+            <desc xml:lang="ar">إبراهيم بن عبد العزيز بن علي</desc>
+            <note xml:lang="ja">父は corpus に本伝なし（ナサブをずらした見出し検索で該当なし。「ابن الخباز」の全文検索でも父にあたる項はない）、識別要素なし＝#NEEDID（規則3 (c')）。</note>
+        </relation>
         <relation type="personal" subtype="teacher" n="1" active="#TMP-P-000346"
             passive="#AIND-D00436">
+            <desc xml:lang="ar">أبو بكر بن الرضي</desc>
             <desc type="method" ref="#TMP-S-00003" xml:lang="ar">سمع | السماع</desc>
         </relation>
         <relation type="personal" subtype="teacher" n="2" active="#TMP-P-000347"
             passive="#AIND-D00436">
+            <desc xml:lang="ar">زينب ابنة الكمال</desc>
             <desc type="method" ref="#TMP-S-00003" xml:lang="ar">سمع | السماع</desc>
         </relation>
         <relation type="personal" subtype="teacher" n="3" active="#AIND-D00436"
-            passive="#TMP-P-000348">
-            <desc type="method" ref="#TMP-S-00030" xml:lang="ar">حدث | التحديث</desc>
+            passive="#AIND-D02915">
+            <desc xml:lang="ar">غرس الدين الأقفهسي</desc>
+            <desc type="method" ref="#TMP-S-00003" xml:lang="ar">سمع | السماع</desc>
+            <note xml:lang="ja">「سمع منه صاحبنا الحافظ غرس الدين الأقفهسي」＝本項主が師。相手は本伝 #AIND-D02915（خليل بن محمد … الحافظ غرس الدين … الاقفهسي المصري الشافعي ويعرف بالأشقر وبالأقفهسي、763年頃生。旧 TMP-P-000348、WK 裁定 2026-11-29 で名寄せ）。「صاحبنا」は引用元のイブン・ハジャルから見た仲間。method は原文の動詞どおり سمع（もとは حدث）。</note>
         </relation>
         <relation type="personal" subtype="teacher" n="4" active="#AIND-D00436"
-            passive="#AIND-D07578">
+            passive="#AIND-D01068" cert="medium">
+            <desc xml:lang="ar">ابن حجر</desc>
             <desc type="method" ref="#TMP-S-00004" xml:lang="ar">أجاز | إجازة</desc>
+            <note xml:lang="ja">「وأظنه استجازه لي」。一節全体が「قاله شيخنا في أنبائه」で閉じるイブン・ハジャル『إنباء الغمر』からの引用で、「لي」はイブン・ハジャル（本項主は801年没、サハーウィーは831年生。規則59 (f)）。アクファフスィーがイブン・ハジャルのために本項主にイジャーザを求めた、とイブン・ハジャル自身が「أظنه」と留保して述べる＝cert medium。もとは相手がサハーウィーになっていた。</note>
         </relation>
     </listRelation>
     <event type="residence" n="1">
         <placeName ref="#TMP-L-00003">الصالحية</placeName>
+        <desc xml:lang="ar">نزيل الصالحية</desc>
     </event>
+    <event type="teaching" n="2">
+        <desc xml:lang="ar">وحدث</desc>
+    </event>
+    <event type="cultural" subtype="mention" n="3">
+        <desc xml:lang="ar">قاله شيخنا في أنبائه</desc>
+        <persName ref="#AIND-D01068">شيخنا</persName>
+        <bibl xml:lang="ar" ref="#TMP-T-00034">أنبائه</bibl>
+        <note xml:lang="ja">Pattern A（イブン・ハジャル『إنباء الغمر』＝TMP-T-00034）。「قاله」は直前の記述全体にかかる。</note>
+    </event>
+    <note type="editorial" xml:lang="ja">本文は見出しのあと全体がイブン・ハジャル『إنباء الغمر』からの引用（「قاله شيخنا في أنبائه」）。「صاحبنا」「أظنه」「لي」の一人称はイブン・ハジャル。師 أبو بكر بن الرضي（TMP-P-000346）と زينب ابنة الكمال（TMP-P-000347）は8世紀の人物で corpus に本伝がない。</note>
     <note type="source" xml:lang="ar">أحمد بن إبراهيم بن عبد العزيز بن علي
 شهاب الدين الموصلي الأصل الدمشقي نزيل الصالحية ويعرف بابن الخباز سمع
 من أبي بكر بن الرضي وزينب ابنة الكمال وغيرهما وحدث سمع منه صاحبنا
 الحافظ غرس الدين الأقفهسي وأظنه استجازه لي ومات في ربيع الأول سنة
 إحدى عن بضع وثمانين سنة قاله شيخنا في أنبائه .</note>
-    <note type="translation" xml:lang="ja"
-        >アフマド・ブン・イブラーヒーム・ブン・アブドゥルアジーズ・ブン・アリー、シハーブ・アッディーン。モースル出自、ダマスカスの人で、サーリヒーヤ〔地区〕に居住した（nazīl
-        al-Ṣāliḥiyya）。「イブン・アル＝ハッバーズ（ابن
-        الخباز）」として知られる。アブー・バクル・ブン・アル＝ラディー、ザイナブ・ビント・アル＝カマール、その他の人々から聴聞し（samiʿa）、〔ハディースを〕伝授した（ḥaddatha）。われわれの仲間である
-        hāfiz
-        のギルス・アッディーン・アル＝アクフファースィーが彼から聴聞した。思うに、彼（アル＝アクフファースィー）は私のために彼（イブン・アル＝ハッバーズ）からイジャーザを取り次いでくれた。〔ヒジュラ暦〕801年ラビーウ・アル＝アウワル月に、80いくつかの年齢で没した。これはわれらが師（シャイフ＝イブン・ハジャル）がその『アンバーゥ〔・アル＝グムル〕』で述べたところである。</note>
-    <note type="translation" xml:lang="en">Shihāb al-Dīn Aḥmad b. Ibrāhīm b. ʿAbd al-ʿAzīz b. ʿAlī,
-        originally from al-Mawṣil, resided in al-Ṣāliḥīya, Damascus. He was known as Ibn al-Khabbāz.
-        He heard from Abū Bakr b. al-Raḍī, Zaynab bint al-Kamāl, and others, and he transmitted
-        ḥadīth. Our shaykh's (Ibn Ḥajar's) colleague, al-Ḥāfiẓ Ghars al-Dīn al-Aqfahsī, heard from
-        him. I (al-Sakhāwī) believe he granted me an ijāza. Our shaykh (Ibn Ḥajar) stated in his
-        『Inbāʾ al-Ghumr』 that he died in Rabīʿ al-Awwal of a year ending in 'one' (e.g., 801 H) at
-        the age of some eighty years.</note>
+    <note type="translation" xml:lang="ja">アフマド・ブン・イブラーヒーム・ブン・アブドゥルアズィーズ・ブン・アリー、シハーブ・アッディーン。モースルの出で、ダマスクスの人。サーリヒーヤに居住し、イブン・アル＝ハッバーズとして知られる。アブー・バクル・ブン・アッ＝ラディー、ザイナブ・ビント・アル＝カマールその他から聴き、〔ハディースを〕伝えた。われらの仲間であるハーフィズのガルス・アッディーン・アル＝アクファフスィーが彼から聴いており、思うに、彼は私（イブン・ハジャル）のために彼にイジャーザを求めてくれた。〔八百〕一年のラビーウ・アル＝アウワル月に、八十余歳で没した。以上はわれらが師（イブン・ハジャル）が『インバー』で述べたことである。</note>
+    <note type="translation" xml:lang="en">Aḥmad b. Ibrāhīm b. ʿAbd al-ʿAzīz b. ʿAlī, Shihāb al-Dīn, of Mosul by origin, the Damascene, resident in al-Ṣāliḥiyya, known as Ibn al-Khabbāz. He heard from Abū Bakr b. al-Raḍī, Zaynab bt. al-Kamāl and others, and he transmitted. Our companion the ḥāfiẓ Ghars al-Dīn al-Aqfahsī heard from him, and I think he asked him for an ijāza on my (Ibn Ḥajar's) behalf. He died in Rabīʿ I of the year [80]1, aged eighty-odd. Our shaykh (Ibn Ḥajar) said this in his Inbāʾ.</note>
     <respStmt>
         <resp xml:lang="ja">初版作成</resp>
         <persName>Naoki Umetsu</persName>
@@ -70,4 +82,5 @@
         <date when="2026-11-16"/>
     </respStmt>
     <respStmt><resp xml:lang="ja">修正</resp><note xml:lang="ja">正規 ID を AIND 番号に（WK 裁定 2026-11-29）。伝記のある人物への参照を Wikidata 番号から AIND 番号に付け替えた（1か所：wd:Q4120128 → #AIND-D07578）。人物と Wikidata 番号の対応は典拠表 authority/persons_registry.tsv の same_as 欄に持つ。</note><persName>claude-fable-5-2-wd2aind-20261129</persName><date when="2026-11-29"/></respStmt>
+    <respStmt><resp xml:lang="ja">校閲</resp><note xml:lang="ja">初期の様式のレコードを現行の規則に合わせて全体を見直した（WK 指示 2026-11-29）。(1) relation n=4（إجازة）の相手をサハーウィーからイブン・ハジャル（#AIND-D01068）に改め cert="medium"（『إنباء』の引用の中の一人称。PR #146 の独立校閲の所見）。(2) relation n=3 の相手 TMP-P-000348 を本伝 #AIND-D02915 に名寄せ（WK 裁定 2026-11-29）、method を原文どおり سمع に。(3) 父 relation（#NEEDID、規則3）、逆算生年（cert low）、death の cert="medium"（一の位のみの年）と desc、relation の desc（相手の名、規則31）、teaching event（وحدث）、mention event（قاله شيخنا في أنبائه）、editorial note を足した。(4) ja・en 訳を原文から訳し直した（翻字の混入、「アクフファースィー」の表記、en の「I (al-Sakhāwī) believe he granted me an ijāza」の誤り）。death の英文注は和文の注に置き換えた。</note><persName>claude-fable-5-2-w1129</persName><date when="2026-11-29"/></respStmt>
 </person>
