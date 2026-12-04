@@ -51,8 +51,17 @@ class Anthropic:
         self.model, self.opt, self.messages = model, options or {}, []
 
     def _send(self):
-        body = {'model': self.model, 'max_tokens': self.opt.get('max_tokens', 16000), 'system': self.system,
-                'tools': self.tools, 'messages': self.messages}
+        # prompt caching: one breakpoint after the system prompt (covers the tools too) and one at the end of the
+        # conversation so far, so that each turn reads the earlier turns from the cache instead of paying for them again
+        eph = {'type': 'ephemeral'}
+        msgs = list(self.messages)
+        last = msgs[-1]
+        blocks = [{'type': 'text', 'text': last['content']}] if isinstance(last['content'], str) else [dict(b) for b in last['content']]
+        blocks[-1]['cache_control'] = eph
+        msgs[-1] = {'role': last['role'], 'content': blocks}
+        body = {'model': self.model, 'max_tokens': self.opt.get('max_tokens', 16000),
+                'system': [{'type': 'text', 'text': self.system, 'cache_control': eph}],
+                'tools': self.tools, 'messages': msgs}
         body.update({k: v for k, v in self.opt.items() if k not in ('max_tokens',)})
         r = post('https://api.anthropic.com/v1/messages',
                  {'x-api-key': key('ANTHROPIC_API_KEY'), 'anthropic-version': '2023-06-01'}, body)
