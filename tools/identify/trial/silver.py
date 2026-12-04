@@ -67,11 +67,11 @@ def make(a):
         for w, t, role in ps:
             if w and w in text:
                 by[w].add((t, role))
-        ms = [(w, next(iter(v))) for w, v in by.items() if len({t for t, _ in v}) == 1]     # one target per wording
+        ms = [(w, min(v)) for w, v in by.items() if len({t for t, _ in v}) == 1]             # one target per wording
         ms = [(w, tr) for w, tr in ms if not any(w != w2 and w in w2 for w2, _ in ms)]          # no wording inside another
         if len(ms) >= a.min_mentions:
-            cand[rid] = (text, sorted(ms, key=lambda x: text.find(x[0])))
-    ids = sorted(cand, key=lambda r: len(cand[r][0]))
+            cand[rid] = (text, sorted(ms, key=lambda x: (text.find(x[0]), x[0])))
+    ids = sorted(cand, key=lambda r: (len(cand[r][0]), r))      # ties by ID: the same pick on every machine
     rnd = random.Random(a.seed); third = len(ids) // 3; picked = []
     for k, part in enumerate((ids[:third], ids[third:2 * third], ids[2 * third:])):               # by length of the entry
         want = a.n // 3 + (1 if k < a.n % 3 else 0)
@@ -92,7 +92,9 @@ def make(a):
     cls = collections.Counter('entry' if t.startswith('AIND') else 'no number' if t == 'NEEDID' else 'registry only'
                               for d in truth.values() for t in d.values())
     chars = [len(cand[r][0]) for r in truth]
-    print(f'eligible records {len(cand)}; picked {len(truth)}; mentions {n}; truth {dict(cls)}; '
+    import hashlib
+    sig = hashlib.sha1(json.dumps(truth, sort_keys=True).encode()).hexdigest()[:8]
+    print(f'signature {sig}; eligible records {len(cand)}; picked {len(truth)}; mentions {n}; truth {dict(cls)}; '
           f'entry length min {min(chars)} median {sorted(chars)[len(chars) // 2]} max {max(chars)}')
 
 
