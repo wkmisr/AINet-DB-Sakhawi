@@ -77,6 +77,8 @@ def make(a):
         want = a.n // 3 + (1 if k < a.n % 3 else 0)
         picked += rnd.sample(part, min(want, len(part)))
     os.makedirs(os.path.join(a.outdir, 'inputs'), exist_ok=True)
+    for old in glob.glob(os.path.join(a.outdir, 'inputs', '*.json')):                  # inputs of an earlier pick
+        os.rename(old, old + '.old')
     truth, n = {}, 0
     for rid in sorted(picked):
         text, ms = cand[rid]
@@ -159,13 +161,22 @@ def score(a):
         print(' | '.join(str(v) for v in (label, nrec, n, c['correct_link'], c['WRONG_LINK'], c['missed_entry'], c['abstained'],
               c['correct_no_entry'], c['no_answer'] + c['other'], f'{ok / n:.3f}', f"{100 * c['WRONG_LINK'] / n:.1f}", f'{calls / n:.1f}',
               f'{usd:.2f}' if priced else 'no price', f'{usd / n:.4f}' if priced else '')))
+    print('\nidentified, by certainty: run | certainty | identified | correct | WRONG | wrong per 100')
+    by = collections.Counter()
+    for r in rows:
+        if r['verdict'] == 'identified':
+            by[(r['run'], r['certainty'] or '-', r['outcome'])] += 1
+    for run, cert in sorted({k[:2] for k in by}):
+        ok, bad = by[(run, cert, 'correct_link')], by[(run, cert, 'WRONG_LINK')]
+        print(f'{run} | {cert} | {ok + bad} | {ok} | {bad} | {100 * bad / (ok + bad):.1f}')
     with open(os.path.join(a.outdir, 'scores.tsv'), 'w', encoding='utf-8', newline='') as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]) if rows else ['run'], delimiter='\t'); w.writeheader(); w.writerows(rows)
 
 
 def run(a):
     import subprocess
-    inputs = sorted(glob.glob(os.path.join(a.outdir, 'inputs', '*.json')))
+    T = json.load(open(os.path.join(a.outdir, 'truth.json'), encoding='utf-8'))['truth']
+    inputs = [os.path.join(a.outdir, 'inputs', r + '.json') for r in sorted(T)]      # only the picked records, whatever else lies in the folder
     for arm in a.arms:
         prov, model = ARMS[arm]
         print(f'=== {arm}: {model}, {len(inputs)} biographies ===', flush=True)
