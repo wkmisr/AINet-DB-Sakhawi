@@ -3,6 +3,9 @@
 
   silver.py make OUTDIR [--n 100] [--seed 65] [--min-mentions 3]
       picks reviewed records, writes OUTDIR/inputs/<record>.json and OUTDIR/truth.json
+  silver.py run OUTDIR ARM [ARM ...] [--workers 4]
+      runs the named arms one after another (results in OUTDIR/runs/<arm>/; finished biographies are skipped), then scores
+      arms: openai-low openai-mid openai-high google-low google-mid google-high anthropic-low anthropic-mid anthropic-high
   silver.py score OUTDIR RUNDIR [RUNDIR ...]
       scores each run directory against OUTDIR/truth.json; writes OUTDIR/scores.tsv (one row per run and mention)
 
@@ -17,6 +20,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..'))
 EXCLUDE = {'AIND-D05781', 'AIND-D10588', 'AIND-D13736', 'AIND-D01906', 'AIND-D02041', 'AIND-D09429', 'AIND-D13694',
            'AIND-D00974', 'AIND-D06861', 'AIND-D09431', 'AIND-D08057'}
+ARMS = {'openai-low': ('openai', 'gpt-6-luna'), 'openai-mid': ('openai', 'gpt-6.2-sol'), 'openai-high': ('openai', 'gpt-6.2-astra'),
+        'google-low': ('google', 'gemini-3.5-flash-lite'), 'google-mid': ('google', 'gemini-3.8-flash'), 'google-high': ('google', 'gemini-4-argon'),
+        'anthropic-low': ('anthropic', 'claude-haiku-5-5'), 'anthropic-mid': ('anthropic', 'claude-sonnet-5-5'),
+        'anthropic-high': ('anthropic', 'claude-opus-5-5')}
 REL = re.compile(r'<relation\b([^>]*)>(.*?)</relation>', re.S)
 EV = re.compile(r'<event\b([^>]*)>(.*?)</event>', re.S)
 PN = re.compile(r'<persName\b([^>]*)>(.*?)</persName>', re.S)
@@ -154,11 +161,24 @@ def score(a):
         w = csv.DictWriter(fh, fieldnames=list(rows[0]) if rows else ['run'], delimiter='\t'); w.writeheader(); w.writerows(rows)
 
 
+def run(a):
+    import subprocess
+    inputs = sorted(glob.glob(os.path.join(a.outdir, 'inputs', '*.json')))
+    for arm in a.arms:
+        prov, model = ARMS[arm]
+        print(f'=== {arm}: {model}, {len(inputs)} biographies ===', flush=True)
+        subprocess.run([sys.executable, os.path.join(HERE, 'run_identify.py'), '--provider', prov, '--model', model, '--label', arm,
+                        '--out', os.path.join(a.outdir, 'runs', arm), '--without', 'reverse', '--workers', str(a.workers)] + inputs)
+    a.runs = [os.path.join(a.outdir, 'runs', x) for x in sorted(os.listdir(os.path.join(a.outdir, 'runs')))]
+    print('--- scores (paste this back) ---'); score(a)
+
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='cmd', required=True)
     m = sub.add_parser('make'); m.add_argument('outdir'); m.add_argument('--n', type=int, default=100)
     m.add_argument('--seed', type=int, default=65); m.add_argument('--min-mentions', type=int, default=3)
+    r = sub.add_parser('run'); r.add_argument('outdir'); r.add_argument('arms', nargs='+', choices=sorted(ARMS)); r.add_argument('--workers', type=int, default=4)
     s = sub.add_parser('score'); s.add_argument('outdir'); s.add_argument('runs', nargs='+')
     a = ap.parse_args()
-    (make if a.cmd == 'make' else score)(a)
+    {'make': make, 'run': run, 'score': score}[a.cmd](a)
