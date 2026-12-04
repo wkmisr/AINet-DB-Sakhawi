@@ -52,6 +52,8 @@ def check(answer, inp, seen_ids):
             problems.append('schema: ' + '/'.join(str(x) for x in e.absolute_path) + ': ' + e.message[:200])
     except ImportError:
         problems.append('schema: not checked (the jsonschema package is not installed)')
+    except Exception as e:                                  # a failing check must not lose the answer
+        problems.append(f'schema: not checked ({type(e).__name__}: {e})')
     if not isinstance(answer, dict) or not isinstance(answer.get('results'), list):
         return problems + ['no results list']
     want = [m['id'] for m in inp['mentions']]

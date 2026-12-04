@@ -32,8 +32,18 @@ res = os.path.join(out, RECORD + '.json')
 if os.path.exists(res):
     d = json.load(open(res, encoding='utf-8'))
     print('--- summary (paste this back) ---')
-    for k in ('failure', 'problems', 'n_calls', 'n_refused', 'seconds', 'usage'):
+    for k in ('failure', 'problems', 'n_calls', 'n_refused', 'seconds'):
         print(k + ':', json.dumps(d.get(k), ensure_ascii=False)[:700])
+    def total(o):                                           # every number under a key that names tokens, summed over the turns
+        t = {}
+        def walk(x, pre=''):
+            for k, v in x.items():
+                if isinstance(v, dict): walk(v, pre + k + '.')
+                elif isinstance(v, (int, float)): t[pre + k] = t.get(pre + k, 0) + v
+        for u in o or []:
+            if isinstance(u, dict): walk(u)
+        return t
+    print('turns:', len(d.get('usage') or []), '| token totals:', json.dumps(total(d.get('usage')), ensure_ascii=False))
     print('model reported:', d['provenance'].get('model_reported'))
     for x in ((d.get('answer') or {}).get('results') or []):
         print(' ', x.get('mention'), x.get('verdict'), x.get('id') or x.get('registry_id') or '', x.get('certainty') or '')
