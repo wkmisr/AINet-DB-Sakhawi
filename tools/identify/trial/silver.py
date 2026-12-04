@@ -138,7 +138,7 @@ def score(a):
             d = json.load(open(p, encoding='utf-8')); nrec += 1; calls += d.get('n_calls', 0)
             prov = d['provenance']; x = cost(prov['provider'], prov['model_requested'], d.get('usage'), prices)
             priced = priced and x is not None; usd += x or 0
-            con = conclusions(d['answer']) if d.get('answer') else {}
+            con = conclusions(d)
             for mid, t in tr.items():
                 h = (con.get(mid) or {}).get('head')
                 o = outcome(t, h); c[o] += 1
