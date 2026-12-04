@@ -47,7 +47,8 @@ def check(answer, inp, seen_ids):
     try:
         import jsonschema
         schema = json.load(open(os.path.join(PROMPTS, 'output.schema.json'), encoding='utf-8'))
-        for e in jsonschema.Draft202012Validator(schema).iter_errors(answer):
+        V = getattr(jsonschema, 'Draft202012Validator', None) or jsonschema.Draft7Validator   # old installations: the schema uses nothing beyond draft 7
+        for e in V(schema).iter_errors(answer):
             problems.append('schema: ' + '/'.join(str(x) for x in e.absolute_path) + ': ' + e.message[:200])
     except ImportError:
         problems.append('schema: not checked (the jsonschema package is not installed)')
