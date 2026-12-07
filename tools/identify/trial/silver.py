@@ -176,7 +176,22 @@ def score(a):
 def run(a):
     import subprocess
     T = json.load(open(os.path.join(a.outdir, 'truth.json'), encoding='utf-8'))['truth']
-    inputs = [os.path.join(a.outdir, 'inputs', r + '.json') for r in sorted(T)]      # only the picked records, whatever else lies in the folder
+    recs = sorted(T)                                                                  # only the picked records, whatever else lies in the folder
+    if a.open_after:                                    # only the records with a mention on which two finished arms do not agree
+        from results import conclusions
+        x, y = a.open_after
+        def head(arm, rid, mid):
+            p = os.path.join(a.outdir, 'runs', arm, rid + '.json')
+            return ((conclusions(json.load(open(p, encoding='utf-8'))).get(mid) or {}).get('head') or {}) if os.path.exists(p) else {}
+        def settled(rid, mid):
+            h, k = head(x, rid, mid), head(y, rid, mid)
+            none = ('not_found', 'out_of_scope')
+            return (h.get('verdict') == 'identified' == k.get('verdict') and h.get('id') == k.get('id')) or \
+                   (h.get('verdict') in none and k.get('verdict') in none)
+        recs = [r for r in recs if not all(settled(r, m) for m in T[r])]
+        print(f'records with a mention on which {x} and {y} do not agree: {len(recs)} of {len(T)} '
+              f'({sum(len(T[r]) for r in recs)} mentions)', flush=True)
+    inputs = [os.path.join(a.outdir, 'inputs', r + '.json') for r in recs]
     for arm in a.arms:
         prov, model = ARMS[arm]
         print(f'=== {arm}: {model}, {len(inputs)} biographies ===', flush=True)
@@ -192,6 +207,7 @@ if __name__ == '__main__':
     m = sub.add_parser('make'); m.add_argument('outdir'); m.add_argument('--n', type=int, default=100)
     m.add_argument('--seed', type=int, default=65); m.add_argument('--min-mentions', type=int, default=3)
     r = sub.add_parser('run'); r.add_argument('outdir'); r.add_argument('arms', nargs='+', choices=sorted(ARMS)); r.add_argument('--workers', type=int, default=4)
+    r.add_argument('--open-after', nargs=2, metavar='ARM', help='run only the records on which these two finished arms do not agree on every mention')
     s = sub.add_parser('score'); s.add_argument('outdir'); s.add_argument('runs', nargs='+')
     a = ap.parse_args()
     {'make': make, 'run': run, 'score': score}[a.cmd](a)

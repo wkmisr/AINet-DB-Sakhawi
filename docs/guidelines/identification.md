@@ -227,6 +227,14 @@ entry fits both, and no second entry does, that is `high`. For a brother, a sist
 shared nasab is not enough, since cousins and namesakes share it too: the other entry must name
 the subject, or the author must point («أخو الذي قبله», «الماضي أخوه»).
 
+What a father hands down to his son does not confirm the father. The family nisba, the nisba of
+the town, the school of law and the family's «ويعرف بابن …» stand in the son's heading because
+they are the father's; an entry that agrees with them and with the nasab minus its first name
+agrees with the heading once, not twice. «علي بن محمد بن إبراهيم النور الحريري» does not make
+«محمد بن إبراهيم … الحريري» his father: a second, independent point is needed — the chain of
+laqabs, a kunya or a date that the text gives for the father, the father's entry naming the son,
+or a pointer. Without it the verdict is `undetermined` with the entry as candidate, or `not_found`.
+
 ### 5.3 `medium`
 
 - The author himself hedges: «أظنه», «وكأنه», «فيما أحسب».
@@ -234,6 +242,10 @@ the subject, or the author must point («أخو الذي قبله», «الما�
   or different, a dotting variant in a rare name. Record the discrepancy in `note`.
 - A fixed epithet (sec. 5.4).
 - A convention prescribes it.
+
+Every `medium` is read by a person before it enters the data. A reviewer who is not sure writes a
+provisional number and names the likely entry in the note; `medium` with the same entry says the
+same thing in a form that can be counted and checked.
 
 ### 5.4 Fixed epithets
 
@@ -490,6 +502,13 @@ Ruled by WK on 2026-11-29:
    (sec. 3.2).
 6. `conventions.md` is given to all three vendors in the trial as it stands, although some of its
    names occur in the ten trial biographies.
+
+Ruled by WK on 2026-12-07, after the runs on reviewed records (`docs/accuracy/identify_cost_20261204/`):
+
+7. What a father hands down (family nisba, town, school, «ويعرف بابن …») is not a second point
+   for identifying him (sec. 5.2). Most wrong links of the cheaper models were of this kind.
+8. A person named only by a shuhra or a nisba may be `identified` with `medium` under sec. 5.3 and
+   5.4; every `medium` goes to a person (sec. 5.3).
 
 Open:
 

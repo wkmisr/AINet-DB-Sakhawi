@@ -84,6 +84,11 @@ make two points.
   first name, and the chain of laqabs, «الشمس بن البرهان»), if exactly one entry fits. A brother,
   sister or child needs more than a shared nasab: the other entry names the subject, or the author
   points («أخو الذي قبله»).
+- What a father hands down is not a second point for the father: an entry that fits the nasab
+  minus its first name and shares the family nisba, the town, the school or «ويعرف بابن …» fits the
+  subject's heading once. Without an independent point (the chain of laqabs, a kunya or date the
+  text gives for the father, the father's entry naming the son, a pointer) answer `undetermined`
+  with the entry as candidate, or `not_found`.
 
 `medium`:
 - the author hedges («أظنه», «وكأنه», «فيما أحسب»);
