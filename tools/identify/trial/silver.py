@@ -5,7 +5,7 @@
       picks reviewed records, writes OUTDIR/inputs/<record>.json and OUTDIR/truth.json
   silver.py run OUTDIR ARM [ARM ...] [--workers 4]
       runs the named arms one after another (results in OUTDIR/runs/<arm>/; finished biographies are skipped), then scores
-      arms: openai-low openai-mid openai-high google-low google-mid google-high anthropic-low anthropic-mid anthropic-high
+      arms: openai-low openai-mid openai-high google-low google-mid google-high anthropic-low anthropic-mid anthropic-high anthropic-top
   silver.py score OUTDIR RUNDIR [RUNDIR ...]
       scores each run directory against OUTDIR/truth.json; writes OUTDIR/scores.tsv (one row per run and mention)
 
@@ -23,7 +23,8 @@ EXCLUDE = {'AIND-D05781', 'AIND-D10588', 'AIND-D13736', 'AIND-D01906', 'AIND-D02
 ARMS = {'openai-low': ('openai', 'gpt-6-luna'), 'openai-mid': ('openai', 'gpt-6.2-sol'), 'openai-high': ('openai', 'gpt-6.2-astra'),
         'google-low': ('google', 'gemini-3.5-flash-lite'), 'google-mid': ('google', 'gemini-3.8-flash'), 'google-high': ('google', 'gemini-4-argon'),
         'anthropic-low': ('anthropic', 'claude-haiku-5-5'), 'anthropic-mid': ('anthropic', 'claude-sonnet-5-5'),
-        'anthropic-high': ('anthropic', 'claude-opus-5-5')}
+        'anthropic-high': ('anthropic', 'claude-opus-5-5'), 'anthropic-top': ('anthropic', 'claude-fable-5-2'),
+        'google-high2': ('google', 'gemini-4-carbon')}
 REL = re.compile(r'<relation\b([^>]*)>(.*?)</relation>', re.S)
 EV = re.compile(r'<event\b([^>]*)>(.*?)</event>', re.S)
 PN = re.compile(r'<persName\b([^>]*)>(.*?)</persName>', re.S)
