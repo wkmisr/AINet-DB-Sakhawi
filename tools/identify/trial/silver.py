@@ -192,11 +192,25 @@ def run(a):
         print(f'records with a mention on which {x} and {y} do not agree: {len(recs)} of {len(T)} '
               f'({sum(len(T[r]) for r in recs)} mentions)', flush=True)
     inputs = [os.path.join(a.outdir, 'inputs', r + '.json') for r in recs]
+    suffix = ''
+    if a.open_after and a.open_mentions:                # hand over only the mentions that are still open
+        suffix = '-open'; os.makedirs(os.path.join(a.outdir, 'inputs_open'), exist_ok=True); kept = 0
+        for i, r in enumerate(recs):
+            inp = json.load(open(inputs[i], encoding='utf-8'))
+            keep = {m for m in T[r] if not settled(r, m)}; kept += len(keep)
+            for m in inp['mentions']:
+                if m['id'] not in keep:
+                    inp['text'] = inp['text'].replace(f"⟦{m['id']}⟧", '').replace(f"⟦/{m['id']}⟧", '')
+            inp['mentions'] = [m for m in inp['mentions'] if m['id'] in keep]
+            inp['presearch'] = {k: v for k, v in inp['presearch'].items() if k in keep}
+            inputs[i] = os.path.join(a.outdir, 'inputs_open', r + '.json')
+            json.dump(inp, open(inputs[i], 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        print(f'only the open mentions are handed over: {kept}', flush=True)
     for arm in a.arms:
         prov, model = ARMS[arm]
         print(f'=== {arm}: {model}, {len(inputs)} biographies ===', flush=True)
-        subprocess.run([sys.executable, os.path.join(HERE, 'run_identify.py'), '--provider', prov, '--model', model, '--label', arm,
-                        '--out', os.path.join(a.outdir, 'runs', arm), '--without', 'reverse', '--workers', str(a.workers)] + inputs)
+        subprocess.run([sys.executable, os.path.join(HERE, 'run_identify.py'), '--provider', prov, '--model', model, '--label', arm + suffix,
+                        '--out', os.path.join(a.outdir, 'runs', arm + suffix), '--without', 'reverse', '--workers', str(a.workers)] + inputs)
     a.runs = [os.path.join(a.outdir, 'runs', x) for x in sorted(os.listdir(os.path.join(a.outdir, 'runs')))]
     print('--- scores (paste this back) ---'); score(a)
 
@@ -207,6 +221,7 @@ if __name__ == '__main__':
     m = sub.add_parser('make'); m.add_argument('outdir'); m.add_argument('--n', type=int, default=100)
     m.add_argument('--seed', type=int, default=65); m.add_argument('--min-mentions', type=int, default=3)
     r = sub.add_parser('run'); r.add_argument('outdir'); r.add_argument('arms', nargs='+', choices=sorted(ARMS)); r.add_argument('--workers', type=int, default=4)
+    r.add_argument('--open-mentions', action='store_true', help='with --open-after: hand over only the open mentions of each record (results in runs/<arm>-open)')
     r.add_argument('--open-after', nargs=2, metavar='ARM', help='run only the records on which these two finished arms do not agree on every mention')
     s = sub.add_parser('score'); s.add_argument('outdir'); s.add_argument('runs', nargs='+')
     a = ap.parse_args()
