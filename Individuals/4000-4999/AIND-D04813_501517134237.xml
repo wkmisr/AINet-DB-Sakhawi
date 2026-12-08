@@ -13,11 +13,12 @@
         <relation type="personal" subtype="father" active="#TMP-P-001292" passive="#AIND-D04813"><desc xml:lang="ar">بايزيد بن محمود السمرقندي</desc><note xml:lang="ja">本項ナサブで بايزيد بن محمود السمرقندي と祖父名まで復元できるため、規則3 により集約時に #NEEDID から仮番号 TMP-P-001292 に差し替え（corpus 本伝なし・ID-Master 未登録）。校閲時の判断: 裸名のため #NEEDID 維持（規則3）。corpus の転送見出し「عبيد الله بن بايزيد . يأتي في التحتانية من الآباء فبايزيد أصلها أبو يزيد」（D04807 末尾に連結、登録対象外）は本項を指す。</note></relation>
         <relation type="personal" subtype="grandfather" active="#NEEDID" passive="#AIND-D04813"><desc xml:lang="ar">محمود</desc><note xml:lang="ja">裸名のため #NEEDID。初版の #TMP-P-000760 は ID-Master 登録実体「محمود（D02751 حسين بن محمود の父）」で別人＝流用。</note></relation>
     </listRelation>
-    <event type="cultural" subtype="mention" n="1">
+    <event type="cultural" subtype="mention" n="1" cert="medium">
         <desc xml:lang="ar">أرخه ابن فهد في ذيله</desc>
-        <persName ref="#AIND-D09211" cert="low">ابن فهد</persName>
+        <persName ref="#AIND-D05979">ابن فهد</persName>
         <bibl>ذيله</bibl>
-        <note xml:lang="ja">Pattern A。没年 844（≤871）につき #AIND-D09211（cert low）。「ذيله」は repo 先例（D04278・D04286）に従い bibl（ref なし）。初版の統制外 subtype「chronicler」relation を event に変更。</note>
+        <note xml:lang="ja">Pattern A。「ذيله」は repo 先例（D04278・D04286）に従い bibl（ref なし）。（旧）没年 844（≤871）につき #AIND-D09211（cert low）。初版の統制外 subtype「chronicler」relation を event に変更。</note>
+        <note xml:lang="ja">【2026-12-08 付け替え】旧 #AIND-D09211 → #AIND-D05979、cert medium（event 側＝規則43）。「بيض له」「جرده」「في ذيله」は ابن فهد のマッカ史の補遺（ذيل）に項を立てたことをいう。補遺を書いたのは النجم と本文が名指しする（AIND-D01634「ذكره النجم بن فهد في ذيله على التقي الفاسي」、AIND-D07335・D07807「النجم عمر بن فهد في معجمه وذيله」）。التقي の補遺（ذيل طبقات الحفاظ）はハディース学者の名簿で、マッカ史の補遺はコーパスに見えない。取り決め（WK 2026-12-08）。</note>
     </event>
     <note type="source" xml:lang="ar">عبيد الله بن بايزيد بن محمود الجلال
 السمرقندي . مات في جمادى الآخرة سنة أربع وأربعين . أرخه ابن فهد في ذيله .</note>
@@ -39,5 +40,11 @@
         <note xml:lang="ja">独立検証（内容A L）を適用: 父 بايزيد を #NEEDID → TMP-P-001292（祖父名あり、規則3）。</note>
         <persName>claude-b94-98-triage</persName>
         <date when="2026-10-03"/>
+    </respStmt>
+    <respStmt>
+        <resp xml:lang="ja">修正（ابن فهد の付け替え・2026-12-08 WK 裁定）</resp>
+        <note xml:lang="ja">event n1（mention）の ابن فهد #AIND-D09211 → #AIND-D05979、cert medium。「（旧）」は判断の文の前に置き、まだ正しい説明の文と分けた（校閲のあとの WK 裁定）。根拠は docs/accuracy/ibn_fahd_dhayl_20261208/README.md。</note>
+        <persName>claude-opus-5-5-ibn-fahd</persName>
+        <date when="2026-12-08"/>
     </respStmt>
 </person>

@@ -10,9 +10,10 @@
         <note xml:lang="en">Approximately 756 AH.</note>
     </birth>
     <listRelation>
-        <relation type="personal" subtype="teacher" n="1" active="#AIND-D01004" passive="#AIND-D09211">
+        <relation type="personal" subtype="teacher" n="1" active="#AIND-D01004" passive="#AIND-D09211" cert="medium">
             <desc type="method" ref="#TMP-S-00004" xml:lang="ar">أجاز | إجازة</desc>
             <event type="teaching" when-custom="0819-01" when="1416-03"/>
+            <note xml:lang="ja">「روى عنه ابن فهد فإنه أجاز له في استدعاء مؤرخ بالمحرم سنة تسع عشرة」。819年の申請は836年ラジャブ月より前なので、取り決め（استدعاء ابن فهد、WK 2026-12-08）により التقي #AIND-D09211、cert medium。النجم（812年生）が父の申請で受けた可能性も残る。</note>
         </relation>
         <relation type="personal" subtype="father" active="#TMP-P-000996" passive="#AIND-D01004"><desc xml:lang="ar"></desc></relation>
     </listRelation>
@@ -20,15 +21,15 @@
         <label xml:lang="ar">مقرئ</label>
         <label xml:lang="ar-Latn">muqriʾ</label>
     </state>
-    <event type="cultural" n="1" when-custom="0719-01" cert="high">
+    <event type="cultural" n="1" when-custom="0819-01" when="1416-03" cert="high">
         <desc xml:lang="en">Granted an ijāza to Ibn Fahd on a dated request in Muḥarram.</desc>
     </event>
     <note type="source" xml:lang="ar">أحمد بن علي بن أبي بكر بن شداد شهاب
 الدين الزبيدي المقري . ولد تقريبا سنة ست وخمسين وسبعمائة وسمع من
 والده وحدث سمع منه الفضلاء روى عنه ابن فهد فإنه أجاز له في استدعاء
 مؤرخ بالمحرم سنة تسع عشرة .</note>
-    <note type="translation" xml:lang="ja">アフマド・ブン・アリー・ブン・アビー・バクル・ブン・シャッダード、シャハーブッディーン・アル＝ズバイディー、アル＝ムクリー。756年頃に生まれた。父から聴聞し、またハディースを伝承した。学者たちは彼から聴聞し、イブン・ファハドは719年ムハッラム月付のイジャーザ請求書で彼からイジャーザを授与されたと伝えた。</note>
-    <note type="translation" xml:lang="en">Aḥmad b. ʿAlī b. Abī Bakr b. Shaddād, Shihāb al-Dīn al-Zabīdī al-Muqrī. He was born around the year 756 AH. He heard from his father and transmitted ḥadīth. Scholars heard from him. Ibn Fahd narrated from him, for he (the subject) granted him an ijāza in a request dated Muḥarram 719 AH.</note>
+    <note type="translation" xml:lang="ja">アフマド・ブン・アリー・ブン・アビー・バクル・ブン・シャッダード、シャハーブッディーン・アル＝ズバイディー、アル＝ムクリー。756年頃に生まれた。父から聴聞し、またハディースを伝承した。学者たちは彼から聴聞し、イブン・ファハドは819年ムハッラム月付のイジャーザ請求書で彼からイジャーザを授与されたと伝えた。</note>
+    <note type="translation" xml:lang="en">Aḥmad b. ʿAlī b. Abī Bakr b. Shaddād, Shihāb al-Dīn al-Zabīdī al-Muqrī. He was born around the year 756 AH. He heard from his father and transmitted ḥadīth. Scholars heard from him. Ibn Fahd narrated from him, for he (the subject) granted him an ijāza in a request dated Muḥarram 819 AH.</note>
     <respStmt>
         <resp xml:lang="ja">初版作成</resp>
         <persName>Naoki Umetsu</persName>
@@ -51,5 +52,17 @@
         <persName>claude-opus-5-5-triples-20261122</persName>
         <date when="2026-11-22"/>
         <note xml:lang="ja">(1) @when にあったヒジュラ暦の年 1 件を when-custom に移し、西暦を計算して @when に（app.py 2026-11-02 改修前のデータ）</note>
+    </respStmt>
+    <respStmt>
+        <resp xml:lang="ja">修正（PR #151 の校閲で見つかった点・WK 裁定 2026-12-08）</resp>
+        <note xml:lang="ja">«سنة تسع عشرة» を 719年と読んでいたのを 819年に直した（本人は756年ごろ生まれ）。event n1 の when-custom と訳文（日英）。</note>
+        <persName>claude-opus-5-5-ibn-fahd</persName>
+        <date when="2026-12-08"/>
+    </respStmt>
+    <respStmt>
+        <resp xml:lang="ja">修正（ابن فهد の付け替え・2026-12-08 WK 裁定）</resp>
+        <note xml:lang="ja">師弟 relation n1（passive #AIND-D09211）に cert medium と note を足した。cultural event n1 に @when 1416-03 を足した（relation 側と揃えた）。根拠は docs/accuracy/ibn_fahd_dhayl_20261208/README.md。</note>
+        <persName>claude-opus-5-5-ibn-fahd</persName>
+        <date when="2026-12-08"/>
     </respStmt>
 </person>
