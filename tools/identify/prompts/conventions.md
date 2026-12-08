@@ -19,8 +19,19 @@ sec. 2.3).
 Three members of the family wrote on the people of Mecca: al-Taqī Muḥammad (AIND-D09211),
 his son al-Najm ʿUmar (AIND-D05979), and ʿUmar's son al-ʿIzz ʿAbd al-ʿAzīz (AIND-D03985). When
 the text names one of them («التقي بن فهد», «النجم بن فهد»), that is the person. When it says only
-«ابن فهد» («أرخه ابن فهد», «ذكره ابن فهد»), decide by the year of death of the person recorded
-(ruling of batch B54; rule 60 a for the plural):
+«ابن فهد» («أرخه ابن فهد», «ذكره ابن فهد»), decide first by the two forms below, then by the year
+of death of the person recorded (ruling of batch B54; rule 60 a for the plural).
+
+Two forms settle the person without the year of death (WK 2026-12-08):
+
+| Words | Answer | Certainty | Why |
+|---|---|---|---|
+| «صاحبنا ابن فهد», «لصاحبنا ابن فهد», «كصاحبنا ابن فهد» | AIND-D05979 | `high` | «صاحبنا» is al-Sakhāwī's word for his own generation. Every one of the 31 places where a name follows («صاحبنا النجم بن فهد», «صاحبنا النجم عمر بن فهد») is al-Najm; al-Taqī and al-ʿIzz are never so called |
+| «استدعاء ابن فهد», «باستدعاء ابن فهد», «استدعاآت ابن فهد» (an ijāza obtained by Ibn Fahd's request) | AIND-D05979 | `medium` | The text names al-Najm's request of Rajab 836 («استدعاء النجم بن فهد المؤرخ برجب سنة ست وثلاثين»). Every dated request of this kind falls in 836–843. Only when the request is plainly earlier than 836 (al-Taqī's request, about 805, in AIND-D04478): AIND-D09211 |
+
+«المؤرخ» after «استدعاء» means "dated", not "the historian".
+
+For every other bare «ابن فهد»:
 
 | Case | Answer | Certainty |
 |---|---|---|
