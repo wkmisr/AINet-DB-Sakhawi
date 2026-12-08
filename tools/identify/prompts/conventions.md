@@ -27,9 +27,11 @@ Two forms settle the person without the year of death (WK 2026-12-08):
 | Words | Answer | Certainty | Why |
 |---|---|---|---|
 | «صاحبنا ابن فهد», «لصاحبنا ابن فهد», «كصاحبنا ابن فهد» | AIND-D05979 | `high` | «صاحبنا» is al-Sakhāwī's word for his own generation. Every one of the 31 places where a name follows («صاحبنا النجم بن فهد», «صاحبنا النجم عمر بن فهد») is al-Najm; al-Taqī and al-ʿIzz are never so called |
-| «استدعاء ابن فهد», «باستدعاء ابن فهد», «استدعاآت ابن فهد» (an ijāza obtained by Ibn Fahd's request) | AIND-D05979 | `medium` | The text names al-Najm's request of Rajab 836 («استدعاء النجم بن فهد المؤرخ برجب سنة ست وثلاثين»). Every dated request of this kind falls in 836–843. Only when the request is plainly earlier than 836 (al-Taqī's request, about 805, in AIND-D04478): AIND-D09211 |
+| «استدعاء ابن فهد», «باستدعاء ابن فهد» (an ijāza obtained by Ibn Fahd's request) | AIND-D05979 | `medium` | The text names al-Najm's request of Rajab 836 («استدعاء النجم بن فهد المؤرخ برجب سنة ست وثلاثين») and names al-Najm's requests in ten places. Every dated request of this kind falls in 836–843. Only when the request is plainly earlier than Rajab 836: AIND-D09211, `medium`. Example: AIND-D00294 «أجاز في استدعاآت ابن فهد لأولاده» — the grantor died in Jumādā I 835 or 836 in Shiraz, so the request is earlier; «أولاده» are Ibn Fahd's children. al-Taqī also made such requests (named in AIND-D04478, about 805) |
 
 «المؤرخ» after «استدعاء» means "dated", not "the historian".
+
+When both forms are present («باستدعاء صاحبنا ابن فهد»), «صاحبنا» decides: AIND-D05979, `high`.
 
 For every other bare «ابن فهد»:
 
