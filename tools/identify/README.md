@@ -68,7 +68,23 @@
 
 **三社の実物の API はまだ一度も呼んでいない**（2026-11-29 時点でキーがない）。`providers.py` の呼び出しの形は、同日に各社の文書で確かめた：Anthropic は Messages API、OpenAI は Responses API（新しいモデルは道具の呼び出しにこちらが要る）、Google は generateContent（道具の呼び出しでは thought signature を返し続ける必要があるので、モデルの返答をそのまま履歴に戻している）。最初の1伝は `--dry-run` のあと1社ずつ試し、エラーが出たらそこで直す。
 
-まだないもの：検証の実行（`verify_choice`、設計書 7.1 の手順5）、現行工程の XML を言及に対応づける道具、費用の円換算（トークン数までは出る）。
+**段を組む実行・検証・現行工程の対応づけ（2026-12-08 追加）**
+
+| 手順 | コマンド | 出るもの |
+|---|---|---|
+| 低位2つの一致しなかった言及を取り出す | `cascade.py open --inputs inputs --low H=runs/H --low L=runs/L --out inputs_open` | 割れた言及だけを残した入力（印もその言及だけ）。一致の定め方は銀の組と同じ（同じ本伝、または両方が not_found／out_of_scope） |
+| 上の段を走らせる | `run_identify.py --provider … --model … --label S --out runs/S inputs_open/*.json` | 割れた言及への回答 |
+| 一つの実行にまとめる | `cascade.py merge --inputs inputs --low H=runs/H --low L=runs/L --upper runs/S --label "H+L>S" --out runs/HL_S` | 一致した言及は低位の回答、割れた言及は上の段の回答。トークン数と秒数は三つの実行の合計。`adjudication.py`・`score.py` にそのまま渡せる |
+| 検証の入力を作る | `verify_choice.py make --inputs inputs --run HLS=runs/HL_S --out verify/HLS [--top 5]` | 「同定」とした言及ごとに、結論を伏せて候補を混ぜた入力（`choice/`）。「見つからない」「対象外」の言及は探し直し用の入力（`renew/`）。答え合わせの鍵は `key.json`（検証役には渡さない） |
+| 検証を走らせる | `verify_choice.py run --provider … --model … --out verify/HLS/runs/V verify/HLS/choice/*.json`（探し直しは `run_identify.py … verify/HLS/renew/*.json`） | 検証役の選択。道具は `read` と `neighbours` だけ。候補にない番号を選んだら一度だけ直させる |
+| 一致を見る | `verify_choice.py compare --dir verify/HLS --vrun verify/HLS/runs/V [--renew runs/V_renew]` | `agreement.tsv`（主担当と検証役の答え、一致したか）。一致しないものは WK へ |
+| 現行工程の結果を作る | `align_current.py --inputs inputs --xml 現行工程のXMLのフォルダ --out runs/current` | 現行工程の XML の relation・event の語句を言及に対応づけ、`runs/current/` の形で書く。AIND-D は identified（転送・統合は先へ）、NEEDID は undetermined、仮番号・Wikidata は not_found（対象外の一覧にあれば out_of_scope）。判断はすべて `align_report.tsv` に1行ずつ出るので、採点の前に人が見る |
+
+確かめ方：`python3 tools/identify/trial/test_cascade_verify.py`（模擬のモデル、通信なし。試行の10伝は使わない）。
+
+金の正解の様式（xlsx）はまだ届いていない。`make_input.py from-gold` は、1行目に ID、2行目に本文、3行目に列名という形（`make_input.py` の冒頭の説明）を読む前提で、届いた様式が違えば `gold_sheets()` だけを直す。段を組む実行・検証・対応づけは、入力（`inputs/*.json`）の形にしか依らない。
+
+まだないもの：費用の円換算（トークン数までは出る。ドルは `silver.py score` と `cascade.usd()`）。
 
 
 ## 名前の扱い（検索用だけ）
