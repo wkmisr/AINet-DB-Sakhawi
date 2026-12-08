@@ -33,6 +33,12 @@ Two forms settle the person without the year of death (WK 2026-12-08):
 
 When both forms are present («باستدعاء صاحبنا ابن فهد»), «صاحبنا» decides: AIND-D05979, `high`.
 
+Ibn Fahd's supplement to the history of Mecca (WK 2026-12-08):
+
+| Words | Answer | Certainty | Why |
+|---|---|---|---|
+| «بيض له ابن فهد» (left a blank for him), «جرده ابن فهد» (gave the bare name), «ابن فهد في ذيله» | AIND-D05979 | `medium` | These are entries in Ibn Fahd's supplement (ذيل) to al-Fāsī's history of Mecca, which the text gives to al-Najm («ذكره النجم بن فهد في ذيله على التقي الفاسي», AIND-D01634; «النجم عمر بن فهد في معجمه وذيله», AIND-D07335, D07807). Most of the people so recorded are Meccan children born 836–850 who died young; they cannot be in al-Taqī's muʿjam of his own teachers. With «في معجمه» the rule for the muʿjam applies, not this one |
+
 For every other bare «ابن فهد»:
 
 | Case | Answer | Certainty |
