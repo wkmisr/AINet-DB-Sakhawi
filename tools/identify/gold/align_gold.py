@@ -69,20 +69,27 @@ def read(path, who):
                 continue
             k, unsure = kind_of(r[1])
             rows.append({'who': who, 'row': r[0], 'kind': k, 'unsure': unsure, 'quote': str(r[q]).strip(),
-                         'occ': occ(r[memo]), 'memo': str(r[memo] or '').strip(),
+                         'occ': occ(r[memo]), 'explicit_occ': bool(re.search(r'\d+\s*回目', str(r[memo] or ''))), 'memo': str(r[memo] or '').strip(),
                          'ident': str(r[idc]).strip() if idc is not None and r[idc] else ''})
         recs[ws.title] = {'rid': rid, 'text': text, 'rows': rows}
     return recs
 
 
-def locate(nt, row):
+def locate(nt, row, used):
+    """備考に「N回目」があればその出現。なければ、その付け手がまだ使っていない最初の出現。"""
     nq = norm(row['quote'])
     if not nq:
         return None
     starts = [m.start() for m in re.finditer(re.escape(nq), nt)]
     if not starts:
         return None
-    k = min(row['occ'], len(starts)) - 1
+    key = (row['who'], nq)
+    if row['explicit_occ']:
+        k = min(row['occ'], len(starts)) - 1
+    else:
+        free = [i for i, st in enumerate(starts) if st not in used[key]]
+        k = free[0] if free else len(starts) - 1
+    used[key].add(starts[k])
     return (starts[k], starts[k] + len(nq), len(starts))
 
 
@@ -98,9 +105,10 @@ def main(a):
         rid = next(data[w][sh]['rid'] for w in whos if sh in data[w])
         nt, _ = norm_with_map(text)
         items = []
+        used = collections.defaultdict(set)
         for w in whos:
             for row in data[w].get(sh, {'rows': []})['rows']:
-                loc = locate(nt, row)
+                loc = locate(nt, row, used)
                 if loc is None:
                     unlocated.append((sh, w, row['row'], row['kind'], row['quote'], row['memo']))
                     continue

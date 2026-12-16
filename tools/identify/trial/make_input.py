@@ -37,20 +37,25 @@ def kin_of(role):
 
 def mark(text, mentions):
     """Insert ⟦mN⟧…⟦/mN⟧ round each mention's words. `occurrence` (1-based) picks among repeats; without it the
-    first occurrence not yet used is taken. Returns (marked text, ids not found)."""
+    first occurrence not yet used is taken. A mention wholly inside another (a kin word inside a longer phrase,
+    e.g. the brother in «son of his brother») is marked nested; partial overlaps are refused.
+    Returns (marked text, ids not found)."""
     spans, used, missing = [], [], []
     for m in mentions:
         q = m['quote'].strip()
         starts = [x.start() for x in re.finditer(re.escape(q), text)]
         if m.get('occurrence'):
             starts = starts[m['occurrence'] - 1:m['occurrence']]
-        free = [s for s in starts if not any(s < e and s + len(q) > b for b, e in used)]
+        ok = lambda s, n: all(s + n <= b or s >= e or (b <= s and s + n <= e and (b, e) != (s, s + n))
+                              or (s <= b and e <= s + n and (b, e) != (s, s + n)) for b, e in used)
+        free = [s for s in starts if ok(s, len(q))]
         if not q or not free:
             missing.append(m['id']); continue
         used.append((free[0], free[0] + len(q))); spans.append((free[0], free[0] + len(q), m['id']))
+    tags = [(b, 1, -(e - b), f'⟦{mid}⟧') for b, e, mid in spans] + [(e, 0, e - b, f'⟦/{mid}⟧') for b, e, mid in spans]
     out, last = [], 0
-    for b, e, mid in sorted(spans):
-        out += [text[last:b], f'⟦{mid}⟧', text[b:e], f'⟦/{mid}⟧']; last = e
+    for pos, _, _, tag in sorted(tags):            # at one position: closes first, then the longer span opens first
+        out += [text[last:pos], tag]; last = pos
     out.append(text[last:])
     return ''.join(out), missing
 
