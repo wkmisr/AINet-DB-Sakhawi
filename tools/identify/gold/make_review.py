@@ -23,8 +23,9 @@ GJ = {'subject': '被伝者本人', 'not_a_person': '人物でない', 'span': '
 
 def headings(corpus):
     out = {}
-    for m in re.finditer(r'###\$+(AIND-D\d+[a-z]?)[^\n]*\n([^\n]*)', open(corpus, encoding='utf-8').read()):
-        out[m[1]] = re.sub(r'\s+', ' ', m[2]).strip()[:70]
+    for m in re.finditer(r'###\$+(AIND-D\d+[a-z]?)([^\n]*)\n([^\n]*)', open(corpus, encoding='utf-8').read()):
+        head = re.sub(r'[#$|]|\d+', ' ', m[2] + ' ' + m[3])
+        out[m[1]] = re.sub(r'\s+', ' ', head).strip()[:80]
     return out
 
 
