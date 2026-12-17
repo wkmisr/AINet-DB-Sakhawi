@@ -87,7 +87,7 @@ def main():
         '各答え：判定（同定なら番号と相手の伝記の見出し）、確度、決め手の語句、モデルの説明（英語）。',
         '黄色の欄に記入：',
         '　判定＝正しい答えの記号（A など）。どれも違えば「他」として、正しい番号か判定（見つからない・対象外・抽出の誤り・保留など）を「他の答え」欄に。',
-        '　確かめ方＝根拠を見て採った／自分で調べて決めた／保留',
+        '　確かめ方＝「根拠」「調べた」「保留」のどれかを文字で（根拠を見て採った／自分で調べて決めた／保留）',
         '　メモ＝迷った点など（任意）。',
         '各シートの上の「開始」「終了」に時刻を入れてください（1言及あたりの所要時間を測るため）。',
         '1〜3件目は、先に独立に付けた答え（12-17 受領）と後で照らします。このファイルでは改めて判定してください。',
@@ -95,6 +95,7 @@ def main():
     ]:
         ex.append([line])
     ex.column_dimensions['A'].width = 120
+    body = wb.create_sheet('本文'); body.append(['シート', '本文']); body.column_dimensions['A'].width = 12; body.column_dimensions['B'].width = 110
     YEL = PatternFill('solid', fgColor='FFF2CC'); GRN = PatternFill('solid', fgColor='E2EFDA'); RED = PatternFill('solid', fgColor='FCE4D6')
     WRAP = Alignment(wrap_text=True, vertical='top')
     dv = DataValidation(type='list', formula1='"根拠を見て採った,自分で調べて決めた,保留"', allow_blank=True)
@@ -107,13 +108,13 @@ def main():
         ws.append(['ID', rid, '開始', '', '終了', ''])
         for c in ('D1', 'F1'):
             ws[c].fill = YEL
-        ws.append([re.sub(r'⟦/?m\d+⟧', '', inp['text'])]); ws.merge_cells(start_row=2, start_column=1, end_row=2, end_column=10)
-        ws['A2'].alignment = Alignment(wrap_text=True, vertical='top', horizontal='right', readingOrder=2)
-        ws.row_dimensions[2].height = min(400, 15 * (len(inp['text']) // 110 + 2))
+        ws.append(['本文はシート「本文」に'])
+        body.append([ws.title, re.sub(r'⟦/?m\d+⟧', '', inp['text'])])
+        body.row_dimensions[body.max_row].height = min(409, 15 * (len(inp['text']) // 90 + 2))
+        body.cell(body.max_row, 2).alignment = Alignment(wrap_text=True, vertical='top')
         ws.append(['言及', '語句', '前後の本文', '状態', 'A', 'B', 'C', 'D', 'E', '判定', '他の答え', '確かめ方', 'メモ'])
         for c in ws[3]:
             c.font = Font(bold=True)
-        ws.add_data_validation(dv)
         cx = {k: conclusions(srcs[k].get(rid)) for k in srcs}
         for m in inp['mentions']:
             mid = m['id']
@@ -135,12 +136,12 @@ def main():
             stats[state] += 1
             ws.append([mid, m['quote'], ctx, state] + [g['text'] for g in gl[:5]] + [''] * (5 - min(5, len(gl))) + ['', '', '', ''])
             r = ws.max_row
+            ws.row_dimensions[r].height = 150 if state != '一致' else 90
             for c in ws[r]:
                 c.alignment = WRAP
             ws.cell(r, 4).fill = GRN if state == '一致' else RED
             for col in (10, 11, 12, 13):
                 ws.cell(r, col).fill = YEL
-            dv.add(ws.cell(r, 12))
             if len(gl) > 5:
                 ws.cell(r, 13).value = f'（答えが{len(gl)}種類。6つ目以降は省略）'
         for col, wdt in zip('ABCDEFGHIJKLM', (6, 16, 40, 7, 38, 38, 38, 30, 30, 8, 18, 16, 20)):
