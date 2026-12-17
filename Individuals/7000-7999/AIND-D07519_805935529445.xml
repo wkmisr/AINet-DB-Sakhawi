@@ -17,11 +17,12 @@
             <desc xml:lang="ar">ممن أخذ عن السراج البلقيني</desc>
             <note xml:lang="ja">السراج البلقيني＝wd:Q6798541（ID-Master 登録・repo 9件の慣行）。初版の #NEEDID を解消。</note>
         </relation>
-        <relation type="personal" subtype="teacher" n="2" active="#AIND-D07519" passive="#TMP-P-000144">
+        <relation type="personal" subtype="teacher" n="2" active="#AIND-D07519" passive="#AIND-D07537">
             <desc type="method" ref="#TMP-S-00032" xml:lang="ar">تفقه | التفقه</desc>
             <desc type="field" ref="wd:Q484181" xml:lang="ar">الفقه</desc>
             <desc xml:lang="ar">انتفع به المصريون سيما الجلال البكري بل جل تفقهه إنما كان به لكونه هو الذي كان يطالع له</desc>
-            <note xml:lang="ja">الجلال البكري＝TMP-P-000144（ID-Master 登録名一致、repo D01034 でも同番号）。corpus に独立本伝は未検出。方向: active=師（本項主）・passive=弟子（統一規則15）。</note>
+            <note xml:lang="ja">【2026-12-17 統合】旧 #TMP-P-000144 → #AIND-D07537。AIND-D07537 の見出しに «ويعرف بالجلال البكري»（807年生、891年没、カイロのシャーフィイー派法学者）。B88 で「本伝は corpus に未検出」として TMP を維持したのは見落とし。WK 裁定 2026-12-17。</note>
+            <note xml:lang="ja">（旧）الجلال البكري＝TMP-P-000144（ID-Master 登録名一致、repo D01034 でも同番号）。corpus に独立本伝は未検出。方向: active=師（本項主）・passive=弟子（統一規則15）。</note>
         </relation>
         <relation type="personal" subtype="teacher" n="3" active="#AIND-D07519" passive="#AIND-D09214">
             <desc type="method" ref="#TMP-S-00008" xml:lang="ar">أخذ | الأخذ</desc>
@@ -31,7 +32,7 @@
     </listRelation>
     <event type="cultural" subtype="mention" n="1">
         <desc xml:lang="ar">وقال إنه كان من الصالحين</desc>
-        <persName ref="#TMP-P-000144">الجلال البكري</persName>
+        <persName ref="#AIND-D07537">الجلال البكري</persName>
         <note xml:lang="ja">Pattern A。「قال」の主語は直前の文脈から الجلال البكري と読んだ（本項主についての人物評）。</note>
     </event>
     <note type="source" xml:lang="ar">محمد بن عبد الباري تقي الدين المصري الشافعي
@@ -59,4 +60,10 @@
         <date when="2026-11-16"/>
     </respStmt>
     <respStmt><resp xml:lang="ja">修正</resp><note xml:lang="ja">外部 ID の一本化（WK 裁定 2026-11-28）。参照を Wikidata 番号から本伝の AIND 番号に付け替えた（1か所：wd:Q6798541 → #AIND-D05849）。人物と Wikidata 番号の対応は典拠表 authority/persons_registry.tsv の same_as 欄に持つ。</note><persName>claude-fable-5-2-sameas-20261128</persName><date when="2026-11-28"/></respStmt>
+    <respStmt>
+        <resp xml:lang="ja">修正（人物同定の付け替え・2026-12-17 WK 裁定）</resp>
+        <note xml:lang="ja">#TMP-P-000144 → #AIND-D07537（relation n2 と mention event n1 の2か所）。金の試行で、モデルが同じ人物の本伝を答え、WK が採ったことから見つかった。根拠は docs/accuracy/merge_tmp144_20261217/README.md。</note>
+        <persName>claude-opus-5-5-merge-tmp144</persName>
+        <date when="2026-12-17"/>
+    </respStmt>
 </person>
