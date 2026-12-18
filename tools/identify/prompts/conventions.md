@@ -67,6 +67,7 @@ For every other bare «ابن فهد»:
 | «ابن المنير» / «المنير» | «ابن المنير»: AIND-D12770. A bare «المنير» is a different designation | Bare «المنير»: `undetermined`, candidates AIND-D12770 and AIND-D01354 (WK 2026-11-05) |
 | A bare «العبادي» | al-Sirāj ʿUmar al-ʿAbbādī, AIND-D05841 | Only where he gives an ijāza or teaches, and then `medium`. In any other context `undetermined` (WK 2026-11-09) |
 | «ابن المرجوشي» | — | `undetermined`: the nisba index and the «ابن X» index disagree on who is meant (WK 2026-11-09) |
+| «الجلال البكري»; a bare «البكري» | «الجلال البكري»: AIND-D07537 (born 807, died 891). A bare «البكري» named among Cairo Shāfiʿī teachers of the later 9th century (beside العبادي, زكريا, الجوجري, المقسي): AIND-D07537. Others: AIND-D08038 al-Shams al-Bakrī (a recluse, also «ويعرف بالبكري»); AIND-D09096 al-Muḥibb (died 851); AIND-D10314 Yaḥyā (a notary); AIND-D08881 al-Ṣadr (a copyist); al-Nūr al-Bakrī of the late 8th century (AIND-D07204, D06909); «البكري المالكي» (AIND-D04709) | By context. «الجلال البكري», or a bare «البكري» as a teacher in that list: AIND-D07537, `high`. AIND-D11136 names him so («والبكري محمد ابن عبد الرحمن بن أحمد بن محمد»). In any other context a bare «البكري» is `undetermined` (WK 2026-12-18, review of PR #153) |
 
 The list is not complete. A father and a son, or a grandfather and a grandson, who share laqab
 and family name are the commonest trap; check the generation every time (guideline 5.6).
