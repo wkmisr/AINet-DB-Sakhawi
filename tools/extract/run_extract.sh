@@ -1,0 +1,39 @@
+#!/bin/bash
+# 抽出の試行（金の試行と同じ8伝記）を一度に走らせる。WK の Mac のターミナルで、試行の作業ツリーから実行する。
+#   cd ~/Desktop/aind-trial && git fetch && git checkout extract-trial-20261218 && git pull && bash tools/extract/run_extract.sh
+# API キーは環境変数（~/.zshrc）。終わった伝記は飛ばすので、途中で止まっても同じ命令でやり直せる。
+# 様式の xlsx（3人分）は ~/aind_silver・~/Desktop・~/Downloads・~/Documents から名前で探す。場所が違うときは
+#   FORM_WK=… FORM_A=… FORM_B=… bash tools/extract/run_extract.sh
+# 出るもの：$X/runs/（モデルの回答。本文の語句を含むので Mac の外に出さない）、$X/scores/（表）、
+#           $X/extract_scores.tgz（本文を含まない表だけ。これを Claude に渡す）。
+set -u
+X=${EXTRACT_DIR:-$HOME/aind_silver/extract_20261218}
+E=tools/extract
+W=${WORKERS:-4}
+cd "$(dirname "$0")/../.." || exit 1
+find_form() { find "$HOME/aind_silver" "$HOME/Desktop" "$HOME/Downloads" "$HOME/Documents" -maxdepth 4 -name "$1" -not -name '~$*' 2>/dev/null | head -1; }
+FORM_WK=${FORM_WK:-$(find_form 'AIND_gold10_form_*_wk.xlsx')}
+FORM_A=${FORM_A:-$(find_form 'AIND_gold10_form_*配布用*.xlsx')}
+FORM_B=${FORM_B:-$(find_form 'AIND_gold10_form_*_Ito.xlsx')}
+for v in FORM_WK FORM_A FORM_B; do
+  [ -f "${!v}" ] || { echo "様式が見つかりません: $v（FORM_WK=… FORM_A=… FORM_B=… を付けて実行してください）"; exit 1; }
+done
+echo "様式: $FORM_WK / $FORM_A / $FORM_B"
+mkdir -p "$X/inputs" "$X/runs" "$X/scores"
+echo "=== 1. 入力（本文だけ）==="
+python3 -I $E/make_input.py "$FORM_A" "$X/inputs" --sheets 1-8 || exit 1
+echo "=== 2. 抽出（三社の低位と中位、道具なし、伝記1件につき1回）==="
+run() { python3 $E/run_extract.py --provider "$1" --model "$2" --label "$3" --out "$X/runs/$3" --workers $W "$X"/inputs/*.json; }
+run anthropic claude-haiku-5-5 H
+run openai gpt-6-luna L
+run google gemini-3.5-flash-lite G
+run anthropic claude-sonnet-5-5 S
+run openai gpt-6.2-sol V
+run google gemini-3.8-flash F
+echo "=== 3. 採点 ==="
+RUNS=""; for r in H L G S V F; do [ -d "$X/runs/$r" ] && RUNS="$RUNS --run $r=$X/runs/$r"; done
+python3 -I $E/score_extract.py --inputs "$X/inputs" --out "$X/scores" --gold wk="$FORM_WK" --gold a="$FORM_A" --gold b="$FORM_B" $RUNS || exit 1
+echo "=== 4. 受け渡し（本文を含まない表だけ）==="
+tar czf "$X/extract_scores.tgz" -C "$X/scores" scores.tsv per_record.tsv humans.tsv kinds.tsv cost.tsv relations.tsv
+echo "できたもの: $X/extract_scores.tgz"
+echo "見落とし・余分の一覧（語句つき、WK 用）: $X/scores/review_local.tsv"
