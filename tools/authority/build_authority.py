@@ -141,6 +141,21 @@ def build():
     for k, e in EN.items():
         if k in R: problems.append(f'{k}: in both registries')
         if e['target'] and e['target'] not in EN: problems.append(f'{k}: target {e["target"]} is not a registered ID')
+    oos = os.path.join(ROOT, 'authority', 'out_of_scope.tsv')
+    if os.path.exists(oos):
+        seen = set()
+        for x in read_tsv(oos):
+            k = x['id']
+            if k in seen: problems.append(f'out_of_scope {k}: listed twice')
+            seen.add(k)
+            if k.startswith('AIND-D'): problems.append(f'out_of_scope {k}: a person with an entry cannot be out of scope')
+            elif k not in R: problems.append(f'out_of_scope {k}: not a registered person')
+            elif R[k]['status'] != 'active': problems.append(f'out_of_scope {k}: registry status is {R[k]["status"]}')
+            if x['status'] not in ('proposed', 'approved', 'rejected'): problems.append(f'out_of_scope {k}: status {x["status"]!r}')
+            if x['ground'] not in ('death_before_801', 'early_figure', 'author_of_classic'): problems.append(f'out_of_scope {k}: ground {x["ground"]!r}')
+            if x['death_ah'] and not (x['death_ah'].isdigit() and int(x['death_ah']) <= 800): problems.append(f'out_of_scope {k}: death_ah {x["death_ah"]!r} is not a year up to 800')
+            for f in filter(None, (y.strip() for y in x['match_forms'].split('|'))):
+                if len(f.split()) < 2: problems.append(f'out_of_scope {k}: match form «{f}» is a single word')
     rem = os.path.join(ROOT, 'authority', 'removed_ids.tsv')
     if os.path.exists(rem):
         for x in read_tsv(rem):
