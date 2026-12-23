@@ -11,14 +11,20 @@ X=${EXTRACT_DIR:-$HOME/aind_silver/extract_20261218}
 E=tools/extract
 W=${WORKERS:-4}
 cd "$(dirname "$0")/../.." || exit 1
-find_form() { find "$HOME/aind_silver" "$HOME/Desktop" "$HOME/Downloads" "$HOME/Documents" -maxdepth 4 -name "$1" -not -name '~$*' 2>/dev/null | head -1; }
+ROOTS=("$HOME/aind_silver" "$HOME/Desktop" "$HOME/Downloads" "$HOME/Documents" "$HOME/Library/CloudStorage")
+find_form() { find "${ROOTS[@]}" -maxdepth 8 -name "$1" -not -name '~$*' 2>/dev/null | head -1; }
 FORM_WK=${FORM_WK:-$(find_form 'AIND_gold10_form_*_wk.xlsx')}
 FORM_A=${FORM_A:-$(find_form 'AIND_gold10_form_*配布用*.xlsx')}
 FORM_B=${FORM_B:-$(find_form 'AIND_gold10_form_*_Ito.xlsx')}
-for v in FORM_WK FORM_A FORM_B; do
-  [ -f "${!v}" ] || { echo "様式が見つかりません: $v（FORM_WK=… FORM_A=… FORM_B=… を付けて実行してください）"; exit 1; }
-done
-echo "様式: $FORM_WK / $FORM_A / $FORM_B"
+echo "FORM_WK = ${FORM_WK:-(none)}"
+echo "FORM_A  = ${FORM_A:-(none)}"
+echo "FORM_B  = ${FORM_B:-(none)}"
+if [ ! -f "$FORM_WK" ] || [ ! -f "$FORM_A" ] || [ ! -f "$FORM_B" ]; then
+  echo "様式が3つそろいません。見つかった AIND_gold10_form のファイル:"
+  find "${ROOTS[@]}" -maxdepth 8 -name 'AIND_gold10_form*' -not -name '~$*' 2>/dev/null
+  echo "FORM_WK=... FORM_A=... FORM_B=... を前に付けて実行してください。"
+  exit 1
+fi
 mkdir -p "$X/inputs" "$X/runs" "$X/scores"
 echo "=== 1. 入力（本文だけ）==="
 python3 -I $E/make_input.py "$FORM_A" "$X/inputs" --sheets 1-8 || exit 1
