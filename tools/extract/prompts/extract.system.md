@@ -24,8 +24,12 @@ Each item has a kind. List every occurrence: a person named three times gives th
   that name, not separate persons.
 - Include designations without a name: «شيخنا», «والده», «وولده», «أخوه», «جده لأمه», «الذي قبله»,
   «السلطان», «صاحبنا», «زوجته». For a kin word quote the kin word with its suffix.
-- When a work is named with its author («ألفية ابن مالك»), list the work (the whole phrase) and the
-  author (the name alone) as two items.
+- A name that is part of the title of a work («ألفية ابن مالك», «مختصر ابن الحاجب», «صحيح البخاري»,
+  «عقود المقريزي», «معجم شيخنا») is NOT a person item: list the work only (the whole phrase). The
+  author is found from the work afterwards.
+  - This holds only where the name stands inside the title. An author added after the title with
+    «لـ» («شرح البخاري لشيخنا», «المنهاج للدميري») is a person item beside the work item.
+  - «خط شيخنا», «ترجمة ابن حجر», «تصانيف ابن عربي» are not titles: the person is listed.
 - Do NOT list:
   - the subject himself or herself, by name or by pronoun;
   - the ancestors in the heading (the chain after «بن» in the subject's own name). A father or
@@ -76,7 +80,8 @@ Madrasas, mosques, khānqāhs, ribāṭs, hospitals, tombs, shops and markets na
 ### `work`
 
 Titles of books, and books referred to by genre and author («شرح المنهاج», «معجمه», «ذيله على
-التقي الفاسي», «ألفية ابن مالك»). Quote the title as written. «القرآن» is listed.
+التقي الفاسي», «ألفية ابن مالك»). Quote the title as written. «القرآن» is listed. When the author's
+name is part of the title, it stays inside this item and is not listed as a person.
 
 ### `event`
 
@@ -127,6 +132,8 @@ Types: `father`, `mother`, `son`, `daughter`, `brother`, `sister`, `grandfather`
 - A teacher of the subject's father is the teacher of the father's item, not of the subject. Each
   relation joins the two persons the text joins.
 - `source`: `a` recorded or dated `b` («ذكره ابن فهد», «أرخه شيخنا», «قال المقريزي»).
+  When the text names only the book («وهو في عقود المقريزي», «ذكره في معجم شيخنا»), `a` is the
+  number of the work item.
 - A kin word gives a relation by itself («والده» → `father`). When the kin word is followed by the
   person's name («أخوه الشمس محمد»), make one person item of the kin word and the name together.
 - List a relation once, on the mention where the text states it. Further mentions of the same person

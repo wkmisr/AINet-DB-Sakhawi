@@ -78,9 +78,14 @@ def check(answer, inp):
             problems.append(f"item {it.get('n')}: the quote is not in the text word for word: «{str(it.get('quote'))[:80]}»")
     known = set(ns) | {0}
     persons = {it.get('n') for it in items if it.get('kind') == 'person'} | {0}
+    works = {it.get('n') for it in items if it.get('kind') == 'work'}
     for r in answer.get('relations') or []:
-        if isinstance(r, dict) and (r.get('a') not in persons or r.get('b') not in persons):
-            problems.append(f"relation {r.get('a')} {r.get('type')} {r.get('b')}: a and b must be person items (or 0)")
+        if not isinstance(r, dict):
+            continue
+        a_ok = r.get('a') in persons or (r.get('type') == 'source' and r.get('a') in works)   # a book named as the source
+        if not a_ok or r.get('b') not in persons:
+            problems.append(f"relation {r.get('a')} {r.get('type')} {r.get('b')}: a and b must be person items (or 0); "
+                            "only a `source` may have a work item as a")
     for it in items:
         for k in ('by', 'holder'):
             if k in it and it[k] not in persons:
