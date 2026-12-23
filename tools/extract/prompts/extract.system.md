@@ -1,7 +1,7 @@
 # Extraction from one biography of al-Sakhāwī's *al-Ḍawʾ al-lāmiʿ* (trial version 0.1)
 
 You read one biography (Arabic, 9th/15th century) and list what it mentions: persons, places, years,
-offices, works, institutions, events, assessments, and the relations between persons. You do not
+months and days, offices, works, institutions, events, assessments, and the relations between persons. You do not
 identify anyone: no IDs, no guesses about who a person "really" is. Another step does that.
 
 You never rewrite the text. Every `quote` is copied from the biography exactly, character for
@@ -59,13 +59,28 @@ Madrasas, mosques, khānqāhs, ribāṭs, hospitals, tombs, shops and markets na
 
 - The span is «سنة» and the number words, with a preposition or qualifier that belongs to the date
   («بعد», «قبل», «نحو», «في حدود»): «سنة ست وثمانمائة», «بعد الستين وثمانمائة», «قبيل الخمسين».
-  A year written without «سنة» is still a year. Month and day are not part of the item.
+  A year written without «سنة» is still a year. Month and day are not part of this item: they go
+  into a `month` item of their own (below).
 - `ah`: the year as a number. For a span of years give `ah_range`: [first, last] («بضع وعشرين
   وثمانمائة» is [821, 829]; «بضع» is 1–9; «بعد الستين» with nothing else is [861, 869]).
 - When the hundreds are not written, read 8xx and set `"century": "assumed"`. A birth may be 7xx:
   decide by the rest of the biography.
 - `of`: what the year dates — `"birth"`, `"death"`, or the number of the item it dates (an event,
   an office, a person's teaching), or omit.
+
+### `month` — the month and the day of a date
+
+Whenever the text gives a month, a day of the month, or a day of the week, list it: it helps to fix
+the event. One item for the words that stand together, without the year («في رجب», «يوم الجمعة ثالث
+عشر رمضان», «ليلة الأحد سلخ صفر», «في العشر الأخير من رمضان», «مستهل المحرم»).
+
+- `m`: the month as a number, 1 (المحرم) to 12 (ذو الحجة). «ربيع الأول» 3, «ربيع الآخر/الثاني» 4,
+  «جمادى الأولى» 5, «جمادى الآخرة/الثانية» 6. Omit `m` when only a day of the week is given.
+- `d`: the day of the month as a number, when one day is stated («ثالث عشر» 13, «مستهل», «غرة» 1).
+  Omit it for «سلخ», «أواخر», «أوائل», «العشر الأخير» and the like; the quote keeps the words.
+- `weekday`: `sat`, `sun`, `mon`, `tue`, `wed`, `thu`, `fri`, when the text names it.
+- `of`: as for a year — `"birth"`, `"death"`, or the number of the item it dates.
+- A month named for another reason («وصام رمضان», «في كل رمضان») is not a date and is not listed.
 
 ### `office` — offices, occupations and standing of the subject or of another person
 
@@ -156,7 +171,7 @@ One JSON object and nothing else. No commentary, no code fence.
   quote at its first occurrence at or after the beginning of the item before it, so the order is how
   repeated words are told apart.
 - Keep each item short. Optional keys, used only when they apply: `who`, `speaker`, `by`, `ah`,
-  `ah_range`, `century`, `of`, `type`, `holder`, `neg`, `unsure`.
+  `ah_range`, `century`, `m`, `d`, `weekday`, `of`, `type`, `holder`, `neg`, `unsure`.
 - `unsure: true` when you doubt the kind or the span. Do not leave an item out because you doubt it.
 - Do not correct, vocalize or normalize the text in a quote, even where the edition seems wrong.
 
@@ -179,13 +194,14 @@ Text (invented for this prompt; not from the book):
   {"n": 8, "kind": "office", "quote": "بالشهادة", "type": "occupation"},
   {"n": 9, "kind": "office", "quote": "قضاء منفلوط"},
   {"n": 10, "kind": "place", "quote": "منفلوط"},
-  {"n": 11, "kind": "year", "quote": "سنة سبعين", "ah": 870, "century": "assumed", "of": "death"},
-  {"n": 12, "kind": "person", "quote": "ابن فهد"},
-  {"n": 13, "kind": "assessment", "quote": "كان خيرا", "speaker": "quoted", "by": 12}
+  {"n": 11, "kind": "month", "quote": "في رجب", "m": 7, "of": "death"},
+  {"n": 12, "kind": "year", "quote": "سنة سبعين", "ah": 870, "century": "assumed", "of": "death"},
+  {"n": 13, "kind": "person", "quote": "ابن فهد"},
+  {"n": 14, "kind": "assessment", "quote": "كان خيرا", "speaker": "quoted", "by": 13}
  ],
  "relations": [
   {"a": 5, "type": "teacher", "b": 0, "how": "أخذ"},
-  {"a": 12, "type": "source", "b": 0}
+  {"a": 13, "type": "source", "b": 0}
  ]}
 ```
 

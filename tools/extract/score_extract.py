@@ -13,6 +13,8 @@ How it counts
   Recall = units of the reference matched / units of the reference. Precision = model items that match a unit of the
   reference / model items. `*_anykind` ignores the kind on both sides (shows confusion between kinds).
 - A biography whose run failed or gave no usable answer has no model items: its gold units count as missed.
+- The gold forms have no kind for months and days. If no annotator row maps to `month`, the model's month items
+  are left out of the ALL line (their own line shows how many there are and how many lie on a gold row of any kind).
 - Relations and the attributes of items (year values, speaker, event type) are not scored here; relations are counted.
 
 Writes tables without any text of the biographies: scores.tsv, per_record.tsv, humans.tsv, kinds.tsv, cost.tsv,
@@ -26,9 +28,9 @@ sys.path.insert(0, os.path.join(HERE, '..', 'identify', 'gold'))
 sys.path.insert(0, os.path.join(HERE, '..', 'identify', 'trial'))
 from locate import locate_items, norm_with_map           # noqa: E402
 
-KINDS = ['person', 'place', 'institution', 'year', 'office', 'work', 'event', 'assessment']
+KINDS = ['person', 'place', 'institution', 'year', 'month', 'office', 'work', 'event', 'assessment']
 GOLD_KIND = [('人物評', 'assessment'), ('評', 'assessment'), ('人物', 'person'), ('人名', 'person'), ('地名', 'place'), ('場所', 'place'),
-             ('施設', 'institution'), ('年', 'year'), ('日付', 'year'), ('官職', 'office'), ('職業', 'office'), ('身分', 'office'),
+             ('施設', 'institution'), ('年', 'year'), ('日付', 'year'), ('月', 'month'), ('官職', 'office'), ('職業', 'office'), ('身分', 'office'),
              ('著作', 'work'), ('書名', 'work'), ('出来事', 'event')]
 
 
@@ -208,6 +210,8 @@ def main():
                 rec_rows.append((label, rid, k, per[k]['n_model'], per[k]['gold_any'], per[k]['gold_maj'], per[k]['hit_maj'], per[k]['ok_any']))
         tot = collections.Counter()
         for k in KINDS:
+            if k == 'month' and not agg[k]['gold_any']:
+                continue        # the forms have no rows for months: the model's month items are shown on their own line, not in ALL
             tot.update(agg[k])
         for k, c in [(k, agg[k]) for k in KINDS] + [('ALL', tot)]:
             row = {'run': label, 'kind': k, 'n_model': c['n_model']}
