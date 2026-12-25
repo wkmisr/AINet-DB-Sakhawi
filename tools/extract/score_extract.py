@@ -12,6 +12,8 @@ How it counts
 - A model item matches a unit of the same kind when their positions overlap (boundaries need not agree).
   Recall = units of the reference matched / units of the reference. Precision = model items that match a unit of the
   reference / model items. `*_anykind` ignores the kind on both sides (shows confusion between kinds).
+- `place+institution` scores the two kinds as one (the forms have no kind for institutions). Precision against one
+  annotator counts the model's items only in the biographies that annotator did.
 - A biography whose run failed or gave no usable answer has no model items: its gold units count as missed.
 - The gold forms have no kind for months and days. If no annotator row maps to `month`, the model's month items
   are left out of the ALL line (their own line shows how many there are and how many lie on a gold row of any kind).
@@ -29,6 +31,7 @@ sys.path.insert(0, os.path.join(HERE, '..', 'identify', 'trial'))
 from locate import locate_items, norm_with_map           # noqa: E402
 
 KINDS = ['person', 'place', 'institution', 'year', 'month', 'office', 'work', 'event', 'assessment']
+MERGED = {'place+institution': ('place', 'institution')}     # the forms have no kind for institutions: annotators wrote them as places
 GOLD_KIND = [('人物評', 'assessment'), ('評', 'assessment'), ('人物', 'person'), ('人名', 'person'), ('地名', 'place'), ('場所', 'place'),
              ('施設', 'institution'), ('年', 'year'), ('日付', 'year'), ('月', 'month'), ('官職', 'office'), ('職業', 'office'), ('身分', 'office'),
              ('著作', 'work'), ('書名', 'work'), ('出来事', 'event')]
@@ -186,23 +189,26 @@ def main():
             placed = [(it, sp) for it, sp in zip(items, spans) if sp]
             gspans = [(u, r['span']) for u in units for r in u['rows']]
             per = collections.defaultdict(collections.Counter)
-            for k in KINDS:
-                mk = [(it, sp) for it, sp in placed if it['kind'] == k]
-                per[k]['n_model'] = sum(1 for it in items if it['kind'] == k)
-                uk = [u for u in units if u['kind'] == k]
+            for k in KINDS + list(MERGED):
+                ks = MERGED.get(k, (k,))
+                mk = [(it, sp) for it, sp in placed if it['kind'] in ks]
+                per[k]['n_model'] = sum(1 for it in items if it['kind'] in ks)
+                uk = [u for u in units if u['kind'] in ks]
                 for ref in refs:
                     ur = [u for u in uk if in_ref(u, ref, annotated)]
+                    # precision against one annotator counts the model's items only in the biographies that annotator did
+                    per[k][f'n_{ref}'] = per[k]['n_model'] if (ref in ('any', 'maj', 'all') or ref in annotated) else 0
                     per[k][f'gold_{ref}'] = len(ur)
                     per[k][f'hit_{ref}'] = sum(1 for u in ur if any(overlap(sp, r['span']) for _, sp in mk for r in u['rows']))
-                    per[k][f'ok_{ref}'] = sum(1 for _, sp in mk if any(overlap(sp, r['span']) for u in ur for r in u['rows']))
+                    per[k][f'ok_{ref}'] = sum(1 for _, sp in mk if any(overlap(sp, r['span']) for u in ur for r in u['rows'])) if per[k][f'n_{ref}'] else 0
                 um = [u for u in uk if len(u['who']) >= 2]
                 per[k]['hit_maj_anykind'] = sum(1 for u in um if any(overlap(sp, r['span']) for _, sp in placed for r in u['rows']))
                 per[k]['ok_any_anykind'] = sum(1 for _, sp in mk if any(overlap(sp, gs) for _, gs in gspans))
-                for u in um:
+                for u in (um if k in KINDS else []):
                     if not any(overlap(sp, r['span']) for _, sp in mk for r in u['rows']):
                         other = sorted({it['kind'] for it, sp in placed if any(overlap(sp, r['span']) for r in u['rows'])})
                         review.append((label, rid, k, 'missed', len(u['who']), ' | '.join(sorted({r['quote'] for r in u['rows']})), ','.join(other)))
-                for it, sp in mk:
+                for it, sp in (mk if k in KINDS else []):
                     if not any(overlap(sp, r['span']) for u in uk for r in u['rows']):
                         other = sorted({u['kind'] for u, gs in gspans if overlap(sp, gs)})
                         review.append((label, rid, k, 'extra', 0, it['quote'], ','.join(other)))
@@ -213,11 +219,11 @@ def main():
             if k == 'month' and not agg[k]['gold_any']:
                 continue        # the forms have no rows for months: the model's month items are shown on their own line, not in ALL
             tot.update(agg[k])
-        for k, c in [(k, agg[k]) for k in KINDS] + [('ALL', tot)]:
+        for k, c in [(k, agg[k]) for k in KINDS + list(MERGED)] + [('ALL', tot)]:
             row = {'run': label, 'kind': k, 'n_model': c['n_model']}
             for ref in refs:
                 row[f'gold_{ref}'] = c[f'gold_{ref}']; row[f'R_{ref}'] = pct(c[f'hit_{ref}'], c[f'gold_{ref}'])
-                row[f'P_{ref}'] = pct(c[f'ok_{ref}'], c['n_model'])
+                row[f'P_{ref}'] = pct(c[f'ok_{ref}'], c[f'n_{ref}'])
             row['R_maj_anykind'] = pct(c['hit_maj_anykind'], c['gold_maj']); row['P_any_anykind'] = pct(c['ok_any_anykind'], c['n_model'])
             score_rows.append(row)
         per1000 = usd / chars * 1000 if chars else 0
