@@ -207,11 +207,12 @@ def main():
                 for u in (um if k in KINDS else []):
                     if not any(overlap(sp, r['span']) for _, sp in mk for r in u['rows']):
                         other = sorted({it['kind'] for it, sp in placed if any(overlap(sp, r['span']) for r in u['rows'])})
-                        review.append((label, rid, k, 'missed', len(u['who']), ' | '.join(sorted({r['quote'] for r in u['rows']})), ','.join(other)))
+                        review.append((label, rid, k, 'missed', len(u['who']), ' | '.join(sorted({r['quote'] for r in u['rows']})), ','.join(other),
+                                       min(r['span'][0] for r in u['rows']), max(r['span'][1] for r in u['rows'])))
                 for it, sp in (mk if k in KINDS else []):
                     if not any(overlap(sp, r['span']) for u in uk for r in u['rows']):
                         other = sorted({u['kind'] for u, gs in gspans if overlap(sp, gs)})
-                        review.append((label, rid, k, 'extra', 0, it['quote'], ','.join(other)))
+                        review.append((label, rid, k, 'extra', 0, it['quote'], ','.join(other), sp[0], sp[1]))
                 agg[k].update(per[k])
                 rec_rows.append((label, rid, k, per[k]['n_model'], per[k]['gold_any'], per[k]['gold_maj'], per[k]['hit_maj'], per[k]['ok_any']))
         tot = collections.Counter()
@@ -246,7 +247,7 @@ def main():
     with open(os.path.join(a.out, 'relations.tsv'), 'w', encoding='utf-8') as fh:
         fh.write('run\ttype\tn\n'); fh.writelines('\t'.join(map(str, r)) + '\n' for r in rel_rows)
     with open(os.path.join(a.out, 'review_local.tsv'), 'w', encoding='utf-8') as fh:
-        fh.write('run\trecord\tkind\twhat\tannotators\tquote\toverlapping_kinds_on_the_other_side\n')
+        fh.write('run\trecord\tkind\twhat\tannotators\tquote\toverlapping_kinds_on_the_other_side\tstart\tend\n')   # start, end: in the normalized text
         fh.writelines('\t'.join(str(x).replace('\t', ' ').replace('\n', ' ') for x in r) + '\n' for r in review)
     np_ = sum(1 for units, _ in gold.values() for u in units if u['kind'] == 'person')
     print(f'records {len(inputs)}; gold person units {np_}; runs {", ".join(runs)}; tables in {a.out}')
