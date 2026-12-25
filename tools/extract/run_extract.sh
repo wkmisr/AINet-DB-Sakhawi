@@ -62,7 +62,8 @@ fi
 echo "=== 3. 採点 ==="
 RUNS=""; for r in H L G S V F H0 L0 S0 V0 F0 H1 L1; do [ -d "$X/runs/$r" ] && RUNS="$RUNS --run $r=$X/runs/$r"; done
 python3 -I $E/score_extract.py --inputs "$X/inputs" --out "$X/scores" --gold wk="$FORM_WK" --gold a="$FORM_A" --gold b="$FORM_B" $RUNS || exit 1
-python3 -I $E/make_review_sheet.py "$X/scores/review_local.tsv" "$X/scores/review_H_person.xlsx" --run H --kind person
+# 確認用の xlsx は、WK が判定を書き込むので、すでにあれば作り直さない
+[ -f "$X/scores/review_H_person.xlsx" ] || python3 -I $E/make_review_sheet.py "$X/scores/review_local.tsv" "$X/scores/review_H_person.xlsx" --run H --kind person
 echo "=== 4. 受け渡し（本文を含まない表だけ）==="
 tar czf "$X/extract_scores.tgz" -C "$X/scores" scores.tsv per_record.tsv humans.tsv kinds.tsv cost.tsv relations.tsv
 echo "できたもの: $X/extract_scores.tgz"
