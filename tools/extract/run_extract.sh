@@ -12,7 +12,7 @@ E=tools/extract
 W=${WORKERS:-4}
 cd "$(dirname "$0")/../.." || exit 1
 ROOTS=("$HOME/aind_silver" "$HOME/Desktop" "$HOME/Downloads" "$HOME/Documents" "$HOME/Library/CloudStorage")
-find_form() { find "${ROOTS[@]}" -maxdepth 8 -name "$1" -not -name '~$*' 2>/dev/null | head -1; }
+find_form() { find "${ROOTS[@]}" -maxdepth 8 -name "$1" -not -name '~$*' -not -path '*/.Trash/*' 2>/dev/null | head -1; }
 FORM_WK=${FORM_WK:-$(find_form 'AIND_gold10_form_*_wk.xlsx')}
 FORM_A=${FORM_A:-$(find_form 'AIND_gold10_form_*配布用*.xlsx')}
 FORM_B=${FORM_B:-$(find_form 'AIND_gold10_form_*_Ito.xlsx')}
@@ -24,6 +24,11 @@ if [ ! -f "$FORM_WK" ] || [ ! -f "$FORM_A" ] || [ ! -f "$FORM_B" ]; then
   find "${ROOTS[@]}" -maxdepth 8 -name 'AIND_gold10_form*' -not -name '~$*' 2>/dev/null
   echo "FORM_WK=... FORM_A=... FORM_B=... を前に付けて実行してください。"
   exit 1
+fi
+echo "=== 0. 様式が記入済みか（行数だけ）==="
+python3 -I $E/list_forms.py "$FORM_WK" "$FORM_A" "$FORM_B" | tee /tmp/aind_forms_check.txt
+if grep -q 'total 0$\|cannot read' /tmp/aind_forms_check.txt; then
+  echo "記入のない（または読めない）様式があります。bash tools/extract/list_forms.sh で記入済みのコピーを探してください。"; exit 1
 fi
 mkdir -p "$X/inputs" "$X/runs" "$X/scores"
 echo "=== 1. 入力（本文だけ）==="
