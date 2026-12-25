@@ -14,7 +14,7 @@ cd "$(dirname "$0")/../.." || exit 1
 ROOTS=("$HOME/aind_silver" "$HOME/Desktop" "$HOME/Downloads" "$HOME/Documents" "$HOME/Library/CloudStorage")
 find_form() { find "${ROOTS[@]}" -maxdepth 8 -name "$1" -not -name '~$*' -not -path '*/.Trash/*' 2>/dev/null | head -1; }
 FORM_WK=${FORM_WK:-$(find_form 'AIND_gold10_form_*_wk.xlsx')}
-FORM_A=${FORM_A:-$(find_form 'AIND_gold10_form_*配布用*.xlsx')}
+FORM_A=${FORM_A:-$(find_form 'AIND_gold10_form_*_Ota.xlsx')}
 FORM_B=${FORM_B:-$(find_form 'AIND_gold10_form_*_Ito.xlsx')}
 echo "FORM_WK = ${FORM_WK:-(none)}"
 echo "FORM_A  = ${FORM_A:-(none)}"
