@@ -41,10 +41,24 @@ run google gemini-3.5-flash-lite G
 run anthropic claude-sonnet-5-5 S
 run openai gpt-6.2-sol V
 run google gemini-3.8-flash F
+if [ "${LOWTHINK:-0}" = 1 ]; then
+  echo "=== 2b. 考える量を絞った設定（LOWTHINK=1）==="
+  # 各社の文書（2026-12-25 に確認）：Haiku 5.5 は thinking を disabled にできる。Sonnet 5.5 は disabled 不可で between_tools。
+  # GPT-6 Luna は reasoning.effort none。Sol は none 不可の版があるので low。Gemini 3.8 Flash は minimal 不可で low。
+  # Flash-Lite は既定で考える分が0だったので走らせない。
+  runo() { python3 $E/run_extract.py --provider "$1" --model "$2" --label "$3" --out "$X/runs/$3" --workers $W --options "$4" "$X"/inputs/*.json; }
+  runo anthropic claude-haiku-5-5 H0 '{"thinking": {"type": "disabled"}}'
+  runo openai gpt-6-luna L0 '{"reasoning": {"effort": "none"}}'
+  runo anthropic claude-sonnet-5-5 S0 '{"thinking": {"type": "between_tools"}}'
+  runo openai gpt-6.2-sol V0 '{"reasoning": {"effort": "low"}}'
+  runo google gemini-3.8-flash F0 '{"thinkingConfig": {"thinkingLevel": "low"}}'
+fi
 echo "=== 3. 採点 ==="
-RUNS=""; for r in H L G S V F; do [ -d "$X/runs/$r" ] && RUNS="$RUNS --run $r=$X/runs/$r"; done
+RUNS=""; for r in H L G S V F H0 L0 S0 V0 F0; do [ -d "$X/runs/$r" ] && RUNS="$RUNS --run $r=$X/runs/$r"; done
 python3 -I $E/score_extract.py --inputs "$X/inputs" --out "$X/scores" --gold wk="$FORM_WK" --gold a="$FORM_A" --gold b="$FORM_B" $RUNS || exit 1
+python3 -I $E/make_review_sheet.py "$X/scores/review_local.tsv" "$X/scores/review_H_person.xlsx" --run H --kind person
 echo "=== 4. 受け渡し（本文を含まない表だけ）==="
 tar czf "$X/extract_scores.tgz" -C "$X/scores" scores.tsv per_record.tsv humans.tsv kinds.tsv cost.tsv relations.tsv
 echo "できたもの: $X/extract_scores.tgz"
 echo "見落とし・余分の一覧（語句つき、WK 用）: $X/scores/review_local.tsv"
+echo "Haiku の人物の確認用（判定を書き込む xlsx）: open \"$X/scores/review_H_person.xlsx\""
