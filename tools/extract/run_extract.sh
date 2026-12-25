@@ -53,8 +53,14 @@ if [ "${LOWTHINK:-0}" = 1 ]; then
   runo openai gpt-6.2-sol V0 '{"reasoning": {"effort": "low"}}'
   runo google gemini-3.8-flash F0 '{"thinkingConfig": {"thinkingLevel": "low"}}'
 fi
+if [ "${PROMPT2:-0}" = 1 ]; then
+  echo "=== 2c. 直した指示文（0.2）で、考える分なしの低位2つ（PROMPT2=1）==="
+  runo() { python3 $E/run_extract.py --provider "$1" --model "$2" --label "$3" --out "$X/runs/$3" --workers $W --options "$4" "$X"/inputs/*.json; }
+  runo anthropic claude-haiku-5-5 H1 '{"thinking": {"type": "disabled"}}'
+  runo openai gpt-6-luna L1 '{"reasoning": {"effort": "none"}}'
+fi
 echo "=== 3. 採点 ==="
-RUNS=""; for r in H L G S V F H0 L0 S0 V0 F0; do [ -d "$X/runs/$r" ] && RUNS="$RUNS --run $r=$X/runs/$r"; done
+RUNS=""; for r in H L G S V F H0 L0 S0 V0 F0 H1 L1; do [ -d "$X/runs/$r" ] && RUNS="$RUNS --run $r=$X/runs/$r"; done
 python3 -I $E/score_extract.py --inputs "$X/inputs" --out "$X/scores" --gold wk="$FORM_WK" --gold a="$FORM_A" --gold b="$FORM_B" $RUNS || exit 1
 python3 -I $E/make_review_sheet.py "$X/scores/review_local.tsv" "$X/scores/review_H_person.xlsx" --run H --kind person
 echo "=== 4. 受け渡し（本文を含まない表だけ）==="

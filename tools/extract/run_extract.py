@@ -18,7 +18,7 @@ from providers import PROVIDERS       # noqa: E402
 from locate import locate_items       # noqa: E402
 
 PROMPTS = os.path.join(HERE, 'prompts')
-GUIDELINE = 'extraction-trial/0.1'
+GUIDELINE = 'extraction-trial/0.2'
 
 _post = providers.post
 

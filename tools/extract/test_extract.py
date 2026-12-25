@@ -54,7 +54,7 @@ for label, script in (('M', [{'text': json.dumps(bad, ensure_ascii=False)}, {'te
                         os.path.join(tmp, 'inputs', 'AIND-D00000.json')], capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
 m = json.load(open(os.path.join(tmp, 'runs', 'M', 'AIND-D00000.json'), encoding='utf-8'))
-assert m['repaired'] and len(m['answer']['items']) == 14 and not [p for p in m['problems'] if not p.startswith('schema: not checked')], m['problems']
+assert m['repaired'] and len(m['answer']['items']) == 15 and not [p for p in m['problems'] if not p.startswith('schema: not checked')], m['problems']
 n = json.load(open(os.path.join(tmp, 'runs', 'N', 'AIND-D00000.json'), encoding='utf-8'))
 assert n['answer'] is None and n['problems']
 
@@ -75,7 +75,7 @@ assert (ev['gold_any'], ev['R_maj'], ev['n_model'], ev['P_any']) == ('1', '1.000
 w = rows[('M', 'work')]
 assert (w['gold_any'], w['gold_maj'], w['R_any'], w['R_maj']) == ('1', '0', '1.000', ''), w
 mo = rows[('M', 'month')]
-assert (mo['n_model'], mo['gold_any']) == ('1', '0') and rows[('M', 'ALL')]['n_model'] == '13', 'month items are not in ALL when the forms have none'
+assert (mo['n_model'], mo['gold_any']) == ('1', '0') and rows[('M', 'ALL')]['n_model'] == '14', 'month items are not in ALL when the forms have none'
 assert rows[('N', 'person')]['R_maj'] == '0.000' and rows[('N', 'ALL')]['n_model'] == '0'
 kinds = open(os.path.join(tmp, 'scores', 'kinds.tsv'), encoding='utf-8').read()
 assert 'その他\tNOT SCORED\twk\t1' in kinds

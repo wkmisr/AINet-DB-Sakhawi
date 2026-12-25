@@ -65,8 +65,10 @@ Madrasas, mosques, khānqāhs, ribāṭs, hospitals, tombs, shops and markets na
   وثمانمائة» is [821, 829]; «بضع» is 1–9; «بعد الستين» with nothing else is [861, 869]).
 - When the hundreds are not written, read 8xx and set `"century": "assumed"`. A birth may be 7xx:
   decide by the rest of the biography.
-- `of`: what the year dates — `"birth"`, `"death"`, or the number of the item it dates (an event,
-  an office, a person's teaching), or omit.
+- `of`: what the year dates. Only three forms are allowed: the word `"birth"`, the word `"death"`,
+  or a number — the `n` of the item it dates (an office, an event, a person). When the year dates an
+  appointment, write the number of that office item (`"of": 9`), never a word such as `"office"`.
+  Omit `of` when none of these applies.
 
 ### `month` — the month and the day of a date
 
@@ -79,7 +81,7 @@ the event. One item for the words that stand together, without the year («في 
 - `d`: the day of the month as a number, when one day is stated («ثالث عشر» 13, «مستهل», «غرة» 1).
   Omit it for «سلخ», «أواخر», «أوائل», «العشر الأخير» and the like; the quote keeps the words.
 - `weekday`: `sat`, `sun`, `mon`, `tue`, `wed`, `thu`, `fri`, when the text names it.
-- `of`: as for a year — `"birth"`, `"death"`, or the number of the item it dates.
+- `of`: as for a year — `"birth"`, `"death"`, or the number (`n`) of the item it dates. No other word.
 - A month named for another reason («وصام رمضان», «في كل رمضان») is not a date and is not listed.
 
 ### `office` — offices, occupations and standing of the subject or of another person
@@ -170,6 +172,8 @@ One JSON object and nothing else. No commentary, no code fence.
   event clause with a place inside it) comes first, then the items inside it. The script finds each
   quote at its first occurrence at or after the beginning of the item before it, so the order is how
   repeated words are told apart.
+- Before you answer, read your list once against the text and move any item that is out of order.
+- A relation has the keys `a`, `type`, `b`, and where they apply `how`, `neg`, `unsure`. No other key.
 - Keep each item short. Optional keys, used only when they apply: `who`, `speaker`, `by`, `ah`,
   `ah_range`, `century`, `m`, `d`, `weekday`, `of`, `type`, `holder`, `neg`, `unsure`.
 - `unsure: true` when you doubt the kind or the span. Do not leave an item out because you doubt it.
@@ -179,7 +183,7 @@ One JSON object and nothing else. No commentary, no code fence.
 
 Text (invented for this prompt; not from the book):
 
-`AIND-D00000` «أحمد بن محمد بن علي الشهاب القاهري الشافعي ويعرف بابن الصيرفي. ولد سنة ست وثمانمائة بالقاهرة ونشأ بها فحفظ القرآن وأخذ الفقه عن الشرف السبكي وحج وجاور وتكسب بالشهادة ثم ولي قضاء منفلوط. مات في رجب سنة سبعين رحمه الله. ذكره ابن فهد وقال: كان خيرا.»
+`AIND-D00000` «أحمد بن محمد بن علي الشهاب القاهري الشافعي ويعرف بابن الصيرفي. ولد سنة ست وثمانمائة بالقاهرة ونشأ بها فحفظ القرآن وأخذ الفقه عن الشرف السبكي وحج وجاور وتكسب بالشهادة ثم ولي قضاء منفلوط سنة أربعين. مات في رجب سنة سبعين رحمه الله. ذكره ابن فهد وقال: كان خيرا.»
 
 ```
 {"record": "AIND-D00000",
@@ -194,16 +198,18 @@ Text (invented for this prompt; not from the book):
   {"n": 8, "kind": "office", "quote": "بالشهادة", "type": "occupation"},
   {"n": 9, "kind": "office", "quote": "قضاء منفلوط"},
   {"n": 10, "kind": "place", "quote": "منفلوط"},
-  {"n": 11, "kind": "month", "quote": "في رجب", "m": 7, "of": "death"},
-  {"n": 12, "kind": "year", "quote": "سنة سبعين", "ah": 870, "century": "assumed", "of": "death"},
-  {"n": 13, "kind": "person", "quote": "ابن فهد"},
-  {"n": 14, "kind": "assessment", "quote": "كان خيرا", "speaker": "quoted", "by": 13}
+  {"n": 11, "kind": "year", "quote": "سنة أربعين", "ah": 840, "century": "assumed", "of": 9},
+  {"n": 12, "kind": "month", "quote": "في رجب", "m": 7, "of": "death"},
+  {"n": 13, "kind": "year", "quote": "سنة سبعين", "ah": 870, "century": "assumed", "of": "death"},
+  {"n": 14, "kind": "person", "quote": "ابن فهد"},
+  {"n": 15, "kind": "assessment", "quote": "كان خيرا", "speaker": "quoted", "by": 14}
  ],
  "relations": [
   {"a": 5, "type": "teacher", "b": 0, "how": "أخذ"},
-  {"a": 13, "type": "source", "b": 0}
+  {"a": 14, "type": "source", "b": 0}
  ]}
 ```
 
 («ونشأ بها» has no named place of its own and is left out here; «أخذ الفقه عن الشرف السبكي» is a
-relation, not an event; the heading's «محمد» and «علي» are not listed.)
+relation, not an event; «سنة أربعين» dates the office, so its `of` is 9, the number of that item;
+the heading's «محمد» and «علي» are not listed.)
