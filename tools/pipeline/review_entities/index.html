@@ -215,7 +215,7 @@ $('main').addEventListener('click',e=>{
   const row=e.target.closest('.row'); if(!row)return;
   const i=+row.dataset.i, r=rows[i]; cur=i;
   const b=e.target.closest('button');
-  if(!b){render();return}
+  if(!b){if(!e.target.closest('.fixbox'))render();return}
   if(b.dataset.a==='note'){notes[r.key]=!notes[r.key];render();return}
   if(b.dataset.a==='fix'){open[r.key]=!open[r.key];render();const q=document.querySelector('.row[data-i="'+i+'"] .q');if(q)q.focus();return}
   if(b.dataset.d){if(b.dataset.d==='accept')open[r.key]=false;record(r,b.dataset.d).then(render);return}
