@@ -79,3 +79,11 @@ section at once. Relations the extraction missed do not appear on it.
 3. 結果の `rows.json` を確認画面（`review_relations/index.html`）に載せると、組ごとに並ぶ。組のない一覧を載せれば、これまでどおり種類ごとに並ぶ。
 
 この振り分けは WK が口頭で了承した案（2026-12-26）で、抜き取りの割合と「誤りやすい型」の範囲は、最初の束の結果を見て決め直す。
+
+## 役職・地名の判定の反映（2026-12-27 追加）
+
+`assemble.py` に `--entity-verdicts lists/<束>_entity_verdicts.json`（画面で付けた判定そのまま）と `--entity-overrides lists/<束>_entity_overrides.json`（判定のメモから起こした直し）を渡す。直しの鍵は `<伝記>.m<項目>` で、`quote`（タグの範囲）・`ref`・`cert`・`place`・`kind`（種類の変更）・`of`／`role`（没地・埋葬地・「間」）・`parts`（二つの町に分ける）・`type`・`persons`・`groups`・`orgs`・`note` を書ける。
+
+書式への追加（独立校閲の対象）：官職の `persons[]` の `role: served`（仕えた相手）、`groups[]` の `role: led`（率いた部族・部隊）、`type: rank`（軍人の位。典拠表の分類「軍人の位」の行は自動で付く）、`places[]` の `role: between`。ほかに、以前からの追加が `holder` と著作のタグ `B`。
+
+はじめの100件の直しは、典拠表の PR #155 で足す番号（TMP-O-00411〜00417、TMP-L-00423〜00427）を使う。#155 のマージ前は、そのブランチの典拠表を `--registry` に渡す。

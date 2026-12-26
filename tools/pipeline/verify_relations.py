@@ -129,7 +129,7 @@ def cmd_run(a):
 
     def one(rid):
         dest = os.path.join(a.out, rid + '.json')
-        if os.path.exists(dest) and not a.redo:
+        if os.path.exists(dest) and not a.redo and json.load(open(dest, encoding='utf-8')).get('answer'):
             return f'{rid} skipped (result exists)'
         src = os.path.join(a.inputs, rid + '.json')
         if not os.path.exists(src):
@@ -161,6 +161,16 @@ def cmd_run(a):
         with ThreadPoolExecutor(a.workers) as ex:
             for line in ex.map(one, rids):
                 print(line, flush=True)
+    recs = [json.load(open(p, encoding='utf-8')) for p in (os.path.join(a.out, x + '.json') for x in rids) if os.path.exists(p)]
+    bad = [x for x in recs if not x.get('answer')]
+    if bad or len(recs) < len(rids):
+        why = ' '.join(x.get('failure') or 'no usable answer' for x in bad)
+        print(f'\n!!! {len(rids) - len(recs) + len(bad)} / {len(rids)} 件が失敗しました。')
+        if 'credit_balance_exhausted' in why or 'insufficient_quota' in why:
+            print('!!! 原因：API の残高がありません。残高を足してから、同じ命令をもう一度実行してください（済んだ分は飛ばします）。')
+        elif why:
+            print('!!! ' + why[:300])
+        sys.exit(2)
 
 
 def flags(r):

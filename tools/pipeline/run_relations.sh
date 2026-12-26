@@ -15,7 +15,7 @@ W=${WORKERS:-4}
 [ -d "$O/inputs" ] || { echo "伝記の本文がありません: $O/inputs"; exit 1; }
 START=$(date +%s)
 echo "=== 1. 検証（gpt-6.2-sol）==="
-python3 $P/verify_relations.py run --claims "$C" --inputs "$O/inputs" --provider openai --model gpt-6.2-sol --out "$O/relations_check/V" --workers $W
+python3 $P/verify_relations.py run --claims "$C" --inputs "$O/inputs" --provider openai --model gpt-6.2-sol --out "$O/relations_check/V" --workers $W || { echo "失敗した分があるので、まとめには進みません。この画面を Claude に伝えてください。"; exit 1; }
 echo "=== 2. まとめ ==="
 python3 -I $P/verify_relations.py merge --claims "$C" --run "$O/relations_check/V" --out "$O/relations_check/rows.json" --overrides $P/lists/${NAME}_overrides.json
 echo "=== 終わり：$(( ($(date +%s) - START) / 60 )) 分。結果は $O/relations_check ==="

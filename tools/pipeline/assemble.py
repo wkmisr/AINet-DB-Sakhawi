@@ -139,9 +139,12 @@ def final_person(rid, n, main, aside, verdicts, over):
     return m['verdict'], None, None, 'machine'
 
 
-def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, ja, uid, prov):
+def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, klass, ja, uid, prov):
     text = inp['text']
-    items = ext['items']
+    items = [dict(it) for it in ext['items']]
+    for it in items:                        # a word that is another kind of thing, or belongs to the birth or death
+        o = over.get(f"{rid}.m{it['n']}", {})
+        it.update({k: o[k] for k in ('kind', 'of', 'type', 'role') if k in o})
     rels = [dict(r) for r in ext.get('relations') or []]
     by_n = {it['n']: it for it in items}
     spans, flags = raw_spans(text, items)
@@ -166,6 +169,20 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, ja
                     r['a'], r['b'] = r['b'], r['a']
         if 'relations' in o:
             rels = [r for r in rels if it['n'] not in (r['a'], r['b'])] + [dict(r) for r in o['relations']]
+    # one item that names several places («between A and B»): the first keeps the number, the others get new ones
+    for it in list(items):
+        o = over.get(f"{rid}.m{it['n']}", {})
+        if o.get('parts') and it['n'] in span:
+            (s, e), at_ = span[it['n']], items.index(it)
+            for i, part in enumerate(o['parts']):
+                p = text.find(part['quote'], s, e)
+                if p < 0:
+                    raise SystemExit(f"{rid}.m{it['n']}: part «{part['quote']}» is not inside «{text[s:e]}»")
+                new = it if i == 0 else dict(it, n=max(x['n'] for x in items) + 1)
+                new['quote'] = part['quote']; span[new['n']] = (p, p + len(part['quote']))
+                new['_ref'] = part.get('ref')
+                if i:
+                    items.insert(at_ + i, new); by_n[new['n']] = new
     ent = {e['n']: e for e in ents}
     # --- mentions
     mentions, persons, dropped, local = [], [], set(), {}
@@ -216,9 +233,13 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, ja
                     report.append((rid, f'm{n}', kind + ':not_an_entity', 'reviewed')); dropped.add(n); continue
             elif x and x.get('verdict') == 'not_an_entity':
                 report.append((rid, f'm{n}', kind + ':not_an_entity', 'machine')); dropped.add(n); continue
+            o = over.get(f'{rid}.m{n}', {})
+            ref, place = it.get('_ref') or o.get('ref') or ref, o.get('place') or place
             if ref:
                 m['ref'] = ref
-                if x and x.get('certainty') == 'medium' and not v:
+                if o.get('cert', 'high') != 'high':
+                    m['cert'] = o['cert']
+                elif x and x.get('certainty') == 'medium' and not v:
                     m['cert'] = 'medium'
             if place:
                 m['_place'] = place
@@ -255,7 +276,7 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, ja
             elif m['kind'] == 'month':
                 d.setdefault('date', {}).update({'month_mention': m['id'], **m['value']})
             elif m['kind'] in ('place', 'institution'):
-                d.setdefault('places', []).append({'mention': m['id']})
+                d.setdefault('places', []).append({'mention': m['id'], **({'role': it['role']} if it.get('role') else {})})
             elif m['kind'] == 'person':
                 d.setdefault('persons', []).append({'mention': m['id'], **({'role': it['role']} if it.get('role') else {})})
         if d:
@@ -305,7 +326,12 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, ja
     for m in mentions:
         it = by_n[m['_n']]
         if m['kind'] == 'office':
-            s = {'id': f's{len(states) + 1}', 'type': it.get('type') or 'office', 'mention': m['id']}
+            o = over.get(f"{rid}.{m['id']}", {})
+            rank = klass.get(m.get('ref')) == '軍人の位'     # a rank, not a post (class of the registry row)
+            s = {'id': f's{len(states) + 1}', 'type': 'rank' if rank else it.get('type') or 'office', 'mention': m['id']}
+            for key in ('persons', 'groups', 'orgs'):      # whom he served, whom he led, where
+                if o.get(key):
+                    s[key] = o[key]
             h = it.get('holder')
             if h is not None:
                 hs = [x for x in (h if isinstance(h, list) else [h]) if x == 0 or x in live]
@@ -327,7 +353,8 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, ja
             for key, kinds in (('persons', ('person',)), ('places', ('place',)), ('orgs', ('institution',)), ('works', ('work',))):
                 got = inside(m['_n'], kinds)
                 if got:
-                    e[key] = [{'mention': x['id']} for x in got]
+                    e[key] = [{'mention': x['id'], **({'role': by_n[x['_n']]['role']} if key == 'places' and by_n[x['_n']].get('role') else {})}
+                              for x in got]
             events.append(e)
         elif m['kind'] == 'assessment':
             v = {'id': f'v{len(assess) + 1}', 'mention': m['id']}
@@ -381,22 +408,26 @@ def dump(rec):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('batch'); ap.add_argument('out')
-    ap.add_argument('--verdicts'); ap.add_argument('--entity-verdicts'); ap.add_argument('--overrides')
+    ap.add_argument('--verdicts'); ap.add_argument('--entity-verdicts'); ap.add_argument('--overrides'); ap.add_argument('--entity-overrides')
     ap.add_argument('--translations'); ap.add_argument('--manual-extract'); ap.add_argument('--reference-targets')
     ap.add_argument('--label', default='H'); ap.add_argument('--run', default='HL_S')
     ap.add_argument('--corpus', default=os.path.join(HERE, '..', '..', '0__DawForAIND_renumbered_B54_split20260905.txt'))
     ap.add_argument('--registry', default=os.path.join(HERE, '..', '..', 'authority', 'entities_registry.tsv'))
     a = ap.parse_args()
     verdicts = load_json(a.verdicts, {}); everdicts = load_json(a.entity_verdicts, {})
-    over = load_json(a.overrides, {}); ja = load_json(a.translations, {})
+    over = load_json(a.overrides, {})
+    for k, o in load_json(a.entity_overrides, {}).items():
+        over[k] = {**over.get(k, {}), **o}
+    ja = load_json(a.translations, {})
     uid, head = {}, {}
     for line in open(a.corpus, encoding='utf-8'):
         mt = re.match(r'###\$(AIND-D\d+[a-z]?) \| (\d+)\$#', line)
         if mt:
             uid[mt.group(1)] = mt.group(2)
-    known = set()
+    known, klass = set(), {}
     if os.path.exists(a.registry):
         for r in csv.DictReader(open(a.registry, encoding='utf-8'), delimiter='\t'):
+            klass[r['id']] = r['class']
             for w in [r['label_ar']] + (r['variants'] or '').split('|'):
                 if w.strip():
                     known.add(light(w.strip().split()[0]))
@@ -428,7 +459,7 @@ def main():
                 'reviewed': {'persons': sorted(k.split('.')[1] for k in verdicts if k.startswith(rid + '.')),
                              'entities': sorted(k.split('.')[1] for k in everdicts if k.startswith(rid + '.'))}}
         rec, body, rep = build(rid, inp, ex['answer'], main_, aside.get(rid, {}), ents, verdicts, everdicts, over,
-                               known, ja, uid.get(rid, ''), prov)
+                               known, klass, ja, uid.get(rid, ''), prov)
         open(os.path.join(a.out, 'meta', rid + '.yml'), 'w', encoding='utf-8').write(dump(rec))
         open(os.path.join(a.out, 'text', rid + '.md'), 'w', encoding='utf-8').write(f'### $ {rid}\n{body}\n')
         report += rep; done += 1
