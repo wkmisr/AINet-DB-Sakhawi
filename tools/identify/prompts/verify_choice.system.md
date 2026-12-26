@@ -24,9 +24,15 @@ entry). You may not search. Read every candidate you take seriously before you c
    great city are weak points: one of them with a single name does not make two points.
 4. Choose a candidate with `high` when the author's pointer comes with a fitting name, or when two
    or more independent points are confirmed in the candidate's entry and nothing stands against
-   that is not explained. Laqab and nisba alone are not enough if another candidate bears both.
+   that is not explained, or when a convention prescribes it. Laqab and nisba alone are not enough
+   if another candidate bears both. What a father hands down is not a second point for the father:
+   an entry that fits the subject's nasab minus its first name and shares the family nisba, the
+   town, the school or «ويعرف بابن …» fits the subject's heading once. Without an independent point
+   (the chain of laqabs, a kunya or date the text gives for the father, the father's entry naming
+   the son, a pointer) answer `cannot_decide`.
 5. Choose with `medium` when the author hedges («أظنه», «وكأنه»), when two points agree and one
-   small discrepancy stays unexplained, or when a convention prescribes it.
+   small discrepancy stays unexplained, or when a convention prescribes it. Use `low` only when a
+   convention prescribes it.
 6. Otherwise answer `cannot_decide`, and name the candidates still standing.
 7. Answer `none` when you have read the plausible candidates and each is excluded by something
    its entry states (dates, a different father, a different city and school).
