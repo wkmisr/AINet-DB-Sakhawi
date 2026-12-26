@@ -66,3 +66,16 @@ per item, the reviewer marks the wrong ones and confirms the rest of a section a
 OUT_DIR authority/persons_registry.tsv rows.json` reads the records assemble.py wrote; each line reads "A is the
 <type> of B"; the reviewer turns a relation round, changes its type or strikes it, and confirms the rest of a
 section at once. Relations the extraction missed do not appear on it.
+
+## 関係の検証（2026-12-26 追加）
+
+抽出のモデルが付けた関係を、別の会社のモデル（gpt-6.2-sol）に本文と突き合わせて確かめさせ、人が見る件数を減らす。
+
+1. `review_relations/build_rows.py` が、組んだレコードから関係の一覧（`lists/<束>_relation_claims.json`）を作る。
+2. `bash tools/pipeline/run_relations.sh <束>`（WK の Mac）：`verify_relations.py run` が伝記ごとに検証し、`merge` が一覧に検証の結果と組（`grp`）を付ける。
+   - 組 0：人が見る。検証が同意しなかった・答えが使えなかった・抽出が自信なしとした・誤りやすい型（親族の語が重なる、被伝者以外どうしの関係、本文の位置が決まらない）。
+   - 組 1：二つが一致した分からの抜き取り（既定 10%。キーのハッシュで決めるので毎回同じ）。
+   - 組 2：二つが一致した分。人には回さない。人物の確認のときに人が決めた関係もここに入る。
+3. 結果の `rows.json` を確認画面（`review_relations/index.html`）に載せると、組ごとに並ぶ。組のない一覧を載せれば、これまでどおり種類ごとに並ぶ。
+
+この振り分けは WK が口頭で了承した案（2026-12-26）で、抜き取りの割合と「誤りやすい型」の範囲は、最初の束の結果を見て決め直す。

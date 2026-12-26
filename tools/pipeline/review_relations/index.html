@@ -65,7 +65,7 @@ section .all{margin-inline-start:auto;border:0;border-radius:6px;background:var(
 section .all[disabled]{background:var(--line);color:var(--sub);cursor:default}
 .rows{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
 </style>
-<div id="how"><p>機械が拾った関係 127 件です。各行は「<b>A は B の 〇〇</b>」と読みます。<b>違うものだけ</b>直し、残りは各節の「残りを全部よいとする」でまとめて確定します。キー：<kbd>J</kbd>/<kbd>K</kbd> で行を移動、<kbd>F</kbd> で「向きが逆」、<kbd>X</kbd> で「ちがう」。機械が拾い落とした関係は、この画面には出ません。</p></div>
+<div id="how"><p>機械が拾った関係です。各行は「<b>A は B の 〇〇</b>」と読みます。<b>違うものだけ</b>直し、残りは各節の「残りを全部よいとする」でまとめて確定します。キー：<kbd>J</kbd>/<kbd>K</kbd> で行を移動、<kbd>F</kbd> で「向きが逆」、<kbd>X</kbd> で「ちがう」。機械が拾い落とした関係は、この画面には出ません。</p></div>
 <main id="main"></main>
 
 <style>
@@ -121,8 +121,27 @@ const SECS=[
  ['師弟','「A は B の師」。被伝者が教えた側のこともあります。'],
  ['そのほかの関係','主人・前任者・同行者など。'],
  ['典拠','「A が B を記録した」。«ذكره»・«أرخه» の型です。']];
+const GRPS=[
+ ['見ていただく分','検証のモデルが同意しなかったもの、抽出のモデルが自信なしとしたもの、誤りやすい型のもの。一件ずつ見てください。'],
+ ['抜き取り','二つの機械が一致したものから、決まった割合で抜いた分です。ここに誤りが多ければ、下の分も見直します。'],
+ ['二つの機械が一致した分','見なくてよい分です。開けば中を見られます。']];
+const VERD={agree:'検証も同じ',direction:'検証：向きが逆',type:'検証：種類がちがう',other_person:'検証：別の人の関係',not_relation:'検証：関係ではない',unsure:'検証：読みが分かれる',missing:'検証の答えなし'};
+const FLAG={third_party:'被伝者以外どうしの関係',stacked_kin:'親族の語が重なる',extraction_unsure:'抽出は自信なし',no_snippet:'本文の位置が決まらない',decided_by_person:'人物の確認のときに決めた'};
+const KIND=['親族','師弟','そのほか','典拠'];
+const grouped=()=>!!(D&&D.meta&&D.meta.grouped);
+const secOf=r=>grouped()?r.grp:r.sec;
+const inScope=r=>!grouped()||r.grp<2;
+function checkHtml(r){
+  if(!r.check)return '';
+  const c=r.check; let h='<br><span class="chip">'+KIND[r.sec]+'</span> ';
+  h+='<span class="chip '+(c.verdict==='agree'?'':'dis')+'">'+esc(VERD[c.verdict]||c.verdict)+(c.type?'（'+esc(T[c.type]||c.type)+'）':'')+'</span>';
+  (c.flags||[]).forEach(f=>{h+=' <span class="chip med">'+esc(FLAG[f]||f)+'</span>'});
+  if(c.reason_ja)h+='<br><span class="la">検証のモデル：'+esc(c.reason_ja)+'</span>';
+  if(c.evidence&&c.verdict!=='agree')h+='<br><span class="la">根拠の語：<span class="ar" style="font-size:16px">'+esc(c.evidence)+'</span></span>';
+  return h;
+}
 const LSKEY='aind-review-relations-first100';
-let drafts={};
+let drafts={}, foldOpen=false;
 let D=null, rows=[], saved={}, db=null, cur=0, open={}, spent=0, lastAct=Date.now(), lastTick=Date.now();
 function ls(get,val){try{if(get)return JSON.parse(localStorage.getItem(LSKEY)||'{}');localStorage.setItem(LSKEY,JSON.stringify(val))}catch(e){return {}}}
 function who(x){
@@ -155,7 +174,7 @@ function rowHtml(r,i){
    '<div class="ans"><span class="pp">'+who(a)+'</span> <span class="is">は</span><br><span class="pp">'+who(b)+'</span> <span class="is">の</span> <b class="ty">'+esc(T[t]||t)+'</b><span>'+
      (r.how?'　<span class="la">方法：<span class="ar" style="font-size:16px">'+esc(r.how)+'</span></span>':'')+
      (r.neg?' <span class="chip dis">否定</span>':'')+(r.unsure?' <span class="chip med">機械は自信なし</span>':'')+
-     (v&&v.memo?'<br><span class="la">メモ：'+esc(v.memo)+'</span>':'')+'</span></div>'+
+     checkHtml(r)+(v&&v.memo?'<br><span class="la">メモ：'+esc(v.memo)+'</span>':'')+'</span></div>'+
    '<div class="act"><span class="state">'+stateOf(v)+'</span><button data-a="flip" title="向きが逆（F）">向きが逆</button><button data-a="fix" title="ちがう（X）">ちがう</button></div>';
   if(open[r.key]){
     const types=r.sec===3?['source']:Object.keys(T).filter(k=>k!=='source');
@@ -168,17 +187,19 @@ function rowHtml(r,i){
 }
 function render(){
   let h='';
-  SECS.forEach((s,si)=>{
-    const idx=rows.map((r,i)=>[r,i]).filter(x=>x[0].sec===si); if(!idx.length)return;
+  (grouped()?GRPS:SECS).forEach((s,si)=>{
+    const idx=rows.map((r,i)=>[r,i]).filter(x=>secOf(x[0])===si); if(!idx.length)return;
+    const fold=grouped()&&si===2;
     const left=idx.filter(x=>!saved[x[0].key]).length;
     h+='<section data-s="'+si+'"><header><h2>'+esc(s[0])+'　'+idx.length+' 件</h2><span class="lead">'+esc(s[1])+'</span>'+
-       '<button class="all" data-s="'+si+'"'+(left?'':' disabled')+'>'+(left?'残り '+left+' 件を全部よいとする':'この節は確定済み')+'</button></header><div class="rows">'+
-       idx.map(x=>rowHtml(x[0],x[1])).join('')+'</div></section>';
+       '<button class="all" data-s="'+si+'"'+(left?'':' disabled')+'>'+(left?'残り '+left+' 件を全部よいとする':'この節は確定済み')+'</button></header>'+(fold?'<details'+(foldOpen?' open':'')+' class="fold"><summary>中を見る</summary>':'')+'<div class="rows">'+
+       idx.map(x=>rowHtml(x[0],x[1])).join('')+'</div>'+(fold?'</details>':'')+'</section>';
   });
   $('main').innerHTML=h;
-  const n=rows.filter(r=>saved[r.key]).length;
-  $('done').textContent=n; $('all').textContent=rows.length;
-  $('meter').firstElementChild.style.width=(rows.length?100*n/rows.length:0)+'%';
+  const scope=rows.filter(inScope), n=scope.filter(r=>saved[r.key]).length;
+  $('done').textContent=n; $('all').textContent=scope.length;
+  $('meter').firstElementChild.style.width=(scope.length?100*n/scope.length:0)+'%';
+  const fd=document.querySelector('details.fold'); if(fd)fd.addEventListener('toggle',()=>{foldOpen=fd.open});
   $('changed').textContent=rows.filter(r=>changed(saved[r.key])).length;
 }
 function tick(){
@@ -201,7 +222,7 @@ function record(r,decision,extra){
   saved[r.key]=v; ls(false,saved); return put(pathOf(r),v);
 }
 async function acceptAll(si){
-  const todo=rows.filter(r=>r.sec===si&&!saved[r.key]);
+  const todo=rows.filter(r=>secOf(r)===si&&!saved[r.key]);
   for(const r of todo){await record(r,'accept',{batch:true});await new Promise(f=>setTimeout(f,60))}
   tick(); await put('relation_meta/section_'+si,{section:si,confirmed:todo.length,seconds_total:Math.round(spent/1000),at:new Date().toISOString()});
   render();
