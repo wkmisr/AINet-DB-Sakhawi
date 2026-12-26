@@ -1,6 +1,7 @@
 # AIND identification guideline
 
-Version 0.1 (2026-11-29, draft for the ten-biography trial). Stage 2 of the pipeline (design v5, sec. 4).
+Version 0.1 (written 2026-11-29 for the ten-biography trial; revised after the runs on reviewed
+records and the gold trial, last on 2026-12-26). Stage 2 of the pipeline (design v5, sec. 4).
 
 This file is the canonical statement of how a person mentioned in a biography of al-Sakhāwī's
 *al-Ḍawʾ al-lāmiʿ* is identified. The prompts in `tools/identify/prompts/` are excerpts of it; when
@@ -235,6 +236,9 @@ agrees with the heading once, not twice. «علي بن محمد بن إبراه�
 laqabs, a kunya or a date that the text gives for the father, the father's entry naming the son,
 or a pointer. Without it the verdict is `undetermined` with the entry as candidate, or `not_found`.
 
+A convention may also prescribe `high` (`conventions.md`). The entry is still read and the dates
+still checked (sec. 2.3).
+
 ### 5.3 `medium`
 
 - The author himself hedges: «أظنه», «وكأنه», «فيما أحسب».
@@ -387,7 +391,7 @@ and some announced entries were never written. Report the pointer and whether th
 - Sultans are named by regnal title, and the titles repeat («الظاهر», «الأشرف», «الناصر»,
   «المؤيد», «المنصور»). The date of the event decides which is meant; read the sultan's entry for
   his years. A master's nisba on a mamluk («الظاهري برقوق», «الأشرفي برسباي») names the master.
-- «السلطان», «صاحب مكة», «القاضي» without a name: `identified` only if the same passage fixes the
+- «السلطان», «صاحب مكة» without a name: `identified` only if the same passage fixes the
   year or the reign, and then with `medium`; otherwise `undetermined`.
 
 ### 7.5 Sources named in passing
@@ -509,6 +513,24 @@ Ruled by WK on 2026-12-07, after the runs on reviewed records (`docs/accuracy/id
    for identifying him (sec. 5.2). Most wrong links of the cheaper models were of this kind.
 8. A person named only by a shuhra or a nisba may be `identified` with `medium` under sec. 5.3 and
    5.4; every `medium` goes to a person (sec. 5.3).
+
+Ruled by WK on 2026-12-08:
+
+9. A bare «ابن فهد» as a source: «صاحبنا ابن فهد», «استدعاء ابن فهد» and the supplement («بيض له»,
+   «جرده», «في ذيله») are settled by their form before the year-of-death rule. The rules stand in
+   `conventions.md` (sec. 7.5).
+
+Ruled by WK on 2026-12-17, after the gold trial:
+
+10. The full run: two cheaper models answer every mention; only the mentions on which they differ go
+    to a stronger model; a further model verifies (sec. 9). Mentions on which both cheaper
+    models answer `not_found` or `out_of_scope` are always searched again by the verifier. The
+    models are named in `tools/identify/README.md`.
+
+Ruled by WK on 2026-12-26, after the review of PR #145:
+
+11. A bare «البكري» is decided by period and role, with `medium`, like the bare «العبادي»; «استدعاء
+    لابن فهد» is outside the convention on Ibn Fahd's requests. Both stand in `conventions.md`.
 
 Open:
 

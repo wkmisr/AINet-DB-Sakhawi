@@ -152,6 +152,7 @@ def build():
             elif k not in R: problems.append(f'out_of_scope {k}: not a registered person')
             elif R[k]['status'] != 'active': problems.append(f'out_of_scope {k}: registry status is {R[k]["status"]}')
             if x['status'] not in ('proposed', 'approved', 'rejected'): problems.append(f'out_of_scope {k}: status {x["status"]!r}')
+            if x['status'] == 'approved' and x['death_source'].strip().lower().startswith('memory'): problems.append(f'out_of_scope {k}: approved, but the year of death is from memory and not verified')
             if x['ground'] not in ('death_before_801', 'early_figure', 'author_of_classic'): problems.append(f'out_of_scope {k}: ground {x["ground"]!r}')
             if x['death_ah'] and not (x['death_ah'].isdigit() and int(x['death_ah']) <= 800): problems.append(f'out_of_scope {k}: death_ah {x["death_ah"]!r} is not a year up to 800')
             for f in filter(None, (y.strip() for y in x['match_forms'].split('|'))):

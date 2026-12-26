@@ -89,6 +89,7 @@ make two points.
   subject's heading once. Without an independent point (the chain of laqabs, a kunya or date the
   text gives for the father, the father's entry naming the son, a pointer) answer `undetermined`
   with the entry as candidate, or `not_found`.
+- A convention may also prescribe `high`; the entry is still read and the dates checked.
 
 `medium`:
 - the author hedges («أظنه», «وكأنه», «فيما أحسب»);
