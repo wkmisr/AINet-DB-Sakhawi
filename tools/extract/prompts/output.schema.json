@@ -1,0 +1,220 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "AIND extraction, trial 0.3",
+ "type": "object",
+ "required": [
+  "record",
+  "items"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "record": {
+   "type": "string",
+   "pattern": "^AIND-D[0-9]{5}[a-z]?$"
+  },
+  "items": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "n",
+     "kind",
+     "quote"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "n": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "kind": {
+      "enum": [
+       "person",
+       "place",
+       "institution",
+       "year",
+       "month",
+       "office",
+       "work",
+       "event",
+       "assessment"
+      ]
+     },
+     "quote": {
+      "type": "string",
+      "minLength": 1
+     },
+     "who": {
+      "enum": [
+       "narrator"
+      ]
+     },
+     "speaker": {
+      "enum": [
+       "quoted",
+       "narrator"
+      ]
+     },
+     "by": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "ah": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 950
+     },
+     "ah_range": {
+      "type": "array",
+      "items": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 950
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "century": {
+      "enum": [
+       "assumed"
+      ]
+     },
+     "of": {
+      "oneOf": [
+       {
+        "enum": [
+         "birth",
+         "death"
+        ]
+       },
+       {
+        "type": "integer",
+        "minimum": 1
+       }
+      ]
+     },
+     "type": {
+      "enum": [
+       "travel",
+       "learning",
+       "other",
+       "occupation",
+       "office",
+       "status"
+      ]
+     },
+     "holder": {
+      "oneOf": [
+       {
+        "type": "integer",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "minItems": 1
+       }
+      ]
+     },
+     "neg": {
+      "type": "boolean"
+     },
+     "unsure": {
+      "type": "boolean"
+     },
+     "m": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12
+     },
+     "d": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 30
+     },
+     "weekday": {
+      "enum": [
+       "sat",
+       "sun",
+       "mon",
+       "tue",
+       "wed",
+       "thu",
+       "fri"
+      ]
+     },
+     "role": {
+      "enum": [
+       "buried_near",
+       "funeral_prayer",
+       "funeral_attendee"
+      ]
+     }
+    }
+   }
+  },
+  "relations": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "a",
+     "type",
+     "b"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "a": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "b": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "type": {
+      "enum": [
+       "father",
+       "mother",
+       "son",
+       "daughter",
+       "brother",
+       "sister",
+       "grandfather",
+       "grandmother",
+       "grandson",
+       "paternal_uncle",
+       "maternal_uncle",
+       "siblings_child",
+       "cousin",
+       "spouse",
+       "father-in-law",
+       "relative",
+       "teacher",
+       "colleague",
+       "companion",
+       "patron",
+       "predecessor",
+       "deputy",
+       "rival",
+       "source",
+       "other"
+      ]
+     },
+     "how": {
+      "type": "string"
+     },
+     "neg": {
+      "type": "boolean"
+     },
+     "unsure": {
+      "type": "boolean"
+     }
+    }
+   }
+  }
+ }
+}

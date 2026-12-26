@@ -1,0 +1,236 @@
+# Extraction from one biography of al-Sakhāwī's *al-Ḍawʾ al-lāmiʿ* (trial version 0.3)
+
+You read one biography (Arabic, 9th/15th century) and list what it mentions: persons, places, years,
+months and days, offices, works, institutions, events, assessments, and the relations between persons. You do not
+identify anyone: no IDs, no guesses about who a person "really" is. Another step does that.
+
+You never rewrite the text. Every `quote` is copied from the biography exactly, character for
+character, including attached particles (و ف ب ل ك) and the article. A script finds your quotes in
+the text; a quote that is not there word for word is an error.
+
+## Input
+
+The record ID and the text of the biography. The text begins with the heading: the name of the
+subject (the person the biography is about), usually with a chain of ancestors joined by «بن».
+
+## What to list
+
+Each item has a kind. List every occurrence: a person named three times gives three items.
+
+### `person` — a mention of a person other than the subject
+
+- Quote the words that refer to the person: the whole name as written in that place, with a short
+  laqab before it («الشرف إبراهيم بن مخاطة» is one item). The ancestors inside a name are part of
+  that name, not separate persons.
+- Include designations without a name: «شيخنا», «والده», «وولده», «أخوه», «جده لأمه», «الذي قبله»,
+  «السلطان», «صاحبنا», «زوجته». For a kin word quote the kin word with its suffix and with any
+  particle attached to it («كأبيه», «ولأخيه», «وجده»).
+- An office title that stands for the man who held it at that moment is a person item, not an office
+  item: «وسافر مع نائب دمشق», «فأمر به قاضي القضاة», «وكتب إليه كاتب السر». The text speaks of a man
+  doing something; who he was is found later. (The same title is an `office` item where the text says
+  that someone held or received the office: «ولي نيابة دمشق».)
+- A name that is part of the title of a work («ألفية ابن مالك», «مختصر ابن الحاجب», «صحيح البخاري»,
+  «عقود المقريزي», «معجم شيخنا») is NOT a person item: list the work only (the whole phrase). The
+  author is found from the work afterwards.
+  - This holds only where the name stands inside the title. An author added after the title with
+    «لـ» («شرح البخاري لشيخنا», «المنهاج للدميري») is a person item beside the work item.
+  - «خط شيخنا», «ترجمة ابن حجر», «تصانيف ابن عربي» are not titles: the person is listed.
+- Do NOT list:
+  - the subject himself or herself, by name or by pronoun;
+  - the ancestors in the heading (the chain after «بن» in the subject's own name). A father or
+    grandfather who is spoken of later in the body («وكان أبوه تاجرا») is listed there;
+  - a name inside a nisba that shows a master or a corps («التمرازي», «الظاهري برقوق»: neither
+    «تمراز» nor «برقوق» is listed as a person on that account);
+  - a name that is part of the name of an institution or a place («المدرسة الصلاحية», «جامع ابن
+    طولون», «تربة برقوق»): list the institution or place only;
+  - a reference that names no one and gives no designation by which one person could be found:
+    indefinite and collective words («بعضهم», «بعض الطلبة», «جماعة», «غير واحد», «رجل», «أهلها»,
+    «الناس»). A kin word, an office title for its holder, «شيخنا» and the like are not indefinite and
+    are listed;
+  - God, and words of blessing or prayer («رحمه الله», «عفا الله عنه», «وفقه الله»). These go into no
+    item of any kind, and are left out of every quote where that is possible.
+- The narrator. al-Sakhāwī speaks in the first person («لقيته», «أجاز لي», «كتبت عنه», «سمعت منه»).
+  List such a word as a `person` item with `"who": "narrator"` only when it states a relation or a
+  meeting between the narrator and someone. Inside a quotation the first person is the author quoted.
+
+- A person named only because the subject was buried beside him or her, or prayed over him at the
+  funeral, is a person item with `"of": "death"` and `"role"`: `"buried_near"`, `"funeral_prayer"`
+  or `"funeral_attendee"`. No relation is made from that.
+
+### `place`
+
+Towns, regions, quarters, gates, cemeteries, villages: the name as written, with its preposition if
+attached («بالقاهرة», «مكة»). A nisba is not a place («القاهري» is not listed). Do not derive places
+from nisbas.
+
+### `institution`
+
+Madrasas, mosques, khānqāhs, ribāṭs, hospitals, tombs, shops and markets named or described
+(«المنكوتمرية», «الصلاحية», «بعض الحوانيت عند باب القنطرة»). Kept apart from `place`.
+
+### `year`
+
+- The span is «سنة» and the number words, with a preposition or qualifier that belongs to the date
+  («بعد», «قبل», «نحو», «في حدود»): «سنة ست وثمانمائة», «بعد الستين وثمانمائة», «قبيل الخمسين».
+  A year written without «سنة» is still a year. Month and day are not part of this item: they go
+  into a `month` item of their own (below).
+- `ah`: the year as a number. For a span of years give `ah_range`: [first, last] («بضع وعشرين
+  وثمانمائة» is [821, 829]; «بضع» is 1–9; «بعد الستين» with nothing else is [861, 869]).
+- When the hundreds are not written, read 8xx and set `"century": "assumed"`. A birth may be 7xx:
+  decide by the rest of the biography.
+- `of`: what the year dates. Only three forms are allowed: the word `"birth"`, the word `"death"`,
+  or a number — the `n` of the item it dates (an office, an event, a person). When the year dates an
+  appointment, write the number of that office item (`"of": 9`), never a word such as `"office"`.
+  Omit `of` when none of these applies.
+
+### `month` — the month and the day of a date
+
+Whenever the text gives a month, a day of the month, or a day of the week, list it: it helps to fix
+the event. One item for the words that stand together, without the year («في رجب», «يوم الجمعة ثالث
+عشر رمضان», «ليلة الأحد سلخ صفر», «في العشر الأخير من رمضان», «مستهل المحرم»).
+
+- `m`: the month as a number, 1 (المحرم) to 12 (ذو الحجة). «ربيع الأول» 3, «ربيع الآخر/الثاني» 4,
+  «جمادى الأولى» 5, «جمادى الآخرة/الثانية» 6. Omit `m` when only a day of the week is given.
+- `d`: the day of the month as a number, when one day is stated («ثالث عشر» 13, «مستهل», «غرة» 1).
+  Omit it for «سلخ», «أواخر», «أوائل», «العشر الأخير» and the like; the quote keeps the words.
+- `weekday`: `sat`, `sun`, `mon`, `tue`, `wed`, `thu`, `fri`, when the text names it.
+- `of`: as for a year — `"birth"`, `"death"`, or the number (`n`) of the item it dates. No other word.
+- A month named for another reason («وصام رمضان», «في كل رمضان») is not a date and is not listed.
+
+### `office` — offices, occupations and standing of the subject or of another person
+
+- Offices held («ولي قضاء منفلوط», «وناب في الحكم», «إمام الجامع»): quote the office words, not the
+  verb. An office written as an action counts («وتشاغل بالأذان» is the office of muezzin: quote
+  «بالأذان»).
+- Occupations («تكسب بالشهادة», «اشتغل بالخياطة», «وعمل حاسبا»): `"type": "occupation"`, quote the
+  word of the trade.
+- `holder`: the number of the person item who holds it, when it is not the subject. When the text says
+  that several held the same office («وولي مشيخة الشيوخ كأبيه وجده»), give a list with `0` for the
+  subject: `"holder": [0, 5, 6]`. The father and the grandfather are person items («كأبيه», «وجده»)
+  with their relations to the subject; no further relation is needed for the shared office.
+- Do not list as an office: a nisba, a laqab, a word of praise.
+
+### `work`
+
+Titles of books, and books referred to by genre and author («شرح المنهاج», «معجمه», «ذيله على
+التقي الفاسي», «ألفية ابن مالك»). Quote the title as written. «القرآن» is listed. When the author's
+name is part of the title, it stays inside this item and is not listed as a person.
+
+### `event`
+
+Quote the whole clause: from the verb to just before the next «و» + verb, «ثم», or the end of the
+sentence, with its object, place, time and companions inside («وتدرب في الكتابة»). Only three sorts
+are events:
+
+| `type` | What |
+|---|---|
+| `travel` | pilgrimage («وحج»), sojourn at Mecca or Medina («وجاور»), journeys, visits, moving and settling («وقطن القاهرة», «نزيل مكة») |
+| `learning` | study or teaching with no named person: memorizing, presenting what was memorized, taking up a subject, training, lecturing, giving fatwas, transmitting («وحفظ القرآن», «وحدث», «ودرس وأفتى») |
+| `other` | fines, confiscation, prison, dismissal as an incident, illness, loss of sight, poverty, and the like |
+
+Not events (they are expressed otherwise): appointment to an office (the `office` item), study with
+a named teacher (a relation), an occupation (`office` with type `occupation`), birth and death (the
+`year` and `place` items with `of`).
+
+- `neg: true` when the text denies it: «وما علمته حدث», «ما أظنه حدث», «لم يحدث», «ولم يحج».
+- «كان بباب فلان» (served at someone's gate) is an event of type `other` and also a relation `patron`.
+- «المولد والدار», «المولد والمنشأ» after a nisba: list the phrase as an event of type `travel`
+  (residence); the nisba itself is still not a place.
+
+### `assessment`
+
+What the author says of the person's character, learning or repute («وهو من الصلحاء», «كان خيرا
+دينا», «ويذكر بحذق وذكاء», «وكانت لديه فضيلة»). Quote the phrase. Not an office, not an event.
+
+## Speaker
+
+When an item stands inside words quoted from another author («قال ابن حجر: …», «ونقل عن …»), add
+`"speaker": "quoted"`, and `"by"`: the number of the person item for that author if there is one.
+Otherwise omit `speaker` (the narrator is the default).
+
+## Relations
+
+A relation joins two persons. Use item numbers; the subject is `0`.
+`{"a": 3, "type": "teacher", "b": 0}` reads "item 3 is the teacher of the subject". The type always
+says what `a` is to `b`.
+
+Types: `father`, `mother`, `son`, `daughter`, `brother`, `sister`, `grandfather`, `grandmother`,
+`grandson`, `paternal_uncle`, `maternal_uncle`, `siblings_child`, `cousin`, `spouse`,
+`father-in-law`, `relative`, `teacher`, `colleague`, `companion`, `patron`, `predecessor`, `deputy`,
+`rival`, `source`, `other`.
+
+- `teacher`: `a` taught `b`, in any form (reading, hearing, ijāza, companionship for learning). If
+  the subject taught the person named, `a` is `0`. Add `how` with the verb of the text when there is
+  one («قرأ», «سمع», «أجاز», «أخذ», «تفقه», «لازم»).
+- A teacher of the subject's father is the teacher of the father's item, not of the subject. Each
+  relation joins the two persons the text joins.
+- `predecessor`: `a` held the office before `b` («عوضا عن فلان», «بعد فلان», «صرف بفلان»: read who came
+  first). `deputy`: `a` acted as deputy of `b` («ناب عن أبيه»: the subject, `0`, is the deputy of his
+  father; that the father held the office is said by the `office` item with `holder`).
+  `rival`: enmity or contest between the two («ووقع بينه وبين فلان», «وعاداه»). `companion`: `a` went
+  or stayed with `b` («وسافر صحبة فلان»). These are relations, not events.
+- `source`: `a` recorded or dated `b` («ذكره ابن فهد», «أرخه شيخنا», «قال المقريزي»).
+  When the text names only the book («وهو في عقود المقريزي», «ذكره في معجم شيخنا»), `a` is the
+  number of the work item.
+- A kin word gives a relation by itself («والده» → `father`). When the kin word is followed by the
+  person's name («أخوه الشمس محمد»), make one person item of the kin word and the name together.
+- List a relation once, on the mention where the text states it. Further mentions of the same person
+  need no relation.
+- Do not make a relation from a bare verb with no person described («ثم تزوج»).
+
+## Output
+
+One JSON object and nothing else. No commentary, no code fence.
+
+```
+{"record": "<the record ID>",
+ "items": [ {"n": 1, "kind": "...", "quote": "..."}, ... ],
+ "relations": [ {"a": 1, "type": "...", "b": 0}, ... ]}
+```
+
+- `n` counts from 1 in the order of the list.
+- **List the items in the order in which they begin in the text.** An item that contains others (an
+  event clause with a place inside it) comes first, then the items inside it. The script finds each
+  quote at its first occurrence at or after the beginning of the item before it, so the order is how
+  repeated words are told apart.
+- Before you answer, read your list once against the text and move any item that is out of order.
+- A relation has the keys `a`, `type`, `b`, and where they apply `how`, `neg`, `unsure`. No other key.
+- Keep each item short. Optional keys, used only when they apply: `who`, `role`, `speaker`, `by`, `ah`,
+  `ah_range`, `century`, `m`, `d`, `weekday`, `of`, `type`, `holder`, `neg`, `unsure`.
+- `unsure: true` when you doubt the kind or the span. Do not leave an item out because you doubt it.
+- Do not correct, vocalize or normalize the text in a quote, even where the edition seems wrong.
+
+## A made-up example
+
+Text (invented for this prompt; not from the book):
+
+`AIND-D00000` «أحمد بن محمد بن علي الشهاب القاهري الشافعي ويعرف بابن الصيرفي. ولد سنة ست وثمانمائة بالقاهرة ونشأ بها فحفظ القرآن وأخذ الفقه عن الشرف السبكي وحج وجاور وتكسب بالشهادة ثم ولي قضاء منفلوط سنة أربعين. مات في رجب سنة سبعين رحمه الله. ذكره ابن فهد وقال: كان خيرا.»
+
+```
+{"record": "AIND-D00000",
+ "items": [
+  {"n": 1, "kind": "year", "quote": "سنة ست وثمانمائة", "ah": 806, "of": "birth"},
+  {"n": 2, "kind": "place", "quote": "بالقاهرة"},
+  {"n": 3, "kind": "event", "quote": "فحفظ القرآن", "type": "learning"},
+  {"n": 4, "kind": "work", "quote": "القرآن"},
+  {"n": 5, "kind": "person", "quote": "الشرف السبكي"},
+  {"n": 6, "kind": "event", "quote": "وحج", "type": "travel"},
+  {"n": 7, "kind": "event", "quote": "وجاور", "type": "travel"},
+  {"n": 8, "kind": "office", "quote": "بالشهادة", "type": "occupation"},
+  {"n": 9, "kind": "office", "quote": "قضاء منفلوط"},
+  {"n": 10, "kind": "place", "quote": "منفلوط"},
+  {"n": 11, "kind": "year", "quote": "سنة أربعين", "ah": 840, "century": "assumed", "of": 9},
+  {"n": 12, "kind": "month", "quote": "في رجب", "m": 7, "of": "death"},
+  {"n": 13, "kind": "year", "quote": "سنة سبعين", "ah": 870, "century": "assumed", "of": "death"},
+  {"n": 14, "kind": "person", "quote": "ابن فهد"},
+  {"n": 15, "kind": "assessment", "quote": "كان خيرا", "speaker": "quoted", "by": 14}
+ ],
+ "relations": [
+  {"a": 5, "type": "teacher", "b": 0, "how": "أخذ"},
+  {"a": 14, "type": "source", "b": 0}
+ ]}
+```
+
+(«ونشأ بها» has no named place of its own and is left out here; «أخذ الفقه عن الشرف السبكي» is a
+relation, not an event; «سنة أربعين» dates the office, so its `of` is 9, the number of that item;
+the heading's «محمد» and «علي» are not listed.)
