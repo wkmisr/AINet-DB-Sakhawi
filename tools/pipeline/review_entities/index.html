@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>役職・地名の確認 B174</title>
+<meta name="claude:search" content="サハーウィー『ダウ』の伝記から機械が拾った役職・地名・著作・施設について、機械が付けた典拠表の番号を確かめる作業画面。違うものだけに印を付け、残りはまとめて承認する。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* layout: one line per item; the reviewer marks only the wrong ones and confirms the rest of a section at once */
+:root{
+  --bg:#f5f7fa; --panel:#ffffff; --ink:#1a1a1c; --sub:#454a52; --line:#c9ced6;
+  --accent:#0017c1; --accent-soft:#e8ebff; --mark:#ffe380; --ok:#197a4b; --ok-soft:#e3f4ea; --warn:#ac5a00; --bad:#b3261e; --bad-soft:#fdecea;
+  --ja:"Noto Sans JP",system-ui,sans-serif; --ar:"Noto Naskh Arabic","Geeza Pro",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14161a; --panel:#1e2127; --ink:#f0f1f3; --sub:#b9bec7; --line:#454a52;
+  --accent:#9db2ff; --accent-soft:#252c4d; --mark:#6b5600; --ok:#6fd3a0; --ok-soft:#1b3327; --warn:#f2b266; --bad:#ff9a92; --bad-soft:#40201d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14161a; --panel:#1e2127; --ink:#f0f1f3; --sub:#b9bec7; --line:#454a52;
+  --accent:#9db2ff; --accent-soft:#252c4d; --mark:#6b5600; --ok:#6fd3a0; --ok-soft:#1b3327; --warn:#f2b266; --bad:#ff9a92; --bad-soft:#40201d; color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ja);font-size:15px;line-height:1.7}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ar{font-family:var(--ar);direction:rtl;unicode-bidi:isolate;font-size:19px;line-height:1.9}
+</style>
+</head>
+<body>
+
+<style>
+#bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:8px 16px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+#bar h1{font-size:16px;margin:0;font-weight:700}
+#bar b{font-variant-numeric:tabular-nums}
+#meter{flex:1;min-width:120px;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+#meter i{display:block;height:100%;width:0;background:var(--accent)}
+#save{font-size:13px;color:var(--sub)}
+#save.bad{color:var(--bad);font-weight:700}
+#bar button{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:4px 10px}
+</style>
+<div id="bar">
+  <h1>役職・地名の確認</h1>
+  <span>済 <b id="done">0</b> / <b id="all">0</b></span>
+  <div id="meter"><i></i></div>
+  <span>改めた <b id="changed">0</b> 件</span>
+  <span>時間 <b id="time">0:00</b></span>
+  <button id="copy">判定をコピー</button>
+  <span id="save">読み込み中…</span>
+</div>
+
+<style>
+#how{margin:16px 16px 0;padding:12px 16px;background:var(--accent-soft);border-radius:8px}
+#how p{margin:0}
+#how kbd{font:inherit;font-weight:700;border:1px solid var(--line);border-radius:4px;padding:0 6px;background:var(--panel)}
+main{padding:0 16px 80px}
+section{margin-top:22px}
+section>header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;position:sticky;top:46px;background:var(--bg);padding:8px 0;z-index:3}
+section h2{font-size:17px;margin:0}
+section .lead{color:var(--sub);font-size:14px}
+section .all{margin-inline-start:auto;border:0;border-radius:6px;background:var(--accent);color:#fff;padding:6px 14px;font-weight:700}
+:root[data-theme="dark"] section .all{color:#14161a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) section .all{color:#14161a}}
+section .all[disabled]{background:var(--line);color:var(--sub);cursor:default}
+.rows{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+</style>
+<div id="how"><p>機械が決めた 116 件です。<b>違うものだけ</b>「ちがう」を押して直し、残りは各節の「残りを全部よいとする」でまとめて確定します。キー：<kbd>J</kbd>/<kbd>K</kbd> で行を移動、<kbd>X</kbd> で「ちがう」、<kbd>N</kbd> で説明を開く。</p></div>
+<main id="main"></main>
+
+<style>
+.row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto;gap:14px;align-items:center;padding:8px 14px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row.cur{box-shadow:inset 4px 0 0 var(--accent)}
+.row.ok{background:var(--ok-soft)}
+.row.fix{background:var(--bad-soft)}
+@media (max-width:860px){.row{grid-template-columns:1fr}}
+.ctx{min-width:0}
+.ctx .ar mark{background:var(--mark);color:inherit;padding:0 3px;border-radius:3px;font-weight:600}
+.ctx .ar .dim{color:var(--sub)}
+.ctx small{color:var(--sub);font-variant-numeric:tabular-nums}
+.ans{min-width:0}
+.ans .lab{font-weight:700}
+.ans .la{color:var(--sub);font-size:13px}
+.ans code{font-size:12px;color:var(--sub)}
+.chip{display:inline-block;font-size:12px;border-radius:10px;padding:0 8px;border:1px solid var(--line);margin-inline-end:4px;white-space:nowrap}
+.chip.med{border-color:var(--warn);color:var(--warn);font-weight:700}
+.chip.dis{border-color:var(--bad);color:var(--bad)}
+.chip.kind{background:var(--accent-soft);border-color:transparent}
+.act{display:flex;gap:6px;align-items:center}
+.act button{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:4px 10px;white-space:nowrap}
+.act .state{font-size:13px;font-weight:700;min-width:5.5em;text-align:end}
+.row.ok .state{color:var(--ok)}
+.row.fix .state{color:var(--bad)}
+.note{grid-column:1/-1;font-size:13px;color:var(--sub);margin:0}
+.fixbox{grid-column:1/-1;display:grid;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.fixbox .opts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.fixbox .opts button{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:4px 10px}
+.fixbox .opts button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.fixbox input[type=text]{border:1px solid var(--line);border-radius:6px;padding:5px 8px;background:var(--panel);min-width:0}
+.fixbox .hits{display:flex;gap:6px;flex-wrap:wrap}
+.fixbox .hits button{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:2px 8px;text-align:start}
+.fixbox .hits button .ar{font-size:17px}
+.fixbox .memo{width:100%;box-sizing:border-box}
+</style>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KIND={office:'役職',place:'地名',work:'著作',institution:'施設'};
+const CAT={office:['Office'],place:['Location','Institution'],work:['Text'],institution:['Institution','Location']};
+const SECS=[
+ ['対象でない（ニスバ・一般の語など）','機械が「典拠表に結ぶものではない」とした語句。名前の中のニスバが大半です。'],
+ ['番号を付けた（確度 高）','機械が典拠表の番号を付け、確かだとしたもの。'],
+ ['番号を付けた（確度 中）','機械が番号を付けたが、言い切れないとしたもの。説明を出してあります。'],
+ ['典拠表にない','機械が「これは役職・地名だが、典拠表に行がない」としたもの。あとで行を足す候補です。']];
+const DEC={accept:'よい',other:'別の番号',not_in_table:'典拠表にない',not_an_entity:'対象でない',unsure:'保留'};
+const LSKEY='aind-review-entities-first100';
+let D=null, rows=[], saved={}, db=null, cur=0, open={}, notes={}, spent=0, lastAct=Date.now(), lastTick=Date.now();
+
+function ls(get,val){try{if(get)return JSON.parse(localStorage.getItem(LSKEY)||'{}');localStorage.setItem(LSKEY,JSON.stringify(val))}catch(e){return {}}}
+const norm=s=>String(s||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase();
+function lab(id){const r=D.reg[id];return r?'<span class="ar lab">'+esc(r.ar)+'</span> <span class="la">'+esc(r.la||'')+'</span> <code>'+esc(id)+'</code>':'<code>'+esc(id)+'</code>'}
+function machine(r){
+  if(r.verdict==='id')return lab(r.ref)+(r.place?'<br>場所：'+lab(r.place):'');
+  return '<span class="lab">'+(r.verdict==='not_in_table'?'典拠表にない':'対象でない')+'</span>';
+}
+function changed(r,v){
+  if(!v||v.decision==='accept')return false;
+  if(v.decision==='other')return v.ref!==r.ref||(v.place||null)!==(r.place||null);
+  return v.decision!==r.verdict;
+}
+
+function rowHtml(r,i){
+  const v=saved[r.key], isFix=v&&v.decision!=='accept', cls='row'+(i===cur?' cur':'')+(v?(isFix?' fix':' ok'):'');
+  let state='未確認';
+  if(v){state=v.decision==='accept'?'✓ よい':'→ '+DEC[v.decision]}
+  let h='<div class="'+cls+'" data-i="'+i+'">'+
+    '<div class="ctx"><p class="ar" style="margin:0"><span class="dim">…'+esc(r.pre)+'</span><mark>'+esc(r.quote)+'</mark><span class="dim">'+esc(r.post)+'…</span></p>'+
+    '<small><span class="chip kind">'+KIND[r.kind]+'</span>'+esc(r.rid)+'　<span class="ar" style="font-size:15px">'+esc(r.head)+'</span></small></div>'+
+    '<div class="ans">'+machine(r)+
+      (r.cert==='medium'?' <span class="chip med">確度 中</span>':'')+
+      (r.extra?' <span class="chip dis" title="'+esc(r.extra)+'">別の答えあり</span>':'')+
+      (v&&v.decision==='other'?'<br>改め：'+lab(v.ref)+(v.place?'　場所：'+lab(v.place):''):'')+
+      (v&&v.memo?'<br><span class="la">メモ：'+esc(v.memo)+'</span>':'')+'</div>'+
+    '<div class="act"><span class="state">'+state+'</span><button data-a="note" title="説明（N）">説明</button><button data-a="fix" title="ちがう（X）">ちがう</button></div>';
+  if(notes[r.key]||r.sec>=2)h+='<p class="note">'+esc(r.note)+(r.extra?'<br>'+esc(r.extra):'')+'</p>';
+  if(open[r.key])h+=fixHtml(r,v);
+  return h+'</div>';
+}
+function fixHtml(r,v){
+  const d=v?v.decision:'';
+  return '<div class="fixbox"><div class="opts">'+
+    '<button data-d="accept"'+(d==='accept'?' class="on"':'')+'>機械の答えでよい</button>'+
+    (r.verdict!=='not_in_table'?'<button data-d="not_in_table"'+(d==='not_in_table'?' class="on"':'')+'>典拠表にない</button>':'')+
+    (r.verdict!=='not_an_entity'?'<button data-d="not_an_entity"'+(d==='not_an_entity'?' class="on"':'')+'>対象でない</button>':'')+
+    '<button data-d="unsure"'+(d==='unsure'?' class="on"':'')+'>保留</button>'+
+    '<span>別の番号を探す：</span><input type="text" class="q" placeholder="アラビア語・ラテン文字・番号" size="22"></div>'+
+    '<div class="hits"></div>'+
+    '<input type="text" class="memo" placeholder="メモ（任意）。書いたら Enter で保存" value="'+esc(v&&v.memo||'')+'"></div>';
+}
+
+function render(){
+  const m=$('main'); let h='';
+  SECS.forEach((s,si)=>{
+    const idx=rows.map((r,i)=>[r,i]).filter(x=>x[0].sec===si); if(!idx.length)return;
+    const left=idx.filter(x=>!saved[x[0].key]).length;
+    h+='<section data-s="'+si+'"><header><h2>'+esc(s[0])+'　'+idx.length+' 件</h2><span class="lead">'+esc(s[1])+'</span>'+
+       '<button class="all" data-s="'+si+'"'+(left?'':' disabled')+'>'+(left?'残り '+left+' 件を全部よいとする':'この節は確定済み')+'</button></header><div class="rows">'+
+       idx.map(x=>rowHtml(x[0],x[1])).join('')+'</div></section>';
+  });
+  m.innerHTML=h; progress();
+}
+function progress(){
+  const n=rows.filter(r=>saved[r.key]).length;
+  $('done').textContent=n; $('all').textContent=rows.length;
+  $('meter').firstElementChild.style.width=(rows.length?100*n/rows.length:0)+'%';
+  $('changed').textContent=rows.filter(r=>changed(r,saved[r.key])).length;
+}
+function tick(){
+  const now=Date.now();
+  if(!document.hidden&&now-lastAct<90000)spent+=now-lastTick;
+  lastTick=now;
+  const s=Math.round(spent/1000); $('time').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+}
+async function put(path,data){
+  if(!db){$('save').textContent='この端末にだけ保存（共有の保存先に届いていません）';$('save').className='bad';return}
+  try{await db.doc(path).set(data);$('save').textContent='保存しました '+new Date().toLocaleTimeString('ja-JP');$('save').className=''}
+  catch(e){$('save').textContent='保存に失敗：この端末には残っています';$('save').className='bad'}
+}
+function record(r,decision,extra){
+  tick();
+  const v=Object.assign({key:r.key,record:r.rid,n:r.n,kind:r.kind,quote:r.quote,machine_verdict:r.verdict,machine_ref:r.ref||null,machine_place:r.place||null,
+    decision:decision,ref:null,place:null,memo:(saved[r.key]&&saved[r.key].memo)||'',at:new Date().toISOString()},extra||{});
+  saved[r.key]=v; ls(false,saved); return put('entity_verdicts/'+r.key.replace(/\./g,'_'),v);
+}
+async function acceptAll(si){
+  const todo=rows.filter(r=>r.sec===si&&!saved[r.key]);
+  for(const r of todo){await record(r,'accept',{batch:true});await new Promise(f=>setTimeout(f,60))}
+  tick(); await put('entity_meta/section_'+si,{section:si,confirmed:todo.length,seconds_total:Math.round(spent/1000),at:new Date().toISOString()});
+  render();
+}
+function search(box,r){
+  const q=norm(box.querySelector('.q').value.trim()), out=box.querySelector('.hits');
+  if(q.length<2){out.innerHTML='';return}
+  const cats=CAT[r.kind], hits=[];
+  for(const id in D.reg){const e=D.reg[id]; if(!cats.includes(e.cat))continue;
+    if(norm(e.ar).includes(q)||norm(e.la).includes(q)||norm(e.var).includes(q)||id.toLowerCase().includes(q)){hits.push(id); if(hits.length>=12)break}}
+  out.innerHTML=hits.length?hits.map(id=>'<button data-ref="'+esc(id)+'">'+lab(id)+'</button>').join(''):'<span class="la">見つかりません</span>';
+}
+
+$('main').addEventListener('click',e=>{
+  lastAct=Date.now();
+  const all=e.target.closest('button.all'); if(all){acceptAll(+all.dataset.s);return}
+  const row=e.target.closest('.row'); if(!row)return;
+  const i=+row.dataset.i, r=rows[i]; cur=i;
+  const b=e.target.closest('button');
+  if(!b){render();return}
+  if(b.dataset.a==='note'){notes[r.key]=!notes[r.key];render();return}
+  if(b.dataset.a==='fix'){open[r.key]=!open[r.key];render();const q=document.querySelector('.row[data-i="'+i+'"] .q');if(q)q.focus();return}
+  if(b.dataset.d){if(b.dataset.d==='accept')open[r.key]=false;record(r,b.dataset.d).then(render);return}
+  if(b.dataset.ref){open[r.key]=false;record(r,'other',{ref:b.dataset.ref,place:r.place||null}).then(render);return}
+});
+$('main').addEventListener('input',e=>{
+  lastAct=Date.now();
+  if(e.target.classList.contains('q')){const row=e.target.closest('.row');search(row.querySelector('.fixbox'),rows[+row.dataset.i])}
+});
+$('main').addEventListener('keydown',e=>{
+  if(e.target.classList.contains('memo')&&e.key==='Enter'){
+    const row=e.target.closest('.row'), r=rows[+row.dataset.i], v=saved[r.key];
+    const memo=e.target.value.trim();
+    open[r.key]=false;
+    if(v){v.memo=memo;v.at=new Date().toISOString();ls(false,saved);put('entity_verdicts/'+r.key.replace(/\./g,'_'),v).then(render)}
+    else record(r,'unsure',{memo:memo}).then(render);
+  }
+});
+addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT'||e.metaKey||e.ctrlKey||e.altKey)return;
+  lastAct=Date.now();
+  const k=e.key.toLowerCase();
+  if(k==='j'||k==='k'){cur=Math.max(0,Math.min(rows.length-1,cur+(k==='j'?1:-1)));render();const el=document.querySelector('.row.cur');if(el)el.scrollIntoView({block:'center'})}
+  else if(k==='x'){const r=rows[cur];open[r.key]=!open[r.key];render();const q=document.querySelector('.row.cur .q');if(q){q.focus();e.preventDefault()}}
+  else if(k==='n'){const r=rows[cur];notes[r.key]=!notes[r.key];render()}
+});
+addEventListener('scroll',()=>{lastAct=Date.now()},{passive:true});
+addEventListener('visibilitychange',tick);
+setInterval(tick,1000);
+setInterval(()=>{if(db&&spent>0)db.doc('entity_meta/timer').set({seconds:Math.round(spent/1000),at:new Date().toISOString()}).catch(()=>{})},20000);
+$('copy').addEventListener('click',()=>{
+  const lines=rows.map(r=>{const v=saved[r.key];return [r.key,r.kind,r.quote,r.verdict,r.ref||'',v?v.decision:'',v&&v.ref||'',v&&v.memo||''].join('\t')});
+  navigator.clipboard.writeText(lines.join('\n')).then(()=>{$('copy').textContent='コピーしました';setTimeout(()=>{$('copy').textContent='判定をコピー'},2000)});
+});
+
+async function start(){
+  saved=ls(true)||{};
+  D=await (await fetch('rows.json')).json(); rows=D.rows; render();
+  $('save').textContent='保存先につないでいます…';
+  const timer=setTimeout(()=>{if(!db){$('save').textContent='共有の保存先につながりません。判定はこの端末に保存します';$('save').className='bad'}},10000);
+  try{
+    db=await (window.claude&&window.claude.use?window.claude.use('db'):null);
+    if(db){
+      const snap=await db.collection('entity_verdicts').get();
+      snap.docs.forEach(d=>{const v=d.data();if(v&&v.key&&(!saved[v.key]||(v.at||'')>=(saved[v.key].at||'')))saved[v.key]={...v}});
+      for(const k of Object.keys(saved)){if(!snap.docs.some(d=>d.data().key===k))await db.doc('entity_verdicts/'+k.replace(/\./g,'_')).set(saved[k])}
+      try{const t=await db.doc('entity_meta/timer').get();const tv=t&&t.data&&t.data();if(tv&&tv.seconds)spent=tv.seconds*1000}catch(e){}
+      ls(false,saved); clearTimeout(timer); $('save').textContent='保存先につながりました'; $('save').className=''; render();
+    }
+  }catch(e){$('save').textContent='共有の保存先につながりません。判定はこの端末に保存します';$('save').className='bad'}
+}
+start();
+</script>
+</body>
+</html>

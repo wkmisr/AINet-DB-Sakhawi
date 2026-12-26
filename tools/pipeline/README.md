@@ -33,3 +33,31 @@ bash tools/pipeline/run_entities.sh compare10_processed
 - 同定に逆引きの一覧を渡す（金・銀の試行では採点のために外していた）。
 - 語句の位置は `tools/extract/locate.py` の決まり（前の項目の始まり以降で最初の出現）で決める。前の項目の頭と同じ語がもっと後ろにもう一度出るとき、後ろの出現に当たらない。
 - 転送の項（14件）の転送先は、この道具では決めない。
+
+## Records in aind-yaml 0.1 and mARkdown (added 2026-12-26)
+
+`assemble.py BATCH_DIR OUT_DIR --verdicts … --entity-verdicts … --overrides … --translations …` puts the
+results of a batch together: one `meta/<id>.yml` and one `text/<id>.md` for each biography, a heading-only
+record for each reference (`$$$`), and `report.tsv` (what became of every person, office, place, work and
+institution item). What a person decided (the verdict files and the overrides) wins over the machine.
+`check_records.py OUT_DIR --main REPO_ROOT --batch BATCH_DIR` checks the output: the text comes back when the
+tags are taken out, every tag has a mention and the other way round, every pointer resolves, every number is an
+active row of the registries.
+
+- A mention keeps the number of the extraction item (`m7` is item 7).
+- A person mention without a number becomes a local person (`persons[]`, `<id>#p1`) with `status`
+  `not_found` or `undetermined`. Mentions the identification or a reviewer called no person, or out of scope,
+  are left out and listed under `notes` (`type: left_out`).
+- Items the linking step called "not an entity" (a nisba taken for a place and the like) are left out.
+- Not produced: the elements of the name in the heading, `name_only`, English translations, the entry number
+  at the head of the text.
+- Two additions to docs/schema/aind-yaml-0.1.md that are not agreed yet: the tag letter `B` and the mention
+  kind `work`; the key `holder` of a state held by someone other than the subject.
+
+Files of the first batch: `lists/first100_B174_person_verdicts.json` (WK's 54 verdicts of 2026-12-26, as saved
+by the review page), `lists/first100_B174_overrides.json` (narrower spans, turned relations and notes that came
+out of that review).
+
+`review_entities/` is the page on which the numbers of offices, places, works and institutions are checked:
+`build_rows.py BATCH_DIR authority/entities_registry.tsv rows.json` makes its data; `index.html` shows one line
+per item, the reviewer marks the wrong ones and confirms the rest of a section at once.
