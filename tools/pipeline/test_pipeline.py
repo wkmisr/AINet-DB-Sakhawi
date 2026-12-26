@@ -65,3 +65,14 @@ with tempfile.TemporaryDirectory() as d:
     msg = make_input.user_message(b)
     assert 'm4 | words: «الشمس الفلاني»' in msg and 'speaker: quoted' in msg
     print('mentions ok:', out.strip())
+
+sys.path.insert(0, HERE)
+import link_entities as LE   # noqa: E402
+index, lex, active = LE.load()
+d = LE.link({'kind': 'place', 'quote': 'بمكة'}, index, lex)
+assert d.get('ref') == 'gn:104515' and d['how'].startswith('registry:proclitic') and 'check' not in d, d
+d = LE.link({'kind': 'office', 'quote': 'حجوبية حلب'}, index, lex)
+assert d.get('ref') and d['how'].startswith('head 1/2') and d.get('check') and d.get('place'), d
+assert LE.link({'kind': 'place', 'quote': 'ليس مكانا معروفا'}, index, lex) == {}
+assert all(i in active for c in lex['office'].values() for i in c)
+print('entities ok')
