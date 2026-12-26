@@ -19,7 +19,7 @@ out = sys.argv[3]
 sheets = sys.argv[4:] or ['01_D05781', '02_D10588', '03_D13736', '04_D01906', '05_D02041', '06_D09429', '07_D13694', '08_D00974']
 os.makedirs(out, exist_ok=True)
 mp = open(os.path.join(out, 'map.tsv'), 'w', encoding='utf-8')
-mp.write('sheet\trecord\tmention\twho\tquote_wk\tquote_ota\tquote_ito\n')
+mp.write('sheet\trecord\tmention\twho\tquote_wk\tquote_a\tquote_b\n')
 for sh in sheets:
     s = src[sh]
     hr = next(i for i in range(1, 40) if str(s.cell(i, 2).value or '').strip() == '種類')
@@ -44,7 +44,7 @@ for sh in sheets:
         by = collections.defaultdict(list)
         for x in per:
             by[x['who']].append(x['quote'].strip())
-        mp.write('\t'.join([sh, g['rid'], f'm{n}', '+'.join(sorted(by)), *['／'.join(by.get(w, [])) for w in ('wk', 'ota', 'ito')]]) + '\n')
+        mp.write('\t'.join([sh, g['rid'], f'm{n}', '+'.join(sorted(by)), *['／'.join(by.get(w, [])) for w in ('wk', 'a', 'b')]]) + '\n')
     json.dump({'record': gs[0]['rid'], 'text': text, 'mentions': ms},
               open(os.path.join(out, gs[0]['rid'] + '.mentions.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(sh, gs[0]['rid'], len(ms), 'mentions')

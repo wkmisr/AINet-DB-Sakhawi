@@ -9,7 +9,7 @@ M = json.load(open(sys.argv[1], encoding='utf-8'))
 src = openpyxl.load_workbook(sys.argv[2], data_only=True)      # 本文を取るため（様式の一つ）
 OUT = sys.argv[3]
 SHEETS = ['01_D05781', '02_D10588', '03_D13736', '04_D01906', '05_D02041', '06_D09429', '07_D13694', '08_D00974']
-NAME = {'wk': 'WK', 'ota': '付け手a', 'ito': '付け手b'}
+NAME = {'wk': 'WK', 'a': '付け手a', 'b': '付け手b'}
 YEL = PatternFill('solid', fgColor='FFF2CC'); GRN = PatternFill('solid', fgColor='E2EFDA'); RED = PatternFill('solid', fgColor='FCE4D6')
 WRAP = Alignment(wrap_text=True, vertical='top')
 
@@ -43,10 +43,10 @@ for sh in SHEETS:
     P = {w: {i for i, g in enumerate(gs) if any(x['who'] == w and x['kind'] == '人物' and not x.get('context') for x in g['items'])} for w in ann}
     allag = sum(1 for i in range(len(gs)) if all(i in P[w] for w in ann))
     row = [sh, gs[0]['rid'], '・'.join(NAME[w] for w in ann)]
-    for w in ('wk', 'ota', 'ito'):
+    for w in ('wk', 'a', 'b'):
         row.append(sum(1 for g in gs for x in g['items'] if x['who'] == w and x['kind'] == '人物' and not x.get('context')) if w in ann else '')
     row += [len(gs), allag]
-    for w1, w2 in (('wk', 'ota'), ('wk', 'ito'), ('ota', 'ito')):
+    for w1, w2 in (('wk', 'a'), ('wk', 'b'), ('a', 'b')):
         if w1 in ann and w2 in ann:
             b = len(P[w1] & P[w2]); row.append(round(2 * b / (len(P[w1]) + len(P[w2])), 3) if P[w1] or P[w2] else '')
             tot[(w1, w2, 'both')] += b; tot[(w1, w2, 'sum')] += len(P[w1]) + len(P[w2])
@@ -55,7 +55,7 @@ for sh in SHEETS:
     summ.append(row)
 summ.append([])
 summ.append(['合計（言及ごとに数えた F1）', '', '', '', '', '', '', '',
-             *[round(2 * tot[(a, b, 'both')] / tot[(a, b, 'sum')], 3) for a, b in (('wk', 'ota'), ('wk', 'ito'), ('ota', 'ito'))]])
+             *[round(2 * tot[(a, b, 'both')] / tot[(a, b, 'sum')], 3) for a, b in (('wk', 'a'), ('wk', 'b'), ('a', 'b'))]])
 for c in 'ABCDEFGHIJK':
     summ.column_dimensions[c].width = 13
 
@@ -92,8 +92,8 @@ for sh in SHEETS:
             memo = ('（？付きの記入あり）' + memo)
         wkid = '／'.join(x['ident'] for x in by.get('wk', []) if x['ident'])
         cells = [n, '／'.join(x['quote'] for x in by.get('wk', [])) if 'wk' in ann else '（付けていない）',
-                 '／'.join(x['quote'] for x in by.get('ota', [])) if 'ota' in ann else '（付けていない）',
-                 '／'.join(x['quote'] for x in by.get('ito', [])) if 'ito' in ann else '（付けていない）',
+                 '／'.join(x['quote'] for x in by.get('a', [])) if 'a' in ann else '（付けていない）',
+                 '／'.join(x['quote'] for x in by.get('b', [])) if 'b' in ann else '（付けていない）',
                  ag, border, ctx, memo, '採る' if ag == '全員' and not border else '', '', wkid, '']
         ws.append(cells)
         r = ws.max_row

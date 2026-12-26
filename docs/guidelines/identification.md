@@ -527,6 +527,11 @@ Ruled by WK on 2026-12-17, after the gold trial:
     models answer `not_found` or `out_of_scope` are always searched again by the verifier. The
     models are named in `tools/identify/README.md`.
 
+Ruled by WK on 2026-12-26, after the review of PR #145:
+
+11. A bare «البكري» is decided by period and role, with `medium`, like the bare «العبادي»; «استدعاء
+    لابن فهد» is outside the convention on Ibn Fahd's requests. Both stand in `conventions.md`.
+
 Open:
 
 - The cap on tool calls (sec. 6.4) is provisional; to be set from the trial.

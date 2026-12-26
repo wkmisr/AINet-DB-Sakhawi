@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """金の正解（抽出）の突き合わせ：3人の記入を、本文中の位置で対応づける。
 
-使い方: python3 -I align_gold.py OUTDIR wk=PATH ota=PATH ito=PATH
+使い方: python3 -I align_gold.py OUTDIR wk=PATH a=PATH b=PATH
 - 各シート A2 の本文に、引用句（正規化したもの）を当て、備考の「N回目」で何番目の出現かを選ぶ。
 - 位置が重なる記入どうしを同じ言及とみなす（種類が違っても位置が重なれば同じ行にまとめ、種類は列に残す）。
 - 出力：summary.tsv（伝記ごとの数と一致率）、mentions.tsv（言及ごとの行）、unlocated.tsv（本文に当たらなかった記入）。
