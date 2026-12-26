@@ -108,7 +108,8 @@ def main():
         rid, path = inp['record'], os.path.join(a.run, name)
         run = json.load(open(path, encoding='utf-8')) if os.path.exists(path) else {}
         if not run.get('answer'):
-            none_rows.append((rid, run.get('failure') or 'no result file')); continue
+            why = run.get('failure') or '; '.join(map(str, run.get('problems') or [])) or 'no result file'
+            none_rows.append((rid, why[:300])); continue
         ms, aside = mentions_of(inp, run['answer'])
         built = make_input.build(tb, rid, ms, inp['text']) if ms else None
         if built:
