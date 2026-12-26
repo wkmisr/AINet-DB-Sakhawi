@@ -46,6 +46,7 @@ button{cursor:pointer}
   <div id="meter"><i></i></div>
   <span>改めた <b id="changed">0</b> 件</span>
   <span>時間 <b id="time">0:00</b></span>
+  <button id="reload" title="ほかから書き込まれた判定やメモを読み込む">最新を読み込む</button>
   <button id="copy">判定をコピー</button>
   <span id="save">読み込み中…</span>
 </div>
@@ -114,7 +115,7 @@ const SECS=[
  ['番号を付けた（確度 高）','機械が典拠表の番号を付け、確かだとしたもの。'],
  ['番号を付けた（確度 中）','機械が番号を付けたが、言い切れないとしたもの。説明を出してあります。'],
  ['典拠表にない','機械が「これは役職・地名だが、典拠表に行がない」としたもの。あとで行を足す候補です。']];
-const DEC={accept:'よい',other:'別の番号',not_in_table:'典拠表にない',not_an_entity:'対象でない',unsure:'保留'};
+const DEC={note:'メモあり',accept:'よい',other:'別の番号',not_in_table:'典拠表にない',not_an_entity:'対象でない',unsure:'保留'};
 const LSKEY='aind-review-entities-first100';
 let D=null, rows=[], saved={}, db=null, cur=0, open={}, notes={}, spent=0, lastAct=Date.now(), lastTick=Date.now();
 
@@ -126,15 +127,15 @@ function machine(r){
   return '<span class="lab">'+(r.verdict==='not_in_table'?'典拠表にない':'対象でない')+'</span>';
 }
 function changed(r,v){
-  if(!v||v.decision==='accept')return false;
+  if(!v||v.decision==='accept'||v.decision==='note')return false;
   if(v.decision==='other')return v.ref!==r.ref||(v.place||null)!==(r.place||null);
   return v.decision!==r.verdict;
 }
 
 function rowHtml(r,i){
-  const v=saved[r.key], isFix=v&&v.decision!=='accept', cls='row'+(i===cur?' cur':'')+(v?(isFix?' fix':' ok'):'');
+  const v=saved[r.key], isFix=v&&v.decision!=='accept'&&v.decision!=='note', cls='row'+(i===cur?' cur':'')+(v?(isFix?' fix':' ok'):'');
   let state='未確認';
-  if(v){state=v.decision==='accept'?'✓ よい':'→ '+DEC[v.decision]}
+  if(v){state=v.decision==='accept'?'✓ よい':v.decision==='note'?'✓ よい（メモあり）':'→ '+DEC[v.decision]}
   let h='<div class="'+cls+'" data-i="'+i+'">'+
     '<div class="ctx"><p class="ar" style="margin:0"><span class="dim">…'+esc(r.pre)+'</span><mark>'+esc(r.quote)+'</mark><span class="dim">'+esc(r.post)+'…</span></p>'+
     '<small><span class="chip kind">'+KIND[r.kind]+'</span>'+esc(r.rid)+'　<span class="ar" style="font-size:15px">'+esc(r.head)+'</span></small></div>'+
@@ -194,7 +195,22 @@ function record(r,decision,extra){
     decision:decision,ref:null,place:null,memo:(saved[r.key]&&saved[r.key].memo)||'',at:new Date().toISOString()},extra||{});
   saved[r.key]=v; ls(false,saved); return put('entity_verdicts/'+r.key.replace(/\./g,'_'),v);
 }
+async function sync(push){
+  // take in what is in the shared store (verdicts and notes written from elsewhere); the newer one wins
+  if(!db)return;
+  try{
+    const snap=await db.collection('entity_verdicts').get(); let n=0;
+    snap.docs.forEach(d=>{const v=d.data();if(v&&v.key&&(!saved[v.key]||(v.at||'')>(saved[v.key].at||''))){saved[v.key]={...v};n++}});
+    if(push){for(const k of Object.keys(saved)){if(!snap.docs.some(d=>d.data().key===k))await db.doc('entity_verdicts/'+k.replace(/\./g,'_')).set(saved[k])}}
+    ls(false,saved);
+    const typing=document.activeElement&&['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName);
+    if(n&&!typing)render();
+    return n;
+  }catch(e){return 0}
+}
 async function acceptAll(si){
+  await sync(false);
+
   const todo=rows.filter(r=>r.sec===si&&!saved[r.key]);
   for(const r of todo){await record(r,'accept',{batch:true});await new Promise(f=>setTimeout(f,60))}
   tick(); await put('entity_meta/section_'+si,{section:si,confirmed:todo.length,seconds_total:Math.round(spent/1000),at:new Date().toISOString()});
@@ -238,7 +254,7 @@ $('main').addEventListener('keydown',e=>{
     const memo=e.target.value.trim();
     open[r.key]=false;
     if(v){v.memo=memo;v.at=new Date().toISOString();ls(false,saved);put('entity_verdicts/'+r.key.replace(/\./g,'_'),v).then(render)}
-    else record(r,'unsure',{memo:memo}).then(render);
+    else record(r,'note',{memo:memo}).then(render);
   }
 });
 addEventListener('keydown',e=>{
@@ -253,6 +269,8 @@ addEventListener('scroll',()=>{lastAct=Date.now()},{passive:true});
 addEventListener('visibilitychange',tick);
 setInterval(tick,1000);
 setInterval(()=>{if(db&&spent>0)db.doc('entity_meta/timer').set({seconds:Math.round(spent/1000),at:new Date().toISOString()}).catch(()=>{})},20000);
+$('reload').addEventListener('click',async()=>{$('reload').textContent='読み込み中…';const n=await sync(false);render();$('reload').textContent=(n||0)+' 件を読み込みました';setTimeout(()=>{$('reload').textContent='最新を読み込む'},2500)});
+setInterval(()=>{if(!document.hidden)sync(false)},30000);
 $('copy').addEventListener('click',()=>{
   const lines=rows.map(r=>{const v=saved[r.key];return [r.key,r.kind,r.quote,r.verdict,r.ref||'',v?v.decision:'',v&&v.ref||'',v&&v.memo||''].join('\t')});
   navigator.clipboard.writeText(lines.join('\n')).then(()=>{$('copy').textContent='コピーしました';setTimeout(()=>{$('copy').textContent='判定をコピー'},2000)});
@@ -266,9 +284,7 @@ async function start(){
   try{
     db=await (window.claude&&window.claude.use?window.claude.use('db'):null);
     if(db){
-      const snap=await db.collection('entity_verdicts').get();
-      snap.docs.forEach(d=>{const v=d.data();if(v&&v.key&&(!saved[v.key]||(v.at||'')>=(saved[v.key].at||'')))saved[v.key]={...v}});
-      for(const k of Object.keys(saved)){if(!snap.docs.some(d=>d.data().key===k))await db.doc('entity_verdicts/'+k.replace(/\./g,'_')).set(saved[k])}
+      await sync(true);
       try{const t=await db.doc('entity_meta/timer').get();const tv=t&&t.data&&t.data();if(tv&&tv.seconds)spent=tv.seconds*1000}catch(e){}
       ls(false,saved); clearTimeout(timer); $('save').textContent='保存先につながりました'; $('save').className=''; render();
     }
