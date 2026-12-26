@@ -11,6 +11,8 @@ YAML＋mARkdown への組み立て、人物以外の ID 付け、WK の確認画
 | `extract_to_mentions.py` | 抽出の回答の人物の項目を、同定の入力（言及 m<項目の番号>）に直す。語句は本文どおりの形に戻し、同じ語の何回目かと、関係から読める役割を添える。一人称（AIND-D07578 に固定）、本文にない語句、印を付けられない語句は同定に回さず `set_aside.tsv` に書く |
 | `link_entities.py` | 抽出した地名・施設・官職・著作を典拠表の番号に結ぶ。モデルは使わない。順に、(1) 典拠表の見出し・別名との一致、(2) 校閲済みのレコードが実際に使っている語形（`lexicon.tsv`）との一致、(3) 官職だけ、先頭の語での一致（«حجوبية حلب»→حاجب、残りは地名として試す）。(3) と、根拠が1例だけのもの、番号が割れるものには、人が見る印（`check`）を付ける。新しい番号は発行しない |
 | `make_lexicon.py`・`lexicon.tsv` | 校閲済みのレコード（`trial/yaml-markdown` の `data_v01`、c3e307f0、4,295件）から、官職・地名・施設の「本文の語形と番号」の組を数えた表。レコードが増えたら作り直す |
+| `resolve_entities.py`・`prompts/entities.system.md` | 辞書で決まらなかった項目と、辞書が要確認とした項目を、モデルに判断させる（WK 2026-12-26：官職と地名にモデルの推論を入れる）。典拠表の有効な行（地名・施設・官職・著作、約1,370行）を指示文に入れ、「どの行か／表にない／そもそも地名・官職ではない」を答えさせる。官職が場所つきなら場所の番号も答えさせる。モデルが決めたものにはすべて人が見る印を付ける |
+| `run_entities.sh` | 辞書 → モデル（claude-sonnet-5-5 を採用、claude-haiku-5-5 を比較用に）→ まとめ。`run_batch.sh` のあとに WK の Mac で実行 |
 | `run_batch.sh` | 入力 → 抽出 → 同定（低位2つ → 割れた言及だけ上の段 → 検証）を一度に走らせる。WK の Mac で実行 |
 | `test_pipeline.py` | 通信なしの試験（作り物の本文と回答） |
 
@@ -20,6 +22,8 @@ YAML＋mARkdown への組み立て、人物以外の ID 付け、WK の確認画
 cd ~/Desktop/aind-trial && git fetch && git checkout extract-trial-20261218 && git pull
 bash tools/pipeline/run_batch.sh first100_B174
 bash tools/pipeline/run_batch.sh compare10_processed
+bash tools/pipeline/run_entities.sh first100_B174
+bash tools/pipeline/run_entities.sh compare10_processed
 ```
 
 結果は `~/aind_silver/batch_<一覧の名前>/`。本文の語句を含むので Mac の外に出さず、リポジトリにも入れない。
