@@ -203,10 +203,17 @@ async function acceptAll(si){
 function search(box,r){
   const q=norm(box.querySelector('.q').value.trim()), out=box.querySelector('.hits');
   if(q.length<2){out.innerHTML='';return}
-  const cats=CAT[r.kind], hits=[];
-  for(const id in D.reg){const e=D.reg[id]; if(!cats.includes(e.cat))continue;
-    if(norm(e.ar).includes(q)||norm(e.la).includes(q)||norm(e.var).includes(q)||id.toLowerCase().includes(q)){hits.push(id); if(hits.length>=12)break}}
-  out.innerHTML=hits.length?hits.map(id=>'<button data-ref="'+esc(id)+'">'+lab(id)+'</button>').join(''):'<span class="la">見つかりません</span>';
+  const cats=CAT[r.kind], found=[];
+  for(const id in D.reg){const e=D.reg[id]; const ci=cats.indexOf(e.cat); if(ci<0)continue;
+    const ar=norm(e.ar), la=norm(e.la), vs=norm(e.var).split('|');
+    let rank=-1;
+    if(ar===q||la===q||vs.includes(q)||id.toLowerCase()===q)rank=0;
+    else if(ar.startsWith(q)||la.startsWith(q)||vs.some(v=>v.startsWith(q)))rank=1;
+    else if(ar.includes(q)||la.includes(q)||vs.some(v=>v.includes(q))||id.toLowerCase().includes(q))rank=2;
+    if(rank>=0)found.push([rank,ci,ar.length,id]);}
+  found.sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]);
+  const hits=found.slice(0,20).map(x=>x[3]);
+  out.innerHTML=hits.length?hits.map(id=>'<button data-ref="'+esc(id)+'">'+lab(id)+' <span class="chip">'+({Location:'地名',Institution:'施設',Office:'役職',Text:'著作'}[D.reg[id].cat]||'')+'</span></button>').join('')+(found.length>20?'<span class="la">ほか '+(found.length-20)+' 件。語を足して絞ってください</span>':''):'<span class="la">見つかりません</span>';
 }
 
 $('main').addEventListener('click',e=>{
