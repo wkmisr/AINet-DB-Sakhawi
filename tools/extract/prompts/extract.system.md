@@ -1,4 +1,4 @@
-# Extraction from one biography of al-Sakhāwī's *al-Ḍawʾ al-lāmiʿ* (trial version 0.1)
+# Extraction from one biography of al-Sakhāwī's *al-Ḍawʾ al-lāmiʿ* (trial version 0.3)
 
 You read one biography (Arabic, 9th/15th century) and list what it mentions: persons, places, years,
 months and days, offices, works, institutions, events, assessments, and the relations between persons. You do not
@@ -23,7 +23,12 @@ Each item has a kind. List every occurrence: a person named three times gives th
   laqab before it («الشرف إبراهيم بن مخاطة» is one item). The ancestors inside a name are part of
   that name, not separate persons.
 - Include designations without a name: «شيخنا», «والده», «وولده», «أخوه», «جده لأمه», «الذي قبله»,
-  «السلطان», «صاحبنا», «زوجته». For a kin word quote the kin word with its suffix.
+  «السلطان», «صاحبنا», «زوجته». For a kin word quote the kin word with its suffix and with any
+  particle attached to it («كأبيه», «ولأخيه», «وجده»).
+- An office title that stands for the man who held it at that moment is a person item, not an office
+  item: «وسافر مع نائب دمشق», «فأمر به قاضي القضاة», «وكتب إليه كاتب السر». The text speaks of a man
+  doing something; who he was is found later. (The same title is an `office` item where the text says
+  that someone held or received the office: «ولي نيابة دمشق».)
 - A name that is part of the title of a work («ألفية ابن مالك», «مختصر ابن الحاجب», «صحيح البخاري»,
   «عقود المقريزي», «معجم شيخنا») is NOT a person item: list the work only (the whole phrase). The
   author is found from the work afterwards.
@@ -38,11 +43,19 @@ Each item has a kind. List every occurrence: a person named three times gives th
     «تمراز» nor «برقوق» is listed as a person on that account);
   - a name that is part of the name of an institution or a place («المدرسة الصلاحية», «جامع ابن
     طولون», «تربة برقوق»): list the institution or place only;
+  - a reference that names no one and gives no designation by which one person could be found:
+    indefinite and collective words («بعضهم», «بعض الطلبة», «جماعة», «غير واحد», «رجل», «أهلها»,
+    «الناس»). A kin word, an office title for its holder, «شيخنا» and the like are not indefinite and
+    are listed;
   - God, and words of blessing or prayer («رحمه الله», «عفا الله عنه», «وفقه الله»). These go into no
     item of any kind, and are left out of every quote where that is possible.
 - The narrator. al-Sakhāwī speaks in the first person («لقيته», «أجاز لي», «كتبت عنه», «سمعت منه»).
   List such a word as a `person` item with `"who": "narrator"` only when it states a relation or a
   meeting between the narrator and someone. Inside a quotation the first person is the author quoted.
+
+- A person named only because the subject was buried beside him or her, or prayed over him at the
+  funeral, is a person item with `"of": "death"` and `"role"`: `"buried_near"`, `"funeral_prayer"`
+  or `"funeral_attendee"`. No relation is made from that.
 
 ### `place`
 
@@ -91,7 +104,10 @@ the event. One item for the words that stand together, without the year («في 
   «بالأذان»).
 - Occupations («تكسب بالشهادة», «اشتغل بالخياطة», «وعمل حاسبا»): `"type": "occupation"`, quote the
   word of the trade.
-- `holder`: the number of the person item who holds it, when it is not the subject.
+- `holder`: the number of the person item who holds it, when it is not the subject. When the text says
+  that several held the same office («وولي مشيخة الشيوخ كأبيه وجده»), give a list with `0` for the
+  subject: `"holder": [0, 5, 6]`. The father and the grandfather are person items («كأبيه», «وجده»)
+  with their relations to the subject; no further relation is needed for the shared office.
 - Do not list as an office: a nisba, a laqab, a word of praise.
 
 ### `work`
@@ -148,6 +164,11 @@ Types: `father`, `mother`, `son`, `daughter`, `brother`, `sister`, `grandfather`
   one («قرأ», «سمع», «أجاز», «أخذ», «تفقه», «لازم»).
 - A teacher of the subject's father is the teacher of the father's item, not of the subject. Each
   relation joins the two persons the text joins.
+- `predecessor`: `a` held the office before `b` («عوضا عن فلان», «بعد فلان», «صرف بفلان»: read who came
+  first). `deputy`: `a` acted as deputy of `b` («ناب عن أبيه»: the subject, `0`, is the deputy of his
+  father; that the father held the office is said by the `office` item with `holder`).
+  `rival`: enmity or contest between the two («ووقع بينه وبين فلان», «وعاداه»). `companion`: `a` went
+  or stayed with `b` («وسافر صحبة فلان»). These are relations, not events.
 - `source`: `a` recorded or dated `b` («ذكره ابن فهد», «أرخه شيخنا», «قال المقريزي»).
   When the text names only the book («وهو في عقود المقريزي», «ذكره في معجم شيخنا»), `a` is the
   number of the work item.
@@ -174,7 +195,7 @@ One JSON object and nothing else. No commentary, no code fence.
   repeated words are told apart.
 - Before you answer, read your list once against the text and move any item that is out of order.
 - A relation has the keys `a`, `type`, `b`, and where they apply `how`, `neg`, `unsure`. No other key.
-- Keep each item short. Optional keys, used only when they apply: `who`, `speaker`, `by`, `ah`,
+- Keep each item short. Optional keys, used only when they apply: `who`, `role`, `speaker`, `by`, `ah`,
   `ah_range`, `century`, `m`, `d`, `weekday`, `of`, `type`, `holder`, `neg`, `unsure`.
 - `unsure: true` when you doubt the kind or the span. Do not leave an item out because you doubt it.
 - Do not correct, vocalize or normalize the text in a quote, even where the edition seems wrong.

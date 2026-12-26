@@ -18,7 +18,7 @@ from providers import PROVIDERS       # noqa: E402
 from locate import locate_items       # noqa: E402
 
 PROMPTS = os.path.join(HERE, 'prompts')
-GUIDELINE = 'extraction-trial/0.2'
+GUIDELINE = 'extraction-trial/0.3'
 
 _post = providers.post
 
@@ -87,9 +87,12 @@ def check(answer, inp):
             problems.append(f"relation {r.get('a')} {r.get('type')} {r.get('b')}: a and b must be person items (or 0); "
                             "only a `source` may have a work item as a")
     for it in items:
-        for k in ('by', 'holder'):
-            if k in it and it[k] not in persons:
-                problems.append(f"item {it.get('n')}: {k} must be the number of a person item")
+        if 'by' in it and it['by'] not in persons:
+            problems.append(f"item {it.get('n')}: by must be the number of a person item")
+        if 'holder' in it:
+            hs = it['holder'] if isinstance(it['holder'], list) else [it['holder']]
+            if any(not isinstance(h, int) or isinstance(h, bool) or h not in persons for h in hs):
+                problems.append(f"item {it.get('n')}: holder must be the number of a person item, or a list of such numbers (0 is the subject)")
         if isinstance(it.get('of'), int) and it['of'] not in known:
             problems.append(f"item {it.get('n')}: of points to no item")
     return problems

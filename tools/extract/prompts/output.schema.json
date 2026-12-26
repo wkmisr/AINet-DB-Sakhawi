@@ -1,6 +1,6 @@
 {
  "$schema": "http://json-schema.org/draft-07/schema#",
- "title": "AIND extraction, trial 0.1",
+ "title": "AIND extraction, trial 0.3",
  "type": "object",
  "required": [
   "record",
@@ -104,8 +104,20 @@
       ]
      },
      "holder": {
-      "type": "integer",
-      "minimum": 1
+      "oneOf": [
+       {
+        "type": "integer",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "minItems": 1
+       }
+      ]
      },
      "neg": {
       "type": "boolean"
@@ -132,6 +144,13 @@
        "wed",
        "thu",
        "fri"
+      ]
+     },
+     "role": {
+      "enum": [
+       "buried_near",
+       "funeral_prayer",
+       "funeral_attendee"
       ]
      }
     }
