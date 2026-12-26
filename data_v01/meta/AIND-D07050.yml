@@ -8,23 +8,20 @@ name:
   name_only: محمد بن أحمد
   elements:
   - id: n1
-    type: nisbah
-    mention: m4
-  - id: n2
     type: laqab
     mention: m3
-  - id: n3
+  - id: n2
     type: ism
     by: rule
     mention: m1
-  - id: n4
+  - id: n3
     type: nasab
     by: rule
     mention: m2
-  - id: n5
+  - id: n4
     type: madhhab
     by: rule
-    mention: m5
+    mention: m4
 death:
   id: d
   date:
@@ -34,12 +31,12 @@ death:
     role: funeral_prayer
   note:
     ja: 「مات في سنة سبع وثلاثين」。837年＝1433-08-27〜1434-08-15（h2g.py）。年精度。 / 「وتقدم شيخه للصلاة عليه بإشارة الزيني عبد الباسط مع حضرة الحنبلي وغيره من الأعيان」。葬礼の礼拝を導いた「شيخه」＝直前で「انتمى」の対象とされた أبو الفتح بن وفاء（#AIND-D06928）。初版はこれをイブン・ハジャルと誤読。「الحنبلي」（ハンバル派カーディー）は名を挙げないため relation を立てない。
-  mention: m10
+  mention: m9
 persons:
 - id: p1
   label: أحمد
   for: r1
-  name_element: n4
+  name_element: n3
   by: rule
 relations:
 - id: r1
@@ -52,7 +49,7 @@ relations:
 - id: r2
   type: social
   subtype: patron
-  active: m9
+  active: m8
   passive: AIND-D07050
   summary:
     ar: أبو الفتح بن وفاء
@@ -61,7 +58,7 @@ relations:
 - id: r3
   type: social
   subtype: other
-  active: m11
+  active: m10
   passive: AIND-D07050
   note:
     ja: '「بإشارة الزيني عبد الباسط」＝葬礼の礼拝をシャイフが導くよう指示した。الزيني عبد الباسط＝ #AIND-D03484（ناظر الجيش、الباسطية の建立者。本項主はその الباسطية の خطيب）。'
@@ -70,21 +67,21 @@ states:
   type: office
   note:
     ja: 「أحد موقعي الحكم」＝判決署名官。ID-Master の TMP-O-00078（توقيع الحكم | موقع الحكم | موقعي الحكم）に一致（初版の TMP-O-00058 موقع 汎用から変更）。
-  mention: m6
+  mention: m5
 - id: s2
   type: office
   orgs:
   - ref: TMP-I-00021
   note:
     ja: 「ولي الخطابة بالباسطية」。الباسطية＝TMP-I-00021（الخانقاه الباسطية）。初版の affiliation type="employed"（同施設）は state との二重符号化（規則8）のため除去。
-  mention: m8
+  mention: m7
 - id: s3
   type: status
   label: حسن الخط عارف بالوثائق
   label_latn: ḥasan al-khaṭṭ ʿārif bi-l-wathāʾiq
   note:
     ja: 「كن حسن الخط عارفا بالوثائق」（刊本「كن」＝كان の脱字）。
-  mention: m7
+  mention: m6
 affiliations:
 - id: a1
   type: madhhab
@@ -92,14 +89,14 @@ affiliations:
 sources:
 - id: c1
   persons:
-  - mention: m13
+  - mention: m12
   works:
   - ref: TMP-T-00034
   note:
     ja: Pattern A。شيخنا＝イブン・ハジャル（wd:Q471116）、إنبائه＝TMP-T-00034『إنباء الغمر』。初版はこれを師弟 relation（أخذ）として符号化していたが、原文に本項主がイブン・ハジャルに学んだ記述はない。
   trigger: rule
   phrase: أرخه شيخنا في إنبائه
-  mention: m12
+  mention: m11
 mentions:
 - id: m1
   kind: name
@@ -113,43 +110,39 @@ mentions:
   quote: فتح الدين
 - id: m4
   kind: name
-  ref: TMP-N-05521
-  quote: النعاس
-- id: m5
-  kind: name
   ref: wd:Q48221
   quote: المالكي
-- id: m6
+- id: m5
   kind: office
   ref: TMP-O-00078
   quote: أحد موقعي الحكم
   norm: احد موقعي الحكم
-- id: m7
+- id: m6
   kind: office
   quote: حسن الخط
-- id: m8
+- id: m7
   kind: office
   ref: wd:Q932945
   quote: الخطابة بالباسطية
-- id: m9
+- id: m8
   kind: person
   ref: AIND-D06928
   quote: الفتح بن وفاء
-- id: m10
+- id: m9
   kind: year
   value: '837'
   quote: سنة سبع وثلاثين
-- id: m11
+- id: m10
   kind: person
   ref: AIND-D03484
   quote: الزيني عبد الباسط
-- id: m12
+- id: m11
   kind: source
   quote: أرخه
   norm: ارخه
-- id: m13
+- id: m12
   kind: person
-  ref: wd:Q471116
+  ref: AIND-D01068
   quote: شيخنا
 translation:
   ja: ムハンマド・ブン・アフマド・ファトフ・アッ＝ディーン・アン＝ナッアース（無点の二字とヌーン）・アル＝マーリキー、判決署名官の一人。能書で証書類に通じ、アル＝バースィティーヤの説教職に就き、アブー・アル＝ファトフ・イブン・ワファーに帰依した。837年に没し、アッ＝ザイニー・アブド・アル＝バースィトの指示により、彼のシャイフが、アル＝ハンバリー（ハンバル派カーディー）その他の名士の臨席のもと、葬礼の礼拝を導くために進み出た。我らの師（イブン・ハジャル）が『インバー』に彼の没年を記した。

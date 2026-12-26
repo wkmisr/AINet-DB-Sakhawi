@@ -1,38 +1,79 @@
 schema: aind-yaml/0.1
 id: AIND-D07119
-entry:
-  type: reference
-  subtype: LIMBO
 source:
   uid: '582078858441'
 sex: M
 name:
   full: محمد بن إسماعيل ابن محمد بن عبد الله الشمس القلهاتي المكي الشافعي
+  name_only: محمد بن إسماعيل بن محمد بن عبد الله
   elements:
   - id: n1
+    type: nisbah
+    mention: m6
+  - id: n2
+    type: nisbah
+    mention: m7
+  - id: n3
+    type: laqab
+    mention: m5
+  - id: n4
     type: ism
     by: rule
     mention: m1
-  - id: n2
+  - id: n5
     type: nasab
     by: rule
     mention: m2
-  - id: n3
+  - id: n6
     type: nasab
     by: rule
     mention: m3
-  - id: n4
+  - id: n7
     type: nasab
     by: rule
     mention: m4
-  - id: n5
+  - id: n8
     type: madhhab
     by: rule
-    mention: m5
+    mention: m8
+death:
+  id: d
+  date:
+    ah: 887-07
+  places:
+  - ref: gn:1263833
+  note:
+    ja: '出典は息子の項 #AIND-D09866 の本文「حتى مات بمندوة في مستهل رجب سنة سبع وثمانين وقد زاحم الثمانين ممتعا بحواسه」＝887年ラジャブ月の初め、مندوة で没、80歳近く。887年ラジャブ月1日＝1482-08-25 頃（「مستهل」は月初めの意で日を特定しないため月精度 1482-08）。本項の「يأتي فيه」でサハーウィー自身が経歴を息子の項に預けており、本人の項はほかにないので、規則23（他項にのみある属性は note 留め）の例外として death に立てた（WK 裁定 2026-11-28）。生年は書かれていない（「80歳近く」からの逆算はしない）。'
+persons:
+- id: p1
+  label: إسماعيل بن محمد بن عبد الله
+  for: r1
+  name_element: n5
+  by: rule
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: AIND-D07119#p1
+  passive: AIND-D07119
+  note:
+    ja: '父 إسماعيل بن محمد بن عبد الله：ナサブのみ、corpus に本伝が見当たらない → #NEEDID。'
+- id: r2
+  type: kin
+  subtype: son
+  active: m9
+  passive: AIND-D07119
+  note:
+    ja: 息子＝#AIND-D09866（刊本 578番「محمود بن محمد بن إسماعيل بن محمد بن عبد الله نجم الدين المدعو زائدا لكثرة ما كان لأبويه من الأبناء ابن الشمس القلهاتي」、858年生、レコード未作成）。「يأتي فيه」＝本項主のことは息子の項に書く、の意。
+  phrase: والد محمود زائد . يأتي فيه
+affiliations:
+- id: a1
+  type: madhhab
+  ref: wd:Q82245
 notes:
-- text: '転送見出し（原文末尾「يأتي فيه」＝「محمود（زائد）の項に見よ」による）。転送先は本項主自身の本伝ではなく**息子の本伝** #AIND-D09866「محمود بن محمد بن إسماعيل بن محمد بن عبد الله نجم الدين المدعو زائدا … ابن الشمس القلهاتي من أعمال هرموز الحجازي الشافعي」（858年生、収録済み）。D09866 本文に父の記述（「وكان أبوه صالحا تلاوة وعبادة وورعا ممن اشتغل بالقاهرة وغيرها وقطن مكة … حتى مات بمندوة في مستهل رجب سنة سبع وثمانين وقد زاحم الثمانين」＝本項主は887年ラジャブ月初めに مندوة で没）があり、本項主の属性はそこから補わない（規則23）。'
-  type: reference
-  target: AIND-D09866
+- text: '本項主の項は corpus にここしかないので実項とする（本人の本伝への転送ではない）。経歴は息子の項 #AIND-D09866 の本文にある：「وكان أبوه صالحا تلاوة وعبادة وورعا ممن اشتغل بالقاهرة وغيرها وقطن مكة وذكر بالفضيلة وحسن الخط ممن يكتب بالأجرة مع تعانيه السفر للتكسب حتى مات بمندوة في مستهل رجب سنة سبع وثمانين وقد زاحم الثمانين」（887年ラジャブ月初めに مندوة で没、80歳近く）。没年・没地は death に立てた（規則23 の例外、WK 裁定 2026-11-28）。そのほか（カイロほかで学ぶ、マッカ在住、賃仕事の写字、商いの旅）は相手側の項の内容なので本項の属性（state・event）にはせず、ここに記録する（規則23）。'
+  lang: ja
+  type: editorial
 mentions:
 - id: m1
   kind: name
@@ -46,11 +87,27 @@ mentions:
   quote: محمد
 - id: m4
   kind: name
-  quote: عبد الله الشمس القلهاتي
+  quote: عبد الله
 - id: m5
+  kind: name
+  quote: الشمس
+- id: m6
+  kind: name
+  ref: TMP-N-02778
+  quote: القلهاتي
+- id: m7
+  kind: name
+  ref: TMP-N-00002
+  quote: المكي
+- id: m8
   kind: name
   ref: wd:Q82245
   quote: الشافعي
+- id: m9
+  kind: person
+  ref: AIND-D09866
+  quote: محمود زائد . يأتي فيه
+  norm: محمود زاءد . ياتي فيه
 translation:
   ja: ムハンマド・ブン・イスマーイール・ブン・ムハンマド・ブン・アブドゥッラー、アッ＝シャムス・アル＝カルハーティー・アル＝マッキー・アッ＝シャーフィイー、マフムード・ザーイドの父。彼（息子）の項で後述する。
   en: Muḥammad b. Ismāʿīl b. Muḥammad b. ʿAbd Allāh, al-Shams al-Qalhātī al-Makkī al-Shāfiʿī, the father of Maḥmūd Zāʾid. He will come below under him (the son).

@@ -1,33 +1,64 @@
 schema: aind-yaml/0.1
 id: AIND-D07276
-entry:
-  type: reference
-  subtype: LIMBO
 source:
   uid: '122056896943'
 sex: M
 name:
   full: محمد بن أبي بكر بن الحمصي
+  name_only: محمد بن أبي بكر
   elements:
   - id: n1
+    type: shuhrah
+    label: ابن الحمصي
+    mention: null
+  - id: n2
     type: ism
     by: rule
     mention: m1
-  - id: n2
-    type: nasab
-    by: rule
-    mention: m2
   - id: n3
     type: nasab
     by: rule
+    mention: m2
+  - id: n4
+    type: nasab
+    by: rule
     mention: m3
-notes:
-- text: '転送見出し（原文末尾「وقد مضى فيمن جده محمد بن أبي بكر」による）。転送先は #AIND-D07236「محمد بن أبي بكر بن محمد بن أبي بكر الشمس أبو الفتح بن الشرف بن ناصر الدين المنوفي السرسي الأصل القاهري الشافعي المقري ويعرف بابن الحمصاني وربما يقول الحمصي نسبة لحرفة جده لأمه」（生811頃・没897、未収録）。祖父名 محمد بن أبي بكر・通称 ابن الحمصاني／الحمصي が一致し、D07236 本文にも「قصدني للاشهاد عليه في إجازة … ورأيته شهد عليه في إجازة」とイジャーザへの証人署名の記述がある。ブリーフは D07236 を別人の可能性ありとしたが、corpus の「محمد بن أبي بكر بن محمد بن أبي بكر」見出し4件（D07234 المراغي・D07235 الشيبي・D07236・D07237 الحبشي الحلبي）のうち الحمصي を名乗るのは D07236 のみ。'
-  type: reference
-  target: AIND-D07236
-- text: '転送見出しに固有の情報: 「شهد في إجازة على جعفر المقري سنة ثمان وثمانين」＝888年、ジャアファル・アル＝ムクリイー（＝#AIND-D02414 الزين جعفر بن إبراهيم السنهوري المقرئ、D05004「الزين جعفر المقري」・D11740 で同定）のイジャーザに証人として署名した。転送先 D07236 の本文にはこの888年・جعفر の件は見当たらない（D07236 は「ابن الاسيوطي」のイジャーザへの署名を記す）ため、REF 化で失われないよう本 note に保持（→ISSUES §D132-1）。'
-  lang: ja
-  type: editorial
+persons:
+- id: p1
+  label: أبو بكر
+  for: r1
+  name_element: n3
+  by: rule
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: m7
+  passive: AIND-D07276
+  note:
+    ja: '父 أبو بكر：本項の見出しでは名のみ → #NEEDID。本伝 #AIND-D07236 の見出し（… الشمس أبو الفتح بن الشرف بن ناصر الدين）によれば父のラカブは الشرف。同定は D07236 のレコードを作るときに行い、本項には補わない（規則23）。'
+- id: r2
+  type: identity
+  subtype: possible_identity
+  active: AIND-D07236
+  passive: AIND-D07276
+  cert: high
+  note:
+    ja: 'サハーウィー自身の転送の句。本伝は #AIND-D07236（刊本 452番「محمد بن أبي بكر بن محمد بن أبي بكر الشمس أبو الفتح بن الشرف بن ناصر الدين المنوفي السرسي الأصل القاهري الشافعي المقري ويعرف بابن الحمصاني وربما يقول الحمصي نسبة لحرفة جده لأمه」、レコード未作成）。祖父名 محمد بن أبي بكر と通称 ابن الحمصاني／الحمصي が一致する。corpus の「محمد بن أبي بكر بن محمد بن أبي بكر」見出し4件（D07234・D07235・D07236・D07237）のうち الحمصي を名乗るのは D07236 のみ（2026-10-25 校閲の照合）。本項にしかない出来事（888年の証人署名）を持つので、転送の句があっても実項とする（先例 #AIND-D05627）。'
+  phrase: وقد مضى فيمن جده محمد بن أبي بكر
+events:
+- id: e1
+  type: cultural
+  subtype: witness
+  date:
+    ah: 888
+    type: cultural
+  persons:
+  - role: grantor
+    mention: m5
+  note:
+    ja: 本項主が証人（規則28、先例 D01491・D07076 の witness 型）。جعفر المقري＝#AIND-D02414（刊本 278番 جعفر بن إبراهيم … الزين أبو الفتح القرشي الدهني السنهوري القاهري الازهري الشافعي المقرئ。#AIND-D05004 も「الزين جعفر المقري」と呼ぶ。2026-10-25 校閲の同定）。受領者は書かれていない。888＝1483-02-18〜1484-02-07（年初 1483、h2g.py）。本伝 D07236 の本文にこの件はない。D07236 が記すのは、本人がサハーウィーに証人を頼んだ件（قصدني للاشهاد عليه في إجازة）と、ابن الاسيوطي が本人のイジャーザに証人として署名した件（ورأيته شهد عليه في إجازة فوصفه فيها … الإمام بالجامع الطولوني）で、どちらも本人が授与者。
+  mention: m4
 mentions:
 - id: m1
   kind: name
@@ -39,9 +70,26 @@ mentions:
 - id: m3
   kind: name
   quote: الحمصي
+- id: m4
+  kind: event
+  quote: شهد في إجازة على جعفر المقري سنة ثمان وثمانين
+  span: phrase
+- id: m5
+  kind: person
+  ref: AIND-D02414
+  quote: جعفر المقري
+- id: m6
+  kind: year
+  value: '888'
+  quote: سنة ثمان وثمانين
+- id: m7
+  kind: person
+  ref: AIND-D07276#p1
+  quote: أبي بكر
+  norm: ابو بكر
 translation:
-  ja: ムハンマド・ブン・アブー・バクル・ブン・アル＝ヒムスィー。888年にジャアファル・アル＝ムクリイーのイジャーザに証人として署名した。彼は、祖父がムハンマド・ブン・アブー・バクルである者たち（の部）で既に述べた。
-  en: Muḥammad b. Abī Bakr b. al-Ḥimṣī. He witnessed an ijāza for Jaʿfar al-Muqriʾ in the year 888. He has already been treated among those whose grandfather is Muḥammad b. Abī Bakr.
+  ja: ムハンマド・ブン・アブー・バクル・ブン・アル＝ヒムスィー。888年に、ジャアファル・アル＝ムクリイーが授けたイジャーザに証人として署名した。彼は、祖父がムハンマド・ブン・アブー・バクルである者たち（の部）で既に述べた。
+  en: Muḥammad b. Abī Bakr b. al-Ḥimṣī. He attested, as a witness, an ijāza granted by Jaʿfar al-Muqriʾ in the year 888. He has already been treated among those whose grandfather is Muḥammad b. Abī Bakr.
 provenance:
   converted_from: TEI (tag tei-final)
   app: AINet-DB Researcher Pro 20.11.1

@@ -1,29 +1,58 @@
 schema: aind-yaml/0.1
 id: AIND-D10054
-entry:
-  type: reference
-  subtype: LIMBO
 source:
   uid: '764671970710'
 sex: M
 name:
   full: موسى بن أحمد الحسني
+  name_only: موسى بن أحمد
   elements:
   - id: n1
+    type: nisbah
+    mention: m3
+  - id: n2
     type: ism
     by: rule
     mention: m1
-  - id: n2
+  - id: n3
     type: nasab
     by: rule
     mention: m2
-notes:
-- text: '転送見出し（原文「وقد مضى فيمن جده موسى قريبا」による）。転送先は #AIND-D10052「758 موسى بن أحمد بن موسى الشرف الحسني السرسنائي ثم القاهري الشافعي نزيل الناصرية … ومات في رجب سنة إحدى وسبعين وقد قارب الستين ظنا」（本項の2項前＝「قريبا」）。名・父名・祖父 موسى・ニスバ الحسني が一致し、hw.py「موسى بن أحمد」＋「الحسني」の該当は D10052 と本項のみ。ブリーフ候補と一致（規則60(h) で本文を確認）。'
-  type: reference
-  target: AIND-D10052
-- text: '「شهد على عبد الدائم في إجازة سنة أربع وثلاثين」＝本項主が834年のイジャーザで عبد الدائم（の署名）の証人を務めた（規則28: 本項主＝証人）。同じ834年のイジャーザの証人の記述が #AIND-D09379「محمد بن محمد العز الدنديلي شهد على عبد الدائم الأزهري في إجازة سنة أربع وثلاثين」・#AIND-D03180「وقد رأيت خطه بالشهادة على الشيخ عبد الدائم في إجازة أبي عبد القادر سنة أربع وثلاثين」にあり、عبد الدائم ＝ عبد الدائم الأزهري ＝ #AIND-D03536（عبد الدائم بن علي زين الدين أبو محمد الحديدي ثم القاهري الأزهري الشافعي）と読める（D10052 は القاهري で年代も合う）。REF のため event・relation にはせず note に留める（ブリーフ指示）。初版の grandfather relation（#NEEDID）・統制外 relation「witnessed_ijaza_for」（TMP-P-000238＝裸名登録）・cultural event・name_only・nisbah は REF のため除去。'
-  lang: ja
-  type: editorial
+persons:
+- id: p1
+  label: أحمد
+  for: r1
+  name_element: n3
+  by: rule
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: AIND-D10054#p1
+  passive: AIND-D10054
+  note:
+    ja: '父 أحمد：名のみ → #NEEDID。同定は本伝 #AIND-D10052 のレコードを作るときに行う。'
+- id: r2
+  type: identity
+  subtype: possible_identity
+  active: m7
+  passive: AIND-D10054
+  cert: high
+  note:
+    ja: 'サハーウィー自身の転送の句。本伝は #AIND-D10052（刊本 758番「موسى بن أحمد بن موسى الشرف الحسني السرسنائي ثم القاهري الشافعي نزيل الناصرية」、871年没、本項の2項前＝「قريبا」、レコード未作成）。名・父名・祖父 موسى・ニスバ الحسني が一致する（2026-11-05 校閲の照合）。本項にしかない出来事（834年の証人署名）を持つので、転送の句があっても実項とする（先例 #AIND-D05627）。'
+events:
+- id: e1
+  type: cultural
+  subtype: witness
+  date:
+    ah: 834
+    type: cultural
+  persons:
+  - role: grantor
+    mention: m5
+  note:
+    ja: 本項主が証人（規則28、先例 D01491・D07076 の witness 型）。عبد الدائم＝#AIND-D03536（刊本 132番 عبد الدائم بن علي زين الدين أبو محمد الحديدي ثم القاهري الأزهري الشافعي）。D03536 の本文「فقرأ عليه النور أبو عبد القادر الأزهري الآتي وأجاز له في سنة أربع وثلاثين فكان ممن شهد عليه الزين طاهر」が同じ834年のイジャーザを記すので cert は付けない（先例 D06030）。corpus の عبد الدائم の見出しはほかに D03535・D03537 の2件。同じイジャーザの証人の記述：#AIND-D09379「شهد على عبد الدائم الأزهري في إجازة سنة أربع وثلاثين」、#AIND-D03180「وقد رأيت خطه بالشهادة على الشيخ عبد الدائم في إجازة أبي عبد القادر سنة أربع وثلاثين」。受領者（أبو عبد القادر＝#AIND-D05113 علي بن حسن بن علي بن بدر النور … ويعرف بأبي عبد القادر、本文に「أخذ القراءات عن … وعبد الدائم الأزهري」）は本項に書かれていないので persName を立てない（規則23）。834＝1430-09-28〜1431-09-17（年初 1430、h2g.py）。本伝 D10052 の本文にこの件はない。
+  mention: m4
 mentions:
 - id: m1
   kind: name
@@ -31,8 +60,30 @@ mentions:
   norm: موسي
 - id: m2
   kind: name
-  quote: أحمد الحسني
-  norm: احمد الحسني
+  quote: أحمد
+  norm: احمد
+- id: m3
+  kind: name
+  ref: TMP-N-00079
+  quote: الحسني
+- id: m4
+  kind: event
+  quote: شهد على عبد الدائم في إجازة سنة أربع وثلاثين
+  span: phrase
+- id: m5
+  kind: person
+  ref: AIND-D03536
+  quote: عبد الدائم
+  norm: عبد الداءم
+- id: m6
+  kind: year
+  value: '834'
+  quote: سنة أربع وثلاثين
+- id: m7
+  kind: person
+  ref: AIND-D10052
+  quote: وقد مضى فيمن جده موسى قريبا
+  norm: وقد مضي فيمن جده موسي قريبا
 translation:
   ja: ムーサー・ブン・アフマド・アル＝ハサニー。834年のイジャーザ（授与状）においてアブド・アッ＝ダーイム（の署名）に対する証人となった。祖父がムーサーである者たち（の部）で少し前に既述。
   en: Mūsā b. Aḥmad al-Ḥasanī. He witnessed (the signature of) ʿAbd al-Dāʾim on an ijāza in the year 834. He has already been mentioned shortly before, among those whose grandfather is Mūsā.

@@ -8,9 +8,6 @@ name:
   name_only: عثمان
   elements:
   - id: n1
-    type: nisbah
-    mention: m2
-  - id: n2
     type: ism
     by: rule
     mention: m1
@@ -28,14 +25,14 @@ relations:
 - id: r1
   type: social
   subtype: patron
-  active: m7
+  active: m6
   passive: AIND-D04891
   note:
     ja: '「قدم مكة في سنة ثمان وتسعين بحرا صحبة نائب جدة على إمامته وغيرها ثم رجع معه مع الركب」。898年のジッダ代官に随行しそのイマームなどを務めた。人名の明記がないため #NEEDID。初版の統制外 subtype「companion and imam」・架空番号 TMP-P-000000 を是正。'
 - id: r2
   type: social
   subtype: patron
-  active: m10
+  active: m9
   passive: AIND-D04891
   cert: low
   note:
@@ -45,7 +42,7 @@ states:
   type: office
   ref: TMP-O-00050
   places:
-  - mention: m3
+  - mention: m2
   note:
     ja: '「أحد الشهود بالكعكيين」。الكعكيين はカイロの地区名（corpus では「الشاهد بالكعكيين」「بمسجد بالقرب من بيت قريبه بالكعكيين」）で ID-Master 未登録のため #NEEDID（§D97-7）。初版の orgName 化と架空番号 TMP-I-00000、統合済番号 TMP-O-00044（→ TMP-O-00050）を是正。'
   mention: null
@@ -55,7 +52,7 @@ states:
   - ah: 898
   note:
     ja: 「صحبة نائب جدة على إمامته وغيرها」＝ジッダ代官のイマーム（礼拝先導）などとして随行。初版の date type="appointment" を単なる date に改めた。
-  mention: m8
+  mention: m7
 events:
 - id: e1
   type: visit
@@ -63,62 +60,58 @@ events:
     ah: 898
     type: visit
   places:
-  - mention: m5
+  - mention: m4
   note:
     ja: 898 ＝ 1492（h2g.py、年精度は年初）。
-  mention: m4
+  mention: m3
 - id: e2
   type: cultural
   persons:
-  - ref: wd:Q4120128
+  - ref: AIND-D07578
   note:
     ja: サハーウィーの著作のいくつかを書写した。初版はこれを師弟 relation（method كتب）としていたが、伝授の記述ではないため event に改めた。
-  mention: m11
+  mention: m10
 mentions:
 - id: m1
   kind: name
   quote: عثمان
 - id: m2
-  kind: name
-  ref: TMP-N-05496
-  quote: الناسخ
-- id: m3
   kind: place
   quote: بالكعكيين
   ref: TMP-L-00299
   norm: الكعكيين
-- id: m4
+- id: m3
   kind: event
   quote: قدم مكة في سنة ثمان وتسعين بحرا صحبة نائب جدة
   span: phrase
-- id: m5
+- id: m4
   kind: place
   quote: مكة
   ref: gn:104515
-- id: m6
+- id: m5
   kind: year
   value: '898'
   quote: سنة ثمان وتسعين
-- id: m7
+- id: m6
   kind: person
   ref: AIND-D04891#p1
   quote: نائب جدة
   norm: ناءب جدة
-- id: m8
+- id: m7
   kind: office
   ref: wd:Q125482
   quote: إمامته
   norm: امامته
-- id: m9
+- id: m8
   kind: month
   value: 1
   quote: المحرم
-- id: m10
+- id: m9
   kind: person
   ref: AIND-D01881
   quote: أزدمر تمساح
   norm: ازدمر تمساح
-- id: m11
+- id: m10
   kind: event
   quote: كتب أشياء من تصانيفي
   span: phrase

@@ -8,7 +8,7 @@ name:
   name_only: محمد بن عبد المحسن بن أحمد
   elements:
   - id: n1
-    type: nisbah
+    type: shuhrah
     mention: m5
   - id: n2
     type: laqab
@@ -29,20 +29,24 @@ name:
     type: nasab
     by: rule
     mention: m4
+  - id: n7
+    type: nasab
+    by: rule
+    mention: m7
 birth:
   id: b
   date:
     ah: 871
   places:
-  - mention: m9
+  - mention: m10
   note:
     ja: 「ولد سنة إحدى وسبعين بمكة」＝871年＝1466-08-22 開始（h2g.py）、年精度。
-  mention: m8
+  mention: m9
 relations:
 - id: r1
   type: kin
   subtype: father
-  active: m10
+  active: m11
   passive: AIND-D07891
   summary:
     ar: الشهاب أحمد السيد بن البدر حسين
@@ -51,7 +55,7 @@ relations:
 - id: r2
   type: kin
   subtype: grandfather
-  active: m7
+  active: m8
   passive: AIND-D07891
   summary:
     ar: البدر حسين بن عبد الرحمن الأهدل
@@ -60,7 +64,7 @@ relations:
 - id: r3
   type: kin
   subtype: brother-in-law
-  active: m11
+  active: m12
   passive: AIND-D07891
   note:
     ja: '「فكفله زوج أخته وابن عمه الجمال محمد」＝姉妹の夫で従兄弟の الجمال محمد ＝ #AIND-D07769（محمد بن عبد الله بن حسين الجمال أبو عبد الله بن العفيف الحسني اليماني حفيد البدر الأهدل وابن عم حسين بن صديق、サハーウィーの弟子）。二重立項 D06653 に「والآتي محمد بن عبد الله بن عمه الآخر」とあり閉合。姉妹の夫＝`brother-in-law`（規則52）、従兄弟（ابن عم）は主たる続柄1本にまとめ note に記す。父没後（7歳）に彼が養育した（كفله）。初版の汚染番号 #TMP-P-000416（登録実体不明・使用禁止）を置換し、同一人物への cousin relation と重複する teacher relation を整理。'
@@ -80,7 +84,7 @@ relations:
 - id: r5
   type: kin
   subtype: cousin
-  active: m14
+  active: m15
   passive: AIND-D07891
   cert: medium
   note:
@@ -88,7 +92,7 @@ relations:
 - id: r6
   type: scholarly
   subtype: teacher
-  active: m16
+  active: AIND-D07578
   passive: AIND-D07891
   methods:
   - TMP-S-00030
@@ -113,17 +117,17 @@ events:
 - id: e1
   type: travel
   places:
-  - mention: m13
+  - mention: m14
   note:
     ja: 成人後に従兄弟 حسين（#AIND-D02701）とイエメンに入り約5年滞在。初版の英語 note を原文 desc に。
-  mention: m12
+  mention: m13
 - id: e2
   type: residence
   places:
-  - mention: m9
+  - mention: m10
   note:
     ja: 「بها」＝直前の مكة（規則22-3）。
-  mention: m15
+  mention: m16
 notes:
 - text: '名と父: 見出しは「محمد بن عبد المحسن بن أحمد بن حسين」だが、二重立項 #AIND-D06653（「ويسمى أيضا عبد المحسن」）と索引 #AIND-D11169（「جمال الدين محمد عبد المحسن」）によれば「عبد المحسن」は本項主自身の別名で、父は الشهاب أحمد السيد بن البدر حسين（TMP-P-001631）。見出しの persName は原文どおり残した（規則25。repo に別名用の persName type はない）。persName full から関係句「حفيد الأهدل」を除いた（規則5、機械 M）。'
   lang: ja
@@ -144,55 +148,53 @@ mentions:
   quote: حسين
 - id: m5
   kind: name
-  ref: TMP-N-05527
   quote: الأهدل
   norm: الاهدل
 - id: m6
   kind: name
   quote: الجمال
 - id: m7
+  kind: name
+  quote: الشيخ شهاب الدين
+- id: m8
   kind: person
   ref: AIND-D02702
   quote: الأهدل
   norm: الاهدل
-- id: m8
+- id: m9
   kind: year
   value: '871'
   quote: سنة إحدى وسبعين
-- id: m9
+- id: m10
   kind: place
   quote: بمكة
   ref: gn:104515
   norm: مكة
-- id: m10
+- id: m11
   kind: person
   ref: TMP-P-001631
   quote: أبوه
   norm: ابوه
-- id: m11
+- id: m12
   kind: person
   ref: AIND-D07769
   quote: الجمال محمد
-- id: m12
+- id: m13
   kind: event
   quote: ودخل بعد بلوغه اليمن مع ابن عمه الآخر حسين فأقام بها نحو خمس سنين
   span: phrase
-- id: m13
+- id: m14
   kind: place
   quote: اليمن
   ref: TMP-L-00037
-- id: m14
+- id: m15
   kind: person
   ref: AIND-D02701
   quote: حسين
-- id: m15
+- id: m16
   kind: event
   quote: ثم عاد لمكة وتزوج بها
   span: phrase
-- id: m16
-  kind: person
-  ref: wd:Q4120128
-  quote: ولقيني
 - id: m17
   kind: month
   value: 12

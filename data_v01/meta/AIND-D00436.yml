@@ -38,51 +38,99 @@ name:
     type: nasab
     by: rule
     mention: m4
+birth:
+  id: b
+  date:
+    notBefore: 712
+    notAfter: 720
+    cert: low
+  note:
+    ja: '逆算生年: 「مات … سنة إحدى عن بضع وثمانين سنة」＝801年に80数歳で没。بضع＝1〜9（WK 裁定 2026-11-22）→ 712〜720年頃（cert low）。712年初＝1312-05-17、720年末＝1321-02-07（h2g.py）。'
 death:
   id: d
   date:
     ah: 801-03
+    cert: medium
   note:
-    en: |-
-      Died in Rabīʿ al-Awwal in a year ending in 'one' (e.g., 801 H) at an age
-                  of 'some eighty' years. Our shaykh (Ibn Ḥajar) stated this in his 『Inbāʾ
-                  al-Ghumr』.
+    ja: '「سنة إحدى」＝一の位のみ → 801（cert medium、2026-09-24 裁定）。世紀の確認: イブン・ハジャル『إنباء الغمر』では801年の物故者の章の最初の項（独立校閲で確認。年は章立てで分かり、項の本文に年はない）。聴聞者 الأقفهسي（#AIND-D02915）は763年頃生。801年ラビーウ1月＝1398-11-19〜12-18（h2g.py、月精度 → 1398-11）。'
+  phrase: ومات في ربيع الأول سنة إحدى عن بضع وثمانين سنة
   mention: m16
+persons:
+- id: p1
+  label: إبراهيم بن عبد العزيز بن علي
+  for: r1
+  name_element: n6
+  by: rule
 relations:
 - id: r1
+  type: kin
+  subtype: father
+  active: AIND-D00436#p1
+  passive: AIND-D00436
+  note:
+    ja: 父は corpus に本伝なし（ナサブをずらした見出し検索で該当なし。「ابن الخباز」の全文検索でも父にあたる項はない）、識別要素なし＝#NEEDID（規則3 (c')）。
+- id: r2
   type: scholarly
   subtype: teacher
   active: m11
   passive: AIND-D00436
   methods:
   - TMP-S-00003
-- id: r2
+  summary:
+    ar: أبو بكر بن الرضي
+- id: r3
   type: scholarly
   subtype: teacher
   active: m12
   passive: AIND-D00436
   methods:
   - TMP-S-00003
-- id: r3
-  type: scholarly
-  subtype: teacher
-  active: AIND-D00436
-  passive: m13
-  methods:
-  - TMP-S-00030
+  phrase: زينب ابنة الكمال
 - id: r4
   type: scholarly
   subtype: teacher
   active: AIND-D00436
   passive: m14
   methods:
+  - TMP-S-00003
+  note:
+    ja: '「سمع منه صاحبنا الحافظ غرس الدين الأقفهسي」＝本項主が師。相手は本伝 #AIND-D02915（خليل بن محمد … الحافظ غرس الدين … الاقفهسي المصري الشافعي ويعرف بالأشقر وبالأقفهسي、763年頃生。旧 TMP-P-000348、WK 裁定 2026-11-29 で名寄せ）。「صاحبنا」は引用元のイブン・ハジャルから見た仲間。method は原文の動詞どおり سمع（もとは حدث）。'
+- id: r5
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00436
+  passive: m18
+  methods:
   - TMP-S-00004
+  summary:
+    ar: ابن حجر
+  cert: medium
+  note:
+    ja: 「وأظنه استجازه لي」。一節全体が「قاله شيخنا في أنبائه」で閉じるイブン・ハジャル『إنباء الغمر』からの引用で、「لي」はイブン・ハジャル（本項主は801年没、サハーウィーは831年生。規則59 (f)）。アクファフスィーがイブン・ハジャルのために本項主にイジャーザを求めた、とイブン・ハジャル自身が「أظنه」と留保して述べる＝cert medium。もとは相手がサハーウィーになっていた。
 events:
 - id: e1
   type: residence
   places:
   - mention: m9
   mention: m8
+- id: e2
+  type: teaching
+  mention: m13
+sources:
+- id: c1
+  persons:
+  - ref: AIND-D01068
+  works:
+  - ref: TMP-T-00034
+  note:
+    ja: Pattern A（イブン・ハジャル『إنباء الغمر』＝TMP-T-00034）。「قاله」は直前の記述全体にかかる。
+  trigger: rule
+  phrase: قاله شيخنا في أنبائه
+  mention: m17
+notes:
+- text: 本文は見出しのあと全体がイブン・ハジャル『إنباء الغمر』からの引用（「قاله شيخنا في أنبائه」）。「صاحبنا」「أظنه」「لي」の一人称はイブン・ハジャル。師 أبو بكر بن الرضي（TMP-P-000346）と زينب ابنة الكمال（TMP-P-000347）は8世紀の人物で corpus に本伝がない。
+  lang: ja
+  type: editorial
 mentions:
 - id: m1
   kind: name
@@ -111,8 +159,8 @@ mentions:
   quote: الدمشقي
 - id: m8
   kind: event
-  quote: أحمد بن إبراهيم بن عبد العزيز بن علي شهاب الدين الموصلي الأصل الدمشقي نزيل الصالحية ويعرف بابن الخباز سمع من أبي بكر بن الرضي وزينب
-  span: rule
+  quote: نزيل الصالحية
+  span: phrase
 - id: m9
   kind: place
   quote: الصالحية
@@ -124,22 +172,21 @@ mentions:
 - id: m11
   kind: person
   ref: TMP-P-000346
-  quote: أبي بكر بن الرضي
-  norm: ابو بكر بن الرضي
+  quote: بكر بن الرضي
 - id: m12
   kind: person
   ref: TMP-P-000347
   quote: الرضي وزينب ابنة الكمال
   norm: لرضي وزينب ابنة الكمال
 - id: m13
-  kind: person
-  ref: TMP-P-000348
-  quote: الحافظ غرس الدين الأقفهسي
-  norm: الحافظ غرس الدين الاقفهسي
+  kind: event
+  quote: وحدث سمع منه صاحبنا الحافظ غرس الدين الأقفهسي وأظنه استجازه لي
+  span: rule
 - id: m14
   kind: person
-  ref: wd:Q4120128
-  quote: لي
+  ref: AIND-D02915
+  quote: الحافظ غرس الدين الأقفهسي
+  norm: الحافظ غرس الدين الاقفهسي
 - id: m15
   kind: month
   value: 3
@@ -148,9 +195,16 @@ mentions:
   kind: year
   value: '801'
   quote: سنة إحدى
+- id: m17
+  kind: source
+  quote: قاله
+- id: m18
+  kind: person
+  ref: AIND-D01068
+  quote: شيخنا
 translation:
-  ja: アフマド・ブン・イブラーヒーム・ブン・アブドゥルアジーズ・ブン・アリー、シハーブ・アッディーン。モースル出自、ダマスカスの人で、サーリヒーヤ〔地区〕に居住した（nazīl al-Ṣāliḥiyya）。「イブン・アル＝ハッバーズ（ابن الخباز）」として知られる。アブー・バクル・ブン・アル＝ラディー、ザイナブ・ビント・アル＝カマール、その他の人々から聴聞し（samiʿa）、〔ハディースを〕伝授した（ḥaddatha）。われわれの仲間である hāfiz のギルス・アッディーン・アル＝アクフファースィーが彼から聴聞した。思うに、彼（アル＝アクフファースィー）は私のために彼（イブン・アル＝ハッバーズ）からイジャーザを取り次いでくれた。〔ヒジュラ暦〕801年ラビーウ・アル＝アウワル月に、80いくつかの年齢で没した。これはわれらが師（シャイフ＝イブン・ハジャル）がその『アンバーゥ〔・アル＝グムル〕』で述べたところである。
-  en: Shihāb al-Dīn Aḥmad b. Ibrāhīm b. ʿAbd al-ʿAzīz b. ʿAlī, originally from al-Mawṣil, resided in al-Ṣāliḥīya, Damascus. He was known as Ibn al-Khabbāz. He heard from Abū Bakr b. al-Raḍī, Zaynab bint al-Kamāl, and others, and he transmitted ḥadīth. Our shaykh's (Ibn Ḥajar's) colleague, al-Ḥāfiẓ Ghars al-Dīn al-Aqfahsī, heard from him. I (al-Sakhāwī) believe he granted me an ijāza. Our shaykh (Ibn Ḥajar) stated in his 『Inbāʾ al-Ghumr』 that he died in Rabīʿ al-Awwal of a year ending in 'one' (e.g., 801 H) at the age of some eighty years.
+  ja: アフマド・ブン・イブラーヒーム・ブン・アブドゥルアズィーズ・ブン・アリー、シハーブ・アッディーン。モースルの出で、ダマスクスの人。サーリヒーヤに居住し、イブン・アル＝ハッバーズとして知られる。アブー・バクル・ブン・アッ＝ラディー、ザイナブ・ビント・アル＝カマールその他から聴き、〔ハディースを〕伝えた。われらの仲間であるハーフィズのガルス・アッディーン・アル＝アクファフスィーが彼から聴いており、思うに、彼は私（イブン・ハジャル）のために彼にイジャーザを求めてくれた。〔八百〕一年のラビーウ・アル＝アウワル月に、八十余歳で没した。以上はわれらが師（イブン・ハジャル）が『インバー』で述べたことである。
+  en: Aḥmad b. Ibrāhīm b. ʿAbd al-ʿAzīz b. ʿAlī, Shihāb al-Dīn, of Mosul by origin, the Damascene, resident in al-Ṣāliḥiyya, known as Ibn al-Khabbāz. He heard from Abū Bakr b. al-Raḍī, Zaynab bt. al-Kamāl and others, and he transmitted. Our companion the ḥāfiẓ Ghars al-Dīn al-Aqfahsī heard from him, and I think he asked him for an ijāza on my (Ibn Ḥajar's) behalf. He died in Rabīʿ I of the year [80]1, aged eighty-odd. Our shaykh (Ibn Ḥajar) said this in his Inbāʾ.
 provenance:
   converted_from: TEI (tag tei-final)
   app: AINet-DB Researcher Pro 20.10

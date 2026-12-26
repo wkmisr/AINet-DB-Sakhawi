@@ -4,7 +4,7 @@ source:
   uid: '753146003771'
 sex: M
 name:
-  full: إبراهيم بن سليمان بن عبد الرحمن البرهان أبو سعيد السرائي الشافعي
+  full: إبراهيم بن سليمان بن عبد الرحمن البرهان أبو سعيد السرائي
   name_only: إبراهيم بن سليمان بن عبد الرحمن
   elements:
   - id: n1
@@ -19,7 +19,7 @@ name:
   - id: n4
     type: shuhrah
     label: ابراهيم شيخ
-    mention: m9
+    mention: m13
   - id: n5
     type: ism
     by: rule
@@ -35,20 +35,43 @@ name:
   - id: n8
     type: madhhab
     by: rule
-    mention: m8
+    mention: m10
   - id: n9
     type: madhhab
     by: rule
-    mention: m11
+    mention: m17
 death:
   id: d
   date:
     ah: 802-03-24
-    cert: medium
   note:
-    en: Died on Monday, 24th Rabi' al-Awwal 802 AH. His shaykh (Ibn Hajar al-Asqalani) stated he died on Friday night, 21st Rabi' al-Awwal 802 AH, indicating a discrepancy.
+    ja: サハーウィーは802年ラビーウ1月24日の月曜、イブン・ハジャルは同月21日の金曜の前夜とする。日付はサハーウィーの記述を採る。サハーウィーの日付に留保の語はなく、異説は同じ月の中の3日の違いなので cert は付けない（WK 裁定 2026-11-29。もとは cert="medium"）。マクリーズィー『المقفى』240番も「月曜、ラビーウ1月24日、802年」、イブン・ハジャル『إنباء』は「ラビーウ1月」とだけ記す（独立校閲で確認）。802-03-24＝1399-12-02（月曜）、802-03-21＝1399-11-29（金曜）で、どちらも曜日が合う（h2g.py）。
+  phrase: مات في يوم الاثنين رابع عشري ربيع الأول وقال شيخنا في ليلة الجمعة حادي عشريه سنة اثنتين وثمان مائة
+persons:
+- id: p1
+  label: سليمان بن عبد الرحمن
+  for: r1
+  name_element: n6
+  by: rule
+- id: p2
+  label: ولد إبراهيم السرائي
+  for: r2
 relations:
 - id: r1
+  type: kin
+  subtype: father
+  active: AIND-D00130#p1
+  passive: AIND-D00130
+  note:
+    ja: 父は corpus に本伝なし（ナサブをずらした見出し検索、「السرائي」の全文検索で該当なし）、識別要素なし＝#NEEDID（規則3 (c')）。
+- id: r2
+  type: kin
+  subtype: son
+  active: AIND-D00130#p2
+  passive: AIND-D00130
+  note:
+    ja: '「وأفاد أن ولده ضيع كتبه من بعده」＝没後に蔵書を散逸させた息子。名不詳。人物が描写されているので #NEEDID で保持（規則12・60 (d)）。見出し検索（إبراهيم بن سليمان の子）で該当する項はない。'
+- id: r3
   type: scholarly
   subtype: teacher
   active: m7
@@ -57,71 +80,83 @@ relations:
   - TMP-S-00014
   fields:
   - TMP-S-00002
-- id: r2
+- id: r4
   type: scholarly
   subtype: teacher
-  active: m10
+  active: m15
   passive: AIND-D00130
   methods:
   - TMP-S-00025
   fields:
   - TMP-S-00002
   works:
-  - ref: wd:Q120635850
-- id: r3
+  - ref: wd:Q6058980
+- id: r5
   type: scholarly
   subtype: teacher
-  active: wd:Q4664581
+  active: AIND-D03861
   passive: AIND-D00130
   methods:
   - TMP-S-00025
   fields:
   - TMP-S-00002
+  cert: medium
   works:
   - ref: wd:Q2175237
-- id: r4
-  type: social
-  subtype: colleague
-  active: m20
-  passive: AIND-D00130
   note:
-    en: Referred to the subject
-  phrase: المقريزي
-- id: r5
-  type: social
-  subtype: colleague
-  active: m21
-  passive: AIND-D00130
-  note:
-    en: Referred to the subject
-  phrase: ابن خطيب الناصرية
+    ja: 「ووصفه كما بخطه عليه بالشيخ الامام الفاضل الناسك وعلى النسائي بدون الناسك」＝イラーキーが『النسائي』の写本にも本項主を讃える語を自筆で記した。『النسائي』を彼のもとで読んだことは、この書き入れからの読み取りで、原文に動詞はない＝cert medium。
+  phrase: الزين العراقي
 - id: r6
-  type: social
-  subtype: colleague
-  active: m22
-  passive: AIND-D00130
-  corresp: wd:Q257745
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00130
+  passive: m8
+  methods:
+  - TMP-S-00003
+  summary:
+    ar: ابن حجر
   note:
-    en: Distorted the subject's nisbah to al-Shirazi
+    ja: 「وقال سمعت من فوائده ومن نظمه」（話者はイブン・ハジャル。『إنباء』802年の項に同じ文がある）＝イブン・ハジャルが本項主から有益な話と詩を聴いた。本項主が伝える側（active）。原文の呼称は「شيخنا」、desc は相手の名（規則31）。
+- id: r7
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00130
+  passive: AIND-D01068
+  methods:
+  - TMP-S-00026
+  summary:
+    ar: ابن حجر
+  note:
+    ja: 「ونظم الشعر ومنه مما كتبه عنه شيخنا」＝イブン・ハジャルが本項主の詩を書き留めた。方法が違うので n=4（سمع）と分けた（独立校閲の指摘）。
+- id: r8
+  type: identity
+  subtype: possible_identity
+  active: AIND-D00138
+  passive: AIND-D00130
+  summary:
+    ar: إبراهيم بن عبد الرحمن بن سليمان برهان الدين السرائي الشافعي
+  cert: high
+  note:
+    ja: 二重立項。#AIND-D00138「إبراهيم بن عبد الرحمن بن سليمان برهان الدين السرائي الشافعي نزيل القاهرة .」（名のみの項、転送の語なし）は、本項でサハーウィーが「وأما شيخنا فانقلب عليه وذلك أنه قال إبراهيم بن عبد الرحمن بن سليمان البرهان السرائي الشافعي نزيل القاهرة … والصواب ما قدمته」と述べる、イブン・ハジャルによる父名と祖父名の入れ替わった形と語順まで一致する。サハーウィー自身の断定＝cert high。転送の語がないので両項とも実項（絶対基準）。WK 裁定 2026-11-29。
 states:
 - id: s1
   type: office
-  places:
-  - ref: gn:360630
   orgs:
   - ref: wd:Q6400398
-  mention: m12
+  note:
+    ja: 「وقد ولي مشيخة الرباط بالبيبرسية」。汎用 شيخ رباط（TMP-O-00303）＋施設（規則65 (b)）。もとの placeName（القاهرة）は施設の所在地からの補完なので外した（規則22 (1)）。
+  mention: m18
 assessments:
 - id: v1
   terms:
   - خير
   by: rule
-  mention: m13
+  mention: m19
 - id: v2
   terms:
   - دين
   by: rule
-  mention: m14
+  mention: m20
 affiliations:
 - id: a1
   type: madhhab
@@ -130,58 +165,97 @@ events:
 - id: e1
   type: visit
   places:
-  - ref: gn:360630
-  mention: null
+  - mention: m12
+  mention: m14
 - id: e2
   type: residence
   places:
-  - ref: gn:360630
-  mention: null
+  - mention: m12
+  note:
+    ja: 「نزيل القاهرة」は、サハーウィーが引くイブン・ハジャルの文言の中にある（入れ替わっているのはナサブだけで、居住は退けられていない）。
+  mention: m11
 - id: e3
-  type: cultural
-  summary:
-    en: Gave thorough attention to Hadith studies
-  mention: null
+  type: learning
+  fields:
+  - TMP-S-00002
+  mention: m16
 - id: e4
   type: cultural
-  summary:
-    en: Acquired fine manuscripts and undertook their collation and improvement
-  mention: null
+  mention: m32
 - id: e5
   type: cultural
-  summary:
-    en: Possessed complete mastery of Fiqh
-  mention: null
+  works:
+  - ref: wd:Q109260836
+  note:
+    ja: 「كتابة المنسوب」＝均整のとれた書体（الخط المنسوب）を書くこと。もとの英文の「copied attributed works」は誤読。
+  mention: m33
 - id: e6
   type: cultural
-  summary:
-    en: Memorized 『al-Ḥāwī al-Ṣaghīr』 (Q109260836), continuously studied it, and copied attributed works
-  mention: m19
+  persons:
+  - ref: AIND-D01068
+  note:
+    ja: 引かれる詩はシャーフィイー派の法学者 الرافعي の生年と没年（623年）を詠んだもの。もとの英文は「Imam al-Shafi'i の生没年」としていたが、原文は「الإمام الشافعي الرافعي」＝シャーフィイー派のイマーム、ラーフィイー。生年の句「خمسا وخمسمئ」は刊本どおり。
+  mention: m34
 - id: e7
   type: cultural
-  summary:
-    en: 'Composed poetry about Imam al-Shafi''i''s birth (505 AH) and death (623 AH) dates: ''ولد الإمام الشافعي الرافعي خمسا وخمسمئ فعي شالت نعامته ثلاثا بعد عشرين وستمئ أسائل فاسمع'''
-  mention: m18
+  mention: m35
 - id: e8
   type: cultural
-  summary:
-    en: Mastered several manual crafts
-  mention: null
-- id: e9
-  type: cultural
-  date:
-    ah: 773
-    cert: high
-    type: cultural
-  summary:
-    en: Stated that Timur's first emergence was in a year of 'ʿadhāb' (calamity), referring to the numerical value of the word (ʿayn = 70, dhāl = 700, alif = 1, bāʾ = 2, totaling 773 AH)
-  cert: high
-  mention: null
-- id: e10
+  persons:
+  - mention: m24
+  note:
+    ja: 「عذاب」の文字の数価（ع 70＋ذ 700＋ا・ب 3）＝773年がティムールの最初の出現の年、という本項主の言葉。773年はティムールについての年で、この言葉が発せられた年ではないので、event に日付は付けない（もとは when-custom="0773"）。
+  mention: m36
+- id: e14
   type: legacy
-  summary:
-    en: His son squandered his books after his death
-  mention: null
+  note:
+    ja: 没後に息子が蔵書を散逸させた。伝えるのはイブン・ハジャル（「وأفاد」の主語）。
+  mention: m37
+sources:
+- id: c1
+  persons:
+  - ref: AIND-D01068
+  works:
+  - ref: TMP-T-00104
+  note:
+    ja: Pattern A（イブン・ハジャル『معجم』＝TMP-T-00104、その第二部）。
+  trigger: rule
+  phrase: وقد ذكره شيخنا في ثاني قسمي معجمه
+  mention: m26
+- id: c2
+  persons:
+  - ref: AIND-D01068
+  works:
+  - ref: TMP-T-00034
+  note:
+    ja: Pattern A（イブン・ハジャル『إنباء الغمر』＝TMP-T-00034）。
+  trigger: rule
+  phrase: وفي أنبائه
+  mention: m27
+- id: c3
+  persons:
+  - mention: m29
+  note:
+    ja: 'Pattern A。「وقد ذكره شيخنا … والمقريزي وابن خطيب الناصرية」＝言及した人の列挙。書名は原文にない。もとは subtype="colleague" の relation（PR #146 の独立校閲の所見）。'
+  trigger: rule
+  phrase: والمقريزي
+  mention: m28
+- id: c4
+  persons:
+  - mention: m30
+  note:
+    ja: Pattern A。同上。
+  trigger: rule
+  phrase: وابن خطيب الناصرية
+  mention: m9
+- id: c5
+  persons:
+  - mention: m31
+  note:
+    ja: Pattern A。アイニーは本項主のニスバを「الشيرازي」と誤って記した、とサハーウィーが指摘する。書名は原文にない。
+  trigger: rule
+  phrase: وحرف العيني نسبته بالشيرازي
+  mention: m22
 notes:
 - text: He was a good, pious, and self-restrained man
   lang: en
@@ -189,6 +263,9 @@ notes:
 - text: 善良で信心深く、身を慎む人物であった。
   lang: ja
   type: personalia
+- text: '(1) 名前: サハーウィーは「إبراهيم بن سليمان بن عبد الرحمن」を、師イラーキーの筆（さらに本人の自筆）で確かめた正しい形とし、イブン・ハジャルの「إبراهيم بن عبد الرحمن بن سليمان」を入れ替わりとして退ける。入れ替わった形は別に #AIND-D00138 として立項されている（二重立項、possible_identity）。ニスバ索引 #AIND-D11715「السرائي إبرهيم بن سليمان بن عبد الرحمن .」が السرائي のイブラーヒームとして挙げるのは正しい形の一人だけ。入れ替わった形のナサブは『إنباء』802年の項とマクリーズィー『المقفى』240番にもある（独立校閲で確認）。(2) 学派（الشافعي）・居住（نزيل القاهرة）・通称（ابراهيم شيخ）は、引かれたイブン・ハジャルの文言の中にだけある。サハーウィーが退けるのはナサブの順だけなので保持した。persName full は見出しの形（الشافعي を含めない）。(3) 没日は二説（death の注）。'
+  lang: ja
+  type: editorial
 mentions:
 - id: m1
   kind: name
@@ -214,71 +291,129 @@ mentions:
   norm: السراءي
 - id: m7
   kind: person
-  ref: wd:Q4664581
+  ref: AIND-D03861
   quote: الزين العراقي
 - id: m8
+  kind: person
+  ref: AIND-D01068
+  quote: شيخنا
+- id: m9
+  kind: source
+  quote: قال
+- id: m10
   kind: name
   ref: wd:Q82245
   quote: الشافعي
-- id: m9
+- id: m11
+  kind: event
+  quote: نزيل القاهرة
+  span: phrase
+- id: m12
+  kind: place
+  quote: القاهرة
+  ref: gn:360630
+- id: m13
   kind: name
   quote: بابراهيم شيخ
   norm: ابراهيم شيخ
-- id: m10
+- id: m14
+  kind: event
+  quote: قدم القاهرة
+  span: phrase
+- id: m15
   kind: person
-  ref: wd:Q4664581
+  ref: AIND-D03861
   quote: الزين العراقي
-- id: m11
+- id: m16
+  kind: event
+  quote: واعتنى بالحديث عناية تامة
+  span: phrase
+- id: m17
   kind: name
   ref: wd:Q82245
   quote: الشافعي
-- id: m12
+- id: m18
   kind: office
   ref: TMP-O-00303
   quote: مشيخة الرباط بالبيبرسية
-- id: m13
+- id: m19
   kind: assessment
   quote: خيرا
-- id: m14
+- id: m20
   kind: assessment
   quote: دينا
-- id: m15
+- id: m21
   kind: month
   value: 3
   quote: ربيع الأول
-- id: m16
+- id: m22
+  kind: source
+  quote: وقال
+  norm: قال
+- id: m23
   kind: year
   value: '110'
   quote: سنة اثنتين وثمان مائة
-- id: m17
+- id: m24
+  kind: person
+  ref: AIND-D02324
+  quote: تمرلنك
+- id: m25
   kind: year
   value: '773'
   quote: سنة ثلاث وسبعين وسبعمائة
-- id: m18
-  kind: event
-  quote: بثلاثة وقد ذكره شيخنا في ثاني قسمي معجمه وفي أنبائه وقال سمعت من فوائده ومن نظمه وأفاد أن ولده ضيع كتبه من بعده والمقريزي وابن خطيب الناصرية
-  span: rule
-- id: m19
-  kind: event
-  quote: كتبه من بعده والمقريزي وابن خطيب الناصرية وحرف العيني نسبته بالشيرازي
-  span: rule
-- id: m20
+- id: m26
+  kind: source
+  quote: ذكره
+- id: m27
+  kind: source
+  quote: وقال
+  norm: قال
+- id: m28
+  kind: source
+  quote: كتبه
+- id: m29
   kind: person
-  ref: wd:Q293604
+  ref: AIND-D01026
   quote: والمقريزي
   norm: المقريزي
-- id: m21
+- id: m30
   kind: person
-  ref: wd:Q57420531
+  ref: AIND-D05432
   quote: وابن خطيب الناصرية
   norm: ابن خطيب الناصرية
-- id: m22
+- id: m31
   kind: person
   ref: AIND-D09832
   quote: العيني
+- id: m32
+  kind: event
+  quote: وحصل النسخ المليحة وقام بضبطها وتحسينها
+  span: phrase
+- id: m33
+  kind: event
+  quote: مع معرفة تامة بالفقه وكونه ممن يحفظ الحاوي الصغير ويديم درسه وكتابة المنسوب
+  span: phrase
+- id: m34
+  kind: event
+  quote: ونظم الشعر ومنه مما كتبه عنه شيخنا
+  span: phrase
+- id: m35
+  kind: event
+  quote: واتقانه لعدة صنائع بيده
+  span: phrase
+- id: m36
+  kind: event
+  quote: ومن لطائفه قوله كان أول خروج تمرلنك في سنة عذاب
+  span: phrase
+- id: m37
+  kind: event
+  quote: وأفاد أن ولده ضيع كتبه من بعده
+  span: phrase
 translation:
-  ja: '[日本語訳本文は元のまま、長文のため省略表記]'
-  en: '[英訳本文は元のまま、長文のため省略表記]'
+  ja: イブラーヒーム・ブン・スライマーン・ブン・アブドゥッラフマーン、アル＝ブルハーン、アブー・サイード、アッ＝サラーイー。私は彼の師アッ＝ザイン・アル＝イラーキーの筆でこのように読んだ。いや、それは本人自身の筆によるものである。われらが師（イブン・ハジャル）はといえば、これを取り違えた。すなわち彼は「イブラーヒーム・ブン・アブドゥッラフマーン・ブン・スライマーン、アル＝ブルハーン、アッ＝サラーイー、シャーフィイー派、カイロに居住、イブラーヒーム・シャイフとして知られる」と述べたのだが、正しいのは私が先に掲げたほうである。カイロに来て、ハディースに十全に力を注ぎ、その分野でアッ＝ザイン・アル＝イラーキーに師事しつづけた。彼のもとで読んだものの一つにイブン・アッ＝サラーフの『ウルーム・アル＝ハディース』があり、〔イラーキーは〕その写本に自筆で彼のことを「シャイフ、イマーム、有徳の人、敬虔な行者」と記し、『アン＝ナサーイー』には「敬虔な行者」を除いて〔そのように〕記した。良質の写本を手に入れ、その校正と改良に努めた。あわせてフィクフに十全に通じ、『アル＝ハーウィー・アッ＝サギール』を暗記してたえず復習する人であり、均整のとれた書体を書き、詩を作った。その詩のうち、われらが師が彼から書き留めたものに次がある。「シャーフィイー派のイマーム、アッ＝ラーフィイーは五と五百の年に生まれた、心に留めよ。その駝鳥が飛び立った（没した）のは六百と二十の後の三年、問う者よ、聞け。」また、いくつもの手仕事に熟達していた。バイバルスィーヤのリバートのシャイフ職に就いた。善良で信心深く、身を慎む人であった。ラビーウ・アル＝アウワル月24日の月曜日に没した。われらが師は「同月21日の金曜の前夜に」と述べる。802年のことである。彼の機知に富んだ言葉に、「ティムールが最初に現れたのは『アザーブ（責め苦）』の年であった」というものがある。これは、その最初の出現が773年であることを指している。アインは70、点のあるザールは700、アリフとバーは3だからである。われらが師は『ムウジャム』の二部のうち第二部と『インバー』で彼に言及し、「私は彼から有益な話と詩を聴いた」と述べ、彼の没後に息子がその蔵書を散逸させたと伝えている。アル＝マクリーズィーとイブン・ハティーブ・アン＝ナースィリーヤも〔彼に言及した〕。アル＝アイニーは彼のニスバを「アッ＝シーラーズィー」と誤って記した。
+  en: 'Ibrāhīm b. Sulaymān b. ʿAbd al-Raḥmān, al-Burhān Abū Saʿīd al-Sarāʾī. So I read it in the hand of his shaykh al-Zayn al-ʿIrāqī; indeed it is in his own hand. As for our shaykh (Ibn Ḥajar), he got it the wrong way round: he said "Ibrāhīm b. ʿAbd al-Raḥmān b. Sulaymān, al-Burhān al-Sarāʾī al-Shāfiʿī, resident in Cairo, known as Ibrāhīm Shaykh", and the correct form is the one I have given first. He came to Cairo, devoted himself fully to ḥadīth, and attached himself in it to al-Zayn al-ʿIrāqī. Among what he read with him was the ʿUlūm al-ḥadīth of Ibn al-Ṣalāḥ, on which [al-ʿIrāqī] described him, in his own hand, as "the shaykh, the imam, the excellent, the devout", and on al-Nasāʾī likewise without "the devout". He acquired fine copies and saw to their correction and improvement, together with a thorough knowledge of law; he was one of those who knew al-Ḥāwī al-ṣaghīr by heart and kept studying it, he wrote the proportioned script, and he composed verse, of which our shaykh wrote down
+    from him: "The Shāfiʿī imam al-Rāfiʿī was born in five and five hundred, take heed; his ostrich rose (he died) in three after twenty and six hundred, O you who ask, so listen." He was skilled in several handicrafts. He held the headship of the ribāṭ at the Baybarsiyya. He was good, pious and self-restrained. He died on Monday 24 Rabīʿ I (our shaykh says: on the eve of Friday the 21st) in the year 802. Among his witticisms is his saying that Tamerlane''s first coming forth was in the year of "ʿadhāb" (torment), pointing to his first appearance in 773, since ʿayn is seventy, dotted dhāl seven hundred, and alif and bāʾ three. Our shaykh mentioned him in the second of the two parts of his Muʿjam and in his Inbāʾ, and said: "I heard from him useful remarks and some of his verse", and reported that his son let his books go to waste after him. Al-Maqrīzī and Ibn Khaṭīb al-Nāṣiriyya [mentioned him] too, and al-ʿAynī distorted his nisba into al-Shīrāzī.'
 provenance:
   converted_from: TEI (tag tei-final)
   model: unknown
