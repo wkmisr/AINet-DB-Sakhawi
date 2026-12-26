@@ -15,12 +15,14 @@ and writes OUT_DIR/meta/<id>.yml, OUT_DIR/text/<id>.md and OUT_DIR/report.tsv.
 What a person decided comes in from outside and always wins over the machine:
   --verdicts          {"<id>.m<n>": {"decision": accept|other|undetermined|not_found|out_of_scope|not_person, "id": ...}}
   --entity-verdicts   {"<id>.n<n>": {"decision": accept|other|not_in_table|not_an_entity|unsure, "ref": ..., "place": ...}}
+  --manual-extract    a directory of <id>.json written by hand, used where the extraction gave no usable answer
+  --reference-targets a table id, target, cert, basis: where each reference ($$$) points to
   --overrides         {"<id>.m<n>": {"quote": "...", "cert": "high", "drop": true, "flip": true, "note": "..."}}
                       quote: mark these words instead (they must stand inside the words the extraction quoted);
                       flip: turn the relations of this mention round; relations: put these in place of the
                       relations of this mention; drop: leave the mention out; same_as: "m<n>" of the same
                       biography, when two mentions without a number are one person; cert: of a number a
-                      person chose.
+                      person chose; ref: a number given by hand where the identification was not run.
 
 A mention keeps the number the extraction gave it (item 7 is m7), so that the keys of the identification and of
 the verdicts stay valid. The body of the .md file is the text of the input with tags only added: taking the tags
@@ -114,6 +116,8 @@ def final_person(rid, n, main, aside, verdicts, over):
         return ('identified', ref, 'high', 'convention') if ref else ('dropped', None, None, why)
     m = main.get(f'm{n}')
     v = verdicts.get(key)
+    if o.get('ref') and not v:
+        return 'identified', o['ref'], o.get('cert', 'medium'), 'manual'
     if v:
         d = v['decision']
         if d == 'other':
@@ -378,7 +382,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('batch'); ap.add_argument('out')
     ap.add_argument('--verdicts'); ap.add_argument('--entity-verdicts'); ap.add_argument('--overrides')
-    ap.add_argument('--translations'); ap.add_argument('--label', default='H'); ap.add_argument('--run', default='HL_S')
+    ap.add_argument('--translations'); ap.add_argument('--manual-extract'); ap.add_argument('--reference-targets')
+    ap.add_argument('--label', default='H'); ap.add_argument('--run', default='HL_S')
     ap.add_argument('--corpus', default=os.path.join(HERE, '..', '..', '0__DawForAIND_renumbered_B54_split20260905.txt'))
     ap.add_argument('--registry', default=os.path.join(HERE, '..', '..', 'authority', 'entities_registry.tsv'))
     a = ap.parse_args()
@@ -408,7 +413,10 @@ def main():
         inp = json.load(open(f, encoding='utf-8'))
         ex = load_json(os.path.join(a.batch, 'extract', a.label, rid + '.json'))
         if not ex or not isinstance(ex.get('answer'), dict) or 'items' not in ex['answer']:
-            skipped.append((rid, 'no usable extraction')); continue
+            man = load_json(os.path.join(a.manual_extract, rid + '.json')) if a.manual_extract else None
+            if not man:
+                skipped.append((rid, 'no usable extraction')); continue
+            ex = {'answer': man, 'provenance': {'model_reported': man.get('by', 'manual'), 'guideline': 'by hand', 'date': man.get('date')}}
         run = load_json(os.path.join(a.batch, 'identify', 'runs', a.run, rid + '.json'), {})
         main_ = {r['mention']: r for r in ((run.get('answer') or {}).get('results') or [])}
         ents = load_json(os.path.join(a.batch, 'entities_final', rid + '.json'), [])
@@ -427,12 +435,19 @@ def main():
     # references ($$$): the heading only; where it points to is not decided here
     p = os.path.join(a.batch, 'references.tsv')
     refs = 0
+    targets = {}
+    if a.reference_targets and os.path.exists(a.reference_targets):
+        for r in csv.DictReader(open(a.reference_targets, encoding='utf-8'), delimiter='\t'):
+            targets[r['id']] = r
     if os.path.exists(p):
         for row in csv.reader(open(p, encoding='utf-8'), delimiter='\t'):
             rid, text = row[0], row[1]
+            tgt = targets.get(rid, {})
             rec = {'schema': 'aind-yaml/0.1', 'id': rid, 'entry': {'type': 'reference', 'subtype': 'LIMBO'},
                    'source': {'uid': uid.get(rid, '')}, 'name': {'full': text.split(' . ')[0].rstrip(' .،')},
-                   'notes': [{'type': 'reference', 'target': None, 'text': text}],
+                   'notes': [{'type': 'reference', 'target': tgt.get('target') or None,
+                              **({'cert': tgt['cert']} if tgt.get('cert') and tgt['cert'] != 'high' else {}),
+                              'text': text + (' — ' + tgt['basis'] if tgt.get('basis') else '')}],
                    'provenance': {'created_by': 'tools/pipeline/assemble.py'}}
             open(os.path.join(a.out, 'meta', rid + '.yml'), 'w', encoding='utf-8').write(dump(rec))
             open(os.path.join(a.out, 'text', rid + '.md'), 'w', encoding='utf-8').write(f'### $ {rid}\n{text}\n')
