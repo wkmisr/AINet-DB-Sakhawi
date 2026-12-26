@@ -105,7 +105,9 @@ section .all[disabled]{background:var(--line);color:var(--sub);cursor:default}
 .fixbox .hits{display:flex;gap:6px;flex-wrap:wrap}
 .fixbox .hits button{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:2px 8px;text-align:start}
 .fixbox .hits button .ar{font-size:17px}
-.fixbox .memo{width:100%;box-sizing:border-box}
+.fixbox .memo{flex:1;min-width:0}
+.fixbox .memorow{display:flex;gap:6px}
+.fixbox .savememo{border:1px solid var(--accent);background:var(--accent-soft);border-radius:6px;padding:4px 12px;white-space:nowrap}
 </style>
 
 <script>
@@ -120,6 +122,7 @@ const SECS=[
  ['そのほかの関係','主人・前任者・同行者など。'],
  ['典拠','「A が B を記録した」。«ذكره»・«أرخه» の型です。']];
 const LSKEY='aind-review-relations-first100';
+let drafts={};
 let D=null, rows=[], saved={}, db=null, cur=0, open={}, spent=0, lastAct=Date.now(), lastTick=Date.now();
 function ls(get,val){try{if(get)return JSON.parse(localStorage.getItem(LSKEY)||'{}');localStorage.setItem(LSKEY,JSON.stringify(val))}catch(e){return {}}}
 function who(x){
@@ -159,7 +162,7 @@ function rowHtml(r,i){
     h+='<div class="fixbox"><div class="opts"><button data-d="accept">機械の答えでよい</button><button data-d="delete">関係ではない</button><button data-d="unsure">保留</button>'+
       '<span>種類を改める：</span><select class="ty">'+['<option value="">選ぶ</option>'].concat(types.map(k=>'<option value="'+k+'"'+(v&&v.type===k?' selected':'')+'>'+T[k]+'</option>')).join('')+'</select>'+
       '<label><input type="checkbox" class="fl"'+(v&&v.flip?' checked':'')+'> 向きも逆にする</label></div>'+
-      '<input type="text" class="memo" placeholder="メモ（任意）。書いたら Enter で保存" value="'+esc(v&&v.memo||'')+'"></div>';
+      '<div class="memorow"><input type="text" class="memo" placeholder="メモ（任意）" value="'+esc(drafts[r.key]!==undefined?drafts[r.key]:(v&&v.memo||''))+'"><button class="savememo">メモを保存</button></div></div>';
   }
   return h+'</div>';
 }
@@ -210,6 +213,7 @@ $('main').addEventListener('click',e=>{
   const row=e.target.closest('.row'); if(!row)return;
   const i=+row.dataset.i, r=rows[i]; cur=i;
   const b=e.target.closest('button');
+  if(b&&b.classList.contains('savememo')){saveMemo(row);return}
   if(!b){if(!e.target.closest('.fixbox'))render();return}
   if(b.dataset.a==='flip'){flip(r).then(render);return}
   if(b.dataset.a==='fix'){open[r.key]=!open[r.key];render();return}
@@ -220,8 +224,20 @@ $('main').addEventListener('change',e=>{
   const ty=box.querySelector('select.ty').value, fl=box.querySelector('.fl').checked;
   if(ty)record(r,'type',{type:ty,flip:fl}).then(render); else if(fl)record(r,'flip').then(render);
 });
+function saveMemo(row){
+  const r=rows[+row.dataset.i], v=saved[r.key], memo=row.querySelector('.memo').value.trim();
+  open[r.key]=false; delete drafts[r.key];
+  if(v){v.memo=memo;v.at=new Date().toISOString();ls(false,saved);put(pathOf(r),v).then(render)}
+  else record(r,'unsure',{memo:memo}).then(render);
+}
 $('main').addEventListener('keydown',e=>{
-  if(e.target.classList.contains('memo')&&e.key==='Enter'){
+  if(e.target.classList.contains('memo')&&e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();saveMemo(e.target.closest('.row'))}
+});
+$('main').addEventListener('input',e=>{
+  if(e.target.classList.contains('memo')){lastAct=Date.now();drafts[rows[+e.target.closest('.row').dataset.i].key]=e.target.value}
+});
+addEventListener('keydown',e=>{
+  if(e.target.classList.contains('memo')&&e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){
     const row=e.target.closest('.row'), r=rows[+row.dataset.i], v=saved[r.key], memo=e.target.value.trim();
     open[r.key]=false;
     if(v){v.memo=memo;v.at=new Date().toISOString();ls(false,saved);put(pathOf(r),v).then(render)}

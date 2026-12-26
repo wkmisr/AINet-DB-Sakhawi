@@ -102,7 +102,9 @@ section .all[disabled]{background:var(--line);color:var(--sub);cursor:default}
 .fixbox .hits{display:flex;gap:6px;flex-wrap:wrap}
 .fixbox .hits button{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:2px 8px;text-align:start}
 .fixbox .hits button .ar{font-size:17px}
-.fixbox .memo{width:100%;box-sizing:border-box}
+.fixbox .memo{flex:1;min-width:0}
+.fixbox .memorow{display:flex;gap:6px}
+.fixbox .savememo{border:1px solid var(--accent);background:var(--accent-soft);border-radius:6px;padding:4px 12px;white-space:nowrap}
 </style>
 
 <script>
@@ -117,6 +119,7 @@ const SECS=[
  ['典拠表にない','機械が「これは役職・地名だが、典拠表に行がない」としたもの。あとで行を足す候補です。']];
 const DEC={note:'メモあり',accept:'よい',other:'別の番号',not_in_table:'典拠表にない',not_an_entity:'対象でない',unsure:'保留'};
 const LSKEY='aind-review-entities-first100';
+let drafts={};
 let D=null, rows=[], saved={}, db=null, cur=0, open={}, notes={}, spent=0, lastAct=Date.now(), lastTick=Date.now();
 
 function ls(get,val){try{if(get)return JSON.parse(localStorage.getItem(LSKEY)||'{}');localStorage.setItem(LSKEY,JSON.stringify(val))}catch(e){return {}}}
@@ -158,7 +161,7 @@ function fixHtml(r,v){
     '<button data-d="unsure"'+(d==='unsure'?' class="on"':'')+'>保留</button>'+
     '<span>別の番号を探す：</span><input type="text" class="q" placeholder="アラビア語・ラテン文字・番号" size="22"></div>'+
     '<div class="hits"></div>'+
-    '<input type="text" class="memo" placeholder="メモ（任意）。書いたら Enter で保存" value="'+esc(v&&v.memo||'')+'"></div>';
+    '<div class="memorow"><input type="text" class="memo" placeholder="メモ（任意）" value="'+esc(drafts[r.key]!==undefined?drafts[r.key]:(v&&v.memo||''))+'"><button class="savememo">メモを保存</button></div></div>';
 }
 
 function render(){
@@ -238,6 +241,7 @@ $('main').addEventListener('click',e=>{
   const row=e.target.closest('.row'); if(!row)return;
   const i=+row.dataset.i, r=rows[i]; cur=i;
   const b=e.target.closest('button');
+  if(b&&b.classList.contains('savememo')){saveMemo(row);return}
   if(!b){if(!e.target.closest('.fixbox'))render();return}
   if(b.dataset.a==='note'){notes[r.key]=!notes[r.key];render();return}
   if(b.dataset.a==='fix'){open[r.key]=!open[r.key];render();const q=document.querySelector('.row[data-i="'+i+'"] .q');if(q)q.focus();return}
@@ -248,8 +252,20 @@ $('main').addEventListener('input',e=>{
   lastAct=Date.now();
   if(e.target.classList.contains('q')){const row=e.target.closest('.row');search(row.querySelector('.fixbox'),rows[+row.dataset.i])}
 });
+function saveMemo(row){
+  const r=rows[+row.dataset.i], v=saved[r.key], memo=row.querySelector('.memo').value.trim();
+  open[r.key]=false; delete drafts[r.key];
+  if(v){v.memo=memo;v.at=new Date().toISOString();ls(false,saved);put('entity_verdicts/'+r.key.replace(/\./g,'_'),v).then(render)}
+  else record(r,'note',{memo:memo}).then(render);
+}
 $('main').addEventListener('keydown',e=>{
-  if(e.target.classList.contains('memo')&&e.key==='Enter'){
+  if(e.target.classList.contains('memo')&&e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();saveMemo(e.target.closest('.row'))}
+});
+$('main').addEventListener('input',e=>{
+  if(e.target.classList.contains('memo')){lastAct=Date.now();drafts[rows[+e.target.closest('.row').dataset.i].key]=e.target.value}
+});
+addEventListener('keydown',e=>{
+  if(e.target.classList.contains('memo')&&e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){
     const row=e.target.closest('.row'), r=rows[+row.dataset.i], v=saved[r.key];
     const memo=e.target.value.trim();
     open[r.key]=false;
