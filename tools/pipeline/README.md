@@ -61,3 +61,8 @@ out of that review).
 `review_entities/` is the page on which the numbers of offices, places, works and institutions are checked:
 `build_rows.py BATCH_DIR authority/entities_registry.tsv rows.json` makes its data; `index.html` shows one line
 per item, the reviewer marks the wrong ones and confirms the rest of a section at once.
+
+`review_relations/` is the same kind of page for the relations between persons (and the sources): `build_rows.py
+OUT_DIR authority/persons_registry.tsv rows.json` reads the records assemble.py wrote; each line reads "A is the
+<type> of B"; the reviewer turns a relation round, changes its type or strikes it, and confirms the rest of a
+section at once. Relations the extraction missed do not appear on it.
