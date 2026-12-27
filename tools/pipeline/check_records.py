@@ -69,6 +69,9 @@ def main():
             q = ms[mid]['quote']
             if got != q and got[max(p - 9, 0):] != q and not got.endswith(q) and q not in got:
                 bad.append((rid, f'{mid}: tag covers «{got}», quote is «{q}»'))
+        for m in ms.values():                   # «سابع عشرى» is the 27th, not the 17th
+            if m['kind'] == 'month' and re.search(r'عشر[يى](?![\u0621-\u064A])', m['quote']) and (m.get('value') or {}).get('d', 20) < 20:
+                bad.append((rid, f"{m['id']}: «{m['quote']}» is a day from 21 on, not {m['value']['d']}"))
         for mid in ms:
             if seen[mid] != 1:
                 bad.append((rid, f'{mid}: {seen[mid]} tags'))

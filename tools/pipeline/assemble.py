@@ -165,7 +165,7 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
     items = [dict(it) for it in ext['items']]
     for it in items:                        # a word that is another kind of thing, or belongs to the birth or death
         o = over.get(f"{rid}.m{it['n']}", {})
-        it.update({k: o[k] for k in ('kind', 'of', 'type', 'role') if k in o})
+        it.update({k: o[k] for k in ('kind', 'of', 'type', 'role', 'd') if k in o})
     rels = [dict(r) for r in ext.get('relations') or []]
     by_n = {it['n']: it for it in items}
     spans, flags = raw_spans(text, items)
