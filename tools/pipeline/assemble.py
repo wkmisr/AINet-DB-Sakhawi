@@ -395,7 +395,7 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
             o = over.get(f"{rid}.{m['id']}", {})
             rank = klass.get(m.get('ref')) == '軍人の位'     # a rank, not a post (class of the registry row)
             s = {'id': f's{len(states) + 1}', 'type': 'rank' if rank else it.get('type') or 'office', 'mention': m['id']}
-            for key in ('persons', 'groups', 'orgs'):      # whom he served, whom he led, where
+            for key in ('persons', 'groups', 'orgs', 'holder'):      # whom he served, whom he led, where, who held it
                 if o.get(key):
                     s[key] = o[key]
             h = it.get('holder')
