@@ -35,7 +35,7 @@ details.box summary{font-weight:700;cursor:pointer}
 #text .w{font:inherit;border:0;background:none;padding:0 3px;border-radius:4px}
 #text .w:hover{background:var(--soft)}
 #text .w.used{box-shadow:inset 0 -3px 0 var(--ok)}
-#text .w.sel{background:var(--mark)}
+#text .w.sel{background:var(--mark)}#text .w.base{background:var(--soft);outline:2px solid var(--accent)}
 .hint{color:var(--sub);font-size:15px;margin:0}
 .types{display:grid;grid-template-columns:6.5em 1fr;gap:8px;align-items:start;margin:10px 0}
 .types b{padding-top:6px;font-size:15px}.types div{display:flex;flex-wrap:wrap;gap:6px}
@@ -61,7 +61,7 @@ details.box summary{font-weight:700;cursor:pointer}
   <h2>お願いしたいこと</h2>
   <p>伝記の本文を読み、<b>人と人の関係</b>をすべて拾ってください。機械が拾い落とす関係を調べるために使います。お二人が別々に作業し、あとで答えを比べます。終わるまで、答えを相談しないでください。</p>
   <h2>操作</h2>
-  <ol><li>本文で、相手の人を指す語を押します。二語以上なら、最初の語と最後の語を押します。</li><li>その人が<b>伝記の本人</b>にとって何にあたるかを選びます。</li><li>「加える」を押します。関係がなくなるまで繰り返します。</li><li>最後に「この伝記は終わり」を押します。</li></ol>
+  <ol><li>本文で、<b>被伝者（この伝記に書かれている本人）と何らかの関係を持つ人物を指す語</b>を押します。二語以上なら、最初の語と最後の語を押します。</li><li>その人物が、被伝者にとって何にあたるかを選びます。</li><li>「加える」を押します。関係がなくなるまで繰り返します。</li><li>最後に「この伝記は終わり」を押します。</li></ol>
   <h2>拾うもの</h2>
   <ul>
     <li><b>師と弟子</b>。<span class="ar">سمع من، أخذ عن، قرأ على، أجاز له</span> など。スーフィーのシャイフとその取り巻き（<span class="ar">من فقراء فلان</span>）も、師と弟子とします。</li>
@@ -69,7 +69,7 @@ details.box summary{font-weight:700;cursor:pointer}
     <li><b>主人・庇護者</b>。ニスバのあとに名が続く形（<span class="ar">الظاهري جقمق</span>）、<span class="ar">أستاذه</span>、位や職を与えたスルターンなど。</li>
     <li><b>親族</b>。<span class="ar">أبوه، أخو فلان</span> のように、名がなくても誰かを指していれば拾います。</li>
     <li><b>前任・後任、殺した人、取り次いだ人、同行した人、対立した人</b>など。</li>
-    <li>本人の出てこない、<b>ほかの人どうしの関係</b>も拾います。</li>
+    <li>被伝者以外の、<b>ほかの人物どうしの関係</b>も拾います。「被伝者 の…」の欄で「別の人物を本文から選ぶ」にすると、もう一方の人物を本文で選べます。</li>
   </ul>
   <h2>拾わないもの</h2>
   <ul>
@@ -79,7 +79,7 @@ details.box summary{font-weight:700;cursor:pointer}
     <li>名も続柄もない集団（<span class="ar">جماعة</span> など）。</li>
   </ul>
   <h2>例</h2>
-  <p><span class="ar">يشبك الظاهري جقمق الساقي</span>　→　<span class="ar">الظاهري جقمق</span> は本人の「主人・庇護者」<br><span class="ar">ممن سمع مني بالقاهرة</span>　→　<span class="ar">مني</span> は本人の「師」</p>
+  <p><span class="ar">يشبك الظاهري جقمق الساقي</span>　→　<span class="ar">الظاهري جقمق</span> は被伝者の「主人・庇護者」<br><span class="ar">ممن سمع مني بالقاهرة</span>　→　<span class="ar">مني</span> は被伝者の「師」</p>
   <h2>迷ったとき</h2>
   <p>「自信がない」に印を付けて、メモに理由を書いてください。空けておくより、書いてある方が助かります。答えは自動で保存され、途中でやめても続きから始められます。作業にかかった時間も、伝記ごとに記録します。</p>
 </details>
@@ -88,7 +88,7 @@ details.box summary{font-weight:700;cursor:pointer}
   <section class="box">
     <p class="hint"><b id="rid"></b>　<span id="say"></span></p>
     <p id="text" class="ar"></p>
-    <div class="line" style="margin:0"><button id="nameless">本文に相手を指す語がない関係を書く</button><button id="clear">選び直す</button></div>
+    <div class="line" style="margin:0"><button id="nameless">人物を指す語が本文にない関係を書く</button><button id="clear">選び直す</button></div>
   </section>
   <section class="box" id="form" hidden>
     <p style="margin:0"><b id="pick" class="ar" style="font-size:22px"></b> は、<select id="base" aria-label="だれにとっての関係か"></select> の…</p>
@@ -103,7 +103,7 @@ details.box summary{font-weight:700;cursor:pointer}
 const DATA=/*DATA*/null;
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const TYPES=[['学び',['師','弟子']],['主従',['主人・庇護者','配下']],['親族',['父','母','息子','娘','兄弟','姉妹','祖父','孫','おじ・おば','おい・めい','いとこ','配偶者','義理の父・息子','義理の兄弟','そのほかの親族']],['職',['前任者','後任者','代理','代理を頼んだ人','取り次いだ人']],['そのほか',['同行した人','対立した人','殺した人','殺された人','同じ人かもしれない','その他（メモに書く）']]];
-const KEY='aind-'+DATA.set;let me=null,uid='local',db=null,cur=0,a=null,b=null,type=null,S={},timer=null,failed=false;
+const KEY='aind-'+DATA.set;let ba=null,bb=null,basing=false,me=null,uid='local',db=null,cur=0,a=null,b=null,type=null,S={},timer=null,failed=false;
 const live=()=>DATA.lives[cur],rec=i=>S[i]??={rels:[],done:false,sec:0};
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify({me,cur,S}))}catch(e){}};
 function status(t,bad){$('save').textContent=t;$('save').className=bad?'bad':''}
@@ -115,30 +115,32 @@ async function push(id,again){                            // one write at a time
   catch(e){failed=true;status('保存できませんでした。もう一度試します',true);setTimeout(()=>push(id,true),8000)}
   finally{queue[id]=0}
 }
-function say(){const n=a==null?'相手の人を指す語を押してください。':b==null?'二語以上なら、最後の語も押してください。':'';$('say').textContent=n}
+function say(){const n=basing?(ba==null?'もう一方の人物を指す語を押してください。':'もう一方の人物：'+words(ba,bb??ba)+'（二語以上なら、最後の語も押してください）'):a==null?'被伝者と何らかの関係を持つ人物を指す語を押してください。':b==null?'二語以上なら、最後の語も押してください。':'';$('say').textContent=n}
 function draw(){
   const L=live(),R=rec(L.id),box=$('text');box.textContent='';$('rid').textContent=L.id+'（'+(cur+1)+' / '+DATA.lives.length+'）';
   L.text.split(' ').forEach((w,i)=>{const x=el('button','w',w);x.type='button';x.onclick=()=>pick(i);box.append(x,' ')});
-  a=b=type=null;$('form').hidden=true;$('unsure').checked=false;$('memo').value='';paint();list();dots();say();
+  a=b=type=null;unbase();$('form').hidden=true;$('unsure').checked=false;$('memo').value='';paint();list();dots();say();
 }
-function paint(){const R=rec(live().id);[...$('text').children].forEach((x,i)=>{const s=a!=null&&a>=0&&i>=a&&i<=(b??a);x.classList.toggle('sel',s);x.setAttribute('aria-pressed',s);x.classList.toggle('used',R.rels.some(r=>r.from!=null&&i>=r.from&&i<=r.to))})}
-function pick(i){if(a==null||a<0||b!=null){a=i;b=null}else{if(i<a){b=a;a=i}else b=i}openForm()}
+function paint(){const R=rec(live().id);[...$('text').children].forEach((x,i)=>{const s=a!=null&&a>=0&&i>=a&&i<=(b??a);x.classList.toggle('sel',s);x.classList.toggle('base',basing&&ba!=null&&i>=ba&&i<=(bb??ba));x.setAttribute('aria-pressed',s);x.classList.toggle('used',R.rels.some(r=>r.from!=null&&i>=r.from&&i<=r.to))})}
+function pick(i){if(basing){if(ba==null||bb!=null){ba=i;bb=null}else if(i<ba){bb=ba;ba=i}else bb=i;paint();say();check();return}if(a==null||a<0||b!=null){a=i;b=null}else{if(i<a){b=a;a=i}else b=i}openForm()}
 const words=(f,t)=>live().text.split(' ').slice(f,t+1).join(' ');
 function openForm(){
-  const R=rec(live().id);$('form').hidden=false;$('pick').textContent=a<0?'（本文に語がない人）':words(a,b??a);
-  const s=$('base'),old=s.value;s.textContent='';s.append(new Option('伝記の本人',''));
-  [...new Set(R.rels.filter(r=>r.from!=null).map(r=>r.quote))].forEach(q=>s.append(new Option(q,q)));if([...s.options].some(o=>o.value===old))s.value=old;
+  const R=rec(live().id);$('form').hidden=false;$('pick').textContent=a<0?'（本文に語がない人物）':words(a,b??a);
+  const s=$('base'),old=s.value;s.textContent='';s.append(new Option('被伝者',''));
+  [...new Set(R.rels.filter(r=>r.from!=null).map(r=>r.quote))].forEach(q=>s.append(new Option(q,q)));s.append(new Option('別の人物を本文から選ぶ','*'));if([...s.options].some(o=>o.value===old))s.value=old;
   paint();say();check()
 }
-function check(){$('add').disabled=!type;[...$('types').querySelectorAll('button')].forEach(x=>{const on=x.textContent===type;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})}
+function check(){$('add').disabled=!type||(basing&&ba==null);[...$('types').querySelectorAll('button')].forEach(x=>{const on=x.textContent===type;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})}
 TYPES.forEach(([h,ts])=>{const d=el('div');ts.forEach(t=>{const x=el('button','',t);x.type='button';x.onclick=()=>{type=t;check()};d.append(x)});$('types').append(el('b','',h),d)});
-$('nameless').onclick=()=>{a=-1;b=null;openForm();$('memo').focus()};
-$('clear').onclick=()=>{a=b=type=null;$('form').hidden=true;paint();say()};
+$('base').onchange=()=>{basing=$('base').value==='*';ba=bb=null;paint();say();check()};
+const unbase=()=>{basing=false;ba=bb=null;$('base').value=''};
+$('nameless').onclick=()=>{unbase();a=-1;b=null;openForm();$('memo').focus()};
+$('clear').onclick=()=>{unbase();a=b=type=null;$('form').hidden=true;paint();say()};
 $('add').onclick=()=>{const id=live().id,R=rec(id),none=a<0;
-  R.rels.push({from:none?null:a,to:none?null:(b??a),quote:none?'':words(a,b??a),type,of:$('base').value,unsure:$('unsure').checked,memo:$('memo').value.trim()});
-  a=b=type=null;$('base').value='';$('form').hidden=true;$('unsure').checked=false;$('memo').value='';paint();list();say();push(id)};
+  R.rels.push({from:none?null:a,to:none?null:(b??a),quote:none?'':words(a,b??a),type,of:basing?words(ba,bb??ba):$('base').value,unsure:$('unsure').checked,memo:$('memo').value.trim()});
+  a=b=type=null;unbase();$('form').hidden=true;$('unsure').checked=false;$('memo').value='';paint();list();say();push(id)};
 function list(){const id=live().id,R=rec(id),u=$('list');u.textContent='';
-  R.rels.forEach((r,i)=>{const li=el('li');li.append(el('span','ar',r.quote||'（本文に語がない人）'),el('span','','は '));const o=el('span',r.of?'ar':'',r.of||'本人');li.append(o,el('span','','の「'+r.type+'」'+(r.unsure?'　自信がない':'')+(r.memo?'　メモ：'+r.memo:'')));
+  R.rels.forEach((r,i)=>{const li=el('li');li.append(el('span','ar',r.quote||'（本文に語がない人物）'),el('span','','は '));const o=el('span',r.of?'ar':'',r.of||'被伝者');li.append(o,el('span','','の「'+r.type+'」'+(r.unsure?'　自信がない':'')+(r.memo?'　メモ：'+r.memo:'')));
     const x=el('button','','消す');x.type='button';x.onclick=()=>{R.rels.splice(i,1);paint();list();push(id)};li.append(x);u.append(li)});
   if(!R.rels.length)u.append(el('li','hint','まだありません。'));
   $('finish').textContent=(R.rels.length?'この伝記は終わり':'拾う関係はない')+(cur<DATA.lives.length-1?'。次へ':'')}
