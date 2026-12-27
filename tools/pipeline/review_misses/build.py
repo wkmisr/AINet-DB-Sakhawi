@@ -2,14 +2,19 @@
 
   python3 build.py CORPUS OUT.html
 
-A first try of three lives, with a Japanese translation beside the text (translations.json, by Claude Opus 5.6;
-not reviewed by a person). In all three the review of PR #156 found relations
-that the machine had missed. The earlier page, on which the readers also chose the kind of relation, is commit bc4b9d93.
+Twenty lives, with a Japanese translation beside the text (translations.json, by Claude Opus 5.6;
+not reviewed by a person). Ten are from the first 100, where the review of PR #156 found
+relations that the machine had missed; ten are already processed by the older method (lists/compare10_processed.txt).
+The three on top come first, the others are mixed with a fixed seed. The earlier page, on which the readers also chose the kind of relation, is commit bc4b9d93.
 """
-import json, os, re, sys
+import json, os, random, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-IDS = ['AIND-D10145', 'AIND-D10361', 'AIND-D10335']
+TRY = ['D10145', 'D10361', 'D10335']                                                   # the first three
+KNOWN_MISSES = ['D06711', 'D10123', 'D10153', 'D10157', 'D10327', 'D10343', 'D10365']
+REST = ['D03285', 'D04259', 'D04285', 'D06143', 'D06453', 'D06461', 'D07068', 'D08071', 'D10011', 'D12848'] + KNOWN_MISSES
+random.Random(20261227).shuffle(REST)
+IDS = ['AIND-' + i for i in TRY + REST]
 
 
 def main():
