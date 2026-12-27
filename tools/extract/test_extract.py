@@ -64,18 +64,18 @@ r = subprocess.run([sys.executable, os.path.join(HERE, 'score_extract.py'), '--i
 assert r.returncode == 0, r.stderr
 rows = {(x['run'], x['kind']): x for x in csv.DictReader(open(os.path.join(tmp, 'scores', 'scores.tsv'), encoding='utf-8'), delimiter='\t')}
 p = rows[('M', 'person')]
-# persons: units السبكي (wk, a, b) and ابن فهد (wk, a); the model has both
+# persons: units السبكي (wk, a, b) and ابن فهد (wk, a); the model has both, and Mecca
 assert (p['gold_any'], p['gold_maj'], p['gold_all'], p['R_maj'], p['P_any'], p['n_model']) == ('3', '3', '2', '1.000', '1.000', '3'), p
 pl = rows[('M', 'place')]
-# places: القاهرة (wk, a) and منفلوط (a only); the model has both
-assert (pl['gold_any'], pl['gold_maj'], pl['R_any'], pl['P_maj']) == ('2', '1', '1.000', '0.500'), pl
+# places: القاهرة (wk, a) and منفلوط (a only); the model has both, and Mecca
+assert (pl['gold_any'], pl['gold_maj'], pl['R_any'], pl['P_maj']) == ('2', '1', '1.000', '0.333'), pl
 ev = rows[('M', 'event')]
 # events: one unit (wk «وحج», a «وحج وجاور»); the model's three events: two overlap it, «فحفظ القرآن» does not
 assert (ev['gold_any'], ev['R_maj'], ev['n_model'], ev['P_any']) == ('1', '1.000', '3', '0.667'), ev
 w = rows[('M', 'work')]
 assert (w['gold_any'], w['gold_maj'], w['R_any'], w['R_maj']) == ('1', '0', '1.000', ''), w
 mo = rows[('M', 'month')]
-assert (mo['n_model'], mo['gold_any']) == ('1', '0') and rows[('M', 'ALL')]['n_model'] == '14', 'month items are not in ALL when the forms have none'
+assert (mo['n_model'], mo['gold_any']) == ('1', '0') and rows[('M', 'ALL')]['n_model'] == '16', 'month items are not in ALL when the forms have none'
 assert rows[('N', 'person')]['R_maj'] == '0.000' and rows[('N', 'ALL')]['n_model'] == '0'
 kinds = open(os.path.join(tmp, 'scores', 'kinds.tsv'), encoding='utf-8').read()
 assert 'その他\tNOT SCORED\twk\t1' in kinds

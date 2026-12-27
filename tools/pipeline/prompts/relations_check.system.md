@@ -18,9 +18,8 @@ Mistakes seen so far, look for them:
 - A relation word attached to the wrong name when several people are listed.
 - Teacher and student swapped: «أخذ عنه», «سمع منه», «قرأ عليه», «أجاز له» — find who learned from whom. «أخذ عنه فلان» means فلان is the student.
 - The «أستاذ» of a mamluk is his master, not a teacher: «أستاذه» in the life of a mamluk or an amir who was one is `patron`.
-- The shaykh of a Sufi circle is the `teacher` of its members, not their patron: «من فقراء الشيخ حسين», «من مريدي فلان», «من أصحاب الغمري».
 - A sultan or amir who gave the subject a rank or a post («أنعم عليه المؤيد بتقدمة», «ولاه الظاهر جقمق», «أمره عشرة») is `patron`. A reign that only dates something («في أيام الأشرف», «بعد موت المؤيد») is no relation.
-- The shaykh of a Sufi circle («من فقراء الشيخ حسين», «من أصحاب الغمري», «أحد جماعة الغمري») is `teacher`. «خليفة» of a shaykh makes
+- The shaykh of a Sufi circle («من فقراء الشيخ حسين», «من مريدي فلان», «من أصحاب الغمري», «أحد جماعة الغمري») is `teacher`. «خليفة» of a shaykh makes
   the shaykh `predecessor`, not `teacher`.
 - Kin words that contradict the genealogy in the names (the text calls a man the son of someone, and his own chain of
   «بن» says otherwise): answer `unsure` and say so in the reason; a person decides, and no relation is made.
