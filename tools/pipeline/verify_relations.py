@@ -16,7 +16,7 @@ merge writes the same rows with `check` (verdict, reason, flags) and `grp`:
 import os, sys, re, json, time, argparse, datetime, subprocess, hashlib, collections
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'identify', 'trial'))
-GUIDELINE = 'relations-check/0.1'
+GUIDELINE = 'relations-check/0.2'
 VERDICTS = ('agree', 'direction', 'type', 'other_person', 'not_relation', 'unsure')
 KIN = r'(?:عم|عمة|خال|خالة|جد|جدة|أخو|أخي|أخا|أخت|ابن|بن|بنت|ابنة|زوج|زوجة|حفيد|سبط|والد|والدة|صهر|ختن|ربيب|قريب)'
 OF = r'(?:أبيه|أبوه|أمه|أخيه|أخوه|أخته|جده|جدته|عمه|خاله|ابنه|ولده|ابنته|زوجته|زوجه|والده|والدته|أخي|أخت|عم|خال)'
