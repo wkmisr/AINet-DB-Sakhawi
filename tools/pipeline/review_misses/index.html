@@ -31,10 +31,11 @@ details.box summary{font-weight:700;cursor:pointer}
 #dots{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
 #dots button{min-width:40px;padding:4px 8px;font-variant-numeric:tabular-nums}
 #dots .done{background:var(--oksoft);border-color:var(--ok)}#dots .cur{border:2px solid var(--accent);font-weight:700}
-#text{display:flex;flex-wrap:wrap;gap:12px 6px;align-items:flex-start;font-size:28px;line-height:1.6;margin:10px 0 16px}
-#text .g{display:block;font:14px/1.45 var(--ja);direction:ltr;color:var(--ink);max-width:9.5em}
-#text.plain .g{display:none}
-#text .w{font:inherit;border:0;background:none;padding:0 5px 4px;border-radius:4px;text-align:center}
+#pair{display:grid;grid-template-columns:3fr 2fr;gap:8px 28px;align-items:start}
+#text{font-size:26px;line-height:2.2;margin:6px 0}
+#ja{margin:12px 0 0;line-height:2}
+@media(max-width:760px){#pair{grid-template-columns:1fr}}
+#text .w{font:inherit;border:0;background:none;padding:0 3px;border-radius:4px}
 #text .w:hover{background:var(--soft)}
 #text .w.used{box-shadow:inset 0 -3px 0 var(--ok)}
 #text .w.sel{background:var(--mark)}
@@ -74,8 +75,8 @@ details.box summary{font-weight:700;cursor:pointer}
     <li>本や建物の名前に入っている人名。</li>
     <li>名前のない集団（<span class="ar">جماعة</span> など）。</li>
   </ul>
-  <h2>訳語について</h2>
-  <p>各語の下の日本語は、一語ずつの訳語です。AI が付けたもので、誤りがあるかもしれません。おかしいと思ったら、メモに書いてください。</p>
+  <h2>訳文について</h2>
+  <p>本文に並べた訳文は、読むときの助けです。AI が付けたもので、誤りがあるかもしれません。印は、本文を読んで付けてください。訳がおかしいと思ったら、メモに書いてください。</p>
   <h2>迷ったとき</h2>
   <p>印を付けたうえで、「自信がない」に印を付けてください。答えは自動で保存され、途中でやめても続きから始められます。作業にかかった時間も、伝記ごとに記録します。</p>
 </details>
@@ -83,15 +84,14 @@ details.box summary{font-weight:700;cursor:pointer}
   <div id="dots" role="group" aria-label="伝記の一覧"></div>
   <section class="box">
     <p class="hint"><b id="rid"></b>　<span id="say"></span></p>
-    <p id="text" class="ar"></p>
-    <div class="line" style="margin:0"><button id="gl" aria-pressed="true">訳語を隠す</button></div>
+    <div id="pair"><p id="text" class="ar"></p><p id="ja"></p></div>
   </section>
   <section class="box" id="form" hidden>
     <p style="margin:0"><b id="pick" class="ar" style="font-size:22px"></b></p>
     <div class="line"><label><input type="checkbox" id="unsure"> 自信がない</label><input type="text" id="memo" placeholder="メモ（書かなくてもよい）" aria-label="メモ"><button id="clear">選び直す</button><button class="main" id="add">印を付ける</button></div>
   </section>
   <section class="box"><h2>印を付けた語</h2><ul id="list"></ul></section>
-  <section class="box"><label for="note"><b>この伝記についてのメモ</b>（訳語の誤り、難しかった点など。書かなくてもよい）</label><div class="line"><input type="text" id="note"></div></section>
+  <section class="box"><label for="note"><b>この伝記についてのメモ</b>（訳の誤り、難しかった点など。書かなくてもよい）</label><div class="line"><input type="text" id="note"></div></section>
   <div class="foot"><button class="main" id="finish"></button><button id="copy">答えをコピー</button><span class="hint" id="copied" role="status"></span></div>
 </div>
 </main>
@@ -110,18 +110,17 @@ async function push(id,again){                            // one write at a time
   catch(e){failed=true;status('保存できませんでした。もう一度試します',true);setTimeout(()=>push(id,true),8000)}
   finally{queue[id]=0}
 }
-const W=()=>live().words,words=(f,t)=>W().slice(f,t+1).map(x=>x[0]).join(' ');
+const words=(f,t)=>live().text.split(' ').slice(f,t+1).join(' ');
 function say(){$('say').textContent=a==null?'人物を指す語を押してください。':b==null?'二語以上なら、最後の語も押してください。':''}
 function draw(){
   const L=live(),R=rec(L.id),box=$('text');box.textContent='';$('rid').textContent=L.id+'（'+(cur+1)+' / '+DATA.lives.length+'）';
-  L.words.forEach(([w,g],i)=>{if(!/[\u0621-\u064A]/.test(w)){const p=box.lastElementChild;if(p)p.firstChild.data+=' '+w;return}const x=el('button','w',w);x.type='button';x.dataset.i=i;x.append(el('span','g',g));x.onclick=()=>pick(i);box.append(x)});
+  L.text.split(' ').forEach((w,i)=>{if(!/[\u0621-\u064A]/.test(w)){box.append(w+' ');return}const x=el('button','w',w);x.type='button';x.dataset.i=i;x.onclick=()=>pick(i);box.append(x,' ')});$('ja').textContent=L.ja;
   reset();$('note').value=R.note||'';list();dots();
 }
 function reset(){a=b=null;$('form').hidden=true;$('unsure').checked=false;$('memo').value='';paint();say()}
 function paint(){const R=rec(live().id);$('text').querySelectorAll('.w').forEach(x=>{const i=+x.dataset.i,s=a!=null&&i>=a&&i<=(b??a);x.classList.toggle('sel',s);x.setAttribute('aria-pressed',s);x.classList.toggle('used',R.marks.some(r=>i>=r.from&&i<=r.to))})}
 function pick(i){if(a==null||b!=null){a=i;b=null}else if(i===a){reset();return}else if(i<a){b=a;a=i}else b=i;$('form').hidden=false;$('pick').textContent=words(a,b??a);paint();say()}
 $('clear').onclick=reset;
-$('gl').onclick=()=>{const h=$('text').classList.toggle('plain');$('gl').textContent=h?'訳語を出す':'訳語を隠す'};
 $('add').onclick=()=>{const id=live().id;rec(id).marks.push({from:a,to:b??a,quote:words(a,b??a),unsure:$('unsure').checked,memo:$('memo').value.trim()});reset();list();push(id)};
 $('note').onchange=()=>{const id=live().id;rec(id).note=$('note').value.trim();push(id)};
 function list(){const id=live().id,R=rec(id),u=$('list');u.textContent='';
