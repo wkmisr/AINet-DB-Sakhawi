@@ -195,12 +195,12 @@ Types: `father`, `mother`, `son`, `daughter`, `brother`, `sister`, `grandfather`
 
 - `teacher`: `a` taught `b`, in any form (reading, hearing, ijāza, companionship for learning). If
   the subject taught the person named, `a` is `0`. Add `how` with the verb of the text when there is
-  one («قرأ», «سمع», «أجاز», «أخذ», «تفقه», «لازم»).
+  one («قرأ», «سمع», «أجاز», «أخذ», «تفقه», «لازم»). The shaykh of a Sufi circle to which he belonged is
+  his teacher too, not his patron («من فقراء الشيخ حسين», «من مريدي فلان», «من أصحاب الغمري»); `how` is that word.
 - `patron`: `a` is the master or protector of `b`.
   - The master whom the nisba names («الظاهري جقمق»; see the person items).
   - The «أستاذ» of a mamluk is his master, never his `teacher` («رقاه أستاذه»).
   - A sultan or amir who gave the subject a rank or a post («أنعم عليه المؤيد بتقدمة», «ولاه الظاهر جقمق»).
-  - The shaykh of a Sufi circle to which he belonged («من فقراء الشيخ حسين», «من جماعة فلان»).
   - A reign that only gives the time («في أيام الأشرف», «بعد موت المؤيد») is no relation.
 - `mediator`: `a` got `b` a post or a favour from someone else («بسفارة فلان»). He is not the predecessor.
 - A teacher of the subject's father is the teacher of the father's item, not of the subject. Each
