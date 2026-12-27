@@ -1,0 +1,109 @@
+schema: aind-yaml/0.1
+id: AIND-D08267
+source:
+  uid: '414979130388'
+sex: M
+name:
+  full: محمد بن علي الجدي المكي
+death:
+  id: d
+  date:
+    month_mention: m4
+    ah: 880-05
+    century: assumed
+  mention: m5
+  places:
+  - mention: m6
+    role: between
+  - mention: m10
+    role: between
+  - mention: m8
+    role: burial
+states:
+- id: s1
+  type: office
+  mention: m1
+  places:
+  - ref: TMP-L-00036
+events:
+- id: e1
+  type: other
+  mention: m7
+  places:
+  - mention: m8
+    role: burial
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m9
+notes:
+- type: left_out
+  text: «ابن خضراء» (item 3) is not kept as a person mention
+mentions:
+- id: m1
+  kind: office
+  quote: معلم القبانيين
+  ref: TMP-O-00417
+- id: m2
+  kind: place
+  quote: بجدة
+  norm: جدة
+  ref: TMP-L-00036
+- id: m4
+  kind: month
+  quote: في جمادى الأولى
+  norm: في جمادي الاولي
+  value:
+    m: 5
+- id: m5
+  kind: year
+  quote: سنة ثمانين
+  value:
+    ah: 880
+    century: assumed
+- id: m6
+  kind: place
+  quote: جدة
+  ref: TMP-L-00036
+- id: m10
+  kind: place
+  quote: مكة
+  ref: gn:104515
+- id: m7
+  kind: event
+  quote: وحمل فدفن بالمعلاة
+- id: m8
+  kind: place
+  quote: بالمعلاة
+  norm: المعلاة
+  ref: wd:Q42004
+- id: m9
+  kind: person
+  quote: ابن فهد
+  ref: AIND-D05979
+  cert: medium
+translation:
+  ja: ムハンマド・ブン・アリー、ジュッダの人、マッカの人。ジュッダの秤量人（カッバーニー）たちの頭。イブン・ハドラーの名で知られる。80年ジュマーダー1月、ジュッダとマッカの間で没し、運ばれてマアラー墓地に葬られた。イブン・ファフドがその年月を記した。
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-haiku-5-5
+    guideline: extraction-trial/0.3
+    date: '2026-12-26T07:06:23+00:00'
+    commit: 73f4b20af55be05295761acc493320a1a7dfdd85
+  identification:
+    run: HL_S
+    cascade:
+      settled:
+      - m9
+      open:
+      - m3
+    model_reported: null
+    date: null
+  reviewed:
+    persons:
+    - m9
+    entities:
+    - n1
+    - n6

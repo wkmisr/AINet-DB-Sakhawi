@@ -1,0 +1,169 @@
+schema: aind-yaml/0.1
+id: AIND-D06711
+source:
+  uid: '272671717641'
+sex: M
+name:
+  full: محمد بن أحمد بن عبد الله ناصر الدين الدمشقي النشنوي المؤذن بجامع المارداني بالمزة ويعرف بابن الحكار
+birth:
+  id: b
+  date:
+    month_mention: m1
+    ah: 761-08
+  mention: m2
+persons:
+- id: p1
+  label: ابن أميلة
+  for:
+  - m8
+  status: not_found
+relations:
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: m8
+  passive: AIND-D06711
+  methods:
+  - TMP-S-00003
+  cert: low
+  note:
+    ja: 伝聞。サハーウィーは伝えた二人（البرهان العجلوني、ابن أبي عذيبة）を «وليسا بمعتمدين»（信頼できない）と退けている。
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: AIND-D06711
+  passive: m91
+  methods:
+  - TMP-S-00004
+states:
+- id: s1
+  type: office
+  mention: m3
+  orgs:
+  - mention: m4
+events:
+- id: e1
+  type: learning
+  mention: m10
+  date:
+    ah: 850
+    century: assumed
+    mention: m11
+  persons:
+  - mention: m91
+  places:
+  - mention: m6
+- id: e2
+  type: learning
+  mention: m12
+  persons:
+  - mention: m8
+assessments:
+- id: v1
+  mention: m13
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m7
+- id: c2
+  mention: null
+  persons:
+  - mention: m9
+mentions:
+- id: m1
+  kind: month
+  quote: في شعبان
+  value:
+    m: 8
+- id: m2
+  kind: year
+  quote: سنة إحدى وستين وسبعمائة
+  norm: سنة احدي وستين وسبعماءة
+  value:
+    ah: 761
+- id: m3
+  kind: office
+  quote: المؤذن
+  norm: المءذن
+  ref: wd:Q239718
+- id: m4
+  kind: institution
+  quote: جامع المارداني
+  ref: TMP-I-00136
+  cert: medium
+- id: m5
+  kind: place
+  quote: بالمزة
+  norm: المزة
+  ref: TMP-L-00240
+- id: m6
+  kind: place
+  quote: دمشق
+  ref: gn:170654
+- id: m7
+  kind: person
+  quote: البرهان العجلوني
+  ref: TMP-P-000941
+  cert: medium
+- id: m8
+  kind: person
+  quote: ابن أميلة
+  norm: ابن اميلة
+  ref: AIND-D06711#p1
+- id: m9
+  kind: person
+  quote: ابن أبي عذيبة
+  norm: ابن ابي عذيبة
+  ref: AIND-D01457
+  cert: medium
+- id: m10
+  kind: event
+  quote: أجاز لي في سنة خمسين من دمشق
+  norm: اجاز لي في سنة خمسين من دمشق
+- id: m11
+  kind: year
+  quote: سنة خمسين
+  value:
+    ah: 850
+    century: assumed
+- id: m12
+  kind: event
+  quote: سمع على ابن أميلة
+  norm: سمع علي ابن اميلة
+  cert: low
+- id: m13
+  kind: assessment
+  quote: وليسا بمعتمدين
+  speaker: quoted
+- id: m91
+  kind: person
+  quote: لي
+  ref: AIND-D07578
+translation:
+  ja: ムハンマド・ブン・アフマド・ブン・アブドゥッラー、ナースィルッディーン、ダマスクスの人、ナシュナウィー。ミッザのマーリダーニー・モスクのムアッズィン。イブン・アル＝ハッカールの名で知られる。761年シャアバーン月に生まれた。50年にダマスクスから私にイジャーザを与えた。ブルハーン・アル＝アジュルーニーは、彼がイブン・ウマイラに聴講したと主張し、イブン・アビー・ウザイバも同じことを述べ、彼が50年より後まで生きたとも述べたが、この二人は信頼できない。
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-haiku-5-5
+    guideline: extraction-trial/0.3
+    date: '2026-12-26T07:06:20+00:00'
+    commit: 73f4b20af55be05295761acc493320a1a7dfdd85
+  identification:
+    run: HL_S
+    cascade:
+      settled:
+      - m8
+      - m9
+      open:
+      - m7
+    model_reported: null
+    date: null
+  reviewed:
+    persons:
+    - m7
+    - m9
+    entities:
+    - n3
+    - n4
+    - n5

@@ -1,0 +1,114 @@
+schema: aind-yaml/0.1
+id: AIND-D10170
+source:
+  uid: '719058914969'
+sex: M
+name:
+  full: هبة الله واسمه محمد بن أحمد بن إبرهيم بن محمد المغربي الفاسي نزيل مكة
+death:
+  id: d
+  date:
+    ah: 868
+    century: assumed
+  mention: m2
+persons:
+- id: p1
+  label: محمد الصغير
+  for:
+  - m3
+  status: not_found
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m3
+  passive: AIND-D10170
+  methods:
+  - TMP-S-00008
+states:
+- id: s1
+  type: office
+  mention: m7
+events:
+- id: e1
+  type: travel
+  mention: m6
+  places:
+  - mention: m5
+- id: e2
+  type: learning
+  mention: m8
+  persons:
+  - mention: m3
+  places:
+  - mention: m4
+assessments:
+- id: v1
+  mention: m9
+  assessor: m1
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m1
+mentions:
+- id: m1
+  kind: person
+  quote: ابن عزم
+  ref: AIND-D08351
+- id: m2
+  kind: year
+  quote: سنة ثمان وستين
+  value:
+    ah: 868
+    century: assumed
+- id: m3
+  kind: person
+  quote: محمد الصغير
+  ref: AIND-D10170#p1
+- id: m4
+  kind: place
+  quote: فاس
+  ref: TMP-L-00051
+- id: m5
+  kind: place
+  quote: مكة
+  ref: gn:104515
+- id: m6
+  kind: event
+  quote: نزيل مكة
+- id: m7
+  kind: office
+  quote: شيخ الإقراء
+  norm: شيخ الاقراء
+  ref: TMP-O-00219
+- id: m8
+  kind: event
+  quote: أخذ القراآت عن محمد الصغير شيخ فاس
+  norm: اخذ القراات عن محمد الصغير شيخ فاس
+- id: m9
+  kind: assessment
+  quote: شيخ الإقراء على الإطلاق
+  norm: شيخ الاقراء علي الاطلاق
+  speaker: quoted
+  by: m1
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-haiku-5-5
+    guideline: extraction-trial/0.3
+    date: '2026-12-26T07:06:42+00:00'
+    commit: 73f4b20af55be05295761acc493320a1a7dfdd85
+  identification:
+    run: HL_S
+    cascade:
+      settled:
+      - m1
+      - m3
+      open: []
+    model_reported: null
+    date: null
+  reviewed:
+    persons: []
+    entities:
+    - n7

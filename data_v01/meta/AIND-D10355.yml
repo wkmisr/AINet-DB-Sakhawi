@@ -1,0 +1,159 @@
+schema: aind-yaml/0.1
+id: AIND-D10355
+source:
+  uid: '290291994700'
+sex: M
+name:
+  full: يزيد بن إبرهيم بن جماز شيخ بني سعد
+death:
+  id: d
+  date:
+    month_mention: m7
+    ah: 879-04
+    century: assumed
+  mention: m8
+persons:
+- id: p1
+  label: ناصر الدين محمد بن البدر بن عطية
+  for:
+  - m1
+  - m2
+  status: not_found
+- id: p2
+  label: مهنا بن عطية
+  for:
+  - m91
+  status: undetermined
+relations:
+- id: r1
+  type: social
+  subtype: killer
+  active: m2
+  passive: AIND-D10355
+  phrase: خرج عليه
+- id: r3
+  type: kin
+  subtype: paternal_uncle
+  active: m91
+  passive: m2
+states:
+- id: s1
+  type: office
+  mention: m3
+  groups:
+  - label: بني وائل
+    role: led
+  holder:
+  - mention: m2
+- id: s2
+  type: office
+  mention: m9
+  groups:
+  - label: بني سعد
+    role: led
+events:
+- id: e1
+  type: other
+  mention: m5
+  persons:
+  - mention: m1
+  - mention: m2
+  - mention: m91
+  places:
+  - mention: m4
+assessments:
+- id: v1
+  mention: m10
+- id: v2
+  mention: m11
+- id: v3
+  mention: m12
+- id: v4
+  mention: m13
+notes:
+- type: left_out
+  text: «مملوك من جهة السلطان» (item 6) is not kept as a person mention
+- type: left_out
+  text: «الناس» (item 14) is not kept as a person mention
+mentions:
+- id: m1
+  kind: person
+  quote: ابن أخي مهنا بن عطية
+  norm: ابن اخي مهنا بن عطية
+  ref: AIND-D10355#p1
+- id: m2
+  kind: person
+  quote: ناصر الدين محمد بن البدر بن عطية
+  ref: AIND-D10355#p1
+- id: m3
+  kind: office
+  quote: شيخ بني وائل
+  norm: شيخ بني واءل
+  ref: TMP-O-00095
+- id: m4
+  kind: place
+  quote: بدجوة
+- id: m5
+  kind: event
+  quote: خرج عليه ناصر الدين محمد بن البدر بن عطية شيخ بني وائل وابن أخي مهنا بن عطية نهارا في طائفة إلى أن أدركوه بدجوة فقتلوه مع جماعة من أتباعه منهم مملوك من جهة السلطان
+  norm: خرج عليه ناصر الدين محمد بن البدر بن عطية شيخ بني واءل وابن اخي مهنا بن عطية نهارا في طاءفة الي ان ادركوه بدجوة فقتلوه مع جماعة من اتباعه منهم مملوك من جهة السلطان
+- id: m7
+  kind: month
+  quote: في سلخ ربيع الآخر
+  norm: في سلخ ربيع الاخر
+  value:
+    m: 4
+- id: m8
+  kind: year
+  quote: سنة تسع وسبعين
+  value:
+    ah: 879
+    century: assumed
+- id: m9
+  kind: office
+  quote: شيخ بني سعد
+  ref: TMP-O-00095
+- id: m10
+  kind: assessment
+  quote: شجاعا متدينا
+- id: m11
+  kind: assessment
+  quote: يحب العلماء والصلحاء
+- id: m12
+  kind: assessment
+  quote: ويكثر من الصوم والإطعام
+  norm: ويكثر من الصوم والاطعام
+- id: m13
+  kind: assessment
+  quote: ويبعد المفسدين
+- id: m91
+  kind: person
+  quote: مهنا بن عطية
+  ref: AIND-D10355#p2
+translation:
+  ja: ヤズィード・ブン・イブラーヒーム・ブン・ジャンマーズ、バヌー・サアドの首長。バヌー・ワーイルの首長で、ムハンナー・ブン・アティーヤの兄弟の子である、ナースィルッディーン・ムハンマド・ブン・アル＝バドル・ブン・アティーヤが、一団を率いて白昼に彼を襲い、ダジュワで追いついて、従者の一団とともに彼を殺した。その中にはスルターンの側のマムルークが一人いた。それは79年ラビーウ2月の末日のことであった。伝えられるところでは、彼は勇敢で信心深く、学者と敬虔な人々を愛し、断食と施食を多く行い、悪事をなす者を遠ざけていた。人々はこのことを悲しんだ。神が彼を赦したまわんことを。
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-haiku-5-5
+    guideline: extraction-trial/0.3
+    date: '2026-12-26T07:06:57+00:00'
+    commit: 73f4b20af55be05295761acc493320a1a7dfdd85
+  identification:
+    run: HL_S
+    cascade:
+      settled:
+      - m1
+      - m2
+      - m6
+      open:
+      - m14
+    model_reported: null
+    date: null
+  reviewed:
+    persons:
+    - m6
+    entities:
+    - n3
+    - n4
+    - n9

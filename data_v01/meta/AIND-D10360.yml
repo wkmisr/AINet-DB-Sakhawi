@@ -1,0 +1,151 @@
+schema: aind-yaml/0.1
+id: AIND-D10360
+source:
+  uid: '236718149737'
+sex: M
+name:
+  full: يشبك الأنالي
+persons:
+- id: p1
+  label: أمه
+  for:
+  - m1
+  status: not_found
+relations:
+- id: r1
+  type: social
+  subtype: patron
+  active: m2
+  passive: AIND-D10360
+  phrase: رقاه
+- id: r2
+  type: kin
+  subtype: mother
+  active: m1
+  passive: AIND-D10360
+- id: r3
+  type: social
+  subtype: other
+  active: m6
+  passive: AIND-D10360
+  phrase: قبض عليه وحبسه
+states:
+- id: s1
+  type: office
+  mention: m3
+- id: s2
+  type: office
+  mention: m5
+- id: s3
+  type: rank
+  mention: m91
+events:
+- id: e1
+  type: other
+  mention: m4
+- id: e2
+  type: other
+  mention: m7
+  date:
+    month_mention: m8
+    ah: 824-08
+    century: assumed
+    mention: m9
+  persons:
+  - mention: m6
+assessments:
+- id: v1
+  mention: m10
+- id: v2
+  mention: m11
+- id: v3
+  mention: m12
+death:
+  id: d
+  date:
+    notBefore: 824
+  note:
+    ja: 824年シャアバーン月に投獄され、そのまま獄中で没した。没年は本文にない。
+mentions:
+- id: m1
+  kind: person
+  quote: أمه
+  norm: امه
+  ref: AIND-D10360#p1
+- id: m2
+  kind: person
+  quote: أستاذه
+  norm: استاذه
+  ref: AIND-D03345
+  cert: medium
+- id: m3
+  kind: office
+  quote: أستادارا
+  norm: استادارا
+  ref: TMP-O-00064
+- id: m4
+  kind: event
+  quote: ثم قدم في الدولة المظفرية
+- id: m5
+  kind: office
+  quote: رأس نوبة النوب
+  norm: راس نوبة النوب
+  ref: TMP-O-00092
+- id: m6
+  kind: person
+  quote: ططر
+  ref: AIND-D03422
+- id: m7
+  kind: event
+  quote: ثم قبض عليه ططر وحبسه في شعبان سنة أربع وعشرين
+  norm: ثم قبض عليه ططر وحبسه في شعبان سنة اربع وعشرين
+- id: m8
+  kind: month
+  quote: في شعبان
+  value:
+    m: 8
+- id: m9
+  kind: year
+  quote: سنة أربع وعشرين
+  norm: سنة اربع وعشرين
+  value:
+    ah: 824
+    century: assumed
+- id: m10
+  kind: assessment
+  quote: مليح الشكل
+- id: m11
+  kind: assessment
+  quote: حشما كريما
+- id: m12
+  kind: assessment
+  quote: ذا مروءة وتعصب
+  norm: ذو مروءة وتعصب
+- id: m91
+  kind: office
+  quote: قدم
+  ref: TMP-O-00083
+translation:
+  ja: ヤシュバク、アル＝アナーリー。そう呼ばれたのは、母とともに故郷から来たためで、「アナーリー」はトルコ語で「母のいる者」の意である。ムアイヤド・シャイフのマムルーク。主人が彼を昇進させ、ウスターダールとなった。ついでムザッファルの治世に千人長（タクディマ）となり、ラアス・ナウバト・アン＝ヌワブを務めた。ついでタタルが24年シャアバーン月に彼を捕らえて投獄し、そのまま没した。容姿の美しい若者で、慎み深く、気前がよく、男気と党派心があった。
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-haiku-5-5
+    guideline: extraction-trial/0.3
+    date: '2026-12-26T07:07:01+00:00'
+    commit: 73f4b20af55be05295761acc493320a1a7dfdd85
+  identification:
+    run: HL_S
+    cascade:
+      settled:
+      - m1
+      - m6
+      open:
+      - m2
+    model_reported: null
+    date: null
+  reviewed:
+    persons:
+    - m2
+    entities:
+    - n3
