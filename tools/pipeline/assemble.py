@@ -76,7 +76,7 @@ def proclitics(quote, kind, known):
         return 0
     w = quote.split()[0]
     for p in (2, 1):
-        if len(w) > p + 1 and all(c in PROCLITIC for c in w[:p]):
+        if len(w) > p + 1 and all(c in PROCLITIC for c in w[:p]) and (p == 1 or w[0] in 'وف'):      # two particles begin with «و» or «ف»: «بباب» is ب + باب
             rest = w[p:]
             if rest.startswith('ال') or (p == 1 and w[0] == 'ل' and w[1:].startswith('ل')):
                 return p

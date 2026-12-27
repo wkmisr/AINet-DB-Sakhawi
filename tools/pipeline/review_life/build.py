@@ -48,9 +48,9 @@ lives, agreed = [], []
 for f in sorted(glob.glob(os.path.join(a.out_dir, 'meta', '*.yml'))):
     rec = yaml.safe_load(open(f, encoding='utf-8')); rid = rec['id']
     body = open(os.path.join(a.out_dir, 'text', rid + '.md'), encoding='utf-8').read().split('\n')[1]
-    plain, pos, last = '', {}, 0
+    plain, pos, skip, last = '', {}, {}, 0
     for t in TAG.finditer(body):
-        plain += body[last:t.start()]; pos[t.group(2)] = len(plain) + int(t.group(1)); last = t.end()
+        plain += body[last:t.start()]; pos[t.group(2)] = len(plain) + int(t.group(1)); skip[t.group(2)] = int(t.group(1)); last = t.end()
     plain += body[last:]
     ms = {m['id']: m for m in rec['mentions']}
     ans = {r['mention']: r for r in load(os.path.join(a.batch_dir, 'identify/runs/HL_S', rid + '.json'))['answer']['results']}
@@ -62,7 +62,7 @@ for f in sorted(glob.glob(os.path.join(a.out_dir, 'meta', '*.yml'))):
         n, x, ag = m['id'], ans.get(m['id'], {}), AG.get((rid, m['id']), {})
         key = f'{rid}.{n}'; ref = (m.get('ref') or '') if '#' not in (m.get('ref') or '') else ''
         reg = next((v for v in (x.get('same_as'), x.get('registry_id')) if isinstance(v, str) and v.startswith('TMP-P')), None)
-        c = {'key': key, 'm': n, 'q': m['quote'], 's': pos[n], 'v': x.get('verdict') or ('identified' if ref.startswith('AIND') else 'undetermined'),
+        c = {'key': key, 'm': n, 'q': m['quote'], 's': pos[n], 'n': len(m['quote']) - (skip[n] if not plain.startswith(m['quote'], pos[n]) else 0), 'v': x.get('verdict') or ('identified' if ref.startswith('AIND') else 'undetermined'),
              'id': x.get('id') or (ref if ref.startswith('AIND') else None) or reg, 'cert': x.get('certainty') or m.get('cert'),
              'note': x.get('note') or x.get('decides') or '', 'ev': [[e.get('entry'), e.get('quote')] for e in x.get('evidence') or []],
              'chk': [ag.get('verifier') or '', ag.get('verifier_certainty') or '', ag.get('agree') or '']}
@@ -96,7 +96,7 @@ for f in sorted(glob.glob(os.path.join(a.out_dir, 'meta', '*.yml'))):
         if m['kind'] not in ('place', 'institution', 'office', 'work'):
             continue
         x = fin.get(int(m['id'][1:]), {}); e = ENT.get(m.get('ref') or '', {})
-        ents.append({'key': f"{rid}.{m['id']}", 'm': m['id'], 'k': m['kind'], 'q': m['quote'], 's': pos[m['id']], 'ref': m.get('ref'),
+        ents.append({'key': f"{rid}.{m['id']}", 'm': m['id'], 'k': m['kind'], 'q': m['quote'], 's': pos[m['id']], 'n': len(m['quote']) - (skip[m['id']] if not plain.startswith(m['quote'], pos[m['id']]) else 0), 'ref': m.get('ref'),
                      'label': e.get('label_ar', ''), 'cls': e.get('class', ''), 'how': 'dic' if x.get('by') == 'dictionary' and not x.get('check') else 'mod',
                      'note': (x.get('note') or '') if x.get('by') != 'dictionary' else (x.get('check') or ''),
                      'pl': (ENT.get(x.get('place') or '') or {}).get('label_ar', '')})

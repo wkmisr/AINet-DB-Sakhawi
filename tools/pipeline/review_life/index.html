@@ -54,7 +54,7 @@ function msg(t,b){$('save').textContent=t;$('save').className=b?'bad':''}
 const life=()=>L[cur],lab=(l,m)=>m?'<span class="ar">'+esc((l.persons.concat(l.ents).find(p=>p.m===m)||{}).q||m)+'</span>':'この伝記の人';
 const need=l=>{const s=st(l.id);return [...l.persons.filter(p=>p.g<2&&!s.persons[p.key]).map(p=>p.m),...l.rels.filter(r=>r.g<2&&!s.rels[r.key]).map(r=>r.a||r.b)]};
 function text(){const l=life(),t=l.text,todo=new Set(need(l));let o='',at=0;
- for(const x of [...l.persons.map(p=>({...p,c:'p'})),...l.ents].sort((a,b)=>a.s-b.s||b.q.length-a.q.length)){if(x.s<at)continue;o+=esc(t.slice(at,x.s))+'<span data-m="'+x.m+'" class="'+(x.c||'')+(todo.has(x.m)?' todo':'')+'">'+esc(x.q)+'</span>';at=x.s+x.q.length}
+ for(const x of [...l.persons.map(p=>({...p,c:'p'})),...l.ents].sort((a,b)=>a.s-b.s||b.n-a.n)){if(x.s<at)continue;o+=esc(t.slice(at,x.s))+'<span data-m="'+x.m+'" class="'+(x.c||'')+(todo.has(x.m)?' todo':'')+'">'+esc(t.slice(x.s,x.s+x.n))+'</span>';at=x.s+x.n}
  $('text').innerHTML=o+esc(t.slice(at))}
 const who=i=>{const e=E[i];return e?'<div class="who ar">'+esc(e.head)+'</div>'+(e.born||e.died?'<div class="dates ar">'+esc(e.born)+(e.born&&e.died?' ／ ':'')+esc(e.died)+'</div>':'')+(e.reg?'<div class="sub">'+esc(e.reg)+'</div>':''):''};
 const pdText=(d,id)=>d==='other'?'この人物にする：'+id:({accept:'機械の答えのまま',undetermined:'保留',not_found:'本伝なし',not_person:'人物ではない'})[d];
