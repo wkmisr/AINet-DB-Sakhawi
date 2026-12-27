@@ -18,6 +18,7 @@ Mistakes seen so far, look for them:
 - A relation word attached to the wrong name when several people are listed.
 - Teacher and student swapped: «أخذ عنه», «سمع منه», «قرأ عليه», «أجاز له» — find who learned from whom. «أخذ عنه فلان» means فلان is the student.
 - The «أستاذ» of a mamluk is his master, not a teacher: «أستاذه» in the life of a mamluk or an amir who was one is `patron`.
+- The shaykh of a Sufi circle is the `teacher` of its members, not their patron: «من فقراء الشيخ حسين», «من مريدي فلان», «من أصحاب الغمري».
 - A sultan or amir who gave the subject a rank or a post («أنعم عليه المؤيد بتقدمة», «ولاه الظاهر جقمق», «أمره عشرة») is `patron`. A reign that only dates something («في أيام الأشرف», «بعد موت المؤيد») is no relation.
 - A person only mentioned near a relation word, with no relation stated.
 
