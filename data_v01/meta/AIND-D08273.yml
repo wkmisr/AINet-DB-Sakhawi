@@ -1,0 +1,102 @@
+schema: aind-yaml/0.1
+id: AIND-D08273
+source:
+  uid: '580913345972'
+sex: M
+name:
+  full: محمد بن علي القدسي ثم القاهري الشافعي
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m4
+  passive: AIND-D08273
+  methods:
+  - label: أخذ
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m5
+  passive: AIND-D08273
+  methods:
+  - label: أخذ
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: m6
+  passive: AIND-D08273
+  methods:
+  - label: أكمل
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: m7
+  passive: AIND-D08273
+  methods:
+  - label: أكمل
+events:
+- id: e1
+  type: learning
+  mention: m3
+- id: e2
+  type: learning
+  mention: m8
+  persons:
+  - mention: m4
+  - mention: m5
+  - mention: m6
+  - mention: m7
+mentions:
+- id: m3
+  kind: event
+  quote: اشتغل
+- id: m4
+  kind: person
+  quote: الشهابين السكندري
+  ref: AIND-D00623
+- id: m5
+  kind: person
+  quote: ابن أسد
+  norm: ابن اسد
+  ref: AIND-D00540
+- id: m6
+  kind: person
+  quote: الزينين الهيثمي
+  ref: AIND-D04081
+  cert: medium
+- id: m7
+  kind: person
+  quote: جعفر
+  ref: AIND-D02414
+  cert: medium
+- id: m8
+  kind: event
+  quote: وأخذ القراآت عن الشهابين السكندري وابن أسد وأكملها على الزينين الهيثمي وجعفر
+  norm: واخذ القراات عن الشهابين السكندري وابن اسد واكملها علي الزينين الهيثمي وجعفر
+translation:
+  ja: ムハンマド・ブン・アリー、エルサレムの人、のちカイロの人、シャーフィイー派。学問に励み、キラーアート（クルアーン読誦学）を二人のシハーブ、すなわちサカンダリーとイブン・アサドから学び、二人のザイン、すなわちハイサミーとジャアファルのもとでそれを修了した。
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-haiku-5-5
+    guideline: extraction-trial/0.3
+    date: '2026-12-26T07:06:22+00:00'
+    commit: 73f4b20af55be05295761acc493320a1a7dfdd85
+  identification:
+    run: HL_S
+    cascade:
+      settled:
+      - m7
+      open:
+      - m4
+      - m5
+      - m6
+    model_reported: null
+    date: null
+  reviewed:
+    persons:
+    - m6
+    - m7
+    entities:
+    - n1
+    - n2

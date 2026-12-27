@@ -1,0 +1,79 @@
+schema: aind-yaml/0.1
+id: AIND-D06713
+source:
+  uid: '149623421193'
+sex: M
+name:
+  full: محمد بن الشهاب أحمد بن عبد الله الحبيشي المدني المادح أبوه أخو عبد الرحمن الماضي ، ممن سمع مني بالمدينة
+relations:
+- id: r1
+  type: kin
+  subtype: brother
+  active: AIND-D06713
+  passive: m2
+  methods:
+  - label: أخو
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m90
+  passive: AIND-D06713
+  methods:
+  - label: سمع
+- id: r3
+  type: kin
+  subtype: father
+  active: m1
+  passive: AIND-D06713
+events:
+- id: e1
+  type: learning
+  mention: m4
+  persons:
+  - mention: m90
+  places:
+  - mention: m3
+mentions:
+- id: m1
+  kind: person
+  quote: أبوه
+  norm: ابوه
+  ref: AIND-D00927
+  cert: medium
+- id: m2
+  kind: person
+  quote: عبد الرحمن الماضي
+  ref: AIND-D03564
+- id: m3
+  kind: place
+  quote: المدينة
+  ref: gn:109223
+- id: m4
+  kind: event
+  quote: ممن سمع مني بالمدينة
+- id: m90
+  kind: person
+  quote: مني
+  ref: AIND-D07578
+translation:
+  ja: ムハンマド・ブン・アッ＝シハーブ・アフマド・ブン・アブドゥッラー、フバイシー（ハビーシー）、マディーナの人。頌詩詠み（マーディフ）であったのは彼の父。前出のアブドゥッラフマーンの兄弟。マディーナで私から聴講した者の一人。
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-haiku-5-5
+    guideline: extraction-trial/0.3
+    date: '2026-12-26T07:06:17+00:00'
+    commit: 73f4b20af55be05295761acc493320a1a7dfdd85
+  identification:
+    run: HL_S
+    cascade:
+      settled: []
+      open:
+      - m1
+      - m2
+    model_reported: null
+    date: null
+  reviewed:
+    persons:
+    - m1
+    entities: []

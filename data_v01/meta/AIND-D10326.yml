@@ -1,0 +1,61 @@
+schema: aind-yaml/0.1
+id: AIND-D10326
+source:
+  uid: '977444818955'
+sex: M
+name:
+  full: يحيى بن محمد الجبرتي الجوزي من فقراء الشيخ حسين الجوزي
+persons:
+- id: p1
+  label: الشيخ حسين الجوزي
+  for:
+  - m1
+  status: not_found
+relations:
+- id: r1
+  type: social
+  subtype: patron
+  active: m1
+  passive: AIND-D10326
+  methods:
+  - label: فقراء
+events:
+- id: e1
+  type: learning
+  mention: m4
+  places:
+  - mention: m3
+notes:
+- type: left_out
+  text: «من فقراء الشيخ حسين الجوزي» (item 2) is not kept as a person mention
+mentions:
+- id: m1
+  kind: person
+  quote: الشيخ حسين الجوزي
+  ref: AIND-D10326#p1
+- id: m3
+  kind: place
+  quote: بالمدينة
+  norm: المدينة
+  ref: gn:109223
+- id: m4
+  kind: event
+  quote: ممن سمع مني بالمدينة
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-haiku-5-5
+    guideline: extraction-trial/0.3
+    date: '2026-12-26T07:06:43+00:00'
+    commit: 73f4b20af55be05295761acc493320a1a7dfdd85
+  identification:
+    run: HL_S
+    cascade:
+      settled:
+      - m1
+      open: []
+    model_reported: null
+    date: null
+  reviewed:
+    persons: []
+    entities: []

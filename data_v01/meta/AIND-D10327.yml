@@ -1,0 +1,64 @@
+schema: aind-yaml/0.1
+id: AIND-D10327
+source:
+  uid: '107302899728'
+sex: M
+name:
+  full: يحيى بن مكرم بن المحب الطبري
+birth:
+  id: b
+  date:
+    ah: 789
+    century: assumed
+  mention: m1
+persons:
+- id: p1
+  label: شقيقه عبد المعطي
+  for:
+  - m2
+  status: not_found
+relations:
+- id: r1
+  type: kin
+  subtype: brother
+  active: m2
+  passive: AIND-D10327
+notes:
+- type: left_out
+  text: «علي» (item 3) is not kept as a person mention
+mentions:
+- id: m1
+  kind: year
+  quote: سنة تسع وثمانين
+  value:
+    ah: 789
+    century: assumed
+- id: m2
+  kind: person
+  quote: شقيقه عبد المعطي
+  ref: AIND-D10327#p1
+- id: m4
+  kind: year
+  quote: سنة تسع وتسعين
+  value:
+    ah: 799
+    century: assumed
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-haiku-5-5
+    guideline: extraction-trial/0.3
+    date: '2026-12-26T07:06:45+00:00'
+    commit: 73f4b20af55be05295761acc493320a1a7dfdd85
+  identification:
+    run: HL_S
+    cascade:
+      settled:
+      - m2
+      open:
+      - m3
+    model_reported: null
+    date: null
+  reviewed:
+    persons: []
+    entities: []

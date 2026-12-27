@@ -1,0 +1,196 @@
+schema: aind-yaml/0.1
+id: AIND-D10341
+source:
+  uid: '298957426730'
+sex: M
+name:
+  full: يحيى الشرف بن برية المنفلوطي والد إبرهيم وأحد الكتبة
+persons:
+- id: p1
+  label: إبرهيم
+  for:
+  - m1
+  - m9
+  status: not_found
+- id: p2
+  label: ابن حريز
+  for:
+  - m4
+  status: undetermined
+- id: p3
+  label: كريم الدين
+  for:
+  - m13
+  status: not_found
+- id: p4
+  label: شمس الدين محمد
+  for:
+  - m14
+  status: not_found
+- id: p5
+  label: أبي الفتح
+  for:
+  - m16
+  status: not_found
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: AIND-D10341
+  passive: m1
+- id: r2
+  type: kin
+  subtype: brother-in-law
+  active: AIND-D10341
+  passive: m8
+  methods:
+  - label: صاهر
+- id: r3
+  type: kin
+  subtype: son
+  active: AIND-D10341
+  passive: m13
+- id: r5
+  type: kin
+  subtype: son
+  active: m15
+  passive: m14
+- id: r6
+  type: kin
+  subtype: son
+  active: m16
+  passive: m14
+- id: r7
+  type: kin
+  subtype: brother
+  active: m13
+  passive: m14
+states:
+- id: s1
+  type: office
+  mention: m2
+- id: s2
+  type: office
+  mention: m5
+- id: s3
+  type: office
+  mention: m10
+events:
+- id: e1
+  type: other
+  mention: m3
+  persons:
+  - mention: m4
+- id: e2
+  type: other
+  mention: m6
+assessments:
+- id: v1
+  mention: m7
+- id: v2
+  mention: m11
+notes:
+- type: left_out
+  text: «أقربائه» (item 12) is not kept as a person mention
+- type: review
+  for: m9
+  lang: ja
+  text: m1 と同じ人（息子）。本伝なし、仮番号の発行候補。母は منصور بن صفي الأستادار の姉妹。
+mentions:
+- id: m1
+  kind: person
+  quote: إبرهيم
+  norm: ابرهيم
+  ref: AIND-D10341#p1
+- id: m2
+  kind: office
+  quote: أحد الكتبة
+  norm: احد الكتبة
+  ref: TMP-O-00010
+- id: m3
+  kind: event
+  quote: ممن خدم بالمباشرة عند ابن حريز
+- id: m4
+  kind: person
+  quote: ابن حريز
+  ref: AIND-D10341#p2
+- id: m5
+  kind: office
+  quote: كتب في الديوان
+  ref: TMP-O-00010
+- id: m6
+  kind: event
+  quote: ثم بطل وانقطع
+- id: m7
+  kind: assessment
+  quote: قريب الثمانين
+- id: m8
+  kind: person
+  quote: منصور بن صفي الأستادار
+  norm: منصور بن صفي الاستادار
+  ref: AIND-D10009
+- id: m9
+  kind: person
+  quote: إبرهيم
+  norm: ابرهيم
+  ref: AIND-D10341#p1
+- id: m10
+  kind: office
+  quote: المباشرة
+  ref: TMP-O-00390
+- id: m11
+  kind: assessment
+  quote: ورأيت منه في المباشرة دربة وقعددا
+  norm: ورايت منه في المباشرة دربة وقعددا
+- id: m13
+  kind: person
+  quote: كريم الدين
+  ref: AIND-D10341#p3
+- id: m14
+  kind: person
+  quote: شمس الدين محمد
+  ref: AIND-D10341#p4
+- id: m15
+  kind: person
+  quote: أبي البقاء
+  norm: ابو البقاء
+  ref: AIND-D10626
+- id: m16
+  kind: person
+  quote: أبي الفتح
+  norm: ابو الفتح
+  ref: AIND-D10341#p5
+translation:
+  ja: ヤフヤー、シャラフ、イブン・バリーヤ、マンファルートの人。イブラーヒームの父で、書記の一人。イブン・フライズのもとでムバーシャラ（財務実務）に仕えた者の一人で、その後、ディーワーンで書記を務め、ついで職を離れて引きこもり、80年近くに没した。マンスール・ブン・サフィー・アル＝ウスターダールとその姉妹を通じて姻戚となり、彼女との間に息子イブラーヒームをもうけた。サービキーヤ（学院）では義兄弟（マンスール）の代理として実務にあたった。私は彼に、実務における熟達と落ち着きを見た。親族たちの中では最もまともであった。彼はカリームッディーンの子であり、カリームッディーンは、アブー・アル＝バカーとアブー・アル＝ファトフの父であるシャムスッディーン・ムハンマドの兄弟である。神が彼を赦したまわんことを。
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-haiku-5-5
+    guideline: extraction-trial/0.3
+    date: '2026-12-26T07:06:53+00:00'
+    commit: 73f4b20af55be05295761acc493320a1a7dfdd85
+  identification:
+    run: HL_S
+    cascade:
+      settled:
+      - m8
+      - m13
+      - m14
+      - m15
+      - m16
+      open:
+      - m1
+      - m4
+      - m9
+      - m12
+    model_reported: null
+    date: null
+  reviewed:
+    persons:
+    - m1
+    - m4
+    - m9
+    entities:
+    - n10
+    - n2
+    - n5

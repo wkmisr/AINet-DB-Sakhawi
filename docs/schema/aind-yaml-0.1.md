@@ -112,3 +112,17 @@ YAML はそのままではトリプルではないが、欠けなく機械的に
 - `attested: false`（本文になし）と CHECKED を YAML のどこに持つか（`provenance` か各項目か）。
 - ~~関係の向き~~：`active`/`passive` のまま、向きは述語の意味だけで決める（Waka 裁定 2026-11-22、案 (a)）。
 - 出来事の繰り返し（「يكثر」など）：`repeated: true` を足すか（TimeML の頻度属性に相当）。
+
+## はじめの100件（新しい方式）で足した項目（2026-12-27、校閲待ち）
+
+XML からの変換ではなく、本文から直接作ったレコード（`provenance.created_by: tools/pipeline/assemble.py`）で使う。
+
+- 著作の言及：`kind: work`、mARkdown のタグの文字は `B`。
+- `states[]`：`type: rank`（軍人の位。典拠表の分類「軍人の位」の行と、軍人の位としての «المقدم»）。位は本文に書いてあるときだけ記録し、職から推測して足さない（WK 裁定 2026-12-27）。`persons[]` の `role: served`（仕えた相手）、`groups[]`（`{label, role: led}`、率いた部族・部隊）、`holder[]`（被伝者以外が持つ職のとき、その人）。
+- `places[]` の `role: between`（«بين جدة ومكة» のように二つの場所の間）。
+- `relations[]` の `subtype: mediator`（仲介者。active が passive の就任などを取り次いだ。WK 裁定 2026-12-27）。
+- 日付：`mention`・`month_mention`（年・月の語への参照）、`weekday`、`century: assumed`（百の位が本文になく、補ったもの）。
+- `notes[]`：`type: left_out`（抽出が拾ったが残さなかった語）、`type: review`（確認のときの注記）。
+- `sources[]` の `mention` は空で、`persons[]`・`works[]` が言及を指す。
+- `provenance`：`extraction`・`identification`（モデル名と日付）、`reviewed`（人が確認した項目）。
+- まだ作っていないもの：`name.elements[]`、`name.name_only`、英訳。日本語訳は一部だけ。

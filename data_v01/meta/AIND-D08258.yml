@@ -1,0 +1,89 @@
+schema: aind-yaml/0.1
+id: AIND-D08258
+source:
+  uid: '983961040877'
+sex: M
+name:
+  full: محمد بن علي أبو سعيد الشيرازي الشافعي
+death:
+  id: d
+  date:
+    ah: 805
+    century: assumed
+  mention: m3
+events:
+- id: e1
+  type: other
+  mention: m1
+  places:
+  - mention: m2
+- id: e2
+  type: travel
+  mention: m4
+assessments:
+- id: v1
+  mention: m8
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m5
+- id: c2
+  mention: null
+  persons:
+  - mention: m7
+notes:
+- type: left_out
+  text: «ممن تفقه» (item 9) is not kept as a person mention
+mentions:
+- id: m1
+  kind: event
+  quote: ومات بديار بكر
+- id: m2
+  kind: place
+  quote: بديار بكر
+- id: m3
+  kind: year
+  quote: سنة خمس
+  value:
+    ah: 805
+    century: assumed
+- id: m4
+  kind: event
+  quote: وقد استوطنها
+- id: m5
+  kind: person
+  quote: المقريزي
+  ref: AIND-D01026
+- id: m6
+  kind: work
+  quote: عقوده
+  ref: TMP-T-00122
+- id: m7
+  kind: person
+  quote: الشهاب الكوراني
+  ref: AIND-D00552
+- id: m8
+  kind: assessment
+  quote: وتميز فيه وفي العربية
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-haiku-5-5
+    guideline: extraction-trial/0.3
+    date: '2026-12-26T07:06:20+00:00'
+    commit: 73f4b20af55be05295761acc493320a1a7dfdd85
+  identification:
+    run: HL_S
+    cascade:
+      settled:
+      - m7
+      open:
+      - m5
+      - m9
+    model_reported: null
+    date: null
+  reviewed:
+    persons: []
+    entities:
+    - n2

@@ -1,0 +1,99 @@
+schema: aind-yaml/0.1
+id: AIND-D08274
+source:
+  uid: '356405652966'
+sex: M
+name:
+  full: محمد بن البهاء على المزار الكازروني ، لقيه الطاووسي في سنة ثلاث وثلاثين وهو يومئذ ابن مائة وأربع عشرة سنة فاستجازه وقال أنه ممن لازم الأمين محمد الكازروني كثيرا
+relations:
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m5
+  passive: AIND-D08274
+  methods:
+  - label: لازم
+  cert: low
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: AIND-D08274
+  passive: m1
+  methods:
+  - label: استجازه
+events:
+- id: e1
+  type: learning
+  mention: m4
+- id: e2
+  type: learning
+  mention: m6
+  persons:
+  - mention: m5
+assessments:
+- id: v1
+  mention: m3
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m1
+notes:
+- type: review
+  for: m5
+  lang: ja
+  text: 本文は「被伝者が الأمين に長く付いた」。師は الأمين の側（抽出は向きが逆だった）。D06557 の البلياني と同一人と見るが、ニスバの表記が違う。
+- type: review
+  for: m1
+  lang: ja
+  text: 語り手の印が誤って付き、サハーウィーの番号が入っていたのを直した。AIND-D08252 の «الطاووسي» と同じ人（あちらは WK 確認済み）。
+mentions:
+- id: m1
+  kind: person
+  quote: الطاووسي
+  ref: AIND-D00900
+  cert: medium
+- id: m2
+  kind: year
+  quote: سنة ثلاث وثلاثين
+  value:
+    ah: 833
+    century: assumed
+- id: m3
+  kind: assessment
+  quote: ابن مائة وأربع عشرة سنة
+  norm: ابن ماءة واربع عشرة سنة
+- id: m4
+  kind: event
+  quote: فاستجازه
+- id: m5
+  kind: person
+  quote: الأمين محمد الكازروني
+  norm: الامين محمد الكازروني
+  ref: TMP-P-001752
+  cert: medium
+- id: m6
+  kind: event
+  quote: لازم الأمين محمد الكازروني كثيرا
+  norm: لازم الامين محمد الكازروني كثيرا
+translation:
+  ja: ムハンマド・ブン・アル＝バハー・アリー、アル＝マザール、カーザルーンの人。ターウースィーが33年に彼に会った。そのとき彼は114歳であった。ターウースィーは彼にイジャーザを求め、彼がアミーン・ムハンマド・アル＝カーザルーニーに長く師事した者の一人であると述べた。
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-haiku-5-5
+    guideline: extraction-trial/0.3
+    date: '2026-12-26T07:06:22+00:00'
+    commit: 73f4b20af55be05295761acc493320a1a7dfdd85
+  identification:
+    run: HL_S
+    cascade:
+      settled:
+      - m5
+      open: []
+    model_reported: null
+    date: null
+  reviewed:
+    persons:
+    - m5
+    entities: []
