@@ -23,8 +23,12 @@ relations:
   subtype: predecessor
   active: m5
   passive: AIND-D10361
-  methods:
-  - label: بعد أن كان عمله أولا
+  phrase: بعد أن كان عمله أولا
+- id: r3
+  type: social
+  subtype: patron
+  active: m2
+  passive: AIND-D10361
 states:
 - id: s1
   type: office
@@ -36,6 +40,12 @@ states:
   - ah: 873
     century: assumed
     mention: m10
+- id: s3
+  type: rank
+  mention: m91
+- id: s4
+  type: rank
+  mention: m92
 events:
 - id: e1
   type: other
@@ -94,6 +104,14 @@ mentions:
 - id: m11
   kind: assessment
   quote: وذكر بسوء كبير
+- id: m91
+  kind: office
+  quote: قدمه
+  ref: TMP-O-00083
+- id: m92
+  kind: office
+  quote: مقدما
+  ref: TMP-O-00083
 provenance:
   created_by: tools/pipeline/assemble.py
   extraction:

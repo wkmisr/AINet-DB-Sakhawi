@@ -12,24 +12,33 @@ death:
     ah: 896-12
     century: assumed
   mention: m5
+  places:
+  - mention: m91
+    role: funeral
 states:
 - id: s1
   type: office
   mention: m1
   persons:
-  - label: الأتابك
+  - ref: AIND-D01869
     role: served
+    cert: medium
 - id: s2
   type: office
   mention: m2
   holder:
-  - label: الأتابك
+  - ref: AIND-D01869
+    cert: medium
 - id: s3
   type: rank
   mention: m3
 notes:
 - type: left_out
   text: «صلي عليه» (item 6) is not kept as a person mention
+- type: review
+  for: m1
+  lang: ja
+  text: 名のない «الأتابك»。896年に没した被伝者の時代のアターベクは أزبك من ططخ（AIND-D01869）。名のない役職名の取り決め（WK 2026-12-26）により確度 medium。
 mentions:
 - id: m1
   kind: office
@@ -62,6 +71,10 @@ mentions:
   quote: بالأزهر
   norm: الازهر
   ref: wd:Q312342
+- id: m91
+  kind: institution
+  quote: بالأزهر
+  norm: الازهر
 provenance:
   created_by: tools/pipeline/assemble.py
   extraction:

@@ -17,8 +17,13 @@ relations:
   subtype: patron
   active: m1
   passive: AIND-D10364
-  methods:
-  - label: صار بعده
+  phrase: صار بعده
+- id: r2
+  type: social
+  subtype: patron
+  active: m7
+  passive: AIND-D10364
+  phrase: استنابه
 states:
 - id: s1
   type: office
@@ -33,6 +38,11 @@ states:
   mention: m8
   places:
   - ref: gn:293100
+- id: s4
+  type: rank
+  mention: m91
+  places:
+  - ref: gn:170654
 events:
 - id: e1
   type: other
@@ -47,14 +57,9 @@ events:
   mention: m13
   persons:
   - mention: m14
-- id: e4
-  type: other
-  mention: m16
 assessments:
 - id: v1
   mention: m10
-- id: v2
-  mention: m17
 mentions:
 - id: m1
   kind: person
@@ -120,12 +125,15 @@ mentions:
   value:
     ah: 872
     century: assumed
-- id: m16
-  kind: event
-  quote: مات
 - id: m17
-  kind: assessment
-  quote: وقد بلغ السبعين
+  kind: age
+  quote: السبعين
+  value:
+    years: 70
+- id: m91
+  kind: office
+  quote: تقدمة
+  ref: TMP-O-00083
 provenance:
   created_by: tools/pipeline/assemble.py
   extraction:

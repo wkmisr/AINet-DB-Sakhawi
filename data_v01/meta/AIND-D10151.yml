@@ -18,12 +18,17 @@ relations:
   subtype: patron
   active: m1
   passive: AIND-D10151
-  methods:
-  - label: خاصكيته
+  phrase: خاصكيته
 states:
 - id: s1
   type: rank
   mention: m3
+- id: s2
+  type: office
+  mention: m91
+  persons:
+  - ref: AIND-D02168
+    role: served
 events:
 - id: e1
   type: other
@@ -63,6 +68,10 @@ mentions:
   value:
     ah: 874
     century: assumed
+- id: m91
+  kind: office
+  quote: خاصكيته
+  ref: TMP-O-00015
 provenance:
   created_by: tools/pipeline/assemble.py
   extraction:

@@ -17,12 +17,20 @@ relations:
   subtype: patron
   active: m1
   passive: AIND-D10326
+  phrase: فقراء
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m91
+  passive: AIND-D10326
   methods:
-  - label: فقراء
+  - TMP-S-00003
 events:
 - id: e1
   type: learning
   mention: m4
+  persons:
+  - mention: m91
   places:
   - mention: m3
 notes:
@@ -41,6 +49,10 @@ mentions:
 - id: m4
   kind: event
   quote: ممن سمع مني بالمدينة
+- id: m91
+  kind: person
+  quote: مني
+  ref: AIND-D07578
 provenance:
   created_by: tools/pipeline/assemble.py
   extraction:
