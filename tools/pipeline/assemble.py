@@ -333,7 +333,7 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
         elif kind == 'month':
             m['value'] = month_of(it)
         elif kind == 'age':
-            m['value'] = {'years': it['years']}
+            m['value'] = {'years': it['years']} if 'years' in it else {}
         if nq != quote:
             m['norm'] = nq
         if it.get('unsure'):
