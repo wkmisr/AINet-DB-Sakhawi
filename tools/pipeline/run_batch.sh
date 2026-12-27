@@ -5,7 +5,7 @@
 #   bash tools/pipeline/run_batch.sh compare10_processed    # 処理済みの10件（既存データとの食い違いを見る）
 # API キーは環境変数（~/.zshrc）。終わった伝記は飛ばすので、途中で止まっても同じ命令でやり直せる。
 # 出るもの：$O（本文の語句を含むので Mac の外に出さない。Claude は端末連携で読む）。
-# モデル（WK 2026-12-26 了承）：抽出 claude-haiku-5-5（考える分なし、指示文 0.3）。
+# モデル（WK 2026-12-26 了承）：抽出 claude-haiku-5-5（考える分なし、指示文 0.5）。
 #   同定 claude-haiku-5-5・gpt-6-luna → 割れた言及 claude-sonnet-5-5 → 検証 gpt-6.2-sol（WK 裁定 2026-12-17）。
 # 試行との違い：逆引きの一覧を渡す（試行では採点のために外していた）。
 set -u
