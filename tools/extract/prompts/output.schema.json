@@ -1,6 +1,6 @@
 {
  "$schema": "http://json-schema.org/draft-07/schema#",
- "title": "AIND extraction, trial 0.3",
+ "title": "AIND extraction, trial 0.4",
  "type": "object",
  "required": [
   "record",
@@ -100,7 +100,8 @@
        "other",
        "occupation",
        "office",
-       "status"
+       "status",
+       "rank"
       ]
      },
      "holder": {
@@ -150,8 +151,18 @@
       "enum": [
        "buried_near",
        "funeral_prayer",
-       "funeral_attendee"
+       "funeral_attendee",
+       "burial",
+       "between"
       ]
+     },
+     "served": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "led": {
+      "type": "string",
+      "minLength": 1
      }
     }
    }
@@ -192,6 +203,7 @@
        "cousin",
        "spouse",
        "father-in-law",
+       "brother-in-law",
        "relative",
        "teacher",
        "colleague",
@@ -200,6 +212,7 @@
        "predecessor",
        "deputy",
        "rival",
+       "mediator",
        "source",
        "other"
       ]

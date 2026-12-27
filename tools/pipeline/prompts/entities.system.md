@@ -32,9 +32,9 @@ One result for every item you were given, in the same order.
   - `not_an_entity` — the words do not name a place, institution, office or work at all (see below).
 - `id` — only an ID that stands in the table below, copied exactly. Never an ID from memory, and never a
   Wikidata or GeoNames number that is not in the table.
-- `place` — offices only, and only when the words of the item themselves name where the office was held
-  («حجوبية حلب», «نائب طرسوس», «قاضي المالكية بدمشق»): the ID of that place or institution from the table. Leave it
-  out when the place is not in the table or not in the words of the item.
+- `place` — offices only, when the words of the item, or the words right after it, name where the office was held
+  («حجوبية حلب», «نائب طرسوس», «أحد الحجاب بدمشق», «دوادارية السلطان بحلب»): the ID of that place or institution from the
+  table. Leave it out when the place is not in the table.
 - `certainty` — `high` when the words and the sentence leave no doubt; otherwise `medium`. If you would have to
   guess between rows, do not pick one: answer `not_in_table` and name the rows in the note.
 - `note` — one short sentence in English: what decided it, or what is missing. Required for `medium`,
@@ -52,7 +52,13 @@ One result for every item you were given, in the same order.
 3. **The form of the word.** The text often has the verbal noun or a verb where the table has the name of the
    holder: «نيابة»/«استنابه» → نائب, «حجوبية» → حاجب, «قضاء» → قاضي, «إمرة»/«تأمر» → أمير, «دوادارية» → دوادار,
    «مشيخة» → شيخ, «تدريس» → مدرس, «خطابة» → خطيب. Ranks are distinct rows where the table has them («أمير عشرة»,
-   «أمير طبلخاناه», «مقدم ألف»; «حاجب الحجاب» only when the text says so, otherwise حاجب). Read the notes of the rows.
+   «أمير طبلخاناه»; «حاجب الحجاب» and «الحجوبية الكبرى» are the chief chamberlain, otherwise حاجب). Read the notes of the rows.
+   - **Grades** are rows of their own: «أمير آخور ثاني», «الدوادارية الصغار», «حاجب ثاني» are not the general office. When the
+     table lacks the grade, answer `not_in_table` and name the general row in the note.
+   - **Schools and sects** are rows of their own («قاضي المالكية», «قاضي الزيدية»): the same.
+   - **Whom he served or led** makes no row: «دوادار الأتابك» and «دوادارية السلطان» are دوادار, «شيخ بني سعد» is شيخ العرب.
+   - **«المقدم»** (also «تقدمة», «قدمه») is one row, whatever he commanded. A post with a name of its own has its own row
+     («مقدم البريدية»).
 4. **Deputies.** «نائب الحكم» and «نائب كاتب السر» are rows of their own. Any other deputy of an office-holder is
    the row of the office itself; say «deputy» in the note. The governor of a town (نائب + place) is not a deputy.
 5. **Citadels** are places. The Citadel of Cairo is one row whatever the text calls it («القلعة», «قلعة الجبل»).
@@ -60,8 +66,9 @@ One result for every item you were given, in the same order.
    similar name, or a place in the same quarter, is not enough: answer `not_in_table`.
 7. **What is not an entity** (`not_an_entity`), because the earlier step sometimes marks too much:
    - a nisba or other adjective of origin in a person's name («القاهري», «الدمشقي», «المكي», «المغربي»);
-   - a pronoun or adverb standing for a place («بها», «هناك», «بلاده», «بلده») — say in the note which place it
-     stands for if the text shows it, but do not give an ID;
+   - a pronoun or adverb that stands for no one place named in the text («بلاده», «هناك» on an unnamed campaign).
+     When the text shows exactly one place («ومات بها», «ودفن هناك»), give the ID of that place; when two are
+     possible, `not_an_entity` with both in the note;
    - a general word («البلاد», «الناس»), an event or a battle, a group of people, a tribe;
    - for offices: an activity that is not a post or a livelihood («اشتغل في الفقه», «استقر بعده» without the name
      of the post); for works: a field of study («الفقه») or a phrase that only points to a book without naming it.

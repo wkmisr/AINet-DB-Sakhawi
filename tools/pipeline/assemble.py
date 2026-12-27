@@ -398,6 +398,10 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
             for key in ('persons', 'groups', 'orgs', 'holder'):      # whom he served, whom he led, where, who held it
                 if o.get(key):
                     s[key] = o[key]
+            if it.get('served') in live and not s.get('persons'):
+                s['persons'] = [{'mention': side(it['served']), 'role': 'served'}]
+            if it.get('led') and not s.get('groups'):
+                s['groups'] = [{'label': it['led'], 'role': 'led'}]
             h = it.get('holder')
             if h is not None:
                 hs = [x for x in (h if isinstance(h, list) else [h]) if x == 0 or x in live]
