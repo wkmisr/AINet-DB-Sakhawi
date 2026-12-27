@@ -32,6 +32,9 @@ Each item has a kind. List every occurrence: a person named three times gives th
 - Include designations without a name: «شيخنا», «والده», «وولده», «أخوه», «جده لأمه», «الذي قبله»,
   «السلطان», «صاحبنا», «زوجته». For a kin word that stands alone quote the kin word with its suffix and with any
   particle attached to it («كأبيه», «ولأخيه», «وجده»).
+- The master of a mamluk, when the nisba is followed by his name: in «يشبك جنب الظاهري جقمق», «نوروز الأشرفي
+  برسباي», «يشبك باش قلق … المؤيد شيخ» list the two words («الظاهري جقمق», «الأشرفي برسباي») as one person item, also in
+  the heading, and make him the `patron` of the subject. This is the one case where a name in the heading is listed.
 - An office title that stands for the man who held it at that moment is a person item, not an office
   item: «وسافر مع نائب دمشق», «فأمر به قاضي القضاة», «وكتب إليه كاتب السر». The text speaks of a man
   doing something; who he was is found later. (The same title is an `office` item where the text says
@@ -46,8 +49,7 @@ Each item has a kind. List every occurrence: a person named three times gives th
   - the subject himself or herself, by name or by pronoun;
   - the ancestors in the heading (the chain after «بن» in the subject's own name). A father or
     grandfather who is spoken of later in the body («وكان أبوه تاجرا») is listed there;
-  - a name inside a nisba that shows a master or a corps («التمرازي», «الظاهري برقوق»: neither
-    «تمراز» nor «برقوق» is listed as a person on that account);
+  - a nisba by itself, even when it comes from a master («التمرازي», «الظاهري», «المؤيدي» with no name after it);
   - a name that is part of the name of an institution or a place («المدرسة الصلاحية», «جامع ابن
     طولون», «تربة برقوق»): list the institution or place only;
   - a reference that names no one and gives no designation by which one person could be found:
@@ -195,6 +197,7 @@ Types: `father`, `mother`, `son`, `daughter`, `brother`, `sister`, `grandfather`
   the subject taught the person named, `a` is `0`. Add `how` with the verb of the text when there is
   one («قرأ», «سمع», «أجاز», «أخذ», «تفقه», «لازم»).
 - `patron`: `a` is the master or protector of `b`.
+  - The master whom the nisba names («الظاهري جقمق»; see the person items).
   - The «أستاذ» of a mamluk is his master, never his `teacher` («رقاه أستاذه»).
   - A sultan or amir who gave the subject a rank or a post («أنعم عليه المؤيد بتقدمة», «ولاه الظاهر جقمق»).
   - The shaykh of a Sufi circle to which he belonged («من فقراء الشيخ حسين», «من جماعة فلان»).
