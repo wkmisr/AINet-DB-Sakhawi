@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>伝記から人物を探す</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f7fa;--panel:#fff;--ink:#1a1a1c;--sub:#454a52;--line:#c9ced6;--accent:#0017c1;--on:#fff;--soft:#e8ebff;--mark:#ffe380;--ok:#197a4b;--oksoft:#e3f4ea;--bad:#b3261e;
+ --ja:"Noto Sans JP",system-ui,sans-serif;--ar:"Noto Naskh Arabic","Geeza Pro",serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161a;--panel:#1e2127;--ink:#f0f1f3;--sub:#b9bec7;--line:#454a52;--accent:#9db2ff;--on:#14161a;--soft:#252c4d;--mark:#6b5600;--ok:#6fd3a0;--oksoft:#1b3327;--bad:#ff9a92;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14161a;--panel:#1e2127;--ink:#f0f1f3;--sub:#b9bec7;--line:#454a52;--accent:#9db2ff;--on:#14161a;--soft:#252c4d;--mark:#6b5600;--ok:#6fd3a0;--oksoft:#1b3327;--bad:#ff9a92;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 var(--ja)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:6px 12px}
+button.main{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:700}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ar{font-family:var(--ar);direction:rtl;unicode-bidi:isolate}
+#bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:8px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+#bar h1{font-size:16px;margin:0}
+#save{margin-inline-start:auto;font-size:14px;color:var(--sub)}#save.bad{color:var(--bad);font-weight:700}
+main{max-width:960px;margin:0 auto;padding:16px 16px 100px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin-bottom:16px}
+details.box summary{font-weight:700;cursor:pointer}
+.box h2{font-size:17px;margin:16px 0 4px}.box h2:first-child{margin-top:0}
+.box ul,.box ol{margin:4px 0;padding-inline-start:1.4em}
+.box .ar{font-size:20px}
+#dots{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+#dots button{min-width:40px;padding:4px 8px;font-variant-numeric:tabular-nums}
+#dots .done{background:var(--oksoft);border-color:var(--ok)}#dots .cur{border:2px solid var(--accent);font-weight:700}
+#pair{display:grid;grid-template-columns:3fr 2fr;gap:8px 28px;align-items:start}
+#text{font-size:26px;line-height:2.2;margin:6px 0}
+#ja{margin:12px 0 0;line-height:2}
+@media(max-width:760px){#pair{grid-template-columns:1fr}}
+#text .w{font:inherit;border:0;background:none;padding:0 3px;border-radius:4px}
+#text .w:hover{background:var(--soft)}
+#text .w.used{box-shadow:inset 0 -3px 0 var(--ok)}
+#text .w.sel{background:var(--mark)}
+.hint{color:var(--sub);font-size:15px;margin:0}
+.line{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.line input[type=text]{flex:1;min-width:200px;border:1px solid var(--line);border-radius:6px;padding:6px 10px;background:var(--panel)}
+#list{list-style:none;padding:0;margin:0}
+#list li{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+#list li:first-child{border-top:0}#list .ar{font-size:21px;font-weight:600}#list button{margin-inline-start:auto}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+</style>
+</head>
+<body>
+<div id="bar"><h1>伝記から人物を探す</h1><span id="who"></span><span>済 <b id="done">0</b> / <b id="all">0</b></span><span id="save" role="status">読み込み中…</span></div>
+<main>
+<section class="box" id="start" hidden>
+  <h2>はじめに、お名前を選んでください</h2>
+  <div class="line"><button data-who="NR">NR</button><button data-who="UN">UN</button><button data-who="試し">試しに使う</button></div>
+</section>
+<details class="box" id="guide" open>
+  <summary>手引き</summary>
+  <h2>お願いしたいこと</h2>
+  <p>伝記の本文を読み、<b>人物を指す語</b>にすべて印を付けてください。機械が見落とす人物を調べるために使います。その人物がだれか、どんな関係かは、書かなくてかまいません。はじめの3件が終わったら、一度ご連絡ください。難しければ、そこでやめてかまいません。お二人が別々に作業し、あとで比べます。終わるまで、答えを相談しないでください。</p>
+  <h2>操作</h2>
+  <ol><li>人物を指す語を押します。二語以上なら、最初の語と最後の語を押します。</li><li>「印を付ける」を押します。人物がなくなるまで繰り返します。</li><li>最後に「この伝記は終わり」を押します。</li></ol>
+  <h2>印を付けるもの</h2>
+  <ul>
+    <li><b>名前</b>。通称や、ニスバと名が続く形も含みます。例：<span class="ar">الظاهري جقمق</span></li>
+    <li><b>続柄や立場で人物を指す語</b>。例：<span class="ar">أبوه</span>（彼の父）、<span class="ar">أستاذه</span>（彼の主人）、<span class="ar">شيخنا</span>（私たちの師）</li>
+    <li><b>「私」</b>。著者サハーウィーのことです。例：<span class="ar">سمع مني</span>（私から聴いた）の <span class="ar">مني</span>。<span class="ar">لقيني</span>（彼は私に会った）のように一語の中に「私」が入っているときは、その語に付けます。</li>
+  </ul>
+  <p>続柄と名前が並ぶときは、名前だけに付けます。例：<span class="ar">أخو أحمد</span>（アフマドの兄弟）なら <span class="ar">أحمد</span></p>
+  <h2>印を付けないもの</h2>
+  <ul>
+    <li><b>被伝者</b>（この伝記に書かれている本人）の名前。被伝者を指す「彼」も同じです。</li>
+    <li>書き出しの、被伝者の名前に <span class="ar">بن</span> で続く父祖の名前。</li>
+    <li>本や建物の名前に入っている人名。</li>
+    <li>名前のない集団（<span class="ar">جماعة</span> など）。</li>
+  </ul>
+  <h2>訳文について</h2>
+  <p>本文に並べた訳文は、読むときの助けです。AI が付けたもので、誤りがあるかもしれません。印は、本文を読んで付けてください。訳がおかしいと思ったら、メモに書いてください。</p>
+  <h2>迷ったとき</h2>
+  <p>印を付けたうえで、「自信がない」に印を付けてください。答えは自動で保存され、途中でやめても続きから始められます。作業にかかった時間も、伝記ごとに記録します。</p>
+</details>
+<div id="work" hidden>
+  <div id="dots" role="group" aria-label="伝記の一覧"></div>
+  <section class="box">
+    <p class="hint"><b id="rid"></b>　<span id="say"></span></p>
+    <div id="pair"><p id="text" class="ar"></p><p id="ja"></p></div>
+  </section>
+  <section class="box" id="form" hidden>
+    <p style="margin:0"><b id="pick" class="ar" style="font-size:22px"></b></p>
+    <div class="line"><label><input type="checkbox" id="unsure"> 自信がない</label><input type="text" id="memo" placeholder="メモ（書かなくてもよい）" aria-label="メモ"><button id="clear">選び直す</button><button class="main" id="add">印を付ける</button></div>
+  </section>
+  <section class="box"><h2>印を付けた語</h2><ul id="list"></ul></section>
+  <section class="box"><label for="note"><b>この伝記についてのメモ</b>（訳の誤り、難しかった点など。書かなくてもよい）</label><div class="line"><input type="text" id="note"></div></section>
+  <div class="foot"><button class="main" id="finish"></button><button id="copy">答えをコピー</button><span class="hint" id="copied" role="status"></span></div>
+</div>
+</main>
+<script>
+const DATA=/*DATA*/null;
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const KEY='aind-'+DATA.set;let me=null,uid='local',db=null,cur=0,a=null,b=null,S={},timer=null,failed=false;
+const live=()=>DATA.lives[cur],rec=i=>S[i]??={marks:[],note:'',done:false,sec:0};
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify({me,cur,S}))}catch(e){}};
+function status(t,bad){$('save').textContent=t;$('save').className=bad?'bad':''}
+const queue={};
+async function push(id,again){                            // one write at a time for each life; the last state wins
+  if(!again)rec(id).at=new Date().toISOString();keep();if(!db){status('この端末にだけ保存しています。終わったら「答えをコピー」で送ってください',true);return}
+  if(queue[id]){queue[id]=2;return}queue[id]=1;
+  try{do{queue[id]=1;await db.doc('marks/'+uid+'/lives/'+id).set({...JSON.parse(JSON.stringify(rec(id))),who:me,record:id})}while(queue[id]===2);failed=false;status('保存しました '+new Date().toLocaleTimeString('ja-JP'))}
+  catch(e){failed=true;status('保存できませんでした。もう一度試します',true);setTimeout(()=>push(id,true),8000)}
+  finally{queue[id]=0}
+}
+const words=(f,t)=>live().text.split(' ').slice(f,t+1).join(' ');
+function say(){$('say').textContent=a==null?'人物を指す語を押してください。':b==null?'二語以上なら、最後の語も押してください。':''}
+function draw(){
+  const L=live(),R=rec(L.id),box=$('text');box.textContent='';$('rid').textContent=L.id+'（'+(cur+1)+' / '+DATA.lives.length+'）';
+  L.text.split(' ').forEach((w,i)=>{if(!/[\u0621-\u064A]/.test(w)){box.append(w+' ');return}const x=el('button','w',w);x.type='button';x.dataset.i=i;x.onclick=()=>pick(i);box.append(x,' ')});$('ja').textContent=L.ja;
+  reset();$('note').value=R.note||'';list();dots();
+}
+function reset(){a=b=null;$('form').hidden=true;$('unsure').checked=false;$('memo').value='';paint();say()}
+function paint(){const R=rec(live().id);$('text').querySelectorAll('.w').forEach(x=>{const i=+x.dataset.i,s=a!=null&&i>=a&&i<=(b??a);x.classList.toggle('sel',s);x.setAttribute('aria-pressed',s);x.classList.toggle('used',R.marks.some(r=>i>=r.from&&i<=r.to))})}
+function pick(i){if(a==null||b!=null){a=i;b=null}else if(i===a){reset();return}else if(i<a){b=a;a=i}else b=i;$('form').hidden=false;$('pick').textContent=words(a,b??a);paint();say()}
+$('clear').onclick=reset;
+$('add').onclick=()=>{const id=live().id;rec(id).marks.push({from:a,to:b??a,quote:words(a,b??a),unsure:$('unsure').checked,memo:$('memo').value.trim()});reset();list();push(id)};
+$('note').onchange=()=>{const id=live().id;rec(id).note=$('note').value.trim();push(id)};
+function list(){const id=live().id,R=rec(id),u=$('list');u.textContent='';
+  R.marks.forEach((r,i)=>{const li=el('li');li.append(el('span','ar',r.quote),el('span','',(r.unsure?'自信がない　':'')+(r.memo?'メモ：'+r.memo:'')));
+    const x=el('button','','消す');x.type='button';x.onclick=()=>{R.marks.splice(i,1);paint();list();push(id)};li.append(x);u.append(li)});
+  if(!R.marks.length)u.append(el('li','hint','まだありません。'));
+  $('finish').textContent=(R.marks.length?'この伝記は終わり':'印を付ける人物はいない')+(cur<DATA.lives.length-1?'。次へ':'')}
+function dots(){const d=$('dots');d.textContent='';DATA.lives.forEach((L,i)=>{const x=el('button',(rec(L.id).done?'done ':'')+(i===cur?'cur':''),i+1);x.type='button';x.setAttribute('aria-label',(i+1)+'件目'+(rec(L.id).done?'、済み':''));x.onclick=()=>{push(live().id);cur=i;draw();keep()};d.append(x)});
+  $('done').textContent=DATA.lives.filter(L=>rec(L.id).done).length;$('all').textContent=DATA.lives.length}
+$('finish').onclick=()=>{const id=live().id;if(!$('form').hidden&&!confirmLeft())return;rec(id).done=true;push(id);if(cur<DATA.lives.length-1)cur++;draw();keep();
+  if(DATA.lives.every(L=>rec(L.id).done))$('copied').textContent='これで全部です。ありがとうございました。';scrollTo({top:$('work').offsetTop-60})};
+let warned=false;function confirmLeft(){if(warned){warned=false;return true}warned=true;$('copied').textContent='選んだ語に、まだ印が付いていません。このまま終えるなら、もう一度押してください。';setTimeout(()=>{warned=false;$('copied').textContent=''},6000);return false}
+$('copy').onclick=async()=>{const t=JSON.stringify({set:DATA.set,who:me,answers:S});try{await navigator.clipboard.writeText(t);$('copied').textContent='コピーしました。'}catch(e){$('copied').textContent='コピーできませんでした。'}};
+let last=Date.now(),active=Date.now();['pointerdown','keydown','scroll','pointermove'].forEach(e=>addEventListener(e,()=>active=Date.now(),{passive:true}));
+setInterval(()=>{const n=Date.now();if(me&&!document.hidden&&n-active<120000&&!$('work').hidden&&!rec(live().id).done)rec(live().id).sec+=Math.min(2,Math.round((n-last)/1000));last=n},1000);
+setInterval(()=>{if(me&&!$('work').hidden&&!rec(live().id).done&&rec(live().id).sec)push(live().id)},60000);
+function begin(){$('who').textContent=me;$('start').hidden=true;$('work').hidden=false;if(DATA.lives.some(L=>rec(L.id).done))$('guide').open=false;draw();keep()}
+document.querySelectorAll('[data-who]').forEach(x=>x.onclick=()=>{me=x.dataset.who;begin()});
+(async()=>{
+  try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o){me=o.me;cur=o.cur||0;S=o.S||{}}}catch(e){}
+  const late=[],known=new Set();const limit=new Promise(r=>setTimeout(()=>r(null),10000));
+  try{const got=await Promise.race([(async()=>{if(!window.claude||!claude.use)return null;const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!d||!u)return null;const id=await u.id();if(!id)return null;const s=await d.collection('marks/'+id+'/lives').get();return {d,id,s}})(),limit]);
+    if(got){db=got.d;uid=got.id;got.s.docs.forEach(x=>{const v=x.data(),l=S[v.record];known.add(v.record);if(!l||(v.at||'')>=(l.at||''))S[v.record]={marks:v.marks.map(r=>({...r})),note:v.note||'',done:v.done,sec:v.sec||0,at:v.at};else late.push(v.record);if(!me)me=v.who})}
+  }catch(e){}
+  status(db?'自動で保存します':'この端末にだけ保存しています。終わったら「答えをコピー」で送ってください',!db);
+  if(me)begin();else $('start').hidden=false;
+  if(db)Object.keys(S).forEach(k=>{if(late.includes(k)||(S[k].at&&!known.has(k)))push(k,true)});      // what only this device has
+})();
+</script>
+</body>
+</html>

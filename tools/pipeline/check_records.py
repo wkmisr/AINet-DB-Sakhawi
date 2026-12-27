@@ -36,10 +36,10 @@ def walk(x):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('out'); ap.add_argument('--main'); ap.add_argument('--batch')
+    ap = argparse.ArgumentParser(); ap.add_argument('out'); ap.add_argument('--main'); ap.add_argument('--batch'); ap.add_argument('--unlinked', action='store_true')
     a = ap.parse_args()
     known = ids_of(a.main) if a.main else None
-    bad, n = [], collections.Counter()
+    bad, loose, n = [], [], collections.Counter()
     for f in sorted(glob.glob(os.path.join(a.out, 'meta', '*.yml'))):
         rid = os.path.basename(f)[:-4]
         rec = yaml.safe_load(open(f, encoding='utf-8'))
@@ -86,9 +86,21 @@ def main():
                         bad.append((rid, f"{m['id']}: {r} is not a person of the record"))
                 elif known is not None and r not in known:
                     bad.append((rid, f"{m['id']}: {r} is not an active row of the registries"))
+        used = {v for sec in rec if sec != 'mentions' for _, v in walk(rec[sec])}
+        told = {x['ref'] for st in rec.get('states') or [] for k in ('places', 'persons', 'orgs', 'holder') for x in st.get(k) or [] if isinstance(x, dict) and x.get('ref')}
+        for m in ms.values():                   # a word that is marked but that nothing in the record points to
+            if m['kind'] in ('person', 'place', 'institution', 'year', 'work') and m['id'] not in used and not (m.get('ref') and m['ref'] in told):
+                n[f"unlinked {m['kind']}"] += 1
+                loose.append(f"{rid} {m['id']} {m['kind']} {m['quote']}")
         for sec in ('birth', 'death', 'relations', 'states', 'events', 'assessments', 'sources'):
             for k, v in walk(rec.get(sec)):
-                if v != rid and v not in ms:
+                if '#' in v:
+                    if v not in local:
+                        bad.append((rid, f'{sec}: {k} {v} is not a person of the record'))
+                elif v.startswith('AIND-D') or v.startswith('TMP-P-'):    # a person whom no word of the text names
+                    if v != rid and known is not None and v not in known:
+                        bad.append((rid, f'{sec}: {k} {v} is not an active row of the registries'))
+                elif v not in ms:
                     bad.append((rid, f'{sec}: {k} {v} does not exist'))
             if isinstance(rec.get(sec), list):
                 n[sec] += len(rec[sec])
@@ -96,13 +108,15 @@ def main():
                 n[sec] += 1
         for s in rec.get('states') or []:
             for h in s.get('holder') or []:
-                if not isinstance(h, dict) and h != rid and h not in ms:
-                    bad.append((rid, f'states: holder {h} does not exist'))
+                if not isinstance(h, dict) or not (h.get('mention') or h.get('ref')):
+                    bad.append((rid, f'states: holder {h} must be written as mention: or ref:'))
             for pl in s.get('places') or []:
                 if known is not None and pl.get('ref') and pl['ref'] not in known:
                     bad.append((rid, f"states: place {pl['ref']} is not in the registries"))
     for k, v in sorted(n.items()):
         print(f'{v:6d}  {k}')
+    if a.unlinked:
+        print('\n'.join(loose))
     for rid, why in bad:
         print('FAIL', rid, why)
     print(f'{len(bad)} problems')

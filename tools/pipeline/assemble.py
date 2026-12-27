@@ -38,10 +38,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from extract_to_mentions import raw_spans   # noqa: E402
 
+NO_FATHERS = False          # --no-fathers: leave out the fathers that the rule sets from the heading
 KIN = {'father', 'mother', 'son', 'daughter', 'brother', 'sister', 'grandfather', 'grandmother', 'grandson',
        'paternal_uncle', 'maternal_uncle', 'siblings_child', 'cousin', 'spouse', 'father-in-law', 'brother-in-law', 'relative'}
 LETTER = {'person': 'P', 'place': 'T', 'institution': 'I', 'year': 'Y', 'month': 'L', 'office': 'O', 'work': 'B',
-          'event': 'E', 'assessment': 'V'}
+          'event': 'E', 'assessment': 'V', 'age': 'A'}
 TAG = re.compile(r'@[A-Z]\d+\[m\d+\] ')
 PROCLITIC = 'وفبلك'
 # words that are a kin term with a suffix: the letters before them are particles («وجده», «كأبيه», «ولأخيه»)
@@ -99,8 +100,40 @@ def join_dates(o):
             join_dates(x)
 
 
+def father_chain(name):
+    """«هاشم بن قاسم بن خليفة القرشي» -> «قاسم بن خليفة»: the genealogy after the first name. None when the heading has none,
+    or when «بن» comes only after a title («يحيى الشرف بن برية» is a by-name, not a father)."""
+    w = name.split()
+
+    def unit(i):                                    # the words of one name: «عبد الله», «أبي بكر», «الشهاب أحمد»
+        if i >= len(w):
+            return i
+        if w[i] in ('عبد', 'أبي', 'أبو', 'ابو', 'ابي') or (i + 1 < len(w) and w[i + 1] == 'الله'):
+            return i + 2
+        if w[i].startswith('ال') and i + 1 < len(w) and not w[i + 1].startswith('ال') and w[i + 1] not in ('بن', 'ابن'):
+            return i + 2
+        return i + 1
+    i = unit(0)
+    if i >= len(w) or w[i] != 'بن':
+        return None
+    start = i + 1
+    while i < len(w) and w[i] in ('بن', 'ابن'):
+        end = i = unit(i + 1)
+    return ' '.join(w[start:end]) or None
+
+
+METHODS = {'سمع': 'TMP-S-00003', 'أجاز': 'TMP-S-00004', 'استجاز': 'TMP-S-00004', 'استجازه': 'TMP-S-00004', 'أخذ': 'TMP-S-00008', 'لازم': 'TMP-S-00014',
+           'قرأ': 'TMP-S-00025', 'تفقه': 'TMP-S-00032', 'حضر': 'TMP-S-00028'}
+
+
+def method_of(how):
+    """«وأخذ عنه» and «أخذ» are the same way of learning: the first word without «و» or «ف» decides."""
+    w = how.split()[0]
+    return METHODS.get(how) or METHODS.get(w) or (METHODS.get(w[1:]) if w[0] in 'وف' else None)
+
+
 def rel_class(t):
-    return 'kin' if t in KIN else 'scholarly' if t == 'teacher' else 'social'
+    return 'identity' if t == 'possible_identity' else 'kin' if t in KIN else 'scholarly' if t == 'teacher' else 'social'
 
 
 def load_json(p, default=None):
@@ -117,6 +150,8 @@ def date_of(it):
         d['notBefore'], d['notAfter'] = it['ah_range']
     if it.get('century') == 'assumed':
         d['century'] = 'assumed'
+    if it.get('date_cert'):
+        d['cert'] = it['date_cert']
     return d
 
 
@@ -165,7 +200,9 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
     items = [dict(it) for it in ext['items']]
     for it in items:                        # a word that is another kind of thing, or belongs to the birth or death
         o = over.get(f"{rid}.m{it['n']}", {})
-        it.update({k: o[k] for k in ('kind', 'of', 'type', 'role', 'd') if k in o})
+        it.update({k: o[k] for k in ('kind', 'of', 'type', 'role', 'd', 'ah', 'ah_range', 'century', 'm', 'years', 'date_cert') if k in o})
+        for k in [k for k, v in it.items() if v is None]:      # null in a correction takes the value away
+            del it[k]
     rels = [dict(r) for r in ext.get('relations') or []]
     by_n = {it['n']: it for it in items}
     spans, flags = raw_spans(text, items)
@@ -175,6 +212,17 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
         if sp is None:
             report.append((rid, f"m{it['n']}", 'not_in_text', it['quote'])); continue
         span[it['n']] = sp
+    for it in items:                        # words that the extraction cut too short: found again in the whole text
+        w = over.get(f"{rid}.m{it['n']}", {}).get('widen')
+        if w:
+            p = text.find(w)
+            if p < 0:
+                raise SystemExit(f"{rid}.m{it['n']}: «{w}» is not in the text")
+            span[it['n']] = (p, p + len(w))
+        if it['kind'] == 'year' and it['n'] in span:            # the tag of a year begins at «سنة», not at «في»
+            s, e = span[it['n']]
+            if re.match(r'في سنة ', text[s:e]):
+                span[it['n']] = (s + 3, e)
     # overrides of the marked words
     for it in items:
         o = over.get(f"{rid}.m{it['n']}", {})
@@ -214,15 +262,17 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
         p = hit.start() if hit else -1
         if p < 0:
             raise SystemExit(f"{rid}: added «{x['quote']}» is not in the text")
-        items.append(dict(x)); by_n[x['n']] = items[-1]; span[x['n']] = (p, p + len(x['quote']))
+        items.append(dict(x)); by_n[x['n']] = items[-1]; off = x['quote'].find(x['only']) if x.get('only') else 0      # «باشر» of the word «وباشر»
+        span[x['n']] = (p + off, p + off + len(x.get('only') or x['quote']))
     if whole.get('relations'):
         rels = [dict(r) for r in whole['relations']]
+    rels += [dict(r, _added=True) for r in whole.get('relations_add') or []]          # at the end: the keys r1, r2 … do not move
     ent = {e['n']: e for e in ents}
     # --- mentions
     mentions, persons, dropped, local = [], [], set(), {}
     for it in items:
         n, kind = it['n'], it['kind']
-        if n not in span:
+        if n not in span or over.get(f'{rid}.m{n}', {}).get('skip'):
             dropped.add(n); continue
         s, e = span[n]
         quote = text[s:e]
@@ -282,6 +332,8 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
             m['value'] = date_of(it)
         elif kind == 'month':
             m['value'] = month_of(it)
+        elif kind == 'age':
+            m['value'] = {'years': it['years']}
         if nq != quote:
             m['norm'] = nq
         if it.get('unsure'):
@@ -293,7 +345,7 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
         m['_p'], m['_n'] = p, n
         mentions.append(m)
     live = {m['_n'] for m in mentions}
-    side = lambda x: rid if x == 0 else f'm{x}'
+    side = lambda x: x if isinstance(x, str) else rid if x == 0 else f'm{x}'      # a string is the number of a person whom no word names
     inside = lambda outer, kinds: [m for m in mentions if m['kind'] in kinds and m['_n'] != outer and m['_n'] in span
                                    and span[outer][0] <= span[m['_n']][0] and span[m['_n']][1] <= span[outer][1]]
     rec = {'schema': 'aind-yaml/0.1', 'id': rid, 'source': {'uid': uid},
@@ -321,7 +373,9 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
     out_rel, out_src = [], []
     for r in rels:
         a, b = r['a'], r['b']
-        if any(x != 0 and x not in live for x in (a, b)):
+        if any(not isinstance(x, str) and x != 0 and x not in live for x in (a, b)):
+            if r.get('_added'):          # what a person added must not vanish without a word
+                raise SystemExit(f"{rid}: the added relation {r['type']} points to a mention that is not kept ({a}, {b})")
             continue
         if r['type'] == 'source':
             kind = by_n[a]['kind'] if a else None
@@ -332,7 +386,13 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
             out_src.append(s); continue
         x = {'id': f'r{len(out_rel) + 1}', 'type': rel_class(r['type']), 'subtype': r['type'], 'active': side(a), 'passive': side(b)}
         if r.get('how'):
-            x['methods'] = [{'label': r['how']}]
+            if r['type'] == 'teacher' and method_of(r['how']):          # the way of learning by its number, any other words as a phrase
+                x['methods'] = [method_of(r['how'])]
+            else:
+                x['phrase'] = r['how']
+        for k in ('cert', 'note'):
+            if r.get(k):
+                x[k] = r[k] if k == 'cert' else {'ja': r[k]}
         if r.get('neg'):
             x['polarity'] = 'negative'
         if r.get('unsure'):
@@ -355,6 +415,8 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
             out_src.append(s); continue
         if v.get('type'):
             r['subtype'] = v['type']; r['type'] = rel_class(v['type'])
+            if v['type'] == 'teacher' and r.get('phrase') and method_of(r['phrase']):
+                r['methods'] = [method_of(r.pop('phrase'))]
         r.pop('cert', None)
         for k in ('cert', 'note'):
             if v.get(k):
@@ -394,7 +456,7 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
         if m['kind'] == 'office':
             o = over.get(f"{rid}.{m['id']}", {})
             rank = klass.get(m.get('ref')) == '軍人の位'     # a rank, not a post (class of the registry row)
-            s = {'id': f's{len(states) + 1}', 'type': 'rank' if rank else it.get('type') or 'office', 'mention': m['id']}
+            s = {'id': f's{len(states) + 1}', 'type': 'rank' if rank or it.get('type') == 'rank' else 'office', 'mention': m['id']}
             for key in ('persons', 'groups', 'orgs', 'holder'):      # whom he served, whom he led, where, who held it
                 if o.get(key):
                     s[key] = o[key]
@@ -406,13 +468,17 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
             if h is not None:
                 hs = [x for x in (h if isinstance(h, list) else [h]) if x == 0 or x in live]
                 if hs and hs != [0]:
-                    s['holder'] = [side(x) for x in hs]
+                    s['holder'] = [{'ref': rid} if x == 0 else {'mention': side(x)} for x in hs]
             if m.get('_place'):
                 s['places'] = [{'ref': m['_place']}]
             d = date_for(m['_n'])
             if d:
                 s['dates'] = [d]
+            if o.get('dates_add'):
+                s['dates'] = (s.get('dates') or []) + o['dates_add']
             states.append(s)
+        elif m['kind'] == 'event' and re.match(r'(?:حتى |إلى أن )?[وف]?(?:بها )?(?:مات|توفي)(?: ب\S+(?: \S+)?)?(?: (?:في )?سنة .*)?$', m['quote']) and 'طاعون' not in m['quote']:
+            m['_gone'] = True                          # a death is told by `death`, not by an event
         elif m['kind'] == 'event':
             e = {'id': f'e{len(events) + 1}', 'type': it.get('type') or 'other', 'mention': m['id']}
             if it.get('neg'):
@@ -437,13 +503,46 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
     join_dates({k: v for k, v in rec.items() if k != 'mentions'})
     notes = []
     for n in sorted(dropped):
-        if n in span and by_n[n]['kind'] == 'person':
+        if n in span and by_n[n]['kind'] == 'person' and not over.get(f'{rid}.m{n}', {}).get('skip'):
             notes.append({'type': 'left_out', 'text': f"«{text[span[n][0]:span[n][1]]}» (item {n}) is not kept as a person mention"})
     for k, o in over.items():
         if k.startswith(rid + '.') and o.get('note'):
             notes.append({'type': 'review', 'for': k.split('.')[1], 'lang': 'ja', 'text': o['note']})
     if notes:
         rec['notes'] = notes
+    mentions = [m for m in mentions if not m.get('_gone')]
+    for m in mentions:
+        if m.get('value') == {}:
+            del m['value']
+    # a person and his book in one phrase («ذكره المقريزي في عقوده») are one source
+    where = {m['id']: span[m['_n']] for m in mentions}
+    for c in list(rec.get('sources') or []):
+        for m in mentions:
+            if c.get('persons') and not c.get('works') and m['kind'] == 'work' and c['persons'][0]['mention'] in where:
+                gap = text[where[c['persons'][0]['mention']][1]:span[m['_n']][0]]
+                if gap in (' في ', ' ف', ' '):
+                    c['works'] = [{'mention': m['id']}]
+                    rec['sources'] = [x for x in rec['sources'] if x is c or x.get('works') != c['works'] or x.get('persons')]
+    # what a correction sets as a whole (the name of the heading, a death known only as «after»)
+    for k, v in (whole.get('set') or {}).items():
+        rec[k] = {**(rec.get(k) or {}), **v}
+    # the father whom the heading names («هاشم بن قاسم بن خليفة …»): by rule, no model
+    fa = whole.get('father')
+    chain = fa.get('phrase') if fa and fa.get('phrase') else father_chain(rec['name']['full'])
+    kin_of = [(r['subtype'], r['active'], r['passive']) for r in rec.get('relations') or []]
+    if chain and fa != 'none' and not NO_FATHERS and not any((t == 'father' and p == rid) or (t == 'son' and a == rid) for t, a, p in kin_of):
+        nr = f"r{max([int(r['id'][1:]) for r in rec.get('relations') or []] or [0]) + 1}"
+        r = {'id': nr, 'type': 'kin', 'subtype': 'father'}
+        if fa and fa.get('ref'):
+            r['active'] = fa['ref']
+        else:
+            np = f"p{max([int(x['id'][1:]) for x in rec.get('persons') or []] or [0]) + 1}"
+            rec.setdefault('persons', []).append({'id': np, 'label': chain, 'for': [nr], 'status': 'heading'})
+            r['active'] = f'{rid}#{np}'
+        r.update({'passive': rid, 'phrase': chain, 'trigger': 'rule'})
+        if fa and fa.get('note'):
+            r['note'] = {'ja': fa['note']}
+        rec.setdefault('relations', []).append(r)
     # --- text with tags
     words = [(mt.start(), mt.end()) for mt in re.finditer(r'\S+', text)]
     at = {}
@@ -480,12 +579,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('batch'); ap.add_argument('out')
     ap.add_argument('--verdicts'); ap.add_argument('--entity-verdicts'); ap.add_argument('--overrides'); ap.add_argument('--entity-overrides')
-    ap.add_argument('--relation-verdicts'); ap.add_argument('--relation-resolutions')
+    ap.add_argument('--review'); ap.add_argument('--relation-verdicts'); ap.add_argument('--relation-resolutions')
     ap.add_argument('--translations'); ap.add_argument('--manual-extract'); ap.add_argument('--reference-targets')
     ap.add_argument('--label', default='H'); ap.add_argument('--run', default='HL_S')
     ap.add_argument('--corpus', default=os.path.join(HERE, '..', '..', '0__DawForAIND_renumbered_B54_split20260905.txt'))
     ap.add_argument('--registry', default=os.path.join(HERE, '..', '..', 'authority', 'entities_registry.tsv'))
+    ap.add_argument('--no-fathers', action='store_true')
     a = ap.parse_args()
+    global NO_FATHERS
+    NO_FATHERS = a.no_fathers
     verdicts = load_json(a.verdicts, {}); everdicts = load_json(a.entity_verdicts, {})
     over = load_json(a.overrides, {})
     for k, o in load_json(a.entity_overrides, {}).items():
@@ -498,6 +600,22 @@ def main():
             uid[mt.group(1)] = mt.group(2)
     known, klass = set(), {}
     rverdicts = {**load_json(a.relation_verdicts, {}), **load_json(a.relation_resolutions, {})}
+    for k, o in load_json(a.review, {}).items():          # what the independent review found, on top of everything else
+        if k.startswith('AIND-') and k.count('.') == 1:
+            part = k.split('.')[1]
+            if part[0] in 'rc' and part != 'rec':
+                rverdicts[k] = o; continue
+            old = over.setdefault(k, {})
+            if part == 'rec':
+                for x in o.get('add') or []:
+                    if x.get('ref') and x['kind'] == 'person':
+                        over.setdefault(f"{k[:-4]}.m{x['n']}", {}).update({'ref': x['ref'], 'cert': x.get('cert', 'high')})
+                    elif x['kind'] != 'person':
+                        over.setdefault(f"{k[:-4]}.m{x['n']}", {}).update({y: x[y] for y in ('ref', 'cert', 'place', 'persons', 'orgs', 'holder') if y in x})
+                old['add'] = (old.get('add') or []) + (o.get('add') or [])
+                old.update({y: v for y, v in o.items() if y != 'add'})
+            else:
+                old.update(o)
     if os.path.exists(a.registry):
         for r in csv.DictReader(open(a.registry, encoding='utf-8'), delimiter='\t'):
             klass[r['id']] = r['class']
