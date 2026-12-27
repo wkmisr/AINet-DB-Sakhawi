@@ -118,9 +118,11 @@ YAML はそのままではトリプルではないが、欠けなく機械的に
 XML からの変換ではなく、本文から直接作ったレコード（`provenance.created_by: tools/pipeline/assemble.py`）で使う。
 
 - 著作の言及：`kind: work`、mARkdown のタグの文字は `B`。
-- `states[]`：`type: rank`（軍人の位。典拠表の分類「軍人の位」の行と、軍人の位としての «المقدم»）。位は本文に書いてあるときだけ記録し、職から推測して足さない（WK 裁定 2026-12-27）。`persons[]` の `role: served`（仕えた相手）、`groups[]`（`{label, role: led}`、率いた部族・部隊）、`holder[]`（被伝者以外が持つ職のとき、その人）。
+- `states[]`：`type: rank`（軍人の位。典拠表の分類「軍人の位」の行と、軍人の位としての «المقدم»）。位は本文に書いてあるときだけ記録し、職から推測して足さない（WK 裁定 2026-12-27）。`persons[]` の `role: served`（仕えた相手）、`groups[]`（`{label, role: led}`、率いた部族・部隊）、`holder[]`（被伝者以外が持つ職のとき、その人。レコードの中の人物の言及か、番号で決まる人だけ。名のない集団の職は記録しない。WK 裁定 2026-12-27）。
 - `places[]` の `role: between`（«بين جدة ومكة» のように二つの場所の間）。
 - `relations[]` の `subtype: mediator`（仲介者。active が passive の就任などを取り次いだ。WK 裁定 2026-12-27）。
+- `relations[]` の `active`・`passive`・`persons[]` に、言及の番号ではなく人物の番号を直接書くことがある（本文に名も一人称もない人。AIND-D06715 «كذلك» など）。
+- 年齢の言及：`kind: age`、`value: {years: 80}`。年齢から逆算した生年は確度 low とし、`note` に計算を書く。
 - 日付：`mention`・`month_mention`（年・月の語への参照）、`weekday`、`century: assumed`（百の位が本文になく、補ったもの）。
 - `notes[]`：`type: left_out`（抽出が拾ったが残さなかった語）、`type: review`（確認のときの注記）。
 - `sources[]` の `mention` は空で、`persons[]`・`works[]` が言及を指す。
