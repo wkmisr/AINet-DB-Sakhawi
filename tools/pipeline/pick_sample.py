@@ -2,11 +2,9 @@
 import re, glob, os, random, collections
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 C=open(ROOT + '/0__DawForAIND_renumbered_B54_split20260905.txt',encoding='utf-8').read()
-done={re.search(r'(AIND-D\d+[a-z]?)_',f).group(1) for f in glob.glob(ROOT + '/Individuals/*/*.xml')}|{f for f in [l.strip() for l in open(ROOT + '/tools/pipeline/lists/first100_B174.txt') if l.startswith('AIND')]}
+done={re.search(r'(AIND-D\d+[a-z]?)_',f).group(1) for f in glob.glob(ROOT + '/Individuals/*/*.xml')}|{f for f in [l.split()[0] for l in open(ROOT + '/tools/pipeline/lists/first100_B174.txt') if l.startswith('AIND')]}
 seen={'AIND-D05781','AIND-D10588','AIND-D13736','AIND-D01906','AIND-D02041','AIND-D09429','AIND-D13694','AIND-D00974','AIND-D06861','AIND-D09431'}
-for g in (ROOT + '/tools/extract',ROOT + '/tools/identify',ROOT + '/tools/pipeline',ROOT + '/docs/guidelines'):
-    for f in glob.glob(g+'/**/*',recursive=True):
-        if f.endswith(('.md','.json','.py')) and '/lists/' not in f: seen|=set(re.findall(r'AIND-D\d{5}[a-z]?',open(f,encoding='utf-8').read()))
+seen|={l.strip() for l in open(ROOT + '/tools/pipeline/lists/used_as_examples.txt')}      # lives quoted in prompts, guidelines and tests on 2026-12-27
 E=[(m.group(1),int(m.group(2)),re.sub(r'\s+',' ',m.group(3)).strip()) for m in re.finditer(r'###\$(AIND-D(\d+)[a-z]?) \| \d+\$#(.*?)(?=^###|\Z)',C,re.S|re.M)]
 last=max(n for i,n,t in E if n<11400 and re.match(r'\$ \d+ أبو',t))
 index=lambda n: last<n<12844
@@ -24,3 +22,5 @@ for a,b,k in B:
     s=rng.sample(y,k); out+=s
     print(a,b,len(x),f'{sum(l for _,l in x)/tot:.0%} of text','| chosen',k,'chars',sum(l for _,l in s))
 print('total',sum(l for _,l in out)); print(sorted(out))
+want=[l.strip() for l in open(ROOT + '/tools/pipeline/lists/next25_by_length.txt')]
+print('same as the list on file:', sorted(i for i,_ in out)==want)
