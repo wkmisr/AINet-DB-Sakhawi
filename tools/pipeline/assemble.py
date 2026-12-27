@@ -39,7 +39,7 @@ sys.path.insert(0, HERE)
 from extract_to_mentions import raw_spans   # noqa: E402
 
 KIN = {'father', 'mother', 'son', 'daughter', 'brother', 'sister', 'grandfather', 'grandmother', 'grandson',
-       'paternal_uncle', 'maternal_uncle', 'siblings_child', 'cousin', 'spouse', 'father-in-law', 'relative'}
+       'paternal_uncle', 'maternal_uncle', 'siblings_child', 'cousin', 'spouse', 'father-in-law', 'brother-in-law', 'relative'}
 LETTER = {'person': 'P', 'place': 'T', 'institution': 'I', 'year': 'Y', 'month': 'L', 'office': 'O', 'work': 'B',
           'event': 'E', 'assessment': 'V'}
 TAG = re.compile(r'@[A-Z]\d+\[m\d+\] ')
@@ -82,6 +82,25 @@ def proclitics(quote, kind, known):
             if KIN_WORD.match(rest) or light(rest) in known:
                 return p
     return 0
+
+
+def join_dates(o):
+    """The date as the converted records write it: ah 867, '867-11' or '867-11-09'; the weekday stays beside it."""
+    if isinstance(o, dict):
+        for k, v in o.items():
+            for d in (v if k == 'dates' else [v] if k == 'date' else []):
+                if isinstance(d, dict) and isinstance(d.get('ah'), int) and isinstance(d.get('m'), int):
+                    d['ah'] = f"{d['ah']}-{d.pop('m'):02d}"
+                    if isinstance(d.get('d'), int):
+                        d['ah'] += f"-{d.pop('d'):02d}"
+            join_dates(v)
+    elif isinstance(o, list):
+        for x in o:
+            join_dates(x)
+
+
+def rel_class(t):
+    return 'kin' if t in KIN else 'scholarly' if t == 'teacher' else 'social'
 
 
 def load_json(p, default=None):
@@ -141,7 +160,7 @@ def final_person(rid, n, main, aside, verdicts, over):
     return m['verdict'], None, None, 'machine'
 
 
-def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, klass, ja, uid, prov):
+def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, klass, rverdicts, ja, uid, prov):
     text = inp['text']
     items = [dict(it) for it in ext['items']]
     for it in items:                        # a word that is another kind of thing, or belongs to the birth or death
@@ -191,7 +210,8 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
                     items.insert(at_ + i, new); by_n[new['n']] = new
     whole = over.get(rid + '.rec', {})
     for x in whole.get('add') or []:            # a word the extraction did not mark
-        p = text.find(x['quote'])
+        hit = re.search(r'(?<![\u0621-\u064A])' + re.escape(x['quote']) + r'(?![\u0621-\u064A])', text)   # whole words: «مني» is also in «اليمني»
+        p = hit.start() if hit else -1
         if p < 0:
             raise SystemExit(f"{rid}: added «{x['quote']}» is not in the text")
         items.append(dict(x)); by_n[x['n']] = items[-1]; span[x['n']] = (p, p + len(x['quote']))
@@ -310,8 +330,7 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
             if b != 0:
                 s['about'] = side(b)
             out_src.append(s); continue
-        t = 'kin' if r['type'] in KIN else 'scholarly' if r['type'] == 'teacher' else 'social'
-        x = {'id': f'r{len(out_rel) + 1}', 'type': t, 'subtype': r['type'], 'active': side(a), 'passive': side(b)}
+        x = {'id': f'r{len(out_rel) + 1}', 'type': rel_class(r['type']), 'subtype': r['type'], 'active': side(a), 'passive': side(b)}
         if r.get('how'):
             x['methods'] = [{'label': r['how']}]
         if r.get('neg'):
@@ -319,6 +338,39 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
         if r.get('unsure'):
             x['cert'] = 'low'
         out_rel.append(x)
+    # what a person decided on the relation page; the numbers are not given again, so there can be gaps
+    for r in list(out_rel) + list(out_src):
+        v = rverdicts.get(f"{rid}.{r['id']}")
+        if not v or v['decision'] == 'unsure':
+            continue
+        if v['decision'] == 'delete':
+            (out_rel if r in out_rel else out_src).remove(r); continue
+        if v['decision'] == 'flip' or v.get('flip'):
+            r['active'], r['passive'] = r['passive'], r['active']
+        if v.get('type') == 'source':
+            out_rel.remove(r)
+            s = {'id': f"c{max([int(c['id'][1:]) for c in out_src] or [0]) + 1}", 'mention': None, 'persons': [{'mention': r['active']}]}
+            if r['passive'] != rid:
+                s['about'] = r['passive']
+            out_src.append(s); continue
+        if v.get('type'):
+            r['subtype'] = v['type']; r['type'] = rel_class(v['type'])
+        r.pop('cert', None)
+        for k in ('cert', 'note'):
+            if v.get(k):
+                r[k] = v[k] if k == 'cert' else {'ja': v[k]}
+    # one relation told by two words («أبوه … وأبوه») is one relation; the methods are put together
+    ends = {m['id']: m.get('ref') or m.get('same_as') or m['id'] for m in mentions}
+    once = {}
+    for r in list(out_rel):
+        k = (r['subtype'], ends.get(r['active'], r['active']), ends.get(r['passive'], r['passive']), r.get('polarity'))
+        if k in once:
+            for x in r.get('methods') or []:
+                if x not in once[k].setdefault('methods', []):
+                    once[k]['methods'].append(x)
+            out_rel.remove(r)
+        else:
+            once[k] = r
     if out_rel:
         rec['relations'] = out_rel
     # dates that the extraction attached to an item
@@ -378,6 +430,7 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
     for key, val in (('states', states), ('events', events), ('assessments', assess), ('sources', out_src)):
         if val:
             rec[key] = val
+    join_dates({k: v for k, v in rec.items() if k != 'mentions'})
     notes = []
     for n in sorted(dropped):
         if n in span and by_n[n]['kind'] == 'person':
@@ -423,6 +476,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('batch'); ap.add_argument('out')
     ap.add_argument('--verdicts'); ap.add_argument('--entity-verdicts'); ap.add_argument('--overrides'); ap.add_argument('--entity-overrides')
+    ap.add_argument('--relation-verdicts'); ap.add_argument('--relation-resolutions')
     ap.add_argument('--translations'); ap.add_argument('--manual-extract'); ap.add_argument('--reference-targets')
     ap.add_argument('--label', default='H'); ap.add_argument('--run', default='HL_S')
     ap.add_argument('--corpus', default=os.path.join(HERE, '..', '..', '0__DawForAIND_renumbered_B54_split20260905.txt'))
@@ -439,6 +493,7 @@ def main():
         if mt:
             uid[mt.group(1)] = mt.group(2)
     known, klass = set(), {}
+    rverdicts = {**load_json(a.relation_verdicts, {}), **load_json(a.relation_resolutions, {})}
     if os.path.exists(a.registry):
         for r in csv.DictReader(open(a.registry, encoding='utf-8'), delimiter='\t'):
             klass[r['id']] = r['class']
@@ -473,7 +528,7 @@ def main():
                 'reviewed': {'persons': sorted(k.split('.')[1] for k in verdicts if k.startswith(rid + '.')),
                              'entities': sorted(k.split('.')[1] for k in everdicts if k.startswith(rid + '.'))}}
         rec, body, rep = build(rid, inp, ex['answer'], main_, aside.get(rid, {}), ents, verdicts, everdicts, over,
-                               known, klass, ja, uid.get(rid, ''), prov)
+                               known, klass, rverdicts, ja, uid.get(rid, ''), prov)
         open(os.path.join(a.out, 'meta', rid + '.yml'), 'w', encoding='utf-8').write(dump(rec))
         open(os.path.join(a.out, 'text', rid + '.md'), 'w', encoding='utf-8').write(f'### $ {rid}\n{body}\n')
         report += rep; done += 1

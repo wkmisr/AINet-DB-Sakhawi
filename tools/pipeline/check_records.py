@@ -63,6 +63,8 @@ def main():
             if mid not in ms:
                 bad.append((rid, f'tag {mid} has no mention')); continue
             words = TAG.sub('', body[t.end():]).split()[:w]
+            if words and not re.match(r'^(?:[أوف]?[بلكو]?(?:ال)?|[وف]?لل|[وفبلك]+)$', words[0][:int(t.group(2))]):
+                bad.append((rid, f'{mid}: the tag starts inside the word «{words[0]}»'))
             got = ' '.join(words)
             q = ms[mid]['quote']
             if got != q and got[max(p - 9, 0):] != q and not got.endswith(q) and q not in got:
