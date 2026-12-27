@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一伝記一ページの確認</title>
+<style>
+:root{--bg:#f5f7fa;--panel:#fff;--ink:#16181c;--sub:#454a52;--line:#c9ced6;--ac:#0017c1;--soft:#e8ebff;--mark:#ffe380;--ok:#197a4b;--oks:#e3f4ea;--warn:#9a4d00;--bad:#b3261e;--ar:"Noto Naskh Arabic","Geeza Pro","Times New Roman",serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14161a;--panel:#1e2127;--ink:#f0f1f3;--sub:#b9bec7;--line:#454a52;--ac:#9db2ff;--soft:#252c4d;--mark:#6b5600;--ok:#6fd3a0;--oks:#1d3a2b;--warn:#f2b266;--bad:#ff9a92;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#14161a;--panel:#1e2127;--ink:#f0f1f3;--sub:#b9bec7;--line:#454a52;--ac:#9db2ff;--soft:#252c4d;--mark:#6b5600;--ok:#6fd3a0;--oks:#1d3a2b;--warn:#f2b266;--bad:#ff9a92;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
+button,select,input,textarea{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 10px}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ac);outline-offset:1px}
+.ar{font-family:var(--ar);direction:rtl;unicode-bidi:isolate}
+#bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+#bar b{font-variant-numeric:tabular-nums}#save{font-size:13px;color:var(--sub)}#save.bad{color:var(--bad);font-weight:700}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px;padding:14px;align-items:start}
+#left{position:sticky;top:58px;max-height:calc(100vh - 70px);overflow:auto}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}#left{position:static;max-height:none}}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:12px}
+h2{font-size:15px;margin:0 0 8px}h2 small{font-weight:400;color:var(--sub)}
+#text{font-size:21px;line-height:2.05;margin:0}
+#text span{cursor:pointer;border-bottom:2px solid var(--line)}#text span.p{border-color:var(--ac)}#text span.todo{background:var(--mark)}#text span.now{background:var(--ac);color:var(--panel);border-radius:4px}
+#ja{margin:0;line-height:1.85}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:10px;background:var(--panel)}.card.fin{border-color:var(--ok);background:var(--oks)}
+.w{font-size:20px;font-weight:600;line-height:1.7}.who{font-size:17px;line-height:1.8}.dates{font-size:15px;color:var(--sub);line-height:1.7}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.lab{font-weight:700;font-size:13px}
+.prop{border-inline-start:4px solid var(--ac);background:var(--soft);border-radius:4px;padding:6px 10px;margin:6px 0}
+.sub{font-size:13px;color:var(--sub)}.dis{color:var(--warn);font-weight:700;font-size:13px}
+button.pri{background:var(--ac);border-color:var(--ac);color:var(--panel);font-weight:700}button.on{outline:3px solid var(--ok);font-weight:700}
+.cand{border-top:1px dashed var(--line);padding:6px 0}.cand p{margin:0}.full{font-size:17px;line-height:1.95}
+details summary{cursor:pointer;color:var(--ac);font-size:14px}
+table{border-collapse:collapse;width:100%}td{border-bottom:1px solid var(--line);padding:4px 6px;vertical-align:middle}td.ar{font-size:18px}
+tr.bad td{background:var(--soft)}td input{width:100%;min-width:120px}
+.scroll{overflow-x:auto}
+#end{position:sticky;bottom:0;z-index:4}
+</style></head><body>
+<div id="bar"><button id="prev">← 前</button><select id="pick" aria-label="伝記を選ぶ"></select><button id="next">次 →</button><b id="prog"></b><span id="save">読み込み中…</span></div>
+<main><div id="left"><div class="box"><h2><span id="rid"></span> <small>黄色は、まだ判断が要る語</small></h2><p id="text" class="ar"></p></div><div class="box"><h2>日本語訳 <small>Claude Opus 5.6。固有名の読みは未確認</small></h2><p id="ja"></p></div></div>
+<div id="right"></div></main>
+<script>
+/*DATA*/
+const $=i=>document.getElementById(i),L=DATA.lives,E=DATA.entries;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const REL={teacher:'師',father:'父',mother:'母',son:'息子',daughter:'娘',brother:'兄弟',sister:'姉妹',grandfather:'祖父',spouse:'配偶者',paternal_uncle:'父方のおじ',maternal_uncle:'母方のおじ',cousin:'いとこ',relative:'親族',patron:'主人・庇護者',companion:'仲間・交友',predecessor:'前任者',deputy:'代理',rival:'争った相手',mediator:'仲介者',source:'典拠・情報源',possible_identity:'同一人の可能性',other:'その他'};
+const KIND={place:'地名',institution:'施設',office:'官職',work:'著作'},V={identified:'同定',undetermined:'保留',not_found:'本伝なし',narrator:'語り手'};
+const PD=[['accept','○ この答えでよい'],['undetermined','保留'],['not_found','本伝なし'],['not_person','人物ではない']];
+let cur=0,S={},db=null,t0=Date.now(),act=Date.now();
+const st=id=>S[id]||(S[id]={rid:id,persons:{},rels:{},ents:{},added:[],memo:'',sec:0,done:false});
+try{S=JSON.parse(localStorage.getItem('aind-life-'+DATA.batch)||'{}')}catch(e){}
+function tick(){const n=Date.now();if(n-act<90000&&!document.hidden)st(L[cur].id).sec+=(n-t0)/1000;t0=n}
+let q={},busy={};
+function save(id){tick();const s=st(id);s.at=new Date().toISOString();try{localStorage.setItem('aind-life-'+DATA.batch,JSON.stringify(S))}catch(e){}
+ if(!db){msg('この端末にだけ保存しています',1);return}q[id]=1;push(id)}
+async function push(id){if(busy[id])return;busy[id]=1;while(q[id]){q[id]=0;try{await db.doc('lives/'+id).set(JSON.parse(JSON.stringify(st(id))));msg('保存しました '+new Date().toLocaleTimeString('ja-JP'))}catch(e){msg('保存に失敗しました。この端末には残っています',1)}}busy[id]=0}
+function msg(t,b){$('save').textContent=t;$('save').className=b?'bad':''}
+const life=()=>L[cur],lab=(l,m)=>m?'<span class="ar">'+esc((l.persons.concat(l.ents).find(p=>p.m===m)||{}).q||m)+'</span>':'この伝記の人';
+const need=l=>{const s=st(l.id);return [...l.persons.filter(p=>p.g<2&&!s.persons[p.key]).map(p=>p.m),...l.rels.filter(r=>r.g<2&&!s.rels[r.key]).map(r=>r.a||r.b)]};
+function text(){const l=life(),t=l.text,todo=new Set(need(l));let o='',at=0;
+ for(const x of [...l.persons.map(p=>({...p,c:'p'})),...l.ents].sort((a,b)=>a.s-b.s||b.q.length-a.q.length)){if(x.s<at)continue;o+=esc(t.slice(at,x.s))+'<span data-m="'+x.m+'" class="'+(x.c||'')+(todo.has(x.m)?' todo':'')+'">'+esc(x.q)+'</span>';at=x.s+x.q.length}
+ $('text').innerHTML=o+esc(t.slice(at))}
+const who=i=>{const e=E[i];return e?'<div class="who ar">'+esc(e.head)+'</div>'+(e.born||e.died?'<div class="dates ar">'+esc(e.born)+(e.born&&e.died?' ／ ':'')+esc(e.died)+'</div>':'')+(e.reg?'<div class="sub">'+esc(e.reg)+'</div>':''):''};
+const pdText=(d,id)=>d==='other'?'この人物にする：'+id:({accept:'機械の答えのまま',undetermined:'保留',not_found:'本伝なし',not_person:'人物ではない'})[d];
+const relSent=(l,r,t,f)=>{let a=r.a,b=r.b;if(f)[a,b]=[b,a];return lab(l,a)+' は '+lab(l,b)+' の <b>'+esc(REL[t]||t)+'</b>'};
+function relRow(l,r,s){const d=s.rels[r.key],p=r.prop,c=r.chk||{};
+ const cv={agree:'検証役も同じ',disagree:'検証役は不同意',wrong_type:'検証役は別の種類',wrong_direction:'検証役は向きが逆',not_stated:'検証役は「本文にない」',missing:'検証の答えなし'}[c.verdict]||c.verdict||'';
+ return '<div class="relbox" data-r="'+r.key+'"><div class="row"><span class="lab">関係</span><span>'+relSent(l,r,d&&d.type||r.t,d&&d.flip)+(r.how?' <span class="sub ar">«'+esc(r.how)+'»</span>':'')+'</span></div>'+
+ (cv||c.reason_ja?'<div class="'+(c.verdict&&c.verdict!=='agree'?'dis':'sub')+'">'+esc(cv)+(c.type&&c.type!==r.t?'（'+esc(REL[c.type]||c.type)+'）':'')+(c.reason_ja?'：'+esc(c.reason_ja):'')+'</div>':'')+
+ (p?'<div class="prop"><b>案：</b>'+(p.decision==='strike'?'この関係をなくす':p.decision==='ok'?'このままでよい':relSent(l,r,p.type||r.t,p.flip))+(p.note?'<br>'+esc(p.note):'')+'<div class="row"><button class="'+(d&&d.by==='prop'?'on':'pri')+'" data-do="rprop">案のとおり</button></div></div>':'')+
+ '<div class="row"><button data-do="rok" class="'+(d&&d.decision==='ok'&&d.by!=='prop'?'on':'')+'">○ このまま</button><button data-do="rflip" class="'+(d&&d.flip&&d.by!=='prop'?'on':'')+'">⇄ 向きを逆に</button><select data-do="rtype" aria-label="関係の種類を変える"><option value="">種類を変える…</option>'+Object.entries(REL).map(([k,v])=>'<option value="'+k+'"'+(d&&d.decision==='type'&&d.by!=='prop'&&d.type===k?' selected':'')+'>'+v+'</option>').join('')+'</select><button data-do="rno" class="'+(d&&d.decision==='strike'&&d.by!=='prop'?'on':'')+'">✕ この関係はない</button></div></div>'}
+function pcard(l,p,s){const d=s.persons[p.key],rs=l.rels.filter(r=>(r.a||r.b)===p.m),k=p.prop,fin=(p.g>1||d)&&rs.every(r=>r.g>1||s.rels[r.key]);
+ const c=p.chk||[],show=p.g===0;
+ let h='<div class="card'+(fin?' fin':'')+'" id="c-'+p.m+'" data-p="'+p.key+'"><div class="w ar">'+esc(p.q)+'</div>';
+ h+='<div><span class="lab">機械の答え：</span>'+esc(V[p.v]||p.v)+(p.id?' '+esc(p.id):'')+(p.cert?'（確度 '+esc(p.cert)+'）':'')+(c[2]==='no'?' <span class="dis">検証役は一致せず：'+esc({none:'本伝は見つからない',cannot_decide:'決められない',undetermined:'決められない',not_found:'本伝は見つからない',extraction_error:'人物ではない'}[c[0]]||c[0].replace('identified ',''))+'</span>':'')+'</div>'+(p.id?who(p.id):'');
+ if(p.id&&E[p.id]&&E[p.id].text)h+='<details><summary>この人の伝記を読む</summary><p class="full ar">'+esc(E[p.id].text)+'</p></details>';
+ if(k)h+='<div class="prop"><b>案：</b>'+esc(pdText(k.decision,k.id))+(k.cert?'（確度 '+esc(k.cert)+'）':'')+'<br>'+esc(k.note)+(k.id&&k.id!==p.id?who(k.id)+(E[k.id]&&E[k.id].text?'<details><summary>この人の伝記を読む</summary><p class="full ar">'+esc(E[k.id].text)+'</p></details>':''):'')+'<div class="row"><button data-do="pprop" class="'+(d&&d.by==='prop'?'on':'pri')+'">案のとおり</button></div></div>';
+ h+='<div class="row"><span class="lab">人物</span>'+PD.map(([a,b])=>'<button data-do="p" data-d="'+a+'" class="'+(d&&d.by!=='prop'&&d.decision===a?'on':'')+'">'+b+'</button>').join('')+'<input data-do="pid" placeholder="別の番号" size="12" aria-label="別の番号" value="'+(d&&d.by!=='prop'&&d.decision==='other'?esc(d.id):'')+'"></div>';
+ const o=p.cands.filter(i=>i!==p.id&&!(k&&i===k.id));
+ if(o.length)h+='<details'+(show&&!k?' open':'')+'><summary>ほかの候補（'+o.length+'）</summary>'+o.map(i=>'<div class="cand"><div class="row"><b>'+esc(i)+'</b><button data-do="pc" data-id="'+esc(i)+'" class="'+(d&&d.id===i&&d.decision==='other'?'on':'')+'">この人物にする</button></div>'+who(i)+(p.why&&p.why[i]?'<p class="sub">機械が外した理由：'+esc(p.why[i])+'</p>':'')+(E[i]&&E[i].text?'<details><summary>伝記を読む</summary><p class="full ar">'+esc(E[i].text)+'</p></details>':'')+'</div>').join('')+'</details>';
+ if(p.note)h+='<details><summary>機械の説明（英語）</summary><p class="sub">'+esc(p.note)+'</p></details>';
+ return h+rs.map(r=>relRow(l,r,s)).join('')+'<div class="row"><input data-do="memo" style="flex:1" placeholder="メモ（任意）" aria-label="メモ" value="'+esc((s.pm||{})[p.key]||'')+'"></div></div>'}
+function ents(l,s){return '<div class="scroll"><table>'+l.ents.map(e=>{const d=s.ents[e.key];return '<tr class="'+(d?'bad':'')+'" id="c-'+e.m+'"><td class="ar">'+esc(e.q)+'</td><td>'+KIND[e.k]+'</td><td>'+(e.ref?'<span class="ar">'+esc(e.label)+'</span>'+(e.pl?'・<span class="ar">'+esc(e.pl)+'</span>':'')+' <span class="sub">'+esc(e.ref)+'</span>':'<span class="dis">番号なし</span>')+(e.how==='mod'&&e.ref?' <span class="dis">機械の推測</span>':'')+'</td><td><button data-do="e" data-k="'+e.key+'">'+(d?'直しを取り消す':'✕ 直す')+'</button>'+(d?'<input data-do="em" data-k="'+e.key+'" placeholder="正しくは…" value="'+esc(d.memo)+'">':'')+'</td></tr>'}).join('')+'</table></div>'}
+function draw(top){const l=life(),s=st(l.id);$('rid').textContent=l.id;$('ja').textContent=l.ja;text();
+ const g=p=>Math.min(p.g,...l.rels.filter(r=>(r.a||r.b)===p.m).map(r=>r.g)),A=l.persons.filter(p=>g(p)===0),B=l.persons.filter(p=>g(p)===1),C=l.persons.filter(p=>g(p)===2),n=need(l).length;
+ let h='';
+ if(A.length)h+='<h2>1. 判断をお願いするもの <small>'+A.length+'件</small></h2>'+A.map(p=>pcard(l,p,s)).join('');
+ if(B.length)h+='<h2>2. 抜き取りの確認 <small>機械が一致したもの '+B.length+'件</small></h2>'+B.map(p=>pcard(l,p,s)).join('');
+ h+='<div class="box"><h2>3. 地名・施設・官職・著作 <small>誤りだけ「直す」を押してください</small></h2>'+(l.ents.length?ents(l,s):'ありません')+'</div>';
+ if(C.length)h+='<details class="box" id="rest"'+(restOpen?' open':'')+'><summary>機械が一致したので、確認は要らないもの（'+C.length+'件）。気になれば開いて直せます</summary><div style="margin-top:10px">'+C.map(p=>pcard(l,p,s)).join('')+'</div></details>';
+ h+='<div class="box"><h2>4. 拾われていない人物・関係 <small>本文の語を選んでから押すと、語が入ります</small></h2>'+s.added.map((a,i)=>'<div class="row"><span class="ar">'+esc(a.q)+'</span><span>'+esc(REL[a.t]||'')+' '+esc(a.memo)+'</span><button data-do="del" data-i="'+i+'">消す</button></div>').join('')+'<div class="row"><input id="aq" class="ar" placeholder="本文の語" aria-label="本文の語"><select id="at" aria-label="関係"><option value="">関係は…</option>'+Object.entries(REL).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select><input id="am" placeholder="だれか、向きなど" aria-label="説明"><button data-do="add">足す</button></div></div>';
+ h+='<div class="box" id="end"><div class="row"><button id="fin" class="'+(s.done?'on':'pri')+'"'+(n?' disabled':'')+'>'+(s.done?'✓ この伝記は終わり':'この伝記を終える')+'</button><span>'+(n?'黄色の語があと '+n+' 件あります':s.done?'次の伝記へ進めます':'すべて判断済みです')+'</span></div></div>';
+ $('right').innerHTML=h;const k=L.filter(x=>S[x.id]&&S[x.id].done).length;$('prog').textContent=k+' / '+L.length+' 件終了　この伝記 残り '+n;
+ $('pick').innerHTML=L.map((x,i)=>'<option value="'+i+'"'+(i===cur?' selected':'')+'>'+(S[x.id]&&S[x.id].done?'✓ ':'')+(i+1)+'. '+x.id+'（'+x.text.length+'字）</option>').join('');
+ if(top){scrollTo(0,0);$('left').scrollTop=0}}
+let restOpen=false;
+function go(i){tick();if(i<0||i>=L.length)return;cur=i;restOpen=false;draw(true)}
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);$('pick').onchange=e=>go(+e.target.value);
+$('text').onclick=e=>{const m=e.target.dataset.m;if(!m||String(getSelection()))return;const x=$('c-'+m);if(!x)return;const r=x.closest('#rest');if(r){r.open=true;restOpen=true}x.scrollIntoView({block:'center'});light(m)};
+function light(m){document.querySelectorAll('#text .now').forEach(x=>x.classList.remove('now'));const x=document.querySelector('#text [data-m="'+m+'"]');if(x){x.classList.add('now');const b=$('left'),r=x.getBoundingClientRect(),o=b.getBoundingClientRect();if(r.top<o.top||r.bottom>o.bottom)b.scrollTop+=r.top-o.top-120}}
+$('right').addEventListener('toggle',e=>{if(e.target.id==='rest')restOpen=e.target.open},true);
+$('right').addEventListener('pointerover',e=>{const c=e.target.closest('.card');if(c)light(c.id.slice(2))});
+let sel='';document.addEventListener('selectionchange',()=>{const g=getSelection();if(g.anchorNode&&$('text').contains(g.anchorNode)&&String(g).trim())sel=String(g).trim()});
+$('right').addEventListener('pointerdown',e=>{if(e.target.id==='aq'&&!e.target.value&&sel)e.target.value=sel});
+function upd(){s=st(life().id);if(s.done&&need(life()).length)s.done=false;save(life().id);draw()}let s;
+$('right').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const l=life();s=st(l.id);const c=b.closest('.card'),pk=c&&c.dataset.p,rb=b.closest('.relbox'),rk=rb&&rb.dataset.r,P=pk&&l.persons.find(p=>p.key===pk),R=rk&&l.rels.find(r=>r.key===rk);
+ if(b.id==='fin'){s.done=!s.done;save(l.id);if(s.done&&cur<L.length-1)go(cur+1);else draw();return}
+ const set=(o,k,v)=>{if(o[k]&&JSON.stringify(o[k])===JSON.stringify(v))delete o[k];else o[k]=v};
+ switch(b.dataset.do){case'p':set(s.persons,pk,{decision:b.dataset.d,id:b.dataset.d==='accept'?P.id:null});break;case'pc':set(s.persons,pk,{decision:'other',id:b.dataset.id});break;
+ case'pprop':set(s.persons,pk,{decision:P.prop.decision,id:P.prop.id||(P.prop.decision==='accept'?P.id:null),cert:P.prop.cert||null,by:'prop'});break;
+ case'rok':set(s.rels,rk,{decision:'ok'});break;case'rno':set(s.rels,rk,{decision:'strike'});break;case'rflip':{const o=s.rels[rk];set(s.rels,rk,o&&o.decision==='type'&&o.by!=='prop'?{...o,flip:!o.flip}:{decision:'type',type:R.t,flip:true})}break;
+ case'rprop':set(s.rels,rk,{...R.prop,note:undefined,by:'prop'});break;
+ case'e':if(s.ents[b.dataset.k])delete s.ents[b.dataset.k];else s.ents[b.dataset.k]={memo:''};break;
+ case'add':{const a=$('aq').value.trim();if(!a)return;s.added.push({q:a,t:$('at').value,memo:$('am').value.trim()});sel=''}break;case'del':s.added.splice(+b.dataset.i,1);break;default:return}
+ upd()});
+$('right').addEventListener('change',e=>{const x=e.target,l=life();s=st(l.id);const c=x.closest('.card'),pk=c&&c.dataset.p,rb=x.closest('.relbox');
+ if(x.dataset.do==='rtype'&&x.value){const o=s.rels[rb.dataset.r];s.rels[rb.dataset.r]={decision:'type',type:x.value,flip:!!(o&&o.flip&&o.by!=='prop')};upd()}
+ else if(x.dataset.do==='pid'){const v=x.value.trim();if(/^(AIND-D\d{5}[a-z]?|TMP-P-\d{6})$/.test(v)){s.persons[pk]={decision:'other',id:v};upd()}else if(v)msg('番号の形が違います（例：AIND-D01068）',1)}
+ else if(x.dataset.do==='memo'){(s.pm=s.pm||{})[pk]=x.value.trim();save(l.id)}
+ else if(x.dataset.do==='em'){s.ents[x.dataset.k].memo=x.value.trim();save(l.id)}});
+for(const v of['pointerdown','keydown','scroll'])addEventListener(v,()=>{act=Date.now()},true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)tick();else t0=Date.now()});setInterval(tick,15000);
+(async()=>{const f=L.findIndex(l=>!(S[l.id]&&S[l.id].done));cur=f<0?0:f;draw(true);msg('保存先につないでいます…');const w=setTimeout(()=>{if(!db)msg('共有の保存先につながりません。この端末に保存します',1)},10000);
+ try{const d=window.claude&&window.claude.use?await window.claude.use('db'):null;if(d){const n=await d.collection('lives').get();n.docs.forEach(x=>{const v=JSON.parse(JSON.stringify(x.data()));if(v.rid&&(!S[v.rid]||(v.at||'')>(S[v.rid].at||'')))S[v.rid]=v});db=d;clearTimeout(w);msg('保存先につながりました');const g=L.findIndex(l=>!(S[l.id]&&S[l.id].done));cur=g<0?0:g;draw(true)}else{clearTimeout(w);msg('この端末にだけ保存しています',1)}}catch(e){msg('共有の保存先につながりません。この端末に保存します',1)}})();
+</script></body></html>

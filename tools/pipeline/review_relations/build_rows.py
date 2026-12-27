@@ -3,7 +3,7 @@ usage: build_rows.py OUT_DIR persons_registry.tsv rows.json [BATCH_NAME]"""
 import csv, glob, json, os, re, sys
 import yaml
 out_dir, reg, out = sys.argv[1:4]
-TAG = re.compile(r'@[A-Z]\d+\[(m\d+)\] ')
+TAG = re.compile(r'@[A-Z](\d)\d+\[(m\d+)\] ')     # the first digit: letters before the name («و», «لل») that the tag does not cover
 NAME = {r['id']: r['name_ar'] for r in csv.DictReader(open(reg, encoding='utf-8'), delimiter='\t')}
 ENT = {r['id']: r for r in csv.DictReader(open(os.path.join(os.path.dirname(reg), 'entities_registry.tsv'), encoding='utf-8'), delimiter='\t')}
 
@@ -24,7 +24,7 @@ for f in sorted(glob.glob(os.path.join(out_dir, 'meta', '*.yml'))):
     body = open(os.path.join(out_dir, 'text', rid + '.md'), encoding='utf-8').read().split('\n')[1]
     plain, pos, last = '', {}, 0
     for t in TAG.finditer(body):
-        plain += body[last:t.start()]; pos[t.group(1)] = len(plain); last = t.end()
+        plain += body[last:t.start()]; pos[t.group(2)] = len(plain) + int(t.group(1)); last = t.end()
     plain += body[last:]
     ms = {m['id']: m for m in rec['mentions']}
     local = {f"{rid}#{p['id']}": p for p in rec.get('persons') or []}
