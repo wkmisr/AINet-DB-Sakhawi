@@ -99,6 +99,28 @@ def join_dates(o):
             join_dates(x)
 
 
+def father_chain(name):
+    """«هاشم بن قاسم بن خليفة القرشي» -> «قاسم بن خليفة»: the genealogy after the first name. None when the heading has none,
+    or when «بن» comes only after a title («يحيى الشرف بن برية» is a by-name, not a father)."""
+    w = name.split()
+
+    def unit(i):                                    # the words of one name: «عبد الله», «أبي بكر», «الشهاب أحمد»
+        if i >= len(w):
+            return i
+        if w[i] in ('عبد', 'أبي', 'أبو', 'ابو', 'ابي') or (i + 1 < len(w) and w[i + 1] == 'الله'):
+            return i + 2
+        if w[i].startswith('ال') and i + 1 < len(w) and not w[i + 1].startswith('ال') and w[i + 1] not in ('بن', 'ابن'):
+            return i + 2
+        return i + 1
+    i = unit(0)
+    if i >= len(w) or w[i] != 'بن':
+        return None
+    start = i + 1
+    while i < len(w) and w[i] in ('بن', 'ابن'):
+        end = i = unit(i + 1)
+    return ' '.join(w[start:end]) or None
+
+
 METHODS = {'سمع': 'TMP-S-00003', 'أجاز': 'TMP-S-00004', 'استجاز': 'TMP-S-00004', 'استجازه': 'TMP-S-00004', 'أخذ': 'TMP-S-00008', 'لازم': 'TMP-S-00014',
            'قرأ': 'TMP-S-00025', 'تفقه': 'TMP-S-00032'}
 
@@ -486,6 +508,23 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
     # what a correction sets as a whole (the name of the heading, a death known only as «after»)
     for k, v in (whole.get('set') or {}).items():
         rec[k] = {**(rec.get(k) or {}), **v}
+    # the father whom the heading names («هاشم بن قاسم بن خليفة …»): by rule, no model
+    fa = whole.get('father')
+    chain = fa.get('phrase') if fa and fa.get('phrase') else father_chain(rec['name']['full'])
+    kin_of = [(r['subtype'], r['active'], r['passive']) for r in rec.get('relations') or []]
+    if chain and fa != 'none' and not any((t == 'father' and p == rid) or (t == 'son' and a == rid) for t, a, p in kin_of):
+        nr = f"r{max([int(r['id'][1:]) for r in rec.get('relations') or []] or [0]) + 1}"
+        r = {'id': nr, 'type': 'kin', 'subtype': 'father'}
+        if fa and fa.get('ref'):
+            r['active'] = fa['ref']
+        else:
+            np = f"p{max([int(x['id'][1:]) for x in rec.get('persons') or []] or [0]) + 1}"
+            rec.setdefault('persons', []).append({'id': np, 'label': chain, 'for': [nr], 'status': 'heading'})
+            r['active'] = f'{rid}#{np}'
+        r.update({'passive': rid, 'phrase': chain, 'trigger': 'rule'})
+        if fa and fa.get('note'):
+            r['note'] = {'ja': fa['note']}
+        rec.setdefault('relations', []).append(r)
     # --- text with tags
     words = [(mt.start(), mt.end()) for mt in re.finditer(r'\S+', text)]
     at = {}

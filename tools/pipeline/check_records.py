@@ -94,7 +94,10 @@ def main():
                 loose.append(f"{rid} {m['id']} {m['kind']} {m['quote']}")
         for sec in ('birth', 'death', 'relations', 'states', 'events', 'assessments', 'sources'):
             for k, v in walk(rec.get(sec)):
-                if v.startswith('AIND-D') or v.startswith('TMP-P-'):    # a person whom no word of the text names
+                if '#' in v:
+                    if v not in local:
+                        bad.append((rid, f'{sec}: {k} {v} is not a person of the record'))
+                elif v.startswith('AIND-D') or v.startswith('TMP-P-'):    # a person whom no word of the text names
                     if v != rid and known is not None and v not in known:
                         bad.append((rid, f'{sec}: {k} {v} is not an active row of the registries'))
                 elif v not in ms:
