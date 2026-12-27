@@ -96,7 +96,7 @@ def main():
                 n[sec] += 1
         for s in rec.get('states') or []:
             for h in s.get('holder') or []:
-                if h != rid and h not in ms:
+                if not isinstance(h, dict) and h != rid and h not in ms:
                     bad.append((rid, f'states: holder {h} does not exist'))
             for pl in s.get('places') or []:
                 if known is not None and pl.get('ref') and pl['ref'] not in known:
