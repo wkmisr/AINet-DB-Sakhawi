@@ -93,3 +93,12 @@ section at once. Relations the extraction missed do not appear on it.
 `verify_relations.py merge --proposals lists/<束>_relation_proposals.json` を渡すと、人が見る行に直しの案（`decision`・`type`・`flip`・`note`）が付き、画面では「案のとおり」で採れる。案は Claude が本文と既存データの例を読んで書く。`changed: true` は、検証のあとでデータを直した行（検証の答えは古いので出さない）。はじめの100件の検証の結果は `lists/first100_B174_relations_check/`。
 
 語り手の印（`who: narrator`）は、一人称の語（«مني»・«لي»・«لقيته» など）に付いたときだけ効く。名前に付いた印を信じると、サハーウィーの番号が人の確認なしに入る（はじめの100件で3件あった）。
+
+## 見出しの系譜から立てる父
+
+- 見出しが «هاشم بن قاسم بن خليفة» の形なら、父の関係を規則で立てる（`assemble.py` の `father_chain`、`trigger: rule`）。モデルは使わない。父の本伝の番号は、確かなときだけ直しの一覧（`father: {ref}`）で与える。
+- **父の名が本文にない人（マムルークなど）には、父の関係を立てない**（WK 裁定 2026-12-27）。旧方式の XML では「名の分からない父」（`#NEEDID`）を立てている（WK 裁定 2026-10-21）。旧データの分は残し、集計や新旧の比較のときに除く。
+
+## 次の試行の伝記
+
+`lists/next25_by_length.txt`：長さで層に分け、乱数で選んだ25件（`pick_sample.py`、種 20261227）。索引の行、転送、処理済み、試行と指示文の例に使った伝記は除いた。
