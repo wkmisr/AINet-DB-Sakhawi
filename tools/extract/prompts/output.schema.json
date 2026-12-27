@@ -1,6 +1,6 @@
 {
  "$schema": "http://json-schema.org/draft-07/schema#",
- "title": "AIND extraction, trial 0.4",
+ "title": "AIND extraction, trial 0.5",
  "type": "object",
  "required": [
   "record",
@@ -37,7 +37,8 @@
        "office",
        "work",
        "event",
-       "assessment"
+       "assessment",
+       "age"
       ]
      },
      "quote": {
@@ -73,6 +74,11 @@
       },
       "minItems": 2,
       "maxItems": 2
+     },
+     "years": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 150
      },
      "century": {
       "enum": [
@@ -153,6 +159,7 @@
        "funeral_prayer",
        "funeral_attendee",
        "burial",
+       "funeral",
        "between"
       ]
      },

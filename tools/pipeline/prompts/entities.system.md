@@ -62,8 +62,10 @@ One result for every item you were given, in the same order.
 4. **Deputies.** «نائب الحكم» and «نائب كاتب السر» are rows of their own. Any other deputy of an office-holder is
    the row of the office itself; say «deputy» in the note. The governor of a town (نائب + place) is not a deputy.
 5. **«مصر»** is two rows. Beside the name of another region («دخل مصر والشام», «إلى اليمن وإلى ظفار وإلى مصر») it is Egypt,
-   TMP-L-00238. Everywhere else («مات بمصر») it stays gn:352261, also when the sentence does not decide.
-   **The ruler of a town** («أمير المدينة», «صاحب آمد») is TMP-O-00163 with the place, not أمير (TMP-O-00014).
+   TMP-L-00238. The same row for «الديار المصرية», and for «بمصر» right after a military rank or post («أحد المقدمين بمصر»,
+   «الحاجب الصغير بمصر»). Everywhere else («مات بمصر») it stays gn:352261, also when the sentence does not decide.
+   **The ruler of a town** («أمير المدينة», «أمير الينبوع», «ولي إمرة مكة», «صاحب آمد») is TMP-O-00163 with the place, not أمير
+   (TMP-O-00014). An amir posted to or living in a town («إمرة بحلب», «أحد أمراء دمشق», «أمير زبيد») is أمير with the place.
    **Citadels** are places. The Citadel of Cairo is one row whatever the text calls it («القلعة», «قلعة الجبل»).
 6. **Do not identify by nearness.** Two names are the same place only when the text or the table says so. A
    similar name, or a place in the same quarter, is not enough: answer `not_in_table`.
@@ -75,6 +77,8 @@ One result for every item you were given, in the same order.
    - a general word («البلاد», «الناس»), an event or a battle, a group of people, a tribe;
    - for offices: an activity that is not a post or a livelihood («اشتغل في الفقه», «استقر بعده» without the name
      of the post); for works: a field of study («الفقه») or a phrase that only points to a book without naming it.
+   «كتب» of «كتب في الديوان» is an office, the clerk (كاتب).
+   «خليفة» of a Sufi shaykh is TMP-O-00403.
    A livelihood or trade («تعانى التجارة», «يتكسب في بيع البسط») is an office item: link it if the table has the
    row (class 職業・生業), otherwise `not_in_table`.
 8. **A phrase longer than the entity** («بالقابون ظاهر دمشق», «لقرية شرقي حلب»): decide by the entity that the

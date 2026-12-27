@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.join(HERE, '..', 'identify', 'trial'))
 from locate import norm_with_map      # noqa: E402
 
 KIND_JA = {'person': '人物', 'place': '地名', 'institution': '施設', 'year': '年', 'month': '月日', 'office': '官職・身分',
-           'work': '著作', 'event': '出来事', 'assessment': '人物評'}
+           'work': '著作', 'event': '出来事', 'assessment': '人物評', 'age': '年齢'}
 SYSTEM = """You translate passages of al-Sakhāwī's biographical dictionary (Arabic, 9th/15th century) into Japanese for a historian
 who reads Arabic and wants a quick aid, not a polished version.
 

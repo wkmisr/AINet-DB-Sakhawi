@@ -1,7 +1,7 @@
-# Extraction from one biography of al-Sakhāwī's *al-Ḍawʾ al-lāmiʿ* (trial version 0.4)
+# Extraction from one biography of al-Sakhāwī's *al-Ḍawʾ al-lāmiʿ* (trial version 0.5)
 
 You read one biography (Arabic, 9th/15th century) and list what it mentions: persons, places, years,
-months and days, offices, works, institutions, events, assessments, and the relations between persons. You do not
+months and days, ages, offices, works, institutions, events, assessments, and the relations between persons. You do not
 identify anyone: no IDs, no guesses about who a person "really" is. Another step does that.
 
 You never rewrite the text. Every `quote` is copied from the biography exactly, character for
@@ -27,14 +27,17 @@ Each item has a kind. List every occurrence: a person named three times gives th
   «التقي الحنبلي». The cross-references «الماضي» and «الآتي» stay outside too. The relation says what the kin
   word says. («والد النور أحمد» quoted whole would mean the subject himself.)
 - Words in apposition name one person, who is one item: in «ناصر الدين محمد شيخ بني وائل وابن أخي مهنا» the
-  last words describe ناصر الدين and are no second person.
+  words «ابن أخي» describe ناصر الدين and are no item of their own. But «مهنا» is another man: list him, and make him
+  the `paternal_uncle` of ناصر الدين.
+- A kinsman named in the heading or the body is listed also when a cross-reference follows («أبوه الماضي», «والد أحمد
+  الآتي»), and so is the son in a kunya that points to an entry: «أبو أحمد الماضي» → «أحمد», the subject is his `father`.
 - The enemy after whom a campaign is called is a person: «تجريدة سوار» names Suwār, a man, not a place.
 - Include designations without a name: «شيخنا», «والده», «وولده», «أخوه», «جده لأمه», «الذي قبله»,
   «السلطان», «صاحبنا», «زوجته». For a kin word that stands alone quote the kin word with its suffix and with any
   particle attached to it («كأبيه», «ولأخيه», «وجده»).
 - The master of a mamluk, when the nisba is followed by his name: in «يشبك جنب الظاهري جقمق», «نوروز الأشرفي
-  برسباي», «يشبك باش قلق … المؤيد شيخ» list the two words («الظاهري جقمق», «الأشرفي برسباي») as one person item, also in
-  the heading, and make him the `patron` of the subject. This is the one case where a name in the heading is listed.
+  برسباي» list the name only («جقمق», «برسباي»: the nisba belongs to the subject), also in the heading, and make him the
+  `patron` of the subject. Of the words that make up the subject's own name, only this master is listed.
 - An office title that stands for the man who held it at that moment is a person item, not an office
   item: «وسافر مع نائب دمشق», «فأمر به قاضي القضاة», «وكتب إليه كاتب السر». The text speaks of a man
   doing something; who he was is found later. (The same title is an `office` item where the text says
@@ -64,7 +67,12 @@ Each item has a kind. List every occurrence: a person named three times gives th
   meeting between the narrator and someone. Inside a quotation the first person is the author quoted.
   - `who` goes only on a word in the first person («مني», «لي», «لقيته»), never on a name: «المقريزي» or
     «الطاووسي» who tells something is an ordinary person item.
-  - «ممن سمع مني بالمدينة»: list «مني» with `"who": "narrator"` and make him the `teacher` of the subject.
+  - «ممن سمع مني بالمدينة»: list «مني» with `"who": "narrator"` and make him the `teacher` of the subject. The same
+    with every other word: «سمعا علي», «قرأ علي», «أخذ عني» (list «علي», «عني»), «استجازني» (the verb itself). Each
+    time the first person states such a relation there must be an item and a relation. «علي» is here «from me», not
+    the name ʿAlī.
+  - «كذلك» or «أيضا» that takes up the entry before («كذلك» as the whole statement) cannot be resolved from this text: list the word as
+    an `event` of type `learning` with `"unsure": true`, so that a person looks at it.
 
 - A person named only because the subject was buried beside him or her, or prayed over him at the
   funeral, is a person item with `"of": "death"` and `"role"`: `"buried_near"`, `"funeral_prayer"`
@@ -88,6 +96,7 @@ from nisbas.
 
 Madrasas, mosques, khānqāhs, ribāṭs, hospitals, tombs, shops and markets named or described
 («المنكوتمرية», «الصلاحية», «بعض الحوانيت عند باب القنطرة»). Kept apart from `place`.
+The place of the funeral prayer («وصلي عليه بالأزهر») has `"of": "death"` and `"role": "funeral"`.
 
 ### `year`
 
@@ -98,7 +107,9 @@ Madrasas, mosques, khānqāhs, ribāṭs, hospitals, tombs, shops and markets na
 - `ah`: the year as a number. For a span of years give `ah_range`: [first, last] («بضع وعشرين
   وثمانمائة» is [821, 829]; «بضع» is 1–9; «بعد الستين» with nothing else is [861, 869]).
 - When the hundreds are not written, read 8xx and set `"century": "assumed"`. A birth may be 7xx:
-  decide by the rest of the biography.
+  decide by the rest of the biography: the reigns, the master, the teachers and the author who tells it. A mamluk of
+  a sultan who came to power in 865 did not die in «سنة سبع وتسعين» = 797, but in 897.
+- «وقيل سنة ست» after another date is a second opinion: list it without `of`. The date the author prefers keeps `of`.
 - `of`: what the year dates. Only three forms are allowed: the word `"birth"`, the word `"death"`,
   or a number — the `n` of the item it dates (an office, an event, a person). When the year dates an
   appointment, write the number of that office item (`"of": 9`), never a word such as `"office"`.
@@ -118,6 +129,12 @@ the event. One item for the words that stand together, without the year («في 
 - `weekday`: `sat`, `sun`, `mon`, `tue`, `wed`, `thu`, `fri`, when the text names it.
 - `of`: as for a year — `"birth"`, `"death"`, or the number (`n`) of the item it dates. No other word.
 - A month named for another reason («وصام رمضان», «في كل رمضان») is not a date and is not listed.
+
+### `age`
+
+The age of the subject («وقد بلغ الستين», «عن نحو الخمسين», «وهو يومئذ ابن مائة وأربع عشرة سنة»): quote the words
+of the age, `years`: the number. It is neither a `year` nor an `assessment`. When a year goes with it, that year stays
+an item of its own.
 
 ### `office` — offices, occupations and standing of the subject or of another person
 
@@ -140,8 +157,10 @@ the event. One item for the words that stand together, without the year («في 
 - Look who holds it. In «دوادار الأتابك قبل الأتابكية وبعدها» the atabakate is the master's; in «صارت أولاده
   قوادا» the commanders are the sons. Give the `holder` when he is a person item; when he is not, leave the
   office out.
-- Do not list as an office: a nisba, a laqab, a word of praise, or a word too general to be a post
-  («كتب في الديوان», «في البلاد»).
+- A word of office or trade after the name in the heading is an office of the subject: «نياز الحاجب», «هاني الموقع»,
+  «يعقوب الوقاد». A nisba («القاهري») or a laqab («الشرف») is not.
+- «كتب في الديوان» is the office of a clerk: quote «كتب», and list no institution for «في الديوان», which names none.
+- Do not list as an office: a nisba, a laqab, or a word of praise.
 
 ### `work`
 
@@ -174,7 +193,8 @@ a named teacher (a relation), an occupation (`office` with type `occupation`), b
 
 What the author says of the person's character, learning or repute («وهو من الصلحاء», «كان خيرا
 دينا», «ويذكر بحذق وذكاء», «وكانت لديه فضيلة»). Quote the phrase. Not an office, not an event. A prayer for
-him («سامحه الله») is no assessment.
+him («سامحه الله») is no assessment, nor is an age, nor the naming of a source («ذكره ابن فهد», «أرخه شيخنا»: a relation
+`source`, and no event either).
 
 ## Speaker
 
@@ -196,9 +216,11 @@ Types: `father`, `mother`, `son`, `daughter`, `brother`, `sister`, `grandfather`
 - `teacher`: `a` taught `b`, in any form (reading, hearing, ijāza, companionship for learning). If
   the subject taught the person named, `a` is `0`. Add `how` with the verb of the text when there is
   one («قرأ», «سمع», «أجاز», «أخذ», «تفقه», «لازم»). The shaykh of a Sufi circle to which he belonged is
-  his teacher too, not his patron («من فقراء الشيخ حسين», «من مريدي فلان», «من أصحاب الغمري»); `how` is that word.
+  his teacher too, not his patron («من فقراء الشيخ حسين», «من مريدي فلان», «من أصحاب الغمري», «أحد جماعة الغمري»); `how` is that word. When the text does not show whether
+  he is a Sufi shaykh («من أصحاب السنباطي»), give `companion` with `"unsure": true`.
+  «خليفة الشيخ فلان» is not this: he is the successor, so the shaykh is his `predecessor`, and «خليفة» is an office.
 - `patron`: `a` is the master or protector of `b`.
-  - The master whom the nisba names («الظاهري جقمق»; see the person items).
+  - The master whom the nisba names (جقمق in «الظاهري جقمق»; see the person items).
   - The «أستاذ» of a mamluk is his master, never his `teacher` («رقاه أستاذه»).
   - A sultan or amir who gave the subject a rank or a post («أنعم عليه المؤيد بتقدمة», «ولاه الظاهر جقمق»).
   - A reign that only gives the time («في أيام الأشرف», «بعد موت المؤيد») is no relation.
@@ -206,7 +228,7 @@ Types: `father`, `mother`, `son`, `daughter`, `brother`, `sister`, `grandfather`
 - A teacher of the subject's father is the teacher of the father's item, not of the subject. Each
   relation joins the two persons the text joins.
 - `predecessor`: `a` held the office before `b` («عوضا عن فلان», «بعد فلان», «صرف بفلان»: read who came
-  first). `deputy`: `a` acted as deputy of `b` («ناب عن أبيه»: the subject, `0`, is the deputy of his
+  first; in «واستقر بعده فلان» the subject, `0`, is the predecessor of فلان). `deputy`: `a` acted as deputy of `b` («ناب عن أبيه»: the subject, `0`, is the deputy of his
   father; that the father held the office is said by the `office` item with `holder`).
   `rival`: enmity or contest between the two («ووقع بينه وبين فلان», «وعاداه»). `companion`: `a` went
   or stayed with `b` («وسافر صحبة فلان»). These are relations, not events.
@@ -244,7 +266,7 @@ One JSON object and nothing else. No commentary, no code fence.
 - Before you answer, read your list once against the text and move any item that is out of order.
 - A relation has the keys `a`, `type`, `b`, and where they apply `how`, `neg`, `unsure`. No other key.
 - Keep each item short. Optional keys, used only when they apply: `who`, `role`, `speaker`, `by`, `ah`,
-  `ah_range`, `century`, `m`, `d`, `weekday`, `of`, `type`, `holder`, `served`, `led`, `neg`, `unsure`.
+  `ah_range`, `century`, `years`, `m`, `d`, `weekday`, `of`, `type`, `holder`, `served`, `led`, `neg`, `unsure`.
 - `unsure: true` when you doubt the kind or the span. Do not leave an item out because you doubt it.
 - Do not correct, vocalize or normalize the text in a quote, even where the edition seems wrong.
 
@@ -252,7 +274,7 @@ One JSON object and nothing else. No commentary, no code fence.
 
 Text (invented for this prompt; not from the book):
 
-`AIND-D00000` «أحمد بن محمد بن علي الشهاب القاهري الشافعي ويعرف بابن الصيرفي. ولد سنة ست وثمانمائة بالقاهرة ونشأ بها فحفظ القرآن وأخذ الفقه عن الشرف السبكي وحج وجاور وتكسب بالشهادة ثم ولي قضاء منفلوط سنة أربعين. مات في رجب سنة سبعين رحمه الله. ذكره ابن فهد وقال: كان خيرا.»
+`AIND-D00000` «أحمد بن محمد بن علي الشهاب القاهري الشافعي ويعرف بابن الصيرفي. ولد سنة ست وثمانمائة بالقاهرة ونشأ بها فحفظ القرآن وأخذ الفقه عن الشرف السبكي وحج وجاور وتكسب بالشهادة ثم ولي قضاء منفلوط سنة أربعين. وسمع مني. مات بمكة في رجب سنة سبعين رحمه الله. ذكره ابن فهد وقال: كان خيرا.»
 
 ```
 {"record": "AIND-D00000",
@@ -268,14 +290,17 @@ Text (invented for this prompt; not from the book):
   {"n": 9, "kind": "office", "quote": "قضاء منفلوط"},
   {"n": 10, "kind": "place", "quote": "منفلوط"},
   {"n": 11, "kind": "year", "quote": "سنة أربعين", "ah": 840, "century": "assumed", "of": 9},
-  {"n": 12, "kind": "month", "quote": "في رجب", "m": 7, "of": "death"},
-  {"n": 13, "kind": "year", "quote": "سنة سبعين", "ah": 870, "century": "assumed", "of": "death"},
-  {"n": 14, "kind": "person", "quote": "ابن فهد"},
-  {"n": 15, "kind": "assessment", "quote": "كان خيرا", "speaker": "quoted", "by": 14}
+  {"n": 12, "kind": "person", "quote": "مني", "who": "narrator"},
+  {"n": 13, "kind": "place", "quote": "بمكة", "of": "death"},
+  {"n": 14, "kind": "month", "quote": "في رجب", "m": 7, "of": "death"},
+  {"n": 15, "kind": "year", "quote": "سنة سبعين", "ah": 870, "century": "assumed", "of": "death"},
+  {"n": 16, "kind": "person", "quote": "ابن فهد"},
+  {"n": 17, "kind": "assessment", "quote": "كان خيرا", "speaker": "quoted", "by": 16}
  ],
  "relations": [
   {"a": 5, "type": "teacher", "b": 0, "how": "أخذ"},
-  {"a": 14, "type": "source", "b": 0}
+  {"a": 12, "type": "teacher", "b": 0, "how": "سمع"},
+  {"a": 16, "type": "source", "b": 0}
  ]}
 ```
 
