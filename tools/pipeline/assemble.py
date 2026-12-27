@@ -38,6 +38,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from extract_to_mentions import raw_spans   # noqa: E402
 
+NO_FATHERS = False          # --no-fathers: leave out the fathers that the rule sets from the heading
 KIN = {'father', 'mother', 'son', 'daughter', 'brother', 'sister', 'grandfather', 'grandmother', 'grandson',
        'paternal_uncle', 'maternal_uncle', 'siblings_child', 'cousin', 'spouse', 'father-in-law', 'brother-in-law', 'relative'}
 LETTER = {'person': 'P', 'place': 'T', 'institution': 'I', 'year': 'Y', 'month': 'L', 'office': 'O', 'work': 'B',
@@ -122,7 +123,13 @@ def father_chain(name):
 
 
 METHODS = {'سمع': 'TMP-S-00003', 'أجاز': 'TMP-S-00004', 'استجاز': 'TMP-S-00004', 'استجازه': 'TMP-S-00004', 'أخذ': 'TMP-S-00008', 'لازم': 'TMP-S-00014',
-           'قرأ': 'TMP-S-00025', 'تفقه': 'TMP-S-00032'}
+           'قرأ': 'TMP-S-00025', 'تفقه': 'TMP-S-00032', 'حضر': 'TMP-S-00028'}
+
+
+def method_of(how):
+    """«وأخذ عنه» and «أخذ» are the same way of learning: the first word without «و» or «ف» decides."""
+    w = how.split()[0]
+    return METHODS.get(how) or METHODS.get(w) or (METHODS.get(w[1:]) if w[0] in 'وف' else None)
 
 
 def rel_class(t):
@@ -255,10 +262,11 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
         p = hit.start() if hit else -1
         if p < 0:
             raise SystemExit(f"{rid}: added «{x['quote']}» is not in the text")
-        items.append(dict(x)); by_n[x['n']] = items[-1]; span[x['n']] = (p, p + len(x['quote']))
+        items.append(dict(x)); by_n[x['n']] = items[-1]; off = x['quote'].find(x['only']) if x.get('only') else 0      # «باشر» of the word «وباشر»
+        span[x['n']] = (p + off, p + off + len(x.get('only') or x['quote']))
     if whole.get('relations'):
         rels = [dict(r) for r in whole['relations']]
-    rels += [dict(r) for r in whole.get('relations_add') or []]          # at the end: the keys r1, r2 … do not move
+    rels += [dict(r, _added=True) for r in whole.get('relations_add') or []]          # at the end: the keys r1, r2 … do not move
     ent = {e['n']: e for e in ents}
     # --- mentions
     mentions, persons, dropped, local = [], [], set(), {}
@@ -366,6 +374,8 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
     for r in rels:
         a, b = r['a'], r['b']
         if any(not isinstance(x, str) and x != 0 and x not in live for x in (a, b)):
+            if r.get('_added'):          # what a person added must not vanish without a word
+                raise SystemExit(f"{rid}: the added relation {r['type']} points to a mention that is not kept ({a}, {b})")
             continue
         if r['type'] == 'source':
             kind = by_n[a]['kind'] if a else None
@@ -376,8 +386,8 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
             out_src.append(s); continue
         x = {'id': f'r{len(out_rel) + 1}', 'type': rel_class(r['type']), 'subtype': r['type'], 'active': side(a), 'passive': side(b)}
         if r.get('how'):
-            if r['type'] == 'teacher' and r['how'] in METHODS:          # the way of learning by its number, any other words as a phrase
-                x['methods'] = [METHODS[r['how']]]
+            if r['type'] == 'teacher' and method_of(r['how']):          # the way of learning by its number, any other words as a phrase
+                x['methods'] = [method_of(r['how'])]
             else:
                 x['phrase'] = r['how']
         for k in ('cert', 'note'):
@@ -405,6 +415,8 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
             out_src.append(s); continue
         if v.get('type'):
             r['subtype'] = v['type']; r['type'] = rel_class(v['type'])
+            if v['type'] == 'teacher' and r.get('phrase') and method_of(r['phrase']):
+                r['methods'] = [method_of(r.pop('phrase'))]
         r.pop('cert', None)
         for k in ('cert', 'note'):
             if v.get(k):
@@ -452,12 +464,14 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
             if h is not None:
                 hs = [x for x in (h if isinstance(h, list) else [h]) if x == 0 or x in live]
                 if hs and hs != [0]:
-                    s['holder'] = [side(x) for x in hs]
+                    s['holder'] = [{'ref': rid} if x == 0 else {'mention': side(x)} for x in hs]
             if m.get('_place'):
                 s['places'] = [{'ref': m['_place']}]
             d = date_for(m['_n'])
             if d:
                 s['dates'] = [d]
+            if o.get('dates_add'):
+                s['dates'] = (s.get('dates') or []) + o['dates_add']
             states.append(s)
         elif m['kind'] == 'event' and re.match(r'(?:حتى |إلى أن )?[وف]?(?:بها )?(?:مات|توفي)(?: ب\S+(?: \S+)?)?(?: (?:في )?سنة .*)?$', m['quote']) and 'طاعون' not in m['quote']:
             m['_gone'] = True                          # a death is told by `death`, not by an event
@@ -485,7 +499,7 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
     join_dates({k: v for k, v in rec.items() if k != 'mentions'})
     notes = []
     for n in sorted(dropped):
-        if n in span and by_n[n]['kind'] == 'person':
+        if n in span and by_n[n]['kind'] == 'person' and not over.get(f'{rid}.m{n}', {}).get('skip'):
             notes.append({'type': 'left_out', 'text': f"«{text[span[n][0]:span[n][1]]}» (item {n}) is not kept as a person mention"})
     for k, o in over.items():
         if k.startswith(rid + '.') and o.get('note'):
@@ -512,7 +526,7 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
     fa = whole.get('father')
     chain = fa.get('phrase') if fa and fa.get('phrase') else father_chain(rec['name']['full'])
     kin_of = [(r['subtype'], r['active'], r['passive']) for r in rec.get('relations') or []]
-    if chain and fa != 'none' and not any((t == 'father' and p == rid) or (t == 'son' and a == rid) for t, a, p in kin_of):
+    if chain and fa != 'none' and not NO_FATHERS and not any((t == 'father' and p == rid) or (t == 'son' and a == rid) for t, a, p in kin_of):
         nr = f"r{max([int(r['id'][1:]) for r in rec.get('relations') or []] or [0]) + 1}"
         r = {'id': nr, 'type': 'kin', 'subtype': 'father'}
         if fa and fa.get('ref'):
@@ -566,7 +580,10 @@ def main():
     ap.add_argument('--label', default='H'); ap.add_argument('--run', default='HL_S')
     ap.add_argument('--corpus', default=os.path.join(HERE, '..', '..', '0__DawForAIND_renumbered_B54_split20260905.txt'))
     ap.add_argument('--registry', default=os.path.join(HERE, '..', '..', 'authority', 'entities_registry.tsv'))
+    ap.add_argument('--no-fathers', action='store_true')
     a = ap.parse_args()
+    global NO_FATHERS
+    NO_FATHERS = a.no_fathers
     verdicts = load_json(a.verdicts, {}); everdicts = load_json(a.entity_verdicts, {})
     over = load_json(a.overrides, {})
     for k, o in load_json(a.entity_overrides, {}).items():

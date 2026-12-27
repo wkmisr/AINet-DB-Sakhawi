@@ -86,7 +86,7 @@ def main():
                         bad.append((rid, f"{m['id']}: {r} is not a person of the record"))
                 elif known is not None and r not in known:
                     bad.append((rid, f"{m['id']}: {r} is not an active row of the registries"))
-        used = {v for sec in rec if sec != 'mentions' for _, v in walk(rec[sec])} | {str(x) for s_ in rec.get('states') or [] for x in s_.get('holder') or []}
+        used = {v for sec in rec if sec != 'mentions' for _, v in walk(rec[sec])}
         told = {x['ref'] for st in rec.get('states') or [] for k in ('places', 'persons', 'orgs', 'holder') for x in st.get(k) or [] if isinstance(x, dict) and x.get('ref')}
         for m in ms.values():                   # a word that is marked but that nothing in the record points to
             if m['kind'] in ('person', 'place', 'institution', 'year', 'work') and m['id'] not in used and not (m.get('ref') and m['ref'] in told):
@@ -108,8 +108,8 @@ def main():
                 n[sec] += 1
         for s in rec.get('states') or []:
             for h in s.get('holder') or []:
-                if not isinstance(h, dict) and h != rid and h not in ms:
-                    bad.append((rid, f'states: holder {h} does not exist'))
+                if not isinstance(h, dict) or not (h.get('mention') or h.get('ref')):
+                    bad.append((rid, f'states: holder {h} must be written as mention: or ref:'))
             for pl in s.get('places') or []:
                 if known is not None and pl.get('ref') and pl['ref'] not in known:
                     bad.append((rid, f"states: place {pl['ref']} is not in the registries"))
