@@ -32,6 +32,13 @@ relations:
   active: m7
   passive: AIND-D08273
   phrase: أكمل
+- id: r5
+  type: kin
+  subtype: father
+  active: AIND-D08273#p1
+  passive: AIND-D08273
+  phrase: علي
+  trigger: rule
 events:
 - id: e1
   type: learning
@@ -44,6 +51,12 @@ events:
   - mention: m5
   - mention: m6
   - mention: m7
+persons:
+- id: p1
+  label: علي
+  for:
+  - r5
+  status: heading
 mentions:
 - id: m3
   kind: event

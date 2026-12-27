@@ -13,6 +13,13 @@ relations:
   passive: AIND-D06714
   methods:
   - TMP-S-00003
+- id: r2
+  type: kin
+  subtype: father
+  active: AIND-D06714#p1
+  passive: AIND-D06714
+  phrase: أحمد بن عبد الله
+  trigger: rule
 events:
 - id: e1
   type: learning
@@ -21,6 +28,12 @@ events:
   - mention: m91
   places:
   - mention: m1
+persons:
+- id: p1
+  label: أحمد بن عبد الله
+  for:
+  - r2
+  status: heading
 mentions:
 - id: m1
   kind: place
