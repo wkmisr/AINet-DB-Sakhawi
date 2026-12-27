@@ -167,6 +167,10 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
             for r in rels:
                 if it['n'] in (r['a'], r['b']) and r['type'] != 'source':
                     r['a'], r['b'] = r['b'], r['a']
+        if o.get('relation_type'):               # the type only; the relation keeps its place and its key
+            for r in rels:
+                if it['n'] in (r['a'], r['b']) and r['type'] != 'source':
+                    r['type'] = o['relation_type']
         if 'relations' in o:
             rels = [r for r in rels if it['n'] not in (r['a'], r['b'])] + [dict(r) for r in o['relations']]
     # one item that names several places («between A and B»): the first keeps the number, the others get new ones

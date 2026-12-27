@@ -17,6 +17,7 @@ Mistakes seen so far, look for them:
 - Whose pronoun: in «وأخوه», «ولده», «جده» the pronoun may refer to the person named just before, not to the subject.
 - A relation word attached to the wrong name when several people are listed.
 - Teacher and student swapped: «أخذ عنه», «سمع منه», «قرأ عليه», «أجاز له» — find who learned from whom. «أخذ عنه فلان» means فلان is the student.
+- The «أستاذ» of a mamluk is his master, not a teacher: «أستاذه» in the life of a mamluk or an amir who was one is `patron`.
 - A person only mentioned near a relation word, with no relation stated.
 
 Do not use knowledge from outside the text to accept a claim; if the text itself does not say it, it is `not_relation` or `unsure`.

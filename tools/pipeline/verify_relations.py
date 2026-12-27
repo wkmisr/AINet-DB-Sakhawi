@@ -213,7 +213,7 @@ def cmd_merge(a):
             for k in ('type', 'evidence', 'reason_ja'):
                 if x.get(k):
                     r['check'][k] = x[k]
-        human = any(('relations' in o or o.get('flip')) for o in
+        human = any(('relations' in o or o.get('flip') or o.get('relation_type')) for o in
                     (over.get(f"{r['rid']}.{x['mention']}") for x in (r['a'], r['b']) if x.get('mention')) if o)
         if human:
             r['check']['flags'] = f + ['decided_by_person']; r['grp'] = 2
