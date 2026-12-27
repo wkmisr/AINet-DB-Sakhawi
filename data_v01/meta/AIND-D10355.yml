@@ -19,6 +19,11 @@ persons:
   - m1
   - m2
   status: not_found
+- id: p2
+  label: مهنا بن عطية
+  for:
+  - m91
+  status: undetermined
 relations:
 - id: r1
   type: social
@@ -26,6 +31,11 @@ relations:
   active: m2
   passive: AIND-D10355
   phrase: خرج عليه
+- id: r3
+  type: kin
+  subtype: paternal_uncle
+  active: m91
+  passive: m2
 states:
 - id: s1
   type: office
@@ -34,7 +44,7 @@ states:
   - label: بني وائل
     role: led
   holder:
-  - m2
+  - mention: m2
 - id: s2
   type: office
   mention: m9
@@ -48,6 +58,7 @@ events:
   persons:
   - mention: m1
   - mention: m2
+  - mention: m91
   places:
   - mention: m4
 assessments:
@@ -115,6 +126,10 @@ mentions:
 - id: m13
   kind: assessment
   quote: ويبعد المفسدين
+- id: m91
+  kind: person
+  quote: مهنا بن عطية
+  ref: AIND-D10355#p2
 translation:
   ja: ヤズィード・ブン・イブラーヒーム・ブン・ジャンマーズ、バヌー・サアドの首長。バヌー・ワーイルの首長で、ムハンナー・ブン・アティーヤの兄弟の子である、ナースィルッディーン・ムハンマド・ブン・アル＝バドル・ブン・アティーヤが、一団を率いて白昼に彼を襲い、ダジュワで追いついて、従者の一団とともに彼を殺した。その中にはスルターンの側のマムルークが一人いた。それは79年ラビーウ2月の末日のことであった。伝えられるところでは、彼は勇敢で信心深く、学者と敬虔な人々を愛し、断食と施食を多く行い、悪事をなす者を遠ざけていた。人々はこのことを悲しんだ。神が彼を赦したまわんことを。
 provenance:

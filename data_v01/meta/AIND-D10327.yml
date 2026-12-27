@@ -13,7 +13,7 @@ birth:
   mention: m1
 persons:
 - id: p1
-  label: شقيقه عبد المعطي
+  label: عبد المعطي
   for:
   - m2
   status: not_found
@@ -23,6 +23,20 @@ relations:
   subtype: brother
   active: m2
   passive: AIND-D10327
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m3
+  passive: AIND-D10327
+  methods:
+  - TMP-S-00003
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: m3
+  passive: m2
+  methods:
+  - TMP-S-00003
 events:
 - id: e1
   type: learning
@@ -31,9 +45,8 @@ events:
     ah: 899
     century: assumed
     mention: m4
-notes:
-- type: left_out
-  text: «علي» (item 3) is not kept as a person mention
+  persons:
+  - mention: m3
 mentions:
 - id: m1
   kind: year
@@ -43,8 +56,12 @@ mentions:
     century: assumed
 - id: m2
   kind: person
-  quote: شقيقه عبد المعطي
+  quote: عبد المعطي
   ref: AIND-D10327#p1
+- id: m3
+  kind: person
+  quote: علي
+  ref: AIND-D07578
 - id: m4
   kind: year
   quote: سنة تسع وتسعين

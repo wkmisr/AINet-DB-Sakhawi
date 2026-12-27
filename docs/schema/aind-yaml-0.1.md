@@ -124,6 +124,10 @@ XML からの変換ではなく、本文から直接作ったレコード（`pro
 - `relations[]` の `active`・`passive`・`persons[]` に、言及の番号ではなく人物の番号を直接書くことがある（本文に名も一人称もない人。AIND-D06715 «كذلك» など）。
 - 年齢の言及：`kind: age`、`value: {years: 80}`。年齢から逆算した生年は確度 low とし、`note` に計算を書く。
 - 日付：`mention`・`month_mention`（年・月の語への参照）、`weekday`、`century: assumed`（百の位が本文になく、補ったもの）。
+- 主人の言及：ニスバに続く主人の名は、名だけに印を付ける（«الظاهري جقمق» なら «جقمق»。«الظاهري» は被伝者のニスバ。WK 裁定 2026-12-27）。
+- «في حدود» の年：年が書いてあれば確度 medium（«في حدود سنة خمس وأربعين»）、十年の丸めなら low（«في حدود الستين»）。
+- スーフィーのシャイフの «خليفة» は `predecessor` と職（TMP-O-00403）で表し、teacher にはしない（WK 裁定 2026-12-27）。
+- `states[].orgs[]`：職のあった施設。施設の言及を指す。`states[].holder[]` は `{mention: m2}` か `{ref: AIND-…, cert}` の形だけを使う。
 - `notes[]`：`type: left_out`（抽出が拾ったが残さなかった語）、`type: review`（確認のときの注記）。
 - `sources[]` の `mention` は空で、`persons[]`・`works[]` が言及を指す。
 - `provenance`：`extraction`・`identification`（モデル名と日付）、`reviewed`（人が確認した項目）。
