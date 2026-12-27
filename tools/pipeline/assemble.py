@@ -111,6 +111,8 @@ def final_person(rid, n, main, aside, verdicts, over):
     o = over.get(key, {})
     if o.get('drop'):
         return 'dropped', None, None, 'override'
+    if o.get('ref') and f'm{n}' in aside:
+        return 'identified', o['ref'], o.get('cert', 'medium'), 'manual'
     if f'm{n}' in aside:
         why, ref = aside[f'm{n}']
         return ('identified', ref, 'high', 'convention') if ref else ('dropped', None, None, why)
@@ -187,6 +189,14 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
                 new['_ref'] = part.get('ref')
                 if i:
                     items.insert(at_ + i, new); by_n[new['n']] = new
+    whole = over.get(rid + '.rec', {})
+    for x in whole.get('add') or []:            # a word the extraction did not mark
+        p = text.find(x['quote'])
+        if p < 0:
+            raise SystemExit(f"{rid}: added «{x['quote']}» is not in the text")
+        items.append(dict(x)); by_n[x['n']] = items[-1]; span[x['n']] = (p, p + len(x['quote']))
+    if whole.get('relations'):
+        rels = [dict(r) for r in whole['relations']]
     ent = {e['n']: e for e in ents}
     # --- mentions
     mentions, persons, dropped, local = [], [], set(), {}
@@ -214,7 +224,7 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
                 pid = local.get(same) if same else None
                 if not pid:
                     pid = f'p{len(persons) + 1}'
-                    persons.append({'id': pid, 'label': quote, 'for': [f'm{n}'], 'status': st})
+                    persons.append({'id': pid, 'label': over.get(f'{rid}.m{n}', {}).get('label', quote), 'for': [f'm{n}'], 'status': st})
                 else:
                     next(x for x in persons if x['id'] == pid)['for'].append(f'm{n}')
                 local[f'm{n}'] = pid

@@ -205,6 +205,7 @@ def cmd_merge(a):
                 res[x['key']] = x
     count = collections.Counter()
     over = json.load(open(a.overrides, encoding='utf-8')) if a.overrides else {}
+    prop = json.load(open(a.proposals, encoding='utf-8')) if a.proposals else {}
     for r in data['rows']:
         x, f = res.get(r['key']), flags(r)
         v = x['verdict'] if x else 'missing'
@@ -222,6 +223,12 @@ def cmd_merge(a):
         else:
             h = int(hashlib.sha256(r['key'].encode()).hexdigest(), 16) % 100
             r['grp'] = 1 if h < a.sample else 2
+        q = prop.get(r['key'])
+        if q:                                   # a proposal read against the text; shown next to the checker's answer
+            r['prop'] = {k: q[k] for k in ('decision', 'type', 'flip', 'note') if k in q}
+            r['grp'] = 0
+            if q.get('changed'):                # the row is not the one the checker saw
+                r['check'] = {'verdict': 'changed', 'flags': []}
         count[r['grp']] += 1
     data['meta'].update({'grouped': True, 'checker': model, 'sample_percent': a.sample, 'guideline': GUIDELINE})
     json.dump(data, open(a.out, 'w', encoding='utf-8'), ensure_ascii=False)
@@ -237,7 +244,7 @@ def main():
     r.add_argument('--provider', required=True); r.add_argument('--model', required=True); r.add_argument('--out', required=True)
     r.add_argument('--options', default='{}'); r.add_argument('--redo', action='store_true'); r.add_argument('--workers', type=int, default=1)
     m = sub.add_parser('merge'); m.add_argument('--claims', required=True); m.add_argument('--run', required=True)
-    m.add_argument('--out', required=True); m.add_argument('--sample', type=int, default=10); m.add_argument('--overrides')
+    m.add_argument('--out', required=True); m.add_argument('--sample', type=int, default=10); m.add_argument('--overrides'); m.add_argument('--proposals')
     a = ap.parse_args()
     {'run': cmd_run, 'merge': cmd_merge}[a.cmd](a)
 

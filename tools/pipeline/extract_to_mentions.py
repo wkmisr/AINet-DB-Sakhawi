@@ -62,6 +62,11 @@ def roles(n, relations):
     return '; '.join(out)
 
 
+# The mark «narrator» counts only on a word in the first person. The model has put it on names («الطاووسي», «المقريزي»),
+# and a marked item gets the author's number without anyone looking at it.
+FIRST_PERSON = re.compile(r'^[وف]?(?:مني|عني|لي|إلي|الي|علي|عندي|معي|بي|أنا|انا|[\u0621-\u064A]+(?:ت|ته|تها|تهم|تهما|ني))$')
+
+
 def mentions_of(inp, answer):
     text, items = inp['text'], answer.get('items') or []
     spans, flags = raw_spans(text, items)
@@ -70,7 +75,7 @@ def mentions_of(inp, answer):
         if it.get('kind') != 'person':
             continue
         mid = f"m{it['n']}"
-        if it.get('who') == 'narrator':
+        if it.get('who') == 'narrator' and FIRST_PERSON.match(it['quote'].strip()):
             aside.append((mid, 'narrator', NARRATOR)); continue
         if sp is None:
             aside.append((mid, 'not_in_text', '')); continue

@@ -87,3 +87,9 @@ section at once. Relations the extraction missed do not appear on it.
 書式への追加（独立校閲の対象）：官職の `persons[]` の `role: served`（仕えた相手）、`groups[]` の `role: led`（率いた部族・部隊）、`type: rank`（軍人の位。典拠表の分類「軍人の位」の行は自動で付く）、`places[]` の `role: between`。ほかに、以前からの追加が `holder` と著作のタグ `B`。
 
 はじめの100件の直しは、典拠表の PR #155 で足す番号（TMP-O-00411〜00417、TMP-L-00423〜00427）を使う。#155 のマージ前は、そのブランチの典拠表を `--registry` に渡す。
+
+### 案つきの確認（2026-12-27）
+
+`verify_relations.py merge --proposals lists/<束>_relation_proposals.json` を渡すと、人が見る行に直しの案（`decision`・`type`・`flip`・`note`）が付き、画面では「案のとおり」で採れる。案は Claude が本文と既存データの例を読んで書く。`changed: true` は、検証のあとでデータを直した行（検証の答えは古いので出さない）。はじめの100件の検証の結果は `lists/first100_B174_relations_check/`。
+
+語り手の印（`who: narrator`）は、一人称の語（«مني»・«لي»・«لقيته» など）に付いたときだけ効く。名前に付いた印を信じると、サハーウィーの番号が人の確認なしに入る（はじめの100件で3件あった）。
