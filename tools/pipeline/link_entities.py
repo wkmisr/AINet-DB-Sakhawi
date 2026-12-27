@@ -98,6 +98,8 @@ def lookup(kind, words, index, lex):
 def link(item, index, lex=None):
     lex = lex if lex is not None else collections.defaultdict(dict)
     d = lookup(item['kind'], item['quote'], index, lex)
+    if d.get('ref') == 'gn:352261' and item['kind'] == 'place':       # «مصر» is the town or, beside «الشام» or «اليمن», the region: the sentence decides (WK 2026-12-27)
+        d['check'] = 'the town or the region: read the sentence'
     if d.get('ref') or item['kind'] != 'office':
         return d
     words = norm(item['quote']).split()

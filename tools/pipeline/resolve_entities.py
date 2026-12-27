@@ -21,7 +21,7 @@ import os, sys, re, json, csv, time, argparse, datetime, subprocess, collections
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'identify', 'trial'))
 REGISTRY = os.path.join(HERE, '..', '..', 'authority', 'entities_registry.tsv')
-GUIDELINE = 'entities-trial/0.1'
+GUIDELINE = 'entities-trial/0.2'
 CATS = {'place': ('Location', 'Institution'), 'institution': ('Institution', 'Location'), 'office': ('Office',), 'work': ('Text',)}
 ORDER = ('Office', 'Location', 'Institution', 'Text')
 

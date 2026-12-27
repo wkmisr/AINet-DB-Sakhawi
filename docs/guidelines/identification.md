@@ -393,6 +393,9 @@ and some announced entries were never written. Report the pointer and whether th
   his years. A master's nisba on a mamluk («الظاهري برقوق», «الأشرفي برسباي») names the master.
 - «السلطان», «صاحب مكة» without a name: `identified` only if the same passage fixes the
   year or the reign, and then with `medium`; otherwise `undetermined`.
+- An office without a name that stands for its holder («كاتب السر», «نائب دمشق»): the same. `identified`
+  with `medium` when the date leaves one holder; `undetermined` when holders changed about that time
+  (WK 2026-12-26).
 
 ### 7.5 Sources named in passing
 

@@ -18,7 +18,11 @@ from providers import PROVIDERS       # noqa: E402
 from locate import locate_items       # noqa: E402
 
 PROMPTS = os.path.join(HERE, 'prompts')
-GUIDELINE = 'extraction-trial/0.3'
+GUIDELINE = 'extraction-trial/0.5'
+
+# also in tools/pipeline/extract_to_mentions.py
+FIRST_PERSON = re.compile(r'^[وف]?(?:مني|عني|لي|إلي|الي|علي|عندي|معي|بي|أنا|انا|[\u0621-\u064A]+(?:ت|ته|تها|تهم|تهما|ني|نا))$')
+TWENTY = re.compile(r'عشر[يى](?![\u0621-\u064A])')
 
 _post = providers.post
 
@@ -86,7 +90,15 @@ def check(answer, inp):
         if not a_ok or r.get('b') not in persons:
             problems.append(f"relation {r.get('a')} {r.get('type')} {r.get('b')}: a and b must be person items (or 0); "
                             "only a `source` may have a work item as a")
+        if r.get('a') == r.get('b'):
+            problems.append(f"relation {r.get('a')} {r.get('type')} {r.get('b')}: the two sides are the same")
     for it in items:
+        if it.get('who') == 'narrator' and not FIRST_PERSON.match(str(it.get('quote')).strip()):
+            problems.append(f"item {it.get('n')}: who: narrator only on a word in the first person, not on «{str(it.get('quote'))[:40]}»")
+        if 'served' in it and it['served'] not in persons:
+            problems.append(f"item {it.get('n')}: served must be the number of a person item")
+        if it.get('kind') == 'month' and isinstance(it.get('d'), int) and it['d'] < 20 and TWENTY.search(str(it.get('quote'))):
+            problems.append(f"item {it.get('n')}: «{it['quote']}» is a day from 21 on, not {it['d']}")
         if 'by' in it and it['by'] not in persons:
             problems.append(f"item {it.get('n')}: by must be the number of a person item")
         if 'holder' in it:

@@ -162,7 +162,8 @@ reached with required steps open, answer as the evidence stands and set `budget_
   by-name; X need not be the father. «سبط X» is a daughter's child of X.
 - Sultans are named by regnal titles that repeat («الظاهر», «الأشرف», «الناصر»). The date of the
   event decides; read the sultan's entry for his years. «السلطان» or «صاحب مكة» without a name is
-  `identified` (with `medium`) only if the same passage fixes the year or the reign.
+  `identified` (with `medium`) only if the same passage fixes the year or the reign. So is an office
+  that stands for its holder («كاتب السر»): only when the date leaves one man.
 
 # Output
 
