@@ -1,0 +1,193 @@
+schema: aind-yaml/0.1
+id: AIND-D07628
+source:
+  uid: '679711368721'
+sex: M
+name:
+  full: محمد بن عبد الرحمن المحب الحسني القاهري الأزهري الحنفي
+death:
+  id: d
+  date:
+    month_mention: m14
+    ah: 872-03
+    century: assumed
+  mention: m15
+persons:
+- id: p1
+  label: ابن بردبك
+  for:
+  - m7
+  status: undetermined
+- id: p2
+  label: عبد الرحمن
+  for:
+  - r6
+  status: heading
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: AIND-D07628
+  passive: m6
+  methods:
+  - TMP-S-00008
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: AIND-D07628
+  passive: m7
+  methods:
+  - TMP-S-00008
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: AIND-D07628
+  passive: m8
+  methods:
+  - TMP-S-00008
+- id: r4
+  type: social
+  subtype: other
+  active: m9
+  passive: AIND-D07628
+  phrase: يجله
+- id: r5
+  type: kin
+  subtype: maternal_uncle
+  active: AIND-D07628
+  passive: m16
+  phrase: خال
+- id: r6
+  type: kin
+  subtype: father
+  active: AIND-D07628#p2
+  passive: AIND-D07628
+  phrase: عبد الرحمن
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m11
+  orgs:
+  - mention: m10
+- id: s2
+  type: office
+  mention: m12
+events:
+- id: e1
+  type: learning
+  mention: m2
+  works:
+  - mention: m1
+- id: e2
+  type: learning
+  mention: m3
+- id: e3
+  type: learning
+  mention: m5
+assessments:
+- id: v1
+  mention: m4
+- id: v2
+  mention: m13
+mentions:
+- id: m1
+  kind: work
+  quote: القرآن
+  norm: القران
+  ref: TMP-T-00095
+- id: m2
+  kind: event
+  quote: حفظ القرآن وغيره
+  norm: حفظ القران وغيره
+- id: m3
+  kind: event
+  quote: واشتغل
+- id: m4
+  kind: assessment
+  quote: وتميز في الأصلين والعربية والمنطق وغيرها
+  norm: وتميز في الاصلين والعربية والمنطق وغيرها
+- id: m5
+  kind: event
+  quote: وأقرأ وقتا
+  norm: واقرا وقتا
+- id: m6
+  kind: person
+  quote: حسن الأعرج
+  norm: حسن الاعرج
+  ref: AIND-D02594
+- id: m7
+  kind: person
+  quote: ابن بردبك
+  ref: AIND-D07628#p1
+- id: m8
+  kind: person
+  quote: المحب بن هشام
+  ref: AIND-D08811
+  cert: medium
+- id: m9
+  kind: person
+  quote: الكافياجي
+  ref: AIND-D07454
+  cert: medium
+- id: m10
+  kind: institution
+  quote: الجوهرية الأزهرية
+  norm: الجوهرية الازهرية
+- id: m11
+  kind: office
+  quote: مشيخة الجوهرية
+  ref: wd:Q7492880
+  cert: medium
+- id: m12
+  kind: office
+  quote: ناب في القضاء
+  ref: TMP-O-00096
+- id: m13
+  kind: assessment
+  quote: وكان ساكنا وقورا
+- id: m14
+  kind: month
+  quote: ربيع الأول
+  norm: ربيع الاول
+  value:
+    m: 3
+- id: m15
+  kind: year
+  quote: سنة اثنتين وسبعين
+  value:
+    ah: 872
+    century: assumed
+- id: m16
+  kind: person
+  quote: المحب بن الجليس الحنبلي
+  ref: AIND-D09285
+translation:
+  ja: ムハンマド・ブン・アブドゥッラフマーン、ムヒッブ、ハサニー、カイロの人、アズハルの人、ハナフィー派。クルアーンなどを暗記して学び、二つの法源学、アラビア語学、論理学などで抜きん出、しばらく教えた。アラビア語学で彼に学んだ人にハサン・アル＝アアラジュがおり、また、並ぶ者のない一人であるイブン・バルドベクと、ムヒッブ・ブン・ヒシャームも彼に学んだ。カーフィヤジーが彼を敬っていたと聞いている。アズハルのジャウハリーヤのシャイフ職に就き、カーディーの代理を務めた。物静かで重々しい人だった。72年第一ラビーウ月に没した。ムヒッブ・ブン・アル＝ジャリース・アル＝ハンバリーの母方のおじである。
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-haiku-5-5
+    guideline: extraction-trial/0.5
+    date: '2026-12-27T06:50:41+00:00'
+    commit: f165c8299b0e1280dcf6e8f31c0e4dbd1f5a5ea8
+  identification:
+    run: HL_S
+    cascade:
+      settled:
+      - m6
+      - m8
+      - m9
+      - m16
+      open:
+      - m7
+    model_reported: null
+    date: null
+  reviewed:
+    persons:
+    - m16
+    - m6
+    - m7
+    - m8
+    - m9
+    entities: []

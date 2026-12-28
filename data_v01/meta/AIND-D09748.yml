@@ -1,0 +1,90 @@
+schema: aind-yaml/0.1
+id: AIND-D09748
+source:
+  uid: '655326464737'
+sex: M
+name:
+  full: محمد شخص معتقد للعامة يعرف بحبقة
+death:
+  id: d
+  date:
+    month_mention: m3
+    ah: 868-08
+    century: assumed
+  mention: m4
+  places:
+  - mention: m5
+    role: burial
+assessments:
+- id: v1
+  mention: m1
+- id: v2
+  mention: m6
+- id: v3
+  mention: m8
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m7
+notes:
+- type: left_out
+  text: «حبقة» (item 2) is not kept as a person mention
+- type: review
+  for: m5
+  lang: ja
+  text: 本文は «قاسم»。同じ墓所の «تربة قانم»（D03077・D06155・D06738）の点の違いと見る。本文は直さない。
+mentions:
+- id: m1
+  kind: assessment
+  quote: معتقد للعامة
+- id: m3
+  kind: month
+  quote: شعبان
+  value:
+    m: 8
+- id: m4
+  kind: year
+  quote: سنة ثمان وستين
+  value:
+    ah: 868
+    century: assumed
+- id: m5
+  kind: institution
+  quote: بتربة قاسم
+  norm: تربة قاسم
+  ref: TMP-I-00106
+  cert: medium
+- id: m6
+  kind: assessment
+  quote: كان مشهده حافلا
+- id: m7
+  kind: person
+  quote: المنير
+  ref: TMP-P-000342
+- id: m8
+  kind: assessment
+  quote: أرخه المنير
+  norm: ارخه المنير
+translation:
+  ja: ムハンマド。庶民に信じ敬われた人で、ハブカの名で知られる。68年シャアバーン月に没し、カースィムの墓廟に葬られた。葬列には大勢が集まった。ムニールが没年を記している。
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-haiku-5-5
+    guideline: extraction-trial/0.5
+    date: '2026-12-27T06:50:53+00:00'
+    commit: f165c8299b0e1280dcf6e8f31c0e4dbd1f5a5ea8
+  identification:
+    run: HL_S
+    cascade:
+      settled: []
+      open:
+      - m2
+      - m7
+    model_reported: null
+    date: null
+  reviewed:
+    persons:
+    - m7
+    entities: []

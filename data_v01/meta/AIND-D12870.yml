@@ -1,0 +1,84 @@
+schema: aind-yaml/0.1
+id: AIND-D12870
+source:
+  uid: '764239964497'
+sex: F
+name:
+  full: أزدان رومية استولدها عبد الرحيم بن الحاجب ولده عبد الله ومات عنها فتزوجها ابن أخيه الناصري محمد بن عمر ثم بعده أبو الخير الفيومي وأتلف على بيت الحاجب بسببها شيئا كثيرا وكان ابتداء ضرر كبير
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: m1
+  passive: m2
+- id: r2
+  type: kin
+  subtype: son
+  active: m2
+  passive: AIND-D12870
+- id: r4
+  type: kin
+  subtype: spouse
+  active: m4
+  passive: AIND-D12870
+- id: r5
+  type: kin
+  subtype: spouse
+  active: m5
+  passive: AIND-D12870
+events:
+- id: e1
+  type: other
+  mention: m6
+- id: e2
+  type: other
+  mention: m7
+mentions:
+- id: m1
+  kind: person
+  quote: عبد الرحيم بن الحاجب
+  ref: AIND-D03881
+- id: m2
+  kind: person
+  quote: عبد الله
+  ref: AIND-D04471
+- id: m4
+  kind: person
+  quote: الناصري محمد بن عمر
+  ref: AIND-D08354
+- id: m5
+  kind: person
+  quote: أبو الخير الفيومي
+  norm: ابو الخير الفيومي
+  ref: AIND-D10964
+- id: m6
+  kind: event
+  quote: استولدها
+- id: m7
+  kind: event
+  quote: ومات عنها
+translation:
+  ja: アズダーン、ルームの女性。アブドゥッラヒーム・ブン・アル＝ハージブが彼女に子アブドゥッラーを産ませ、彼女を残して没した。その兄弟の子ナースィリー・ムハンマド・ブン・ウマルが彼女と結婚し、そのあとアブー・アル＝ハイル・アル＝ファイユーミーが結婚した。彼は彼女のためにハージブ家の多くの財を失わせ、それが大きな災いの始まりとなった。
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-haiku-5-5
+    guideline: extraction-trial/0.5
+    date: '2026-12-27T06:50:53+00:00'
+    commit: f165c8299b0e1280dcf6e8f31c0e4dbd1f5a5ea8
+  identification:
+    run: HL_S
+    cascade:
+      settled:
+      - m1
+      - m2
+      - m3
+      - m4
+      - m5
+      open: []
+    model_reported: null
+    date: null
+  reviewed:
+    persons:
+    - m5
+    entities: []

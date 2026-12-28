@@ -1,0 +1,111 @@
+schema: aind-yaml/0.1
+id: AIND-D03470
+source:
+  uid: '363138653738'
+sex: M
+name:
+  full: عباس بن أحمد بن محمد السندبسطي القاهري
+death:
+  id: d
+  date:
+    month_mention: m8
+    ah: 888-11
+    century: assumed
+  mention: m9
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m1
+  passive: AIND-D03470
+  phrase: لقي ونقل عنه
+- id: r2
+  type: social
+  subtype: companion
+  active: m2
+  passive: AIND-D03470
+  phrase: صحب
+- id: r3
+  type: kin
+  subtype: father
+  active: AIND-D03470#p1
+  passive: AIND-D03470
+  phrase: أحمد بن محمد
+  trigger: rule
+events:
+- id: e1
+  type: learning
+  mention: m3
+  persons:
+  - mention: m1
+assessments:
+- id: v1
+  mention: m6
+- id: v2
+  mention: m7
+persons:
+- id: p1
+  label: أحمد بن محمد
+  for:
+  - r3
+  status: heading
+mentions:
+- id: m1
+  kind: person
+  quote: أبا العباس الزاهد
+  norm: ابو العباس الزاهد
+  ref: AIND-D01325
+- id: m2
+  kind: person
+  quote: الشيخ مدين
+  ref: AIND-D09892
+- id: m3
+  kind: event
+  quote: لقي أبا العباس الزاهد ونقل عنه
+  norm: لقي ابا العباس الزاهد ونقل عنه
+- id: m6
+  kind: assessment
+  quote: كثير العبادة والتوجه
+- id: m7
+  kind: assessment
+  quote: معتقدا بين كثير من الخاصة والعامة
+- id: m8
+  kind: month
+  quote: ذي القعدة
+  norm: ذو القعدة
+  value:
+    m: 11
+- id: m9
+  kind: year
+  quote: سنة ثمان وثمانين
+  value:
+    ah: 888
+    century: assumed
+- id: m11
+  kind: age
+  quote: وقد قارب المائة
+  norm: وقد قارب الماءة
+  value:
+    years: 100
+translation:
+  ja: アッバース・ブン・アフマド・ブン・ムハンマド・アッ＝サンダバスティー、カイロの人。長寿のシャイフ。アブー・アル＝アッバース・アッ＝ザーヒドに会い、その言葉を伝えた。ついで、シャイフ・マドヤンなど、その一門の何人もと交わり、マドヤンとは特に親しく、その監督のもとに住んだ。勤行と祈りに励み、クルアーンを力の及ぶかぎり読誦し、信仰深い人々の話などをよく覚えていた。貴顕にも庶民にも、多くの人に信じ敬われていた。88年ズー・アル＝カアダ月に郷里で没した。百歳に近かった。
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-haiku-5-5
+    guideline: extraction-trial/0.5
+    date: '2026-12-27T06:50:19+00:00'
+    commit: f165c8299b0e1280dcf6e8f31c0e4dbd1f5a5ea8
+  identification:
+    run: HL_S
+    cascade:
+      settled:
+      - m1
+      - m2
+      open: []
+    model_reported: null
+    date: null
+  reviewed:
+    persons:
+    - m2
+    entities: []

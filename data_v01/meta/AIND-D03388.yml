@@ -1,0 +1,153 @@
+schema: aind-yaml/0.1
+id: AIND-D03388
+source:
+  uid: '306800762224'
+sex: M
+name:
+  full: صديق بن محمد الجكمي الهيسي بفتح الهاء ومهملة اليماني الشافعي ويعرف بالوزيفي بضم أوله ثم معجمة وفاء مصغر
+birth:
+  id: b
+  date:
+    notBefore: 830
+    notAfter: 839
+    century: assumed
+  mention: m4
+persons:
+- id: p1
+  label: عبد الرحمن ابن الطيب
+  for:
+  - m6
+  status: not_found
+- id: p2
+  label: محمد
+  for:
+  - r4
+  status: heading
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m5
+  passive: AIND-D03388
+  methods:
+  - TMP-S-00008
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m6
+  passive: AIND-D03388
+  methods:
+  - TMP-S-00008
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: m7
+  passive: AIND-D03388
+  methods:
+  - TMP-S-00008
+- id: r4
+  type: kin
+  subtype: father
+  active: AIND-D03388#p2
+  passive: AIND-D03388
+  phrase: محمد
+  trigger: rule
+events:
+- id: e1
+  type: learning
+  mention: m8
+- id: e2
+  type: learning
+  mention: m9
+assessments:
+- id: v1
+  mention: m13
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m11
+notes:
+- type: review
+  for: m1
+  lang: ja
+  text: «الهبيرة»：رساع の村。典拠表にない。
+mentions:
+- id: m1
+  kind: place
+  quote: بالهبيرة
+  norm: الهبيرة
+- id: m2
+  kind: place
+  quote: رساع
+- id: m3
+  kind: place
+  quote: جازان
+  ref: gn:105299
+- id: m4
+  kind: year
+  quote: سنة بضع وثلاثين
+  value:
+    notBefore: 830
+    notAfter: 839
+    century: assumed
+- id: m5
+  kind: person
+  quote: عمر الفتي
+  ref: AIND-D05983
+- id: m6
+  kind: person
+  quote: عبد الرحمن ابن الطيب
+  ref: AIND-D03388#p1
+- id: m7
+  kind: person
+  quote: يحيى العامري
+  norm: يحيي العامري
+  ref: AIND-D10240
+- id: m8
+  kind: event
+  quote: وتميز في الحديث
+- id: m9
+  kind: event
+  quote: وشارك في الفضائل فقها وأصولا ونحوا
+  norm: وشارك في الفضاءل فقها واصولا ونحوا
+- id: m10
+  kind: place
+  quote: زبيد
+  ref: TMP-L-00041
+- id: m11
+  kind: person
+  quote: صديق بن موسى
+  norm: صديق بن موسي
+  ref: AIND-D03389
+- id: m12
+  kind: person
+  quote: لي
+  ref: AIND-D07578
+- id: m13
+  kind: assessment
+  quote: وانتفع الناس به
+translation:
+  ja: スィッディーク・ブン・ムハンマド・アル＝ジャカミー・アル＝ハイスィー（ハーにファトハ、点のないスィーン）、イエメンの人、シャーフィイー派。ウザイフィーの名で知られる。ジャーザーンに近いラサーウの村フバイラに、30数年に生まれた。法学をウマル・アル＝ファター、アブドゥッラフマーン・ブン・アッ＝タイイブらに、ハディースを後出の法学者ヤフヤー・アル＝アーミリーに学んだ。ハディースに抜きん出、法学・法源学・文法でも力を示した。ザビードに住み、今も存命である。人々は彼から益を受けており、後出の法学者スィッディーク・ブン・ムーサーもその一人で、彼のことを私に知らせてくれたのはこの人である。
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-haiku-5-5
+    guideline: extraction-trial/0.5
+    date: '2026-12-27T06:50:15+00:00'
+    commit: f165c8299b0e1280dcf6e8f31c0e4dbd1f5a5ea8
+  identification:
+    run: HL_S
+    cascade:
+      settled:
+      - m5
+      - m6
+      - m7
+      - m11
+      open: []
+    model_reported: null
+    date: null
+  reviewed:
+    persons:
+    - m12
+    entities: []
