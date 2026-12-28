@@ -39,7 +39,7 @@ tr.bad td{background:var(--soft)}td input{width:100%;min-width:120px}
 /*DATA*/
 const $=i=>document.getElementById(i),L=DATA.lives,E=DATA.entries;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const REL={teacher:'師',father:'父',mother:'母',son:'息子',daughter:'娘',brother:'兄弟',sister:'姉妹',grandfather:'祖父',spouse:'配偶者',paternal_uncle:'父方のおじ',maternal_uncle:'母方のおじ',cousin:'いとこ',relative:'親族',patron:'主人・庇護者',companion:'仲間・交友',predecessor:'前任者',deputy:'代理',rival:'争った相手',mediator:'仲介者',source:'典拠・情報源',possible_identity:'同一人の可能性',other:'その他'};
+const REL={teacher:'師',father:'父',mother:'母',son:'息子',daughter:'娘',brother:'兄弟',sister:'姉妹',grandfather:'祖父',maternal_grandfather:'母方の祖父',grandson:'孫',siblings_child:'おい・めい','father-in-law':'配偶者の父','son-in-law':'娘の夫','brother-in-law':'義理の兄弟',spouse:'配偶者',paternal_uncle:'父方のおじ',maternal_uncle:'母方のおじ',cousin:'いとこ',relative:'親族',patron:'主人・庇護者',companion:'仲間・交友',predecessor:'前任者',successor:'後任者',deputy:'代理',rival:'争った相手',mediator:'仲介者',source:'典拠・情報源',possible_identity:'同一人の可能性',other:'その他'};
 const KIND={place:'地名',institution:'施設',office:'官職',work:'著作'},V={identified:'同定',undetermined:'保留',not_found:'本伝なし',narrator:'語り手'};
 const PD=[['accept','○ この答えでよい'],['undetermined','保留'],['not_found','本伝なし'],['not_person','人物ではない']];
 let cur=0,S={},db=null,t0=Date.now(),act=Date.now();
@@ -60,7 +60,7 @@ const who=i=>{const e=E[i];return e?'<div class="who ar">'+esc(e.head)+'</div>'+
 const pdText=(d,id)=>d==='other'?'この人物にする：'+id:({accept:'機械の答えのまま',undetermined:'保留',not_found:'本伝なし',not_person:'人物ではない'})[d];
 const relSent=(l,r,t,f)=>{let a=r.a,b=r.b;if(f)[a,b]=[b,a];return lab(l,a)+' は '+lab(l,b)+' の <b>'+esc(REL[t]||t)+'</b>'};
 function relRow(l,r,s){const d=s.rels[r.key],p=r.prop,c=r.chk||{};
- const cv={agree:'検証役も同じ',disagree:'検証役は不同意',wrong_type:'検証役は別の種類',wrong_direction:'検証役は向きが逆',not_stated:'検証役は「本文にない」',missing:'検証の答えなし'}[c.verdict]||c.verdict||'';
+ const cv={agree:'検証役も同じ',type:'検証役は別の種類',direction:'検証役は向きが逆',not_relation:'検証役は「関係とは書かれていない」',other_person:'検証役は「相手が別の人」',unsure:'検証役は決められない',missing:'検証の答えなし'}[c.verdict]||c.verdict||'';
  return '<div class="relbox" data-r="'+r.key+'"><div class="row"><span class="lab">関係</span><span>'+relSent(l,r,d&&d.type||r.t,d&&d.flip)+(r.how?' <span class="sub ar">«'+esc(r.how)+'»</span>':'')+'</span></div>'+
  (cv||c.reason_ja?'<div class="'+(c.verdict&&c.verdict!=='agree'?'dis':'sub')+'">'+esc(cv)+(c.type&&c.type!==r.t?'（'+esc(REL[c.type]||c.type)+'）':'')+(c.reason_ja?'：'+esc(c.reason_ja):'')+'</div>':'')+
  (p?'<div class="prop"><b>案：</b>'+(p.decision==='strike'?'この関係をなくす':p.decision==='ok'?'このままでよい':relSent(l,r,p.type||r.t,p.flip))+(p.note?'<br>'+esc(p.note):'')+'<div class="row"><button class="'+(d&&d.by==='prop'?'on':'pri')+'" data-do="rprop">案のとおり</button></div></div>':'')+
