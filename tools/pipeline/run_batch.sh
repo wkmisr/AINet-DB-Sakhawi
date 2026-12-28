@@ -15,7 +15,9 @@ LIST=tools/pipeline/lists/$NAME.txt
 # 処理済みの伝記で新旧を比べるとき（$NAME.blind がある一覧）は、その伝記の既存データをモデルに見せない
 [ -f "${LIST%.txt}.blind" ] && export AIND_HIDE="$PWD/$LIST" && echo "既存データを伏せて走らせます。"
 [ -f "$LIST" ] || { echo "一覧がありません: $LIST"; exit 1; }
-O=${OUT_DIR:-$HOME/aind_silver/batch_$NAME}
+# READER：だれが本文を読むか。H = Haiku（これまで）、O = Opus 5.6（2026-12-29 の比較で採用の候補。二人目の読み手 Gemini 4 Carbon を同時に走らせる）
+READER=${READER:-H}; SUF=""; [ "$READER" = H ] || SUF=_$READER
+O=${OUT_DIR:-$HOME/aind_silver/batch_$NAME$SUF}
 P=tools/pipeline; E=tools/extract; T=tools/identify/trial
 W=${WORKERS:-4}
 I=$O/identify
@@ -24,10 +26,17 @@ START=$(date +%s)
 echo "=== 1. 入力（コーパスから本文）==="
 python3 -I $P/make_inputs.py "$LIST" "$O" || exit 1
 echo "=== 2. 抽出 ==="
-python3 $E/run_extract.py --provider anthropic --model claude-haiku-5-5 --label H --out "$O/extract/H" --workers $W \
-  --options '{"thinking": {"type": "disabled"}}' "$O"/inputs/*.json
+read_() { python3 $E/run_extract.py --provider "$1" --model "$2" --label "$3" --out "$O/extract/$3" --workers $W "${@:4}" "$O"/inputs/*.json; }
+case $READER in
+  H) read_ anthropic claude-haiku-5-5 H --options '{"thinking": {"type": "disabled"}}' ;;
+  O) # 前の比較（run_readers*.sh）の答えがあれば使う
+     for r in O K; do [ -d "$HOME/aind_silver/batch_$NAME/extract/$r" ] && [ ! -d "$O/extract/$r" ] && cp -R "$HOME/aind_silver/batch_$NAME/extract/$r" "$O/extract/$r"; done
+     read_ google gemini-4-carbon K > "$O/second_reader.log" 2>&1 &
+     read_ anthropic claude-opus-5-6 O --options '{"max_tokens": 32000}' ;;
+  *) echo "READER は H か O です。"; exit 1 ;;
+esac
 echo "=== 3. 抽出の結果 → 同定の入力 ==="
-python3 -I $P/extract_to_mentions.py --inputs "$O/inputs" --run "$O/extract/H" --out "$I" || exit 1
+python3 -I $P/extract_to_mentions.py --inputs "$O/inputs" --run "$O/extract/$READER" --out "$I" || exit 1
 if ! ls "$I"/inputs/*.json >/dev/null 2>&1; then echo "同定に回す言及がありません。"; exit 0; fi
 run() { python3 $T/run_identify.py --provider "$1" --model "$2" --label "$3" --out "$I/runs/$3" --workers $W "${@:4}"; }
 echo "=== 4. 同定：低位2つ ==="
@@ -48,5 +57,7 @@ if ls "$V"/renew/*.json >/dev/null 2>&1; then
 else
   python3 $T/verify_choice.py compare --dir "$V" --vrun "$V/runs/V"
 fi
+wait
+[ "$READER" = O ] && echo "二人目の読み手：$(ls "$O/extract/K"/*.json 2>/dev/null | wc -l | tr -d " ") 件、失敗 $(grep -c FAILED "$O/second_reader.log") 件"
 echo "=== 終わり：$(( ($(date +%s) - START) / 60 )) 分。結果は $O ==="
 echo "Claude に「終わりました」と伝えてください（Claude が端末連携で $O を読みます）。"

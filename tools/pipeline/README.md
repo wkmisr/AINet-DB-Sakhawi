@@ -116,3 +116,5 @@ WK が一ページの画面で確認したのは22件（`lists/next25_by_length_
 処理済みの20件の比較で、Haiku が一度読むだけの抽出は拾い落としが多かった（正しい関係 44/58、旧方式 56/58）。旧方式にあった「強いモデルが全文を読み直す段」を入れるため、同じ20件を四通りで読ませて比べる：Opus 5.6 だけ（O）、Fable 5.2 だけ（F）、Haiku の下書きを Fable が読み直す（HF）、Opus の下書きを Fable が読み直す（OF）。読み直しは `run_extract.py --review`（指示文は `prompts/review.system.md` を足したもの。どの関係にも入っていない人物を、道具が下書きから挙げて渡す）。
 
 他社のモデルも同じ20件で比べる（`run_readers_others.sh`、WK の問い 2026-12-29）：Gemini 4 Carbon（K）、Gemini 3.8 Flash（G）、GPT-6.2 Sol（S）、Gemini 4 Carbon の下書きを Fable が読み直す（KF）。
+
+結果（W が58本で数えた。抽出だけ）：Opus 一人読みは、Haiku の誤り14（拾い落とし9・種類や向き4・相手1）が一つも残らず、本文にない関係も出さなかった。Fable 一人読みと二段の読み直し（HF・OF・KF）はそれを上回らず、時間は二倍。Gemini 4 Carbon と GPT-6.2 Sol は «وقرأ على»（私に）と «ابن أخي الفخر» を落とすか取り違えた。そこで、**読み手は Opus 5.6、二人目の読み手は Gemini 4 Carbon（独立に読ませ、食い違いだけを人に回す）** を候補とし、`run_confirm.sh` で確かめる（`READER=O`。結果は `batch_名前_O`）。confirm24_processed は `pick_processed.py SILVER_IDS second` で選んだ未使用の24件。
