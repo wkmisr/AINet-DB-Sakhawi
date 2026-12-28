@@ -11,29 +11,32 @@ death:
     ah: 828
     century: assumed
   mention: m1
-sources:
-- id: c1
-  mention: null
-  persons:
-  - mention: m2
-- id: c2
-  mention: null
-  persons:
-  - mention: m3
-persons:
-- id: p1
-  label: إبراهيم بن أحمد بن عجيل
-  for:
-  - r1
-  status: heading
 relations:
 - id: r1
+  type: social
+  subtype: other
+  active: m2
+  passive: AIND-D01911
+  phrase: رثاه
+- id: r2
+  type: social
+  subtype: other
+  active: m3
+  passive: AIND-D01911
+  phrase: رثاه
+- id: r3
   type: kin
   subtype: father
   active: AIND-D01911#p1
   passive: AIND-D01911
   phrase: إبراهيم بن أحمد بن عجيل
   trigger: rule
+persons:
+- id: p1
+  label: إبراهيم بن أحمد بن عجيل
+  for:
+  - r3
+  status: heading
 mentions:
 - id: m1
   kind: year
