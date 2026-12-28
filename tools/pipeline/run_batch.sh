@@ -12,6 +12,8 @@ set -u
 NAME=${1:?usage: run_batch.sh LIST_NAME   (tools/pipeline/lists/LIST_NAME.txt)}
 cd "$(dirname "$0")/../.." || exit 1
 LIST=tools/pipeline/lists/$NAME.txt
+# 処理済みの伝記で新旧を比べるとき（$NAME.blind がある一覧）は、その伝記の既存データをモデルに見せない
+[ -f "${LIST%.txt}.blind" ] && export AIND_HIDE="$PWD/$LIST" && echo "既存データを伏せて走らせます。"
 [ -f "$LIST" ] || { echo "一覧がありません: $LIST"; exit 1; }
 O=${OUT_DIR:-$HOME/aind_silver/batch_$NAME}
 P=tools/pipeline; E=tools/extract; T=tools/identify/trial

@@ -106,3 +106,7 @@ section at once. Relations the extraction missed do not appear on it.
 ## 長さ別の25件（next25_by_length）を当てる
 
 WK が一ページの画面で確認したのは22件（`lists/next25_by_length_confirmed22.txt`。D03761・D04954・D07384 は未確認で、当てない）。画面の答えは `lists/next25_by_length_life_answers.json`（そのまま）、そこから起こした判定が `_person_verdicts.json`・`_relation_verdicts.json`、メモと見直しから起こした直しが `_overrides.json`。組み立ては `assemble.py … --only lists/next25_by_length_confirmed22.txt`。画面で関係の番号を見せたあとに言及を外すときは、`drop`・`skip` ではなく `leave_out` を使う（番号がずれない）。
+
+## 処理済みの20件で新旧を比べる（compare20_processed）
+
+旧方式で新しく20件を作る案はやめ、旧方式で完成している伝記を新方式の機械にかけて比べる（WK 2026-12-28）。`lists/compare20_processed.txt` は400字未満10・400〜1,499字10、乱数（`pick_processed.py`、種 20261228）。金・銀の試行、前の比較用10件、指示文などに引いた伝記は除いた。`lists/<一覧>.blind` があると、`run_batch.sh`・`run_entities.sh` はその伝記の XML（逆引き）、その伝記を名指しする典拠表の注記、辞書の用例を伏せる（`AIND_HIDE`・`AIND_LEXICON`）。残る手がかり：その伝記のために作った典拠表の行そのものは残っている。前の比較用10件は、逆引きを伏せずに走らせた。

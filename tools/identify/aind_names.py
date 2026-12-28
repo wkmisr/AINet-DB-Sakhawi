@@ -480,15 +480,31 @@ Index.presearch = presearch
 
 # ---- reverse lookup (4.2 no. 3) ---------------------------------------------------------------
 
+def hidden():
+    """Records whose own reviewed XML must not be seen: the IDs of the list file named in AIND_HIDE (a blind run on
+    lives that are already done). Notes of the registries that speak of such a record are blanked too."""
+    p = os.environ.get('AIND_HIDE')
+    return {l.split()[0] for l in open(p, encoding='utf-8') if l.startswith('AIND-')} if p else set()
+
+
+def hide_note(row, ids):
+    """The registry row without its note and history when they name one of `ids`."""
+    if ids and set(re.findall(r'D\d{5}[a-z]?', (row.get('note') or '') + (row.get('history') or ''))) & {i[5:] for i in ids}:
+        row = dict(row, note='', history='')
+    return row
+
+
 _REF = re.compile(r'(?:ref|active|passive|corresp|mutual)="([^"]*)"')
 
 
 def build_refs(repo=REPO):
     """{person id: set of record ids whose XML points to it} from Individuals/ (any ref-like attribute)."""
     import glob
-    refs = collections.defaultdict(set)
+    refs, hide = collections.defaultdict(set), hidden()
     for f in glob.glob(os.path.join(repo, 'Individuals', '*', '*.xml')):
         rid = os.path.basename(f).split('_')[0]
+        if rid in hide:
+            continue
         with open(f, encoding='utf-8') as fh:
             for m in _REF.finditer(fh.read()):
                 for x in m.group(1).split():
@@ -528,8 +544,9 @@ def load_registry(path=None):
     import csv
     csv.field_size_limit(10 ** 8)
     path = path or os.path.join(REPO, 'authority', 'persons_registry.tsv')
+    hide = hidden()
     with open(path, encoding='utf-8', newline='') as fh:
-        return list(csv.DictReader(fh, delimiter='\t'))
+        return [hide_note(r, hide) for r in csv.DictReader(fh, delimiter='\t')]
 
 
 def registry_row(self, pid):

@@ -12,6 +12,7 @@ NAME=${1:?usage: run_entities.sh LIST_NAME}
 cd "$(dirname "$0")/../.." || exit 1
 O=${OUT_DIR:-$HOME/aind_silver/batch_$NAME}
 P=tools/pipeline
+if [ -f "$P/lists/$NAME.blind" ]; then export AIND_HIDE="$PWD/$P/lists/$NAME.txt" AIND_LEXICON="$PWD/$P/lists/${NAME}_lexicon.tsv"; fi
 W=${WORKERS:-4}
 [ -d "$O/extract/H" ] || { echo "抽出の結果がありません: $O/extract/H  先に run_batch.sh を走らせてください。"; exit 1; }
 START=$(date +%s)

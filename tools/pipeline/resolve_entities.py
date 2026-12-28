@@ -20,6 +20,8 @@ merge  OUT/entities_final/<record>.json: for every item its final `ref` (or none
 import os, sys, re, json, csv, time, argparse, datetime, subprocess, collections
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'identify', 'trial'))
+sys.path.insert(0, os.path.join(HERE, '..', 'identify'))
+import aind_names   # noqa: E402
 REGISTRY = os.path.join(HERE, '..', '..', 'authority', 'entities_registry.tsv')
 GUIDELINE = 'entities-trial/0.2'
 CATS = {'place': ('Location', 'Institution'), 'institution': ('Institution', 'Location'), 'office': ('Office',), 'work': ('Text',)}
@@ -29,7 +31,8 @@ ORDER = ('Office', 'Location', 'Institution', 'Text')
 def table():
     """({id: category} of the rows shown, the text of the table)."""
     csv.field_size_limit(10 ** 8)
-    rows = [r for r in csv.DictReader(open(REGISTRY, encoding='utf-8'), delimiter='\t')
+    hide = aind_names.hidden()
+    rows = [aind_names.hide_note(r, hide) for r in csv.DictReader(open(REGISTRY, encoding='utf-8'), delimiter='\t')
             if r['status'] == 'active' and r['category'] in ORDER]
     out = []
     for cat in ORDER:

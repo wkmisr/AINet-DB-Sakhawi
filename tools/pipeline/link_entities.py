@@ -25,7 +25,7 @@ sys.path.insert(0, os.path.join(HERE, '..', 'identify', 'gold'))
 from align_gold import norm   # noqa: E402
 
 REGISTRY = os.path.join(HERE, '..', '..', 'authority', 'entities_registry.tsv')
-LEXICON = os.path.join(HERE, 'lexicon.tsv')
+LEXICON = os.environ.get('AIND_LEXICON') or os.path.join(HERE, 'lexicon.tsv')
 LEX_KIND = {'place': ('place', 'institution'), 'institution': ('institution', 'place'), 'office': ('office',), 'work': ()}
 CATS = {'place': ('Location', 'Institution'), 'institution': ('Institution', 'Location'), 'office': ('Office',), 'work': ('Text',)}
 
