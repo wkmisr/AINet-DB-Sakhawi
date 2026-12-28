@@ -17,7 +17,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px;p
 .box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:12px}
 h2{font-size:15px;margin:0 0 8px}h2 small{font-weight:400;color:var(--sub)}
 #text{font-size:21px;line-height:2.05;margin:0}
-#text span{cursor:pointer;border-bottom:2px solid var(--line)}#text span.p{border-color:var(--ac)}#text span.todo{background:var(--mark)}#text span.now{background:var(--ac);color:var(--panel);border-radius:4px}
+#text span{cursor:pointer;border-bottom:2px solid var(--line)}#text span.p{border-color:var(--ac)}#text span.y{border-bottom:2px dotted var(--ok)}#text span.todo{background:var(--mark)}#text span.now{background:var(--ac);color:var(--panel);border-radius:4px}
 #ja{margin:0;line-height:1.85}
 .card{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:10px;background:var(--panel)}.card.fin{border-color:var(--ok);background:var(--oks)}
 .w{font-size:20px;font-weight:600;line-height:1.7}.who{font-size:17px;line-height:1.8}.dates{font-size:15px;color:var(--sub);line-height:1.7}
@@ -33,7 +33,7 @@ tr.bad td{background:var(--soft)}td input{width:100%;min-width:120px}
 #end{position:sticky;bottom:0;z-index:4}
 </style></head><body>
 <div id="bar"><button id="prev">← 前</button><select id="pick" aria-label="伝記を選ぶ"></select><button id="next">次 →</button><b id="prog"></b><span id="save">読み込み中…</span></div>
-<main><div id="left"><div class="box"><h2><span id="rid"></span> <small>黄色は、まだ判断が要る語</small></h2><p id="text" class="ar"></p></div><div class="box"><h2>日本語訳 <small>Claude Opus 5.6。固有名の読みは未確認</small></h2><p id="ja"></p></div></div>
+<main><div id="left"><div class="box"><h2><span id="rid"></span> <small>黄色は、まだ判断が要る語。点線は日付</small></h2><p id="text" class="ar"></p></div><div class="box"><h2>日本語訳 <small>Claude Opus 5.6。固有名の読みは未確認</small></h2><p id="ja"></p></div></div>
 <div id="right"></div></main>
 <script>
 /*DATA*/
@@ -54,7 +54,7 @@ function msg(t,b){$('save').textContent=t;$('save').className=b?'bad':''}
 const life=()=>L[cur],lab=(l,m)=>m?'<span class="ar">'+esc((l.persons.concat(l.ents).find(p=>p.m===m)||{}).q||m)+'</span>':'この伝記の人';
 const need=l=>{const s=st(l.id);return [...l.persons.filter(p=>p.g<2&&!s.persons[p.key]).map(p=>p.m),...l.rels.filter(r=>r.g<2&&!s.rels[r.key]).map(r=>r.a||r.b)]};
 function text(){const l=life(),t=l.text,todo=new Set(need(l));let o='',at=0;
- for(const x of [...l.persons.map(p=>({...p,c:'p'})),...l.ents].sort((a,b)=>a.s-b.s||b.n-a.n)){if(x.s<at)continue;o+=esc(t.slice(at,x.s))+'<span data-m="'+x.m+'" class="'+(x.c||'')+(todo.has(x.m)?' todo':'')+'">'+esc(t.slice(x.s,x.s+x.n))+'</span>';at=x.s+x.n}
+ for(const x of [...l.persons.map(p=>({...p,c:'p'})),...l.ents,...l.ym.map(y=>({...y,c:'y'}))].sort((a,b)=>a.s-b.s||b.n-a.n)){if(x.s<at)continue;o+=esc(t.slice(at,x.s))+'<span data-m="'+x.m+'" class="'+(x.c||'')+(todo.has(x.m)?' todo':'')+'">'+esc(t.slice(x.s,x.s+x.n))+'</span>';at=x.s+x.n}
  $('text').innerHTML=o+esc(t.slice(at))}
 const who=i=>{const e=E[i];return e?'<div class="who ar">'+esc(e.head)+'</div>'+(e.born||e.died?'<div class="dates ar">'+esc(e.born)+(e.born&&e.died?' ／ ':'')+esc(e.died)+'</div>':'')+(e.reg?'<div class="sub">'+esc(e.reg)+'</div>':''):''};
 const pdText=(d,id)=>d==='other'?'この人物にする：'+id:({accept:'機械の答えのまま',undetermined:'保留',not_found:'本伝なし',not_person:'人物ではない'})[d];
@@ -77,11 +77,13 @@ function pcard(l,p,s){const d=s.persons[p.key],rs=l.rels.filter(r=>(r.a||r.b)===
  if(p.note)h+='<details><summary>機械の説明（英語）</summary><p class="sub">'+esc(p.note)+'</p></details>';
  return h+rs.map(r=>relRow(l,r,s)).join('')+'<div class="row"><input data-do="memo" style="flex:1" placeholder="メモ（任意）" aria-label="メモ" value="'+esc((s.pm||{})[p.key]||'')+'"></div></div>'}
 function ents(l,s){return '<div class="scroll"><table>'+l.ents.map(e=>{const d=s.ents[e.key];return '<tr class="'+(d?'bad':'')+'" id="c-'+e.m+'"><td class="ar">'+esc(e.q)+'</td><td>'+KIND[e.k]+'</td><td>'+(e.ref?'<span class="ar">'+esc(e.label)+'</span>'+(e.pl?'・<span class="ar">'+esc(e.pl)+'</span>':'')+' <span class="sub">'+esc(e.ref)+'</span>':'<span class="dis">典拠表になし</span> <span class="sub">あとで私がまとめて番号を用意します</span>')+(e.how==='mod'&&e.ref?' <span class="dis">機械の推測</span>':'')+'</td><td><button data-do="e" data-k="'+e.key+'">'+(d?'直しを取り消す':'✕ 直す')+'</button>'+(d?'<input data-do="em" data-k="'+e.key+'" placeholder="正しくは…" value="'+esc(d.memo)+'">':'')+'</td></tr>'}).join('')+'</table></div>'}
+function dates(l,s){return '<div class="scroll"><table>'+l.dates.map(e=>{const d=s.ents[e.key];return '<tr class="'+(d?'bad':'')+'"'+(e.m.length?' id="c-'+e.m[e.m.length-1]+'"':'')+'><td><b>'+e.k+'</b></td><td class="ar">'+e.q.map(esc).join(' ')+'</td><td><b>'+esc(e.v)+'</b>'+e.pl.map(p=>'<br>'+p[0]+'：<span class="ar">'+esc(p[1])+'</span>').join('')+(e.note?'<div class="prop">私が直しました：'+esc(e.note)+'</div>':'')+'</td><td><button data-do="e" data-k="'+e.key+'">'+(d?'直しを取り消す':'✕ 直す')+'</button>'+(d?'<input data-do="em" data-k="'+e.key+'" placeholder="正しくは…" value="'+esc(d.memo)+'">':'')+'</td></tr>'}).join('')+'</table></div>'}
 function draw(top){const l=life(),s=st(l.id);$('rid').textContent=l.id;$('ja').textContent=l.ja;text();
  const g=p=>Math.min(p.g,...l.rels.filter(r=>(r.a||r.b)===p.m).map(r=>r.g)),A=l.persons.filter(p=>g(p)===0),B=l.persons.filter(p=>g(p)===1),C=l.persons.filter(p=>g(p)===2),n=need(l).length;
  let h='',sec=0;const N=()=>++sec+'. ';
  if(A.length)h+='<h2>'+N()+'判断をお願いするもの <small>'+A.length+'件</small></h2>'+A.map(p=>pcard(l,p,s)).join('');
  if(B.length)h+='<h2>'+N()+'抜き取りの確認 <small>機械が一致したもの '+B.length+'件</small></h2>'+B.map(p=>pcard(l,p,s)).join('');
+ h+='<div class="box"><h2>'+N()+'生没年・日付 <small>誤りだけ「直す」を押してください</small></h2>'+(l.dates.length?dates(l,s):'ありません')+'</div>';
  h+='<div class="box"><h2>'+N()+'地名・施設・官職・著作 <small>誤りだけ「直す」を押してください</small></h2>'+(l.ents.length?ents(l,s):'ありません')+'</div>';
  if(C.length)h+='<details class="box" id="rest"'+(restOpen?' open':'')+'><summary>機械が一致したので、確認は要らないもの（'+C.length+'件）。気になれば開いて直せます</summary><div style="margin-top:10px">'+C.map(p=>pcard(l,p,s)).join('')+'</div></details>';
  h+='<div class="box"><h2>'+N()+'拾われていない人物・関係 <small>本文の語を選んでから押すと、語が入ります</small></h2>'+s.added.map((a,i)=>'<div class="row"><span class="ar">'+esc(a.q)+'</span><span>'+esc(REL[a.t]||'')+' '+esc(a.memo)+'</span><button data-do="del" data-i="'+i+'">消す</button></div>').join('')+'<div class="row"><input id="aq" class="ar" placeholder="本文の語" aria-label="本文の語"><select id="at" aria-label="関係"><option value="">関係は…</option>'+Object.entries(REL).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select><input id="am" placeholder="だれか、向きなど" aria-label="説明"><button data-do="add">足す</button></div></div>';

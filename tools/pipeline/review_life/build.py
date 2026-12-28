@@ -12,7 +12,7 @@ ap = argparse.ArgumentParser()
 for x in ('batch_dir', 'out_dir', 'corpus', 'authority', 'translations', 'page'):
     ap.add_argument(x)
 ap.add_argument('--batch', required=True); ap.add_argument('--rows'); ap.add_argument('--person-proposals')
-ap.add_argument('--relation-proposals'); ap.add_argument('--sample', type=int, default=60)
+ap.add_argument('--relation-proposals'); ap.add_argument('--date-notes'); ap.add_argument('--sample', type=int, default=60)
 a = ap.parse_args()
 load = lambda p: json.load(open(p, encoding='utf-8')) if p else {}
 C = open(a.corpus, encoding='utf-8').read()
@@ -21,6 +21,7 @@ T = {m[1]: re.sub(r'\s+', ' ', re.sub(r'^\| \d+\$# ?\$* ?', '', m[2])).strip()
 PER = {r['id']: r for r in csv.DictReader(open(os.path.join(a.authority, 'persons_registry.tsv'), encoding='utf-8'), delimiter='\t')}
 ENT = {r['id']: r for r in csv.DictReader(open(os.path.join(a.authority, 'entities_registry.tsv'), encoding='utf-8'), delimiter='\t')}
 TR, PP, RP = load(a.translations), load(a.person_proposals), load(a.relation_proposals)
+DN = load(a.date_notes)
 rows = load(a.rows).get('rows', []) if a.rows else []
 R = {r['key']: r for r in rows}
 AG = {(r['record'], r['mention']): r for r in csv.DictReader(open(os.path.join(a.batch_dir, 'identify/verify/HL_S/agreement.tsv'), encoding='utf-8'), delimiter='\t')}
@@ -100,7 +101,28 @@ for f in sorted(glob.glob(os.path.join(a.out_dir, 'meta', '*.yml'))):
                      'label': e.get('label_ar', ''), 'cls': e.get('class', ''), 'how': 'dic' if x.get('by') == 'dictionary' and not x.get('check') else 'mod',
                      'note': (x.get('note') or '') if x.get('by') != 'dictionary' else (x.get('check') or ''),
                      'pl': (ENT.get(x.get('place') or '') or {}).get('label_ar', '')})
-    lives.append({'id': rid, 'text': plain, 'ja': TR.get(rid, ''), 'persons': persons, 'rels': rels, 'ents': ents})
+    def when(d):
+        if not d:
+            return ''
+        y, *md = str(d.get('ah', '')).split('-')
+        o = (y + '年' if y else f"{d.get('notBefore', '')}〜{d.get('notAfter', '')}年" if d.get('notBefore') else '') + (f'{int(md[0])}月' if md else '') + (f'{int(md[1])}日' if len(md) > 1 else '')
+        o += {'sun': '（日）', 'mon': '（月）', 'tue': '（火）', 'wed': '（水）', 'thu': '（木）', 'fri': '（金）', 'sat': '（土）'}.get(d.get('weekday'), '')
+        return o + ('ごろ（確度 ' + d['cert'] + '）' if d.get('cert') else '')
+    dates, used = [], set()
+    for k, name in (('birth', '生'), ('death', '没')):
+        x = rec.get(k)
+        if x:
+            q = [i for i in ((x.get('date') or {}).get('month_mention'), x.get('mention')) if i in ms]; used.update(q)
+            dates.append({'key': f'{rid}.{k[0]}', 'k': name, 'q': [ms[i]['quote'] for i in q], 'm': q, 'v': when(x.get('date')) or '日付なし',
+                          'pl': [[{'burial': '埋葬', 'funeral': '葬儀'}.get(z.get('role'), '場所'), ms[z['mention']]['quote']] for z in x.get('places') or [] if z.get('mention') in ms],
+                          'note': DN.get(f'{rid}.{k[0]}', '')})
+    for m in rec['mentions']:
+        if m['kind'] in ('year', 'month', 'age') and m['id'] not in used:
+            v = m.get('value') or {}
+            dates.append({'key': f"{rid}.{m['id']}", 'k': {'year': '年', 'month': '月日', 'age': '年齢・期間'}[m['kind']], 'q': [m['quote']], 'm': [m['id']], 'pl': [],
+                          'v': f"{v['years']}歳" if 'years' in v else when(v) or (f"{v['m']}月" + (f"{v['d']}日" if v.get('d') else '') if v.get('m') else '値なし'), 'note': DN.get(f"{rid}.{m['id']}", '')})
+    marks = [{'m': m['id'], 's': pos[m['id']], 'n': len(m['quote'])} for m in rec['mentions'] if m['kind'] in ('year', 'month', 'age')]
+    lives.append({'dates': dates, 'ym': marks, 'id': rid, 'text': plain, 'ja': TR.get(rid, ''), 'persons': persons, 'rels': rels, 'ents': ents})
 for c in sorted(agreed, key=lambda c: h(c['key']))[:a.sample]:
     c['g'] = 1
 lives.sort(key=lambda l: len(l['text']))
