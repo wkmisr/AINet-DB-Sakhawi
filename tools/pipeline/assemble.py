@@ -20,7 +20,8 @@ What a person decided comes in from outside and always wins over the machine:
   --overrides         {"<id>.m<n>": {"quote": "...", "cert": "high", "drop": true, "flip": true, "note": "..."}}
                       quote: mark these words instead (they must stand inside the words the extraction quoted);
                       flip: turn the relations of this mention round; relations: put these in place of the
-                      relations of this mention; drop: leave the mention out; same_as: "m<n>" of the same
+                      relations of this mention; drop: leave the mention out; leave_out: the same, but after the verdicts
+                      on the relations are applied (use this once a page has shown them by number); same_as: "m<n>" of the same
                       biography, when two mentions without a number are one person; cert: of a number a
                       person chose; ref: a number given by hand where the identification was not run.
 
@@ -83,6 +84,28 @@ def proclitics(quote, kind, known):
             if KIN_WORD.match(rest) or light(rest) in known:
                 return p
     return 0
+
+
+# a tag begins at the name itself (WK 2026-12-28): not at a preposition written as a word of its own, and for persons
+# not at a word of kinship («خاله شرف الدين», «ابن أخيه الناصري محمد»), which the relation tells
+PREP = re.compile(r'[وف]?(?:في|فى|من|إلى|إلي|على|عن|عند) (?=\S)')
+KIN_HEAD = re.compile(r'[وفبلك]{0,2}(?:(?:ابن|ابنة|بنت|زوج) )?(?:أب[يو]|أبا|والد|والدت|أم|جد|جدت|أخ[يو]|أخا|أخت|ولد|ابن|ابنت|عم|عمت|خال|خالت|'
+                      r'زوج|زوجت|صهر|حفيد|سبط|قريب)(?:ه|ها|هما|هم) (?:لأبيه |لأمه |لأبيها |لأمها )?(?=\S)')
+NOT_A_NAME = re.compile(r'(?:الماضي|الماضية|الآتي|الآتية|المذكور|المذكورة|الملقب|المدعو|المعروف|و\S*(?:ه|ها))(?: |$)')
+
+
+def trim(quote, kind):
+    """How many letters at the head of the marked words are left out of the tag."""
+    if kind in ('event', 'assessment'):
+        return 0
+    m = (KIN_HEAD if kind == 'person' else PREP).match(quote)
+    return m.end() if m and not NOT_A_NAME.match(quote[m.end():]) else 0
+
+
+def heading_of(text):
+    """The heading ends at the first full stop, or before the birth or death when only a comma stands there."""
+    h = text.split(' . ')[0].rstrip(' .').strip() if ' . ' in text else text.rstrip(' .')
+    return re.split(r' ?، ?(?=(?:ولد|ولدت|مات|ماتت) )', h)[0].strip()
 
 
 def join_dates(o):
@@ -185,11 +208,15 @@ def final_person(rid, n, main, aside, verdicts, over):
         # accept: the machine's answer stands
         if m and m.get('verdict') == 'identified':
             return 'identified', m['id'], o.get('cert', m.get('certainty')), 'reviewed'
+        if m and m.get('registry_id') and m.get('verdict') == 'not_found':      # no life of his own, but a row of the registry
+            return 'identified', m['registry_id'], o.get('cert', m.get('certainty') or 'medium'), 'reviewed'
         return (m or {}).get('verdict', 'undetermined'), None, None, 'reviewed'
     if not m:
         return 'undetermined', None, None, 'no answer'
     if m['verdict'] == 'identified':
         return 'identified', m['id'], m.get('certainty'), 'machine'
+    if m['verdict'] == 'not_found' and m.get('registry_id'):
+        return 'identified', m['registry_id'], m.get('certainty') or 'medium', 'machine'
     if m['verdict'] in ('extraction_error', 'out_of_scope'):
         return 'dropped', None, None, 'machine: ' + m['verdict']
     return m['verdict'], None, None, 'machine'
@@ -232,6 +259,9 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
             if p < 0:
                 raise SystemExit(f"{rid}.m{it['n']}: override «{o['quote']}» is not inside «{text[s:e]}»")
             span[it['n']] = (p, p + len(o['quote']))
+        elif it['n'] in span:
+            s, e = span[it['n']]
+            span[it['n']] = (s + trim(text[s:e], it['kind']), e)
         if o.get('flip'):
             for r in rels:
                 if it['n'] in (r['a'], r['b']) and r['type'] != 'source':
@@ -421,6 +451,17 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
         for k in ('cert', 'note'):
             if v.get(k):
                 r[k] = v[k] if k == 'cert' else {'ja': v[k]}
+    # words left out only now: the relations have their numbers and the verdicts on them are applied, so no key moves
+    out = {m['id'] for m in mentions if over.get(f"{rid}.{m['id']}", {}).get('leave_out')}
+    if out:
+        mentions = [m for m in mentions if m['id'] not in out]
+        out_rel = [r for r in out_rel if r['active'] not in out and r['passive'] not in out]
+        out_src = [c for c in out_src if not any(x['mention'] in out for x in c.get('persons', []) + c.get('works', []))]
+        for x in persons:
+            x['for'] = [i for i in x['for'] if i not in out]
+        persons[:] = [x for x in persons if x['for']]
+        if not persons:
+            rec.pop('persons', None)
     # one relation told by two words («أبوه … وأبوه») is one relation; the methods are put together
     ends = {m['id']: m.get('ref') or m.get('same_as') or m['id'] for m in mentions}
     once = {}
@@ -584,10 +625,11 @@ def main():
     ap.add_argument('--label', default='H'); ap.add_argument('--run', default='HL_S')
     ap.add_argument('--corpus', default=os.path.join(HERE, '..', '..', '0__DawForAIND_renumbered_B54_split20260905.txt'))
     ap.add_argument('--registry', default=os.path.join(HERE, '..', '..', 'authority', 'entities_registry.tsv'))
-    ap.add_argument('--no-fathers', action='store_true')
+    ap.add_argument('--no-fathers', action='store_true'); ap.add_argument('--only', help='a list of ids: leave the other lives of the batch out')
     a = ap.parse_args()
     global NO_FATHERS
     NO_FATHERS = a.no_fathers
+    only = set(open(a.only, encoding='utf-8').read().split()) if a.only else None
     verdicts = load_json(a.verdicts, {}); everdicts = load_json(a.entity_verdicts, {})
     over = load_json(a.overrides, {})
     for k, o in load_json(a.entity_overrides, {}).items():
@@ -632,6 +674,8 @@ def main():
     report, done, skipped = [], 0, []
     for f in sorted(glob.glob(os.path.join(a.batch, 'inputs', '*.json'))):
         rid = os.path.basename(f)[:-5]
+        if only and rid not in only:
+            continue
         inp = json.load(open(f, encoding='utf-8'))
         ex = load_json(os.path.join(a.batch, 'extract', a.label, rid + '.json'))
         if not ex or not isinstance(ex.get('answer'), dict) or 'items' not in ex['answer']:
@@ -642,7 +686,7 @@ def main():
         run = load_json(os.path.join(a.batch, 'identify', 'runs', a.run, rid + '.json'), {})
         main_ = {r['mention']: r for r in ((run.get('answer') or {}).get('results') or [])}
         ents = load_json(os.path.join(a.batch, 'entities_final', rid + '.json'), [])
-        inp['heading'] = inp['text'].split(' . ')[0].rstrip(' .').strip() if ' . ' in inp['text'] else inp['text'].rstrip(' .')
+        inp['heading'] = heading_of(inp['text'])
         prov = {'created_by': 'tools/pipeline/assemble.py',
                 'extraction': {k: ex['provenance'].get(k) for k in ('model_reported', 'guideline', 'date', 'commit')},
                 'identification': {'run': a.run, **({'cascade': run.get('cascade')} if run.get('cascade') else {}),

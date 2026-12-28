@@ -102,3 +102,7 @@ section at once. Relations the extraction missed do not appear on it.
 ## 次の試行の伝記
 
 `lists/next25_by_length.txt`：長さで層に分け、乱数で選んだ25件（`pick_sample.py`、種 20261227）。索引の行、転送、処理済み、試行と指示文の例に使った伝記は除いた。
+
+## 長さ別の25件（next25_by_length）を当てる
+
+WK が一ページの画面で確認したのは22件（`lists/next25_by_length_confirmed22.txt`。D03761・D04954・D07384 は未確認で、当てない）。画面の答えは `lists/next25_by_length_life_answers.json`（そのまま）、そこから起こした判定が `_person_verdicts.json`・`_relation_verdicts.json`、メモと見直しから起こした直しが `_overrides.json`。組み立ては `assemble.py … --only lists/next25_by_length_confirmed22.txt`。画面で関係の番号を見せたあとに言及を外すときは、`drop`・`skip` ではなく `leave_out` を使う（番号がずれない）。
