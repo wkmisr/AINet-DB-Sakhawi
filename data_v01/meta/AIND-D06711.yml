@@ -11,12 +11,6 @@ birth:
     month_mention: m1
     ah: 761-08
   mention: m2
-persons:
-- id: p1
-  label: ابن أميلة
-  for:
-  - m8
-  status: not_found
 relations:
 - id: r3
   type: scholarly
@@ -35,6 +29,13 @@ relations:
   passive: m91
   methods:
   - TMP-S-00004
+- id: r5
+  type: kin
+  subtype: father
+  active: AIND-D06711#p1
+  passive: AIND-D06711
+  phrase: أحمد بن عبد الله
+  trigger: rule
 states:
 - id: s1
   type: office
@@ -70,10 +71,16 @@ sources:
   mention: null
   persons:
   - mention: m9
+persons:
+- id: p1
+  label: أحمد بن عبد الله
+  for:
+  - r5
+  status: heading
 mentions:
 - id: m1
   kind: month
-  quote: في شعبان
+  quote: شعبان
   value:
     m: 8
 - id: m2
@@ -110,7 +117,8 @@ mentions:
   kind: person
   quote: ابن أميلة
   norm: ابن اميلة
-  ref: AIND-D06711#p1
+  ref: TMP-P-000125
+  cert: medium
 - id: m9
   kind: person
   quote: ابن أبي عذيبة

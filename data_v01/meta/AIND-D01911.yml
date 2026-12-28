@@ -1,0 +1,77 @@
+schema: aind-yaml/0.1
+id: AIND-D01911
+source:
+  uid: '709097427169'
+sex: M
+name:
+  full: إسماعيل بن إبراهيم بن أحمد بن عجيل اليماني الفقيه الصالح
+death:
+  id: d
+  date:
+    ah: 828
+    century: assumed
+  mention: m1
+relations:
+- id: r1
+  type: social
+  subtype: other
+  active: m2
+  passive: AIND-D01911
+  phrase: رثاه
+- id: r2
+  type: social
+  subtype: other
+  active: m3
+  passive: AIND-D01911
+  phrase: رثاه
+- id: r3
+  type: kin
+  subtype: father
+  active: AIND-D01911#p1
+  passive: AIND-D01911
+  phrase: إبراهيم بن أحمد بن عجيل
+  trigger: rule
+persons:
+- id: p1
+  label: إبراهيم بن أحمد بن عجيل
+  for:
+  - r3
+  status: heading
+mentions:
+- id: m1
+  kind: year
+  quote: سنة ثمان وعشرين
+  value:
+    ah: 828
+    century: assumed
+- id: m2
+  kind: person
+  quote: الشرف بن المقرئ
+  norm: الشرف بن المقرء
+  ref: AIND-D01942
+- id: m3
+  kind: person
+  quote: ابن الجزري
+  ref: AIND-D09163
+  cert: medium
+translation:
+  ja: イスマーイール・ブン・イブラーヒーム・ブン・アフマド・ブン・ウジャイル、イエメンの人。法学者で、信仰深い人。28年に没した。シャラフ・ブン・アル＝ムクリーが詩で彼を悼み（イスマーイールの死は、死ねば子が泣き家が寂しくなるだけの隣人の死とは違い、すべての家を襲った死だ、とうたう二句）、イブン・アル＝ジャザリーも詩で悼んだ（気前のよさと高貴さで並ぶ者のない指導者で、命で贖えるならそれでも足りない、イスマーイールの身代わりは珍しいことではない、とうたう二句）。
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-haiku-5-5
+    guideline: extraction-trial/0.5
+    date: '2026-12-27T06:50:08+00:00'
+    commit: f165c8299b0e1280dcf6e8f31c0e4dbd1f5a5ea8
+  identification:
+    run: HL_S
+    cascade:
+      settled:
+      - m3
+      open:
+      - m2
+    model_reported: null
+    date: null
+  reviewed:
+    persons: []
+    entities: []

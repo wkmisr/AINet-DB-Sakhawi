@@ -19,6 +19,13 @@ relations:
   passive: m1
   methods:
   - TMP-S-00004
+- id: r3
+  type: kin
+  subtype: father
+  active: AIND-D08252#p1
+  passive: AIND-D08252
+  phrase: علي
+  trigger: rule
 events:
 - id: e1
   type: learning
@@ -36,6 +43,12 @@ sources:
   mention: null
   persons:
   - mention: m1
+persons:
+- id: p1
+  label: علي
+  for:
+  - r3
+  status: heading
 mentions:
 - id: m1
   kind: person
@@ -44,7 +57,8 @@ mentions:
   cert: medium
 - id: m2
   kind: month
-  quote: في ذي القعدة
+  quote: ذي القعدة
+  norm: ذو القعدة
   value:
     m: 11
 - id: m3
@@ -59,7 +73,7 @@ mentions:
   norm: وانه اجاز له في المحرم سنة ست وثلاثين
 - id: m5
   kind: month
-  quote: في المحرم
+  quote: المحرم
   value:
     m: 1
 - id: m6

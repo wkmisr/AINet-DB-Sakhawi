@@ -1,0 +1,113 @@
+schema: aind-yaml/0.1
+id: AIND-D08677
+source:
+  uid: '702004871469'
+sex: M
+name:
+  full: محمد بن محمد بن أحمد الشمس بن الفتح الدين الشربيني الازهري الشافعي فقيه بني يحيى بن الجيعان
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m4
+  passive: AIND-D08677
+  phrase: لازمني
+- id: r2
+  type: social
+  subtype: other
+  active: AIND-D08677
+  passive: m10
+  phrase: فقيه بني
+  note:
+    ja: 被伝者は、この人の息子たちの師（ファキーフ）。
+- id: r3
+  type: kin
+  subtype: father
+  active: AIND-D08677#p1
+  passive: AIND-D08677
+  phrase: محمد بن أحمد
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m3
+  groups:
+  - label: بنو يحيى بن الجيعان
+    role: taught
+events:
+- id: e1
+  type: learning
+  mention: m7
+- id: e2
+  type: learning
+  mention: m8
+  orgs:
+  - mention: m2
+  works:
+  - mention: m6
+assessments:
+- id: v1
+  mention: m9
+persons:
+- id: p1
+  label: محمد بن أحمد
+  for:
+  - r3
+  status: heading
+mentions:
+- id: m2
+  kind: institution
+  quote: الظاهرية
+  ref: wd:Q23975647
+- id: m3
+  kind: office
+  quote: فقيه
+  ref: TMP-O-00185
+- id: m4
+  kind: person
+  quote: لازمني
+  ref: AIND-D07578
+- id: m5
+  kind: work
+  quote: مسلم
+  ref: wd:Q886659
+- id: m6
+  kind: work
+  quote: البخاري
+  ref: wd:Q1023470
+- id: m7
+  kind: event
+  quote: واشتغل وفهم قليلا
+- id: m8
+  kind: event
+  quote: وسمع ختم البخاري في الظاهرية
+- id: m9
+  kind: assessment
+  quote: مع خير وتقلل
+- id: m10
+  kind: person
+  quote: يحيى بن الجيعان
+  norm: يحيي بن الجيعان
+  ref: AIND-D10249
+translation:
+  ja: ムハンマド・ブン・ムハンマド・ブン・アフマド、シャムス、ファトフッディーンの子、シャルビーニー、アズハルの人、シャーフィイー派。ヤフヤー・ブン・アル＝ジーアーンの子らのクルアーン教師。『ムスリム』などの読誦で私に長く付いた一人。学んで、いくらか理解した。ザーヒリーヤでの『ブハーリー』の読了を聴いた。善良で、つつましい人である。
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-haiku-5-5
+    guideline: extraction-trial/0.5
+    date: '2026-12-27T06:50:42+00:00'
+    commit: f165c8299b0e1280dcf6e8f31c0e4dbd1f5a5ea8
+  identification:
+    run: HL_S
+    cascade:
+      settled: []
+      open:
+      - m1
+    model_reported: null
+    date: null
+  reviewed:
+    persons:
+    - m1
+    - m4
+    entities: []

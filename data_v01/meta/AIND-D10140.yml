@@ -48,6 +48,13 @@ relations:
   active: m5
   passive: AIND-D10140
   phrase: قريبه
+- id: r6
+  type: kin
+  subtype: father
+  active: AIND-D10140#p1
+  passive: AIND-D10140
+  phrase: عبد الكريم بن محمد بن يحيى بن أبي المجد
+  trigger: rule
 events:
 - id: e1
   type: learning
@@ -67,6 +74,12 @@ notes:
   for: m3
   lang: ja
   text: 本文は «عم أبيه»（父のおじ）。関係の種類に当たる語がないので relative とした。抽出は grandfather としていた。
+persons:
+- id: p1
+  label: عبد الكريم بن محمد بن يحيى بن أبي المجد
+  for:
+  - r6
+  status: heading
 mentions:
 - id: m1
   kind: person
@@ -104,7 +117,7 @@ mentions:
   norm: تصدي للافتاء والتدريس في الفقه واصوله والعربية وغيرها
 - id: m8
   kind: month
-  quote: في غرة رمضان
+  quote: غرة رمضان
   value:
     m: 9
     d: 1

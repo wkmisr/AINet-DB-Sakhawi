@@ -1,0 +1,169 @@
+schema: aind-yaml/0.1
+id: AIND-D05322
+source:
+  uid: '166610349649'
+sex: M
+name:
+  full: علي بن عمر بن محمد علاء الدين الحلبي قاضيها المالكي ويعرف بابن جنغل
+death:
+  id: d
+  date:
+    month_mention: m15
+    ah: 897-02
+    century: assumed
+  mention: m16
+persons:
+- id: p1
+  label: عمر بن محمد
+  for:
+  - m5
+  - m8
+  status: not_found
+- id: p2
+  label: الشمس محمد
+  for:
+  - m12
+  status: not_found
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: m5
+  passive: AIND-D05322
+- id: r3
+  type: social
+  subtype: rival
+  active: m10
+  passive: AIND-D05322
+- id: r4
+  type: kin
+  subtype: son
+  active: m12
+  passive: AIND-D05322
+states:
+- id: s1
+  type: office
+  mention: m4
+  places:
+  - ref: gn:170063
+- id: s2
+  type: office
+  mention: m6
+  holder:
+  - mention: m5
+- id: s3
+  type: office
+  mention: m9
+  places:
+  - ref: gn:170063
+- id: s4
+  type: office
+  mention: m13
+  holder:
+  - mention: m12
+  places:
+  - ref: gn:170063
+events:
+- id: e1
+  type: learning
+  mention: m7
+- id: e2
+  type: other
+  mention: m11
+notes:
+- type: left_out
+  text: «عمر بن محمد» (item 1) is not kept as a person mention
+- type: left_out
+  text: «علاء الدين» (item 2) is not kept as a person mention
+- type: review
+  for: m10
+  lang: ja
+  text: 本文は «الجمال موسى بن النحريري»、本伝 D04664 の見出しは «عبد الله الجمال بن النحريري»。職と没年は合う。
+mentions:
+- id: m4
+  kind: office
+  quote: قاضيها المالكي
+  ref: TMP-O-00180
+  cert: medium
+- id: m5
+  kind: person
+  quote: أبوه
+  norm: ابوه
+  ref: AIND-D05322#p1
+- id: m6
+  kind: office
+  quote: تاجرا
+  ref: wd:Q215536
+- id: m7
+  kind: event
+  quote: فنشأ هذا شافعيا
+  norm: فنشا هذا شافعيا
+- id: m8
+  kind: person
+  quote: أبوه
+  norm: ابوه
+  ref: AIND-D05322#p1
+- id: m9
+  kind: office
+  quote: قضاء المالكية
+  ref: TMP-O-00180
+- id: m10
+  kind: person
+  quote: الجمال موسى بن النحريري
+  norm: الجمال موسي بن النحريري
+  ref: AIND-D04664
+  cert: medium
+- id: m11
+  kind: event
+  quote: وصار القضاء بينهما نوبا
+- id: m12
+  kind: person
+  quote: الشمس محمد
+  ref: AIND-D05322#p2
+- id: m13
+  kind: office
+  quote: القضاء
+  ref: TMP-O-00180
+- id: m14
+  kind: year
+  quote: سنة ست وتسعين
+  value:
+    ah: 896
+    century: assumed
+- id: m15
+  kind: month
+  quote: صفر
+  value:
+    m: 2
+- id: m16
+  kind: year
+  quote: سنة سبع
+  value:
+    ah: 897
+    century: assumed
+translation:
+  ja: アリー・ブン・ウマル・ブン・ムハンマド、アラーウッディーン、アレッポの人、そのマーリク派カーディー。イブン・ジンガルの名で知られる。父は商人で、この人はシャーフィイー派として育ったが、のちに父が助けて金を出し、マーリク派のカーディーとなった。それによってジャマール・ムーサー・ブン・アン＝ナフリーリーが解任され、カーディー職は二人の間を行き来した。あるときはこちらが、あるときはあちらが職を求めて動き、ついに、相手が職を求めるのをやめてこの項の人に譲り、この人は毎日5ムハッラカほどを支払う、ということで話がまとまった。この人は相手が96年の途中に没するまで約束を守ったが、その後4か月ほどしか生きず、97年サファル月に没した。その子シャムス・ムハンマドが、カーディー職と、父の遺産についての示談とのために金を出して、職に就いた。
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-haiku-5-5
+    guideline: extraction-trial/0.5
+    date: '2026-12-27T06:50:30+00:00'
+    commit: f165c8299b0e1280dcf6e8f31c0e4dbd1f5a5ea8
+  identification:
+    run: HL_S
+    cascade:
+      settled: []
+      open:
+      - m1
+      - m2
+      - m5
+      - m8
+      - m10
+      - m12
+    model_reported: null
+    date: null
+  reviewed:
+    persons:
+    - m10
+    entities: []

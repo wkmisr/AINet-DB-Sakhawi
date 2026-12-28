@@ -17,6 +17,11 @@ persons:
   for:
   - m3
   status: not_found
+- id: p2
+  label: أحمد بن إبرهيم بن محمد
+  for:
+  - r3
+  status: heading
 relations:
 - id: r1
   type: scholarly
@@ -25,6 +30,21 @@ relations:
   passive: AIND-D10170
   methods:
   - TMP-S-00008
+- id: r2
+  type: identity
+  subtype: possible_identity
+  active: AIND-D08546
+  passive: AIND-D10170
+  cert: medium
+  note:
+    ja: AIND-D08546「محمد بن محمد بن أحمد بن إبراهيم بن محمد الفاسي الشيخ هبة . مات سنة ثمان وستين」。通称・出身・没年が合い、系譜は محمد が一代多い。
+- id: r3
+  type: kin
+  subtype: father
+  active: AIND-D10170#p2
+  passive: AIND-D10170
+  phrase: أحمد بن إبرهيم بن محمد
+  trigger: rule
 states:
 - id: s1
   type: office

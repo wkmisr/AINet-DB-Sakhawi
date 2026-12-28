@@ -1,0 +1,204 @@
+schema: aind-yaml/0.1
+id: AIND-D09506
+source:
+  uid: '664147085487'
+sex: M
+name:
+  full: محمد المدعو بركات بن ولي الدين بن شمس الدين بن عبد الكريم القليوبي القباني بباب الفتوح رفيقا لابن بهاء ويعرف بابن المغاربة
+death:
+  id: d
+  date:
+    month_mention: m7
+    ah: 896-06
+    century: assumed
+  mention: m8
+persons:
+- id: p1
+  label: ولي الدين
+  for:
+  - m1
+  status: not_found
+- id: p2
+  label: شمس الدين
+  for:
+  - m2
+  status: not_found
+- id: p3
+  label: عبد الكريم
+  for:
+  - m3
+  status: not_found
+- id: p4
+  label: ولي الدين محمدا
+  for:
+  - m11
+  - m21
+  status: not_found
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: m1
+  passive: AIND-D09506
+- id: r2
+  type: kin
+  subtype: grandfather
+  active: m2
+  passive: AIND-D09506
+- id: r3
+  type: kin
+  subtype: ancestor
+  active: m3
+  passive: AIND-D09506
+- id: r4
+  type: social
+  subtype: companion
+  active: m6
+  passive: AIND-D09506
+  phrase: رفيقا
+- id: r5
+  type: kin
+  subtype: son
+  active: m11
+  passive: AIND-D09506
+- id: r6
+  type: social
+  subtype: other
+  active: m19
+  passive: m11
+  phrase: وثب على
+states:
+- id: s1
+  type: office
+  mention: m12
+  orgs:
+  - mention: m13
+events:
+- id: e1
+  type: other
+  mention: m20
+  persons:
+  - mention: m21
+assessments:
+- id: v1
+  mention: m10
+- id: v2
+  mention: m14
+- id: v3
+  mention: m15
+- id: v4
+  mention: m16
+mentions:
+- id: m1
+  kind: person
+  quote: ولي الدين
+  ref: AIND-D09506#p1
+- id: m2
+  kind: person
+  quote: شمس الدين
+  ref: AIND-D09506#p2
+- id: m3
+  kind: person
+  quote: عبد الكريم
+  ref: AIND-D09506#p3
+- id: m5
+  kind: place
+  quote: بباب الفتوح
+  norm: باب الفتوح
+  ref: TMP-L-00230
+- id: m6
+  kind: person
+  quote: ابن بهاء
+  ref: AIND-D07048
+  cert: medium
+- id: m7
+  kind: month
+  quote: أواخر جمادى الآخرة
+  norm: اواخر جمادي الاخرة
+  value:
+    m: 6
+- id: m8
+  kind: year
+  quote: سنة ست وتسعين
+  value:
+    ah: 896
+    century: assumed
+- id: m9
+  kind: age
+  quote: وقد جاز الثمانين
+  value:
+    years: 80
+- id: m10
+  kind: assessment
+  quote: ثقل سمعه
+- id: m11
+  kind: person
+  quote: ولي الدين محمدا
+  ref: AIND-D09506#p4
+- id: m12
+  kind: office
+  quote: صوفيا
+  ref: wd:Q2892720
+- id: m13
+  kind: institution
+  quote: بسعيد السعداء
+  norm: سعيد السعداء
+  ref: TMP-I-00018
+- id: m14
+  kind: assessment
+  quote: يقرأ القرآن
+  norm: يقرا القران
+- id: m15
+  kind: assessment
+  quote: ويشهد الجماعات
+- id: m16
+  kind: assessment
+  quote: وفيه خير
+- id: m17
+  kind: institution
+  quote: مسجدا تجاه خان الوراقة
+- id: m18
+  kind: institution
+  quote: جامع الحاكم
+  ref: wd:Q775838
+- id: m19
+  kind: person
+  quote: يوسف إمام الجامع
+  norm: يوسف امام الجامع
+  ref: AIND-D10481
+- id: m20
+  kind: event
+  quote: وثب على ولده فيها
+  norm: وثب علي ولده فيها
+- id: m21
+  kind: person
+  quote: ولده
+  ref: AIND-D09506#p4
+translation:
+  ja: ムハンマド、通称バラカート、ワリーユッディーンの子、その父はシャムスッディーン、その父はアブドゥルカリーム。カルユーブの人、フトゥーフ門の計量人で、イブン・バハーの仲間。イブン・アル＝マガーリバの名で知られる。96年第二ジュマーダー月の末に没した。80歳を越え、耳が遠くなっていた。息子のワリーユッディーン・ムハンマドを残した。サイード・アッ＝スアダーのスーフィーで、クルアーンを読み、集団礼拝に出る人で、善良だった。ワッラーカのハーンの向かいのモスクと、ハーキム・モスクの屋上の小部屋を修繕した。その小部屋をめぐって、モスクのイマームのユースフが彼の子から奪おうとした。
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-haiku-5-5
+    guideline: extraction-trial/0.5
+    date: '2026-12-27T06:50:52+00:00'
+    commit: f165c8299b0e1280dcf6e8f31c0e4dbd1f5a5ea8
+  identification:
+    run: HL_S
+    cascade:
+      settled:
+      - m1
+      - m2
+      - m3
+      - m6
+      - m11
+      open:
+      - m19
+    model_reported: null
+    date: null
+  reviewed:
+    persons:
+    - m1
+    - m19
+    - m6
+    entities: []

@@ -1,0 +1,75 @@
+schema: aind-yaml/0.1
+id: AIND-D13524
+source:
+  uid: '395329957779'
+sex: F
+name:
+  full: فاطمة ابنة نابت بن اسماعيل بن علي بن محمد بن داود المكي الزمزمي زوج ابن عمها محمد بن أبي الفتح
+death:
+  id: d
+  date:
+    month_mention: m4
+    ah: 882-02
+    century: assumed
+  mention: m5
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: m1
+  passive: AIND-D13524
+- id: r2
+  type: kin
+  subtype: spouse
+  active: m2
+  passive: AIND-D13524
+- id: r3
+  type: kin
+  subtype: cousin
+  active: m2
+  passive: AIND-D13524
+  phrase: ابن عمها
+mentions:
+- id: m1
+  kind: person
+  quote: نابت بن اسماعيل
+  ref: AIND-D10113
+- id: m2
+  kind: person
+  quote: محمد بن أبي الفتح
+  norm: محمد بن ابي الفتح
+  ref: AIND-D08425
+- id: m4
+  kind: month
+  quote: صفر
+  value:
+    m: 2
+- id: m5
+  kind: year
+  quote: سنة اثنتين وثمانين
+  value:
+    ah: 882
+    century: assumed
+translation:
+  ja: ファーティマ、ナービト・ブン・イスマーイール・ブン・アリー・ブン・ムハンマド・ブン・ダーウードの娘、メッカの人、ザムザミー。父方のいとこムハンマド・ブン・アビー・アル＝ファトフの妻。82年サファル月に没した。
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-haiku-5-5
+    guideline: extraction-trial/0.5
+    date: '2026-12-27T06:50:54+00:00'
+    commit: f165c8299b0e1280dcf6e8f31c0e4dbd1f5a5ea8
+  identification:
+    run: HL_S
+    cascade:
+      settled:
+      - m1
+      - m2
+      open: []
+    model_reported: null
+    date: null
+  reviewed:
+    persons:
+    - m1
+    - m2
+    entities: []
