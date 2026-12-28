@@ -41,7 +41,8 @@ from extract_to_mentions import raw_spans   # noqa: E402
 
 NO_FATHERS = False          # --no-fathers: leave out the fathers that the rule sets from the heading
 KIN = {'father', 'mother', 'son', 'daughter', 'brother', 'sister', 'grandfather', 'grandmother', 'grandson',
-       'paternal_uncle', 'maternal_uncle', 'siblings_child', 'cousin', 'spouse', 'father-in-law', 'brother-in-law', 'relative'}
+       'paternal_uncle', 'maternal_uncle', 'siblings_child', 'cousin', 'spouse', 'father-in-law', 'son-in-law', 'brother-in-law', 'relative',
+       'maternal_grandfather', 'maternal_grandmother', 'uncle', 'aunt', 'maternal_aunt', 'paternal_aunt', 'ancestor'}
 LETTER = {'person': 'P', 'place': 'T', 'institution': 'I', 'year': 'Y', 'month': 'L', 'office': 'O', 'work': 'B',
           'event': 'E', 'assessment': 'V', 'age': 'A'}
 TAG = re.compile(r'@[A-Z]\d+\[m\d+\] ')
@@ -63,7 +64,7 @@ def light(t):
 
 
 def norm_ar(q, p=0):
-    q = q[p:] if p else q
+    q = ('ا' + q[p:] if q[p - 1] == 'ل' and q[p:p + 1] == 'ل' else q[p:]) if p else q      # «للقاهرة» is ل + القاهرة
     w = q.split()
     if len(w) > 1 and w[0] in FIVE:
         w[0] = FIVE[w[0]]
@@ -79,7 +80,7 @@ def proclitics(quote, kind, known):
     for p in (2, 1):
         if len(w) > p + 1 and all(c in PROCLITIC for c in w[:p]) and (p == 1 or w[0] in 'وف'):      # two particles begin with «و» or «ف»: «بباب» is ب + باب
             rest = w[p:]
-            if rest.startswith('ال') or (p == 1 and w[0] == 'ل' and w[1:].startswith('ل')):
+            if rest.startswith('ال') or (w[p - 1] == 'ل' and rest.startswith('ل')):
                 return p
             if KIN_WORD.match(rest) or light(rest) in known:
                 return p
@@ -100,6 +101,16 @@ def trim(quote, kind):
         return 0
     m = (KIN_HEAD if kind == 'person' else PREP).match(quote)
     return m.end() if m and not NOT_A_NAME.match(quote[m.end():]) else 0
+
+
+def century(quote, d):
+    """`century: assumed` says that the hundreds are not in the words («سنة ست وتسعين»); told by the words, not by the model."""
+    if 'ah' not in d and 'notBefore' not in d:
+        return
+    if re.search(r'مائ|مئ|ماي', quote):
+        d.pop('century', None)
+    elif re.search(r'سنة|عام|أعوام', quote):
+        d['century'] = 'assumed'
 
 
 def heading_of(text):
@@ -145,6 +156,7 @@ def father_chain(name):
     return ' '.join(w[start:end]) or None
 
 
+CATEGORY = {}            # {registry id: category}, filled in main
 METHODS = {'سمع': 'TMP-S-00003', 'أجاز': 'TMP-S-00004', 'استجاز': 'TMP-S-00004', 'استجازه': 'TMP-S-00004', 'أخذ': 'TMP-S-00008', 'لازم': 'TMP-S-00014',
            'قرأ': 'TMP-S-00025', 'تفقه': 'TMP-S-00032', 'حضر': 'TMP-S-00028'}
 
@@ -227,9 +239,11 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
     items = [dict(it) for it in ext['items']]
     for it in items:                        # a word that is another kind of thing, or belongs to the birth or death
         o = over.get(f"{rid}.m{it['n']}", {})
-        it.update({k: o[k] for k in ('kind', 'of', 'type', 'role', 'd', 'ah', 'ah_range', 'century', 'm', 'years', 'date_cert') if k in o})
+        it.update({k: o[k] for k in ('kind', 'of', 'type', 'role', 'd', 'ah', 'ah_range', 'century', 'm', 'years', 'date_cert', 'by', 'speaker', 'unsure') if k in o})
         for k in [k for k, v in it.items() if v is None]:      # null in a correction takes the value away
             del it[k]
+        if it.get('role') in ('burial', 'funeral') and it['kind'] in ('place', 'institution') and 'of' not in it:
+            it['of'] = 'death'
     rels = [dict(r) for r in ext.get('relations') or []]
     by_n = {it['n']: it for it in items}
     spans, flags = raw_spans(text, items)
@@ -307,7 +321,7 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
         s, e = span[n]
         quote = text[s:e]
         m = {'id': f'm{n}', 'kind': kind, 'quote': quote}
-        p = proclitics(quote, kind, known)
+        p = over.get(f'{rid}.m{n}', {}).get('p', proclitics(quote, kind, known))
         nq = norm_ar(quote, p)
         if kind == 'person':
             st, ref, cert, how = final_person(rid, n, main, aside, verdicts, over)
@@ -348,18 +362,20 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
             elif x and x.get('verdict') == 'not_an_entity':
                 report.append((rid, f'm{n}', kind + ':not_an_entity', 'machine')); dropped.add(n); continue
             o = over.get(f'{rid}.m{n}', {})
-            ref, place = it.get('_ref') or o.get('ref') or ref, o.get('place') or place
+            ref, place = it.get('_ref') or (o['ref'] if 'ref' in o else ref), o.get('place') or place      # null takes a number away
             if ref:
                 m['ref'] = ref
                 if o.get('cert', 'high') != 'high':
                     m['cert'] = o['cert']
                 elif x and x.get('certainty') == 'medium' and not v:
                     m['cert'] = 'medium'
+            if kind == 'institution' and CATEGORY.get(m.get('ref')) == 'Location':      # the row of the registry decides (not the other way: al-Maʿlāt is a place in the text)
+                m['kind'] = kind = 'place'
             if place:
                 m['_place'] = place
             report.append((rid, f'm{n}', kind + (':linked' if ref else ':no number'), ref or ''))
         elif kind == 'year':
-            m['value'] = date_of(it)
+            m['value'] = date_of(it); century(quote, m['value'])
         elif kind == 'month':
             m['value'] = month_of(it)
         elif kind == 'age':
@@ -445,6 +461,8 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
             out_src.append(s); continue
         if v.get('type'):
             r['subtype'] = v['type']; r['type'] = rel_class(v['type'])
+            if v.get('phrase'):
+                r['phrase'] = v['phrase']; r.pop('methods', None)
             if v['type'] == 'teacher' and r.get('phrase') and method_of(r['phrase']):
                 r['methods'] = [method_of(r.pop('phrase'))]
         r.pop('cert', None)
@@ -498,7 +516,7 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
             o = over.get(f"{rid}.{m['id']}", {})
             rank = klass.get(m.get('ref')) == '軍人の位'     # a rank, not a post (class of the registry row)
             s = {'id': f's{len(states) + 1}', 'type': 'rank' if rank or it.get('type') == 'rank' else 'office', 'mention': m['id']}
-            for key in ('persons', 'groups', 'orgs', 'holder'):      # whom he served, whom he led, where, who held it
+            for key in ('persons', 'groups', 'orgs', 'holder', 'places'):      # whom he served, whom he led, where, who held it
                 if o.get(key):
                     s[key] = o[key]
             if it.get('served') in live and not s.get('persons'):
@@ -510,7 +528,9 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
                 hs = [x for x in (h if isinstance(h, list) else [h]) if x == 0 or x in live]
                 if hs and hs != [0]:
                     s['holder'] = [{'ref': rid} if x == 0 else {'mention': side(x)} for x in hs]
-            if m.get('_place'):
+            if m.get('_place') and CATEGORY.get(m['_place']) == 'Institution':
+                s.setdefault('orgs', [{'ref': m['_place']}])
+            elif m.get('_place'):
                 s['places'] = [{'ref': m['_place']}]
             d = date_for(m['_n'])
             if d:
@@ -530,7 +550,7 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
             for key, kinds in (('persons', ('person',)), ('places', ('place',)), ('orgs', ('institution',)), ('works', ('work',))):
                 got = inside(m['_n'], kinds)
                 if got:
-                    e[key] = [{'mention': x['id'], **({'role': by_n[x['_n']]['role']} if key == 'places' and by_n[x['_n']].get('role') else {})}
+                    e[key] = [{'mention': x['id'], **({'role': by_n[x['_n']]['role']} if key in ('places', 'orgs') and by_n[x['_n']].get('role') else {})}
                               for x in got]
             events.append(e)
         elif m['kind'] == 'assessment':
@@ -660,7 +680,7 @@ def main():
                 old.update(o)
     if os.path.exists(a.registry):
         for r in csv.DictReader(open(a.registry, encoding='utf-8'), delimiter='\t'):
-            klass[r['id']] = r['class']
+            klass[r['id']] = r['class']; CATEGORY[r['id']] = r['category']
             for w in [r['label_ar']] + (r['variants'] or '').split('|'):
                 if w.strip():
                     known.add(light(w.strip().split()[0]))

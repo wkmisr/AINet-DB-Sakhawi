@@ -1,0 +1,94 @@
+schema: aind-yaml/0.1
+id: AIND-D08254
+source:
+  uid: '160852073564'
+sex: M
+name:
+  full: محمد بن علي الشمس الميموني ثم القاهري الشافعي نزيل سويقة صفية جوار النور بن الطباخ
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m7
+  passive: AIND-D08254
+  methods:
+  - TMP-S-00008
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: AIND-D08254
+  passive: m8
+  methods:
+  - TMP-S-00008
+- id: r3
+  type: kin
+  subtype: father
+  active: AIND-D08254#p1
+  passive: AIND-D08254
+  phrase: علي
+  trigger: rule
+events:
+- id: e1
+  type: learning
+  mention: m6
+  persons:
+  - mention: m7
+assessments:
+- id: v1
+  mention: m5
+notes:
+- type: left_out
+  text: «الشمس الميموني» (item 1) is not kept as a person mention
+persons:
+- id: p1
+  label: علي
+  for:
+  - r3
+  status: heading
+mentions:
+- id: m3
+  kind: place
+  quote: سويقة صفية
+  ref: TMP-L-00166
+- id: m4
+  kind: person
+  quote: النور بن الطباخ
+  ref: AIND-D05079
+- id: m5
+  kind: assessment
+  quote: كان فاضلا في الفقه والعربية
+- id: m6
+  kind: event
+  quote: أخذ العربية عن الشمس ابن الجندي الحنفي
+  norm: اخذ العربية عن الشمس ابن الجندي الحنفي
+- id: m7
+  kind: person
+  quote: الشمس ابن الجندي الحنفي
+  ref: AIND-D07173
+- id: m8
+  kind: person
+  quote: أبو الفتح السوهائي
+  norm: ابو الفتح السوهاءي
+  ref: AIND-D09056
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-haiku-5-5
+    guideline: extraction-trial/0.3
+    date: '2026-12-26T07:06:18+00:00'
+    commit: 73f4b20af55be05295761acc493320a1a7dfdd85
+  identification:
+    run: HL_S
+    cascade:
+      settled:
+      - m7
+      - m8
+      open:
+      - m1
+      - m4
+    model_reported: null
+    date: null
+  reviewed:
+    persons: []
+    entities:
+    - n2

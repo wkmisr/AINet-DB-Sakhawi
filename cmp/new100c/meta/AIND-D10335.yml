@@ -1,0 +1,164 @@
+schema: aind-yaml/0.1
+id: AIND-D10335
+source:
+  uid: '399352287261'
+sex: M
+name:
+  full: يحيى بن يوسف بن عبد الحميد بن عمر بن يوسف بن عبد الله الطوخي الأصل القاهري الشافعي البسطي أخو أحمد الماضي وجده والآتي أبوه المالكي
+relations:
+- id: r1
+  type: kin
+  subtype: brother
+  active: m1
+  passive: AIND-D10335
+- id: r2
+  type: kin
+  subtype: grandfather
+  active: m3
+  passive: AIND-D10335
+- id: r3
+  type: kin
+  subtype: father
+  active: m5
+  passive: AIND-D10335
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: m10
+  passive: AIND-D10335
+  methods:
+  - TMP-S-00025
+- id: r5
+  type: scholarly
+  subtype: teacher
+  active: m13
+  passive: AIND-D10335
+  methods:
+  - TMP-S-00028
+- id: r6
+  type: scholarly
+  subtype: teacher
+  active: m91
+  passive: AIND-D10335
+  methods:
+  - TMP-S-00025
+states:
+- id: s1
+  type: office
+  mention: m9
+events:
+- id: e1
+  type: learning
+  mention: m6
+  persons:
+  - mention: m91
+  works:
+  - mention: m7
+- id: e2
+  type: learning
+  mention: m8
+- id: e3
+  type: learning
+  mention: m11
+- id: e4
+  type: learning
+  mention: m12
+notes:
+- type: left_out
+  text: «أحمد الماضي» (item 2) is not kept as a person mention
+- type: left_out
+  text: «والآتي أبوه المالكي» (item 4) is not kept as a person mention
+- type: review
+  for: m1
+  lang: ja
+  text: 本伝なし。AIND-D01724 の可能性あり。父の法学派は本文（«أبوه المالكي»）と本伝 AIND-D10483（シャーフィイー派）で食い違う。
+- type: review
+  for: m10
+  lang: ja
+  text: «شيخ سوقهم»（市場の長）はこの人の役職。人物のタグには含めない。
+mentions:
+- id: m1
+  kind: person
+  quote: أحمد
+  norm: احمد
+  ref: TMP-P-001735
+  cert: medium
+- id: m3
+  kind: person
+  quote: وجده
+  norm: جده
+  ref: AIND-D03524
+- id: m5
+  kind: person
+  quote: أبوه
+  norm: ابوه
+  ref: AIND-D10483
+  cert: medium
+- id: m6
+  kind: event
+  quote: ممن قرأ علي بعض البخاري
+  norm: ممن قرا علي بعض البخاري
+- id: m7
+  kind: work
+  quote: البخاري
+  ref: wd:Q1023470
+- id: m8
+  kind: event
+  quote: وكتبت له إجازة
+  norm: وكتبت له اجازة
+- id: m9
+  kind: office
+  quote: بيع البسط
+  ref: TMP-O-00416
+- id: m10
+  kind: person
+  quote: التقي الحنبلي
+  ref: AIND-D06672
+- id: m11
+  kind: event
+  quote: وأكثر من القراءة على شيخ سوقهم
+  norm: واكثر من القراءة علي شيخ سوقهم
+- id: m12
+  kind: event
+  quote: وحضر يسيرا في الفقه
+- id: m13
+  kind: person
+  quote: الزين بن صدقة
+  ref: AIND-D03862
+  cert: medium
+- id: m91
+  kind: person
+  quote: علي
+  ref: AIND-D07578
+translation:
+  ja: ヤフヤー・ブン・ユースフ・ブン・アブドゥルハミード・ブン・ウマル・ブン・ユースフ・ブン・アブドゥッラー、トゥーフ出身、カイロの人、シャーフィイー派、敷物商（ブスティー）。前出のアフマドの兄弟。彼の祖父と、後出の彼の父はマーリク派である。私のもとでブハーリー（のサヒーフ）の一部を読んだ者の一人で、私は彼にイジャーザを書いた。敷物の販売で生計を立てている。彼らの市場の長であるタキー・アル＝ハンバリーのもとで多く読誦し、ザイン・ブン・サダカのもとで法学の講義に少し出席した。
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-haiku-5-5
+    guideline: extraction-trial/0.3
+    date: '2026-12-26T07:06:50+00:00'
+    commit: 73f4b20af55be05295761acc493320a1a7dfdd85
+  identification:
+    run: HL_S
+    cascade:
+      settled:
+      - m3
+      - m4
+      - m5
+      - m10
+      - m13
+      open:
+      - m1
+    model_reported: null
+    date: null
+  reviewed:
+    persons:
+    - m1
+    - m10
+    - m13
+    - m4
+    - m5
+    entities:
+    - n7
+    - n9

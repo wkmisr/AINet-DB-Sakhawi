@@ -1,0 +1,70 @@
+schema: aind-yaml/0.1
+id: AIND-D10129
+source:
+  uid: '507372392001'
+sex: M
+name:
+  full: نسيم بن راشد اليمني
+death:
+  id: d
+  places:
+  - mention: m4
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m90
+  passive: AIND-D10129
+  methods:
+  - TMP-S-00003
+- id: r2
+  type: kin
+  subtype: father
+  active: AIND-D10129#p1
+  passive: AIND-D10129
+  phrase: راشد
+  trigger: rule
+events:
+- id: e1
+  type: learning
+  mention: m2
+  persons:
+  - mention: m90
+  places:
+  - mention: m1
+persons:
+- id: p1
+  label: راشد
+  for:
+  - r2
+  status: heading
+mentions:
+- id: m1
+  kind: place
+  quote: بمكة
+  norm: مكة
+  ref: gn:104515
+- id: m2
+  kind: event
+  quote: ممن سمع مني بمكة
+- id: m4
+  kind: place
+  quote: بها
+  ref: gn:104515
+- id: m90
+  kind: person
+  quote: مني
+  ref: AIND-D07578
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-haiku-5-5
+    guideline: extraction-trial/0.3
+    date: '2026-12-26T07:06:26+00:00'
+    commit: 73f4b20af55be05295761acc493320a1a7dfdd85
+  identification:
+    run: HL_S
+  reviewed:
+    persons: []
+    entities:
+    - n4

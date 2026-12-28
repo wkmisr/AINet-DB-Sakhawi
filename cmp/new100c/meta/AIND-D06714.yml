@@ -1,0 +1,61 @@
+schema: aind-yaml/0.1
+id: AIND-D06714
+source:
+  uid: '510576834828'
+sex: M
+name:
+  full: محمد بن أحمد بن عبد الله الشاذلي الذيبي
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m91
+  passive: AIND-D06714
+  methods:
+  - TMP-S-00003
+- id: r2
+  type: kin
+  subtype: father
+  active: AIND-D06714#p1
+  passive: AIND-D06714
+  phrase: أحمد بن عبد الله
+  trigger: rule
+events:
+- id: e1
+  type: learning
+  mention: m92
+  persons:
+  - mention: m91
+  places:
+  - mention: m1
+persons:
+- id: p1
+  label: أحمد بن عبد الله
+  for:
+  - r2
+  status: heading
+mentions:
+- id: m1
+  kind: place
+  quote: بالقاهرة
+  norm: القاهرة
+  ref: gn:360630
+- id: m91
+  kind: person
+  quote: مني
+  ref: AIND-D07578
+- id: m92
+  kind: event
+  quote: سمع مني بالقاهرة
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-haiku-5-5
+    guideline: extraction-trial/0.3
+    date: '2026-12-26T07:06:15+00:00'
+    commit: 73f4b20af55be05295761acc493320a1a7dfdd85
+  identification:
+    run: HL_S
+  reviewed:
+    persons: []
+    entities: []

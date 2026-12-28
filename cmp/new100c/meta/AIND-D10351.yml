@@ -1,0 +1,66 @@
+schema: aind-yaml/0.1
+id: AIND-D10351
+source:
+  uid: '857298980930'
+sex: M
+name:
+  full: يربغا دوادار سودون الحمزاوي
+death:
+  id: d
+  date:
+    ah: 810
+    century: assumed
+  mention: m4
+relations:
+- id: r1
+  type: social
+  subtype: patron
+  active: m2
+  passive: AIND-D10351
+states:
+- id: s1
+  type: office
+  mention: m1
+  persons:
+  - mention: m2
+    role: served
+events:
+- id: e1
+  type: other
+  mention: m3
+notes:
+- type: review
+  for: m2
+  lang: ja
+  text: 抽出の答えが使えなかったので、項目は Claude Fable 5.2 が手で書いた（WK 確認 2026-12-27）。«سودون الحمزاوي» は本伝 AIND-D03209。«قتل أيضا» の «أيضا» が主人を受けるのか、前の項を受けるのかは決まらない。年は «سنة عشر» で810年（主人の本伝も810年の処刑）。
+mentions:
+- id: m1
+  kind: office
+  quote: دوادار
+  ref: TMP-O-00063
+- id: m2
+  kind: person
+  quote: سودون الحمزاوي
+  ref: AIND-D03209
+- id: m3
+  kind: event
+  quote: قتل أيضا في سنة عشر
+  norm: قتل ايضا في سنة عشر
+- id: m4
+  kind: year
+  quote: سنة عشر
+  value:
+    ah: 810
+    century: assumed
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-fable-5-2 (by hand; the model's answer was not JSON)
+    guideline: by hand
+    date: '2026-12-26'
+    commit: null
+  identification:
+    run: HL_S
+  reviewed:
+    persons: []
+    entities: []

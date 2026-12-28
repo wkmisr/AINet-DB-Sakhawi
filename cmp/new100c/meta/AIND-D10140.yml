@@ -1,0 +1,152 @@
+schema: aind-yaml/0.1
+id: AIND-D10140
+source:
+  uid: '746527411806'
+sex: M
+name:
+  full: نعمة الله بن عبد الكريم بن محمد بن يحيى بن أبي المجد الكمال الفالي الشيرازي الشافعي والد النور أحمد الماضي
+birth:
+  id: b
+  date:
+    ah: 820
+  mention: m2
+death:
+  id: d
+  date:
+    month_mention: m8
+    ah: 882-09-01
+    century: assumed
+  mention: m9
+relations:
+- id: r1
+  type: kin
+  subtype: son
+  active: m1
+  passive: AIND-D10140
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m5
+  passive: AIND-D10140
+  methods:
+  - TMP-S-00008
+- id: r3
+  type: kin
+  subtype: relative
+  active: m3
+  passive: AIND-D10140
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: m3
+  passive: AIND-D10140
+  methods:
+  - TMP-S-00008
+- id: r5
+  type: kin
+  subtype: relative
+  active: m5
+  passive: AIND-D10140
+  phrase: قريبه
+- id: r6
+  type: kin
+  subtype: father
+  active: AIND-D10140#p1
+  passive: AIND-D10140
+  phrase: عبد الكريم بن محمد بن يحيى بن أبي المجد
+  trigger: rule
+events:
+- id: e1
+  type: learning
+  mention: m4
+  persons:
+  - mention: m3
+- id: e2
+  type: learning
+  mention: m6
+  persons:
+  - mention: m5
+- id: e3
+  type: learning
+  mention: m7
+notes:
+- type: review
+  for: m3
+  lang: ja
+  text: 本文は «عم أبيه»（父のおじ）。関係の種類に当たる語がないので relative とした。抽出は grandfather としていた。
+persons:
+- id: p1
+  label: عبد الكريم بن محمد بن يحيى بن أبي المجد
+  for:
+  - r6
+  status: heading
+mentions:
+- id: m1
+  kind: person
+  quote: النور أحمد
+  norm: النور احمد
+  ref: AIND-D01676
+- id: m2
+  kind: year
+  quote: سنة عشرين وثمانمائة
+  norm: سنة عشرين وثمانماءة
+  value:
+    ah: 820
+- id: m3
+  kind: person
+  quote: الجمال إسحاق بن يحيى الفالي
+  norm: الجمال اسحاق بن يحيي الفالي
+  ref: AIND-D01903
+  cert: medium
+- id: m4
+  kind: event
+  quote: أخذ عن عم أبيه الجمال إسحاق بن يحيى الفالي في الفقه وأصوله
+  norm: اخذ عن عم ابيه الجمال اسحاق بن يحيي الفالي في الفقه واصوله
+- id: m5
+  kind: person
+  quote: العز إبرهيم بن مكرم
+  norm: العز ابرهيم بن مكرم
+  ref: AIND-D00334
+- id: m6
+  kind: event
+  quote: ثم عن قريبه العز إبرهيم بن مكرم
+  norm: ثم عن قريبه العز ابرهيم بن مكرم
+- id: m7
+  kind: event
+  quote: تصدى للإفتاء والتدريس في الفقه وأصوله والعربية وغيرها
+  norm: تصدي للافتاء والتدريس في الفقه واصوله والعربية وغيرها
+- id: m8
+  kind: month
+  quote: غرة رمضان
+  value:
+    m: 9
+    d: 1
+- id: m9
+  kind: year
+  quote: سنة اثنتين وثمانين
+  value:
+    ah: 882
+    century: assumed
+translation:
+  ja: ニウマトゥッラー・ブン・アブドゥルカリーム・ブン・ムハンマド・ブン・ヤフヤー・ブン・アビー・アル＝マジュド、カマール、ファール出身、シーラーズの人、シャーフィイー派。前出のヌール・アフマドの父。彼は私に次のように語った。820年に生まれ、父の父方のおじであるジャマール・イスハーク・ブン・ヤフヤー・アル＝ファーリーから法学と法源学を学び、ついで親族のイッズ・イブラーヒーム・ブン・ムカッラムから学び、益の大半はこの人から得た、と。法学・法源学・アラビア語学などでファトワーの発行と教授にあたり、82年ラマダーン月1日に没した。神が彼と我らを憐れみたまわんことを。
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-haiku-5-5
+    guideline: extraction-trial/0.3
+    date: '2026-12-26T07:06:34+00:00'
+    commit: 73f4b20af55be05295761acc493320a1a7dfdd85
+  identification:
+    run: HL_S
+    cascade:
+      settled:
+      - m1
+      - m3
+      - m5
+      open: []
+    model_reported: null
+    date: null
+  reviewed:
+    persons:
+    - m3
+    entities: []

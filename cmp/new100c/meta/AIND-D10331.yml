@@ -1,0 +1,60 @@
+schema: aind-yaml/0.1
+id: AIND-D10331
+source:
+  uid: '299808870424'
+sex: M
+name:
+  full: يحيى بن هويذف المعابدي المكي
+death:
+  id: d
+  places:
+  - mention: m2
+  date:
+    month_mention: m3
+    ah: 885-08
+    century: assumed
+  mention: m4
+persons:
+- id: p1
+  label: هويذف
+  for:
+  - r1
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: AIND-D10331#p1
+  passive: AIND-D10331
+  phrase: هويذف
+  trigger: rule
+mentions:
+- id: m2
+  kind: place
+  quote: بها
+  ref: gn:104515
+- id: m3
+  kind: month
+  quote: شعبان
+  value:
+    m: 8
+- id: m4
+  kind: year
+  quote: سنة خمس وثمانين
+  value:
+    ah: 885
+    century: assumed
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-haiku-5-5
+    guideline: extraction-trial/0.3
+    date: '2026-12-26T07:06:45+00:00'
+    commit: 73f4b20af55be05295761acc493320a1a7dfdd85
+  identification:
+    run: HL_S
+  reviewed:
+    persons: []
+    entities:
+    - n1
+    - n2

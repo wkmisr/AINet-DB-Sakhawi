@@ -1,0 +1,65 @@
+schema: aind-yaml/0.1
+id: AIND-D08256
+source:
+  uid: '884495961440'
+sex: M
+name:
+  full: محمد بن علي المحب الفارقي
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m1
+  passive: AIND-D08256
+  methods:
+  - TMP-S-00003
+- id: r2
+  type: identity
+  subtype: possible_identity
+  active: m91
+  passive: AIND-D08256
+  cert: medium
+  note:
+    ja: サハーウィーの推測 «وأظنه ابن فكيك فيحرر»。AIND-D08017（محمد بن علي بن أحمد المحب أبو الطيب الفارقي）にも «أظنه ابن فكيك» とある。
+- id: r3
+  type: kin
+  subtype: father
+  active: AIND-D08256#p1
+  passive: AIND-D08256
+  phrase: علي
+  trigger: rule
+persons:
+- id: p1
+  label: علي
+  for:
+  - r3
+  status: heading
+mentions:
+- id: m1
+  kind: person
+  quote: شيخنا
+  ref: AIND-D01068
+- id: m91
+  kind: person
+  quote: ابن فكيك
+  ref: AIND-D08017
+  cert: medium
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-haiku-5-5
+    guideline: extraction-trial/0.3
+    date: '2026-12-26T07:06:19+00:00'
+    commit: 73f4b20af55be05295761acc493320a1a7dfdd85
+  identification:
+    run: HL_S
+    cascade:
+      settled:
+      - m1
+      open:
+      - m2
+    model_reported: null
+    date: null
+  reviewed:
+    persons: []
+    entities: []

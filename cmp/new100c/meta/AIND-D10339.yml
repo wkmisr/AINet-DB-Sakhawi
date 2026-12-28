@@ -1,0 +1,134 @@
+schema: aind-yaml/0.1
+id: AIND-D10339
+source:
+  uid: '877523914789'
+sex: M
+name:
+  full: يحيى بن يوسف بن يحيى الحمامي المكي
+death:
+  id: d
+  places:
+  - mention: m8
+  date:
+    month_mention: m10
+    ah: 830-06
+    century: assumed
+  mention: m11
+states:
+- id: s1
+  type: office
+  mention: m2
+events:
+- id: e1
+  type: travel
+  mention: m3
+  places:
+  - mention: m4
+  - mention: m5
+  - mention: m6
+- id: e2
+  type: travel
+  mention: m7
+  places:
+  - mention: m8
+- id: e3
+  type: other
+  mention: m12
+- id: e4
+  type: other
+  mention: m13
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m14
+persons:
+- id: p1
+  label: يوسف بن يحيى
+  for:
+  - r1
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: AIND-D10339#p1
+  passive: AIND-D10339
+  phrase: يوسف بن يحيى
+  trigger: rule
+mentions:
+- id: m2
+  kind: office
+  quote: التجارة
+  ref: wd:Q215536
+- id: m3
+  kind: event
+  quote: وسافر لأجلها إلى اليمن وإلى ظفار وإلى مصر
+  norm: وسافر لاجلها الي اليمن والي ظفار والي مصر
+- id: m4
+  kind: place
+  quote: اليمن
+  ref: TMP-L-00037
+- id: m5
+  kind: place
+  quote: ظفار
+  ref: TMP-L-00427
+- id: m6
+  kind: place
+  quote: مصر
+  ref: TMP-L-00238
+- id: m7
+  kind: event
+  quote: ثم عاد لمكة
+- id: m8
+  kind: place
+  quote: لمكة
+  norm: مكة
+  ref: gn:104515
+- id: m10
+  kind: month
+  quote: جمادى الآخرة
+  norm: جمادي الاخرة
+  value:
+    m: 6
+- id: m11
+  kind: year
+  quote: سنة ثلاثين
+  value:
+    ah: 830
+    century: assumed
+- id: m12
+  kind: event
+  quote: بعد مرض طويل
+- id: m13
+  kind: event
+  quote: وكان قد تملك بمكة عقارا
+- id: m14
+  kind: person
+  quote: الفاسي
+  ref: AIND-D06757
+  cert: medium
+translation:
+  ja: ヤフヤー・ブン・ユースフ・ブン・ヤフヤー、ハンマーミー、マッカの人。法学を学び、商業に携わり、そのためにイエメン、ザファール、エジプトへ旅した。ついでマッカに戻り、長い病ののち、30年ジュマーダー2月にそこで没した。マッカに不動産を所有していた。ファースィーが彼に言及した。
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-haiku-5-5
+    guideline: extraction-trial/0.3
+    date: '2026-12-26T07:06:48+00:00'
+    commit: 73f4b20af55be05295761acc493320a1a7dfdd85
+  identification:
+    run: HL_S
+    cascade:
+      settled:
+      - m14
+      open: []
+    model_reported: null
+    date: null
+  reviewed:
+    persons:
+    - m14
+    entities:
+    - n1
+    - n2
+    - n5

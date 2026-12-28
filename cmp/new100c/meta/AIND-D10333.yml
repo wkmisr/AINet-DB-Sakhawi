@@ -1,0 +1,91 @@
+schema: aind-yaml/0.1
+id: AIND-D10333
+source:
+  uid: '898461880347'
+sex: M
+name:
+  full: يحيى بن أبي زكريا يحيى بن زيان بن عمر بن زيان بن الأزرق الوطاسي المغربي المريني الفاسي الوزير الماضي أبوه
+death:
+  id: d
+  date:
+    month_mention: m4
+    weekday: wed
+    ah: 866-01-01
+    century: assumed
+  mention: m5
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: m2
+  passive: AIND-D10333
+- id: r2
+  type: kin
+  subtype: cousin
+  active: m3
+  passive: AIND-D10333
+states:
+- id: s1
+  type: office
+  mention: m91
+events:
+- id: e1
+  type: other
+  mention: m6
+mentions:
+- id: m1
+  kind: person
+  quote: أبي زكريا يحيى بن زيان
+  norm: ابو زكريا يحيي بن زيان
+  ref: AIND-D10246
+- id: m2
+  kind: person
+  quote: أبوه
+  norm: ابوه
+  ref: AIND-D10246
+- id: m3
+  kind: person
+  quote: محمد بن أبي حسون
+  norm: محمد بن ابي حسون
+  ref: AIND-D08221
+- id: m4
+  kind: month
+  quote: يوم الأربعاء مستهل المحرم
+  norm: يوم الاربعاء مستهل المحرم
+  value:
+    m: 1
+    d: 1
+    weekday: wed
+- id: m5
+  kind: year
+  quote: سنة ست وستين
+  value:
+    ah: 866
+    century: assumed
+- id: m6
+  kind: event
+  quote: ذبح
+- id: m91
+  kind: office
+  quote: الوزير
+  ref: wd:Q175240
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-haiku-5-5
+    guideline: extraction-trial/0.3
+    date: '2026-12-26T07:06:46+00:00'
+    commit: 73f4b20af55be05295761acc493320a1a7dfdd85
+  identification:
+    run: HL_S
+    cascade:
+      settled:
+      - m1
+      - m2
+      - m3
+      open: []
+    model_reported: null
+    date: null
+  reviewed:
+    persons: []
+    entities: []

@@ -1,0 +1,78 @@
+schema: aind-yaml/0.1
+id: AIND-D08284
+source:
+  uid: '816288099747'
+sex: M
+name:
+  full: محمد بن عمر بن أحمد بن علوي الشمس الصلخدي الشامي
+death:
+  id: d
+  places:
+  - mention: m1
+  date:
+    month_mention: m2
+    ah: 855-08
+    century: assumed
+  mention: m3
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m4
+persons:
+- id: p1
+  label: عمر بن أحمد بن علوي
+  for:
+  - r1
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: AIND-D08284#p1
+  passive: AIND-D08284
+  phrase: عمر بن أحمد بن علوي
+  trigger: rule
+mentions:
+- id: m1
+  kind: place
+  quote: بمكة
+  norm: مكة
+  ref: gn:104515
+- id: m2
+  kind: month
+  quote: شعبان
+  value:
+    m: 8
+- id: m3
+  kind: year
+  quote: سنة خمس وخمسين
+  value:
+    ah: 855
+    century: assumed
+- id: m4
+  kind: person
+  quote: ابن فهد
+  ref: AIND-D09211
+  cert: low
+translation:
+  ja: ムハンマド・ブン・ウマル・ブン・アフマド・ブン・アラウィー、シャムス、サルハドの人、シリアの人。55年シャアバーン月にマッカで没した。イブン・ファフドがその年月を記した。
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-haiku-5-5
+    guideline: extraction-trial/0.3
+    date: '2026-12-26T07:06:22+00:00'
+    commit: 73f4b20af55be05295761acc493320a1a7dfdd85
+  identification:
+    run: HL_S
+    cascade:
+      settled:
+      - m4
+      open: []
+    model_reported: null
+    date: null
+  reviewed:
+    persons:
+    - m4
+    entities: []

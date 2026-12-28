@@ -1,0 +1,60 @@
+schema: aind-yaml/0.1
+id: AIND-D10329
+source:
+  uid: '210373726226'
+sex: M
+name:
+  full: يحيى بن موسى بن علي الدواري قاضي الزيدية بصعدة
+states:
+- id: s1
+  type: office
+  mention: m1
+  places:
+  - ref: TMP-L-00423
+notes:
+- type: left_out
+  text: «الزيدية» (item 3) is not kept as a person mention
+persons:
+- id: p1
+  label: موسى بن علي
+  for:
+  - r1
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: AIND-D10329#p1
+  passive: AIND-D10329
+  phrase: موسى بن علي
+  trigger: rule
+mentions:
+- id: m1
+  kind: office
+  quote: قاضي الزيدية
+  ref: TMP-O-00415
+- id: m2
+  kind: place
+  quote: بصعدة
+  norm: صعدة
+  ref: TMP-L-00423
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-haiku-5-5
+    guideline: extraction-trial/0.3
+    date: '2026-12-26T07:06:45+00:00'
+    commit: 73f4b20af55be05295761acc493320a1a7dfdd85
+  identification:
+    run: HL_S
+    cascade:
+      settled: []
+      open:
+      - m3
+    model_reported: null
+    date: null
+  reviewed:
+    persons: []
+    entities:
+    - n1
+    - n2

@@ -1,0 +1,183 @@
+schema: aind-yaml/0.1
+id: AIND-D10342
+source:
+  uid: '268993318956'
+sex: M
+name:
+  full: يحيى الشرف القبطي القاهري ويعرف بابن صنيعة
+death:
+  id: d
+  date:
+    month_mention: m13
+    ah: 882-01
+    century: assumed
+  mention: m14
+  places:
+  - mention: m15
+relations:
+- id: r2
+  type: social
+  subtype: predecessor
+  active: m5
+  passive: AIND-D10342
+- id: r3
+  type: social
+  subtype: mediator
+  active: m4
+  passive: AIND-D10342
+  phrase: سفارة
+- id: r4
+  type: social
+  subtype: predecessor
+  active: m10
+  passive: AIND-D10342
+states:
+- id: s1
+  type: office
+  mention: m2
+- id: s2
+  type: office
+  mention: m3
+  dates:
+  - month_mention: m6
+    ah: 866-04
+    century: assumed
+    mention: m7
+  - type: retirement
+    ah: 867-02
+    month_mention: m8
+    century: assumed
+- id: s3
+  type: office
+  mention: m11
+  persons:
+  - mention: m12
+    role: served
+- id: s4
+  type: office
+  mention: m91
+  dates:
+  - ah: 875
+    century: assumed
+    mention: m9
+events:
+- id: e1
+  type: other
+  mention: m1
+notes:
+- type: review
+  for: m10
+  lang: ja
+  text: 候補の本伝の没年は «سنة أربع وثمانين» だが、こちらの本文では875年初めに既に没している。874年と読める（葬儀の曜日・後任の時期・母の没年）。刊本で確かめる。
+- type: review
+  for: m12
+  lang: ja
+  text: 名のない役職名。在任（866〜893年）から ابن مزهر と決めた。
+mentions:
+- id: m1
+  kind: event
+  quote: ممن خدم بالكتابة
+- id: m2
+  kind: office
+  quote: بالكتابة
+  norm: الكتابة
+  ref: TMP-O-00010
+- id: m3
+  kind: office
+  quote: للوزر
+  norm: الوزر
+  ref: wd:Q175240
+- id: m4
+  kind: person
+  quote: الحسام بن حريز
+  ref: AIND-D07238
+- id: m5
+  kind: person
+  quote: العلاء بن الأهناسي
+  norm: العلاء بن الاهناسي
+  ref: AIND-D05410
+- id: m6
+  kind: month
+  quote: ربيع الآخر
+  norm: ربيع الاخر
+  value:
+    m: 4
+- id: m7
+  kind: year
+  quote: سنة ست وستين
+  value:
+    ah: 866
+    century: assumed
+- id: m8
+  kind: month
+  quote: صفر
+  value:
+    m: 2
+- id: m9
+  kind: year
+  quote: سنة خمس وسبعين
+  value:
+    ah: 875
+    century: assumed
+- id: m10
+  kind: person
+  quote: البرهان الرقي
+  ref: AIND-D00030
+- id: m11
+  kind: office
+  quote: التوقيع
+  ref: TMP-O-00058
+- id: m12
+  kind: person
+  quote: كاتب السر
+  ref: AIND-D10854
+  cert: medium
+- id: m13
+  kind: month
+  quote: العشر الأخير من المحرم
+  norm: العشر الاخير من المحرم
+  value:
+    m: 1
+- id: m14
+  kind: year
+  quote: سنة اثنتين وثمانين
+  value:
+    ah: 882
+    century: assumed
+- id: m15
+  kind: place
+  quote: بمصر
+  norm: مصر
+  ref: gn:352261
+- id: m91
+  kind: office
+  quote: توقيع
+  ref: TMP-O-00058
+translation:
+  ja: ヤフヤー、シャラフ、コプト、カイロの人。イブン・サニーアの名で知られる。書記として仕えた者の一人。ついでフサーム・ブン・フライズの仲介により、66年ラビーウ2月に、アラー・ブン・アル＝アフナースィーに代わってワズィール職に昇った。しかし翌年サファル月に早くもその職を離れた。75年の初め、ブルハーン・アッ＝ラッキーの死後、彼の名義であったタウキーウ（署名書記）その他の職に就き、しばらく機密書記（カーティブ・アッ＝スィッル）に仕えて署名の職務にあたり、ついで引きこもった。82年ムハッラム月の最後の10日間にミスル（フスタート）で没した。
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-haiku-5-5
+    guideline: extraction-trial/0.3
+    date: '2026-12-26T07:06:53+00:00'
+    commit: 73f4b20af55be05295761acc493320a1a7dfdd85
+  identification:
+    run: HL_S
+    cascade:
+      settled:
+      - m4
+      - m5
+      open:
+      - m10
+      - m12
+    model_reported: null
+    date: null
+  reviewed:
+    persons:
+    - m10
+    - m12
+    entities:
+    - n11
+    - n2
+    - n3

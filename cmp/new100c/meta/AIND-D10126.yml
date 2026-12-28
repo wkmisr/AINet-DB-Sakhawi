@@ -1,0 +1,122 @@
+schema: aind-yaml/0.1
+id: AIND-D10126
+source:
+  uid: '618630499899'
+sex: M
+name:
+  full: نبيل أبو قطاية
+death:
+  id: d
+  date:
+    ah: 857
+    century: assumed
+  mention: m9
+relations:
+- id: r1
+  type: social
+  subtype: patron
+  active: m1
+  passive: AIND-D10126
+- id: r2
+  type: kin
+  subtype: grandson
+  active: m4
+  passive: m1
+- id: r3
+  type: social
+  subtype: patron
+  active: m4
+  passive: AIND-D10126
+- id: r5
+  type: social
+  subtype: patron
+  active: m5
+  passive: AIND-D10126
+events:
+- id: e1
+  type: other
+  mention: m2
+- id: e2
+  type: other
+  mention: m3
+- id: e3
+  type: other
+  mention: m8
+- id: e4
+  type: other
+  mention: m11
+notes:
+- type: left_out
+  text: «أولاده» (item 10) is not kept as a person mention
+- type: review
+  for: m4
+  lang: ja
+  text: «حفيده» は صاحب إفريقية（m1）の孫。抽出は被伝者の孫としていた。
+- type: review
+  for: m5
+  lang: ja
+  text: 本文は «حفيده ثم ولده عثمان» で、عثمان（AIND-D04873）を「孫」المنتصر（AIND-D08836）の息子とする。عثمان の本伝では二人は父母を同じくする兄弟（«شقيق هذا»）。本文は書き換えず、親子の関係は立てない（WK 裁定 2026-12-27）。
+mentions:
+- id: m1
+  kind: person
+  quote: صاحب أفريقية
+  norm: صاحب افريقية
+  ref: AIND-D03958
+- id: m2
+  kind: event
+  quote: تقدم عنده حتى صار ضخما
+  norm: تقدم عنده حتي صار ضخما
+- id: m3
+  kind: event
+  quote: وتمول جدا
+- id: m4
+  kind: person
+  quote: حفيده
+  ref: AIND-D08836
+- id: m5
+  kind: person
+  quote: عثمان
+  ref: AIND-D04873
+  cert: medium
+- id: m8
+  kind: event
+  quote: وقتل أشر قتلة
+  norm: وقتل اشر قتلة
+- id: m9
+  kind: year
+  quote: سنة سبع وخمسين
+  value:
+    ah: 857
+    century: assumed
+- id: m11
+  kind: event
+  quote: وشجن أولاده
+  norm: وشجن اولاده
+translation:
+  ja: ナビール、アブー・カターヤ。イフリーキヤの君主のマムルーク。その君主のもとで昇進し、有力者となり、たいへん富み、子や孫も多くなった。ついでその君主の孫のもとで、さらにその（孫の）子ウスマーンのもとで昇進し、彼の息子たちも各地で国内のカーイド（司令官）となった。しかしついに（ウスマーンは）不意を突いて彼を捕らえ、57年に最も酷い仕方で殺され、息子たちは投獄された。神が彼を赦したまわんことを。
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-haiku-5-5
+    guideline: extraction-trial/0.3
+    date: '2026-12-26T07:06:27+00:00'
+    commit: 73f4b20af55be05295761acc493320a1a7dfdd85
+  identification:
+    run: HL_S
+    cascade:
+      settled: []
+      open:
+      - m1
+      - m4
+      - m5
+      - m10
+    model_reported: null
+    date: null
+  reviewed:
+    persons:
+    - m1
+    - m4
+    - m5
+    entities:
+    - n6
+    - n7

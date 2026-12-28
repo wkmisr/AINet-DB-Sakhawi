@@ -1,0 +1,86 @@
+schema: aind-yaml/0.1
+id: AIND-D10134
+source:
+  uid: '799186898511'
+sex: M
+name:
+  full: نصر الله بن محمد ناصر الدين الصرخدي أحد الفضلاء
+death:
+  id: d
+  date:
+    month_mention: m1
+    ah: 812
+    century: assumed
+  mention: m2
+assessments:
+- id: v1
+  mention: m3
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m4
+  works:
+  - mention: m5
+notes:
+- type: review
+  for: m1
+  lang: ja
+  text: «أحد الربيعين» はラビーウ・アル＝アウワルかラビーウ・アッ＝サーニー。月は一つに決めない。
+persons:
+- id: p1
+  label: محمد
+  for:
+  - r1
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: AIND-D10134#p1
+  passive: AIND-D10134
+  phrase: محمد
+  trigger: rule
+mentions:
+- id: m1
+  kind: month
+  quote: أحد الربيعين
+  norm: احد الربيعين
+- id: m2
+  kind: year
+  quote: سنة اثنتي عشرة
+  value:
+    ah: 812
+    century: assumed
+- id: m3
+  kind: assessment
+  quote: أحد الفضلاء
+  norm: احد الفضلاء
+- id: m4
+  kind: person
+  quote: شيخنا
+  ref: AIND-D01068
+- id: m5
+  kind: work
+  quote: إنبائه
+  norm: انباءه
+  ref: TMP-T-00034
+  cert: low
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-haiku-5-5
+    guideline: extraction-trial/0.3
+    date: '2026-12-26T07:06:27+00:00'
+    commit: 73f4b20af55be05295761acc493320a1a7dfdd85
+  identification:
+    run: HL_S
+    cascade:
+      settled:
+      - m4
+      open: []
+    model_reported: null
+    date: null
+  reviewed:
+    persons: []
+    entities: []

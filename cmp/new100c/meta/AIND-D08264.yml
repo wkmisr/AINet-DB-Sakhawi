@@ -1,0 +1,97 @@
+schema: aind-yaml/0.1
+id: AIND-D08264
+source:
+  uid: '193873093163'
+sex: M
+name:
+  full: محمد بن علي البغدادي
+death:
+  id: d
+  date:
+    month_mention: m3
+    weekday: fri
+    ah: 865-02-28
+    century: assumed
+  mention: m4
+  places:
+  - mention: m5
+states:
+- id: s1
+  type: office
+  mention: m2
+  places:
+  - ref: TMP-L-00354
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m6
+persons:
+- id: p1
+  label: علي
+  for:
+  - r1
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: AIND-D08264#p1
+  passive: AIND-D08264
+  phrase: علي
+  trigger: rule
+mentions:
+- id: m1
+  kind: place
+  quote: هرمز
+  ref: TMP-L-00354
+- id: m2
+  kind: office
+  quote: وزير هرمز
+  ref: wd:Q175240
+- id: m3
+  kind: month
+  quote: ليلة الجمعة ثامن عشري صفر
+  value:
+    m: 2
+    d: 28
+    weekday: fri
+- id: m4
+  kind: year
+  quote: سنة خمس وستين
+  value:
+    ah: 865
+    century: assumed
+- id: m5
+  kind: place
+  quote: بمكة
+  norm: مكة
+  ref: gn:104515
+- id: m6
+  kind: person
+  quote: ابن فهد
+  ref: AIND-D09211
+  cert: low
+translation:
+  ja: ムハンマド・ブン・アリー、バグダードの人、ホルムズのワズィール。65年サファル月28日、金曜日の夜の宵の礼拝の頃、マッカで没した。イブン・ファフドがその年月を記した。
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-haiku-5-5
+    guideline: extraction-trial/0.3
+    date: '2026-12-26T07:06:20+00:00'
+    commit: 73f4b20af55be05295761acc493320a1a7dfdd85
+  identification:
+    run: HL_S
+    cascade:
+      settled:
+      - m6
+      open: []
+    model_reported: null
+    date: null
+  reviewed:
+    persons:
+    - m6
+    entities:
+    - n2
+    - n7

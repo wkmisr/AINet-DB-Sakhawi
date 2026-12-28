@@ -1,0 +1,103 @@
+schema: aind-yaml/0.1
+id: AIND-D10318
+source:
+  uid: '707348418548'
+sex: M
+name:
+  full: يحيى بن محمد بن يحيى بن مصلح المنزلي أخو أحمد الماضي
+death:
+  id: d
+  places:
+  - mention: m4
+  date:
+    ah: 872
+    century: assumed
+  mention: m6
+relations:
+- id: r1
+  type: kin
+  subtype: brother
+  active: m1
+  passive: AIND-D10318
+- id: r3
+  type: social
+  subtype: companion
+  active: m2
+  passive: AIND-D10318
+  phrase: حج مع
+- id: r4
+  type: kin
+  subtype: father
+  active: AIND-D10318#p1
+  passive: AIND-D10318
+  phrase: محمد بن يحيى بن مصلح
+  trigger: rule
+events:
+- id: e1
+  type: travel
+  mention: m3
+  persons:
+  - mention: m2
+assessments:
+- id: v1
+  mention: m7
+- id: v2
+  mention: m8
+persons:
+- id: p1
+  label: محمد بن يحيى بن مصلح
+  for:
+  - r4
+  status: heading
+mentions:
+- id: m1
+  kind: person
+  quote: أحمد
+  norm: احمد
+  ref: AIND-D01578
+- id: m2
+  kind: person
+  quote: أخيه
+  norm: اخيه
+  ref: AIND-D01578
+- id: m3
+  kind: event
+  quote: حج مع أخيه في البحر
+  norm: حج مع اخيه في البحر
+- id: m4
+  kind: place
+  quote: لمكة
+  norm: مكة
+  ref: gn:104515
+- id: m6
+  kind: year
+  quote: سنة اثنتين وسبعين
+  value:
+    ah: 872
+    century: assumed
+- id: m7
+  kind: assessment
+  quote: كان رجلا صالحا
+- id: m8
+  kind: assessment
+  quote: يشبه أن يكون مجذوبا
+  norm: يشبه ان يكون مجذوبا
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-haiku-5-5
+    guideline: extraction-trial/0.3
+    date: '2026-12-26T07:06:44+00:00'
+    commit: 73f4b20af55be05295761acc493320a1a7dfdd85
+  identification:
+    run: HL_S
+    cascade:
+      settled:
+      - m1
+      - m2
+      open: []
+    model_reported: null
+    date: null
+  reviewed:
+    persons: []
+    entities: []
