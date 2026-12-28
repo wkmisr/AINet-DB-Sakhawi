@@ -2,6 +2,7 @@
 """Run the extraction (design v5, stage 1) of one or more biographies with one vendor's model.
 
   run_extract.py --provider anthropic --model MODEL_ID --label S --out runs/S INPUT.json [INPUT.json ...]
+  run_extract.py … --review runs/H …         give the model the answers of an earlier run as a draft to be read against the text
   run_extract.py --dry-run INPUT.json        print the system prompt and the user message, call nothing
 
 One call per biography, no tools. The answer is checked (JSON, schema, every quote present in the text, item
@@ -37,12 +38,30 @@ def _post_without_empty_tools(url, headers, body, tries=4):
 providers.post = _post_without_empty_tools
 
 
-def system_prompt():
-    return open(os.path.join(PROMPTS, 'extract.system.md'), encoding='utf-8').read()
+def system_prompt(review=False):
+    return ''.join(open(os.path.join(PROMPTS, f), encoding='utf-8').read()
+                   for f in (['extract.system.md', 'review.system.md'] if review else ['extract.system.md']))
 
 
-def user_message(inp):
-    return f"Record: {inp['record']}\n\nText:\n{inp['text']}"
+def loose_ends(answer):
+    """What a draft leaves open, told by rule: persons that nothing uses."""
+    items = [i for i in answer.get('items') or [] if isinstance(i, dict)]
+    rels = [r for r in answer.get('relations') or [] if isinstance(r, dict)]
+    used = {r.get(k) for r in rels for k in 'ab'} | {i.get(k) for i in items for k in ('by', 'served') if isinstance(i.get(k), int)}
+    for i in items:
+        h = i.get('holder'); used |= set(h if isinstance(h, list) else [h])
+    out = [f"item {i.get('n')} «{i.get('quote')}»: a person that no relation uses" for i in items if i.get('kind') == 'person' and i.get('n') not in used]
+    return out + ([] if rels or not any(i.get('kind') == 'person' for i in items) else ['the draft has no relations at all'])
+
+
+def user_message(inp, draft=None):
+    m = f"Record: {inp['record']}\n\nText:\n{inp['text']}"
+    if draft is not None:
+        m += '\n\nDraft:\n' + json.dumps(draft, ensure_ascii=False)
+        open_ = loose_ends(draft)
+        if open_:
+            m += '\n\nFound by rule in the draft:\n- ' + '\n- '.join(open_)
+    return m
 
 
 def parse_answer(text):
@@ -110,9 +129,9 @@ def check(answer, inp):
     return problems
 
 
-def run_one(provider, inp, system):
+def run_one(provider, inp, system, draft=None):
     t0, usage = time.time(), []
-    turn = provider.start(system, user_message(inp), [])
+    turn = provider.start(system, user_message(inp, draft), [])
     repaired, model = False, turn.get('model')
     while True:
         usage.append(turn.get('usage', {}))
@@ -143,10 +162,20 @@ def main():
     ap.add_argument('--model'); ap.add_argument('--label'); ap.add_argument('--out')
     ap.add_argument('--options', default='{}'); ap.add_argument('--redo', action='store_true')
     ap.add_argument('--dry-run', action='store_true'); ap.add_argument('--workers', type=int, default=1)
+    ap.add_argument('--review', help='a directory with the answers of an earlier run, given as drafts')
     a = ap.parse_args()
-    system = system_prompt()
+    system = system_prompt(bool(a.review))
+
+    def draft_of(inp):
+        if not a.review:
+            return None
+        p = os.path.join(a.review, inp['record'] + '.json')
+        d = json.load(open(p, encoding='utf-8')).get('answer') if os.path.exists(p) else None
+        return d if isinstance(d, dict) else {'record': inp['record'], 'items': [], 'relations': []}
+
     if a.dry_run:
-        print(system); print('=' * 80); print(user_message(json.load(open(a.inputs[0], encoding='utf-8')))); return
+        inp = json.load(open(a.inputs[0], encoding='utf-8'))
+        print(system); print('=' * 80); print(user_message(inp, draft_of(inp))); return
     if not (a.provider and a.model and a.out):
         ap.error('--provider, --model and --out are required')
     os.makedirs(a.out, exist_ok=True)
@@ -159,7 +188,7 @@ def main():
             return f"{inp['record']} skipped (result exists)"
         prov = PROVIDERS[a.provider](a.model, dict(options))
         try:
-            answer, problems, usage, model, secs, repaired = run_one(prov, inp, system)
+            answer, problems, usage, model, secs, repaired = run_one(prov, inp, system, draft_of(inp))
             failure = None
         except RuntimeError as e:                       # the service failed: keep the fact, count it in the scoring
             answer, problems, usage, model, secs, repaired, failure = None, [], [], None, 0, False, str(e)
@@ -168,7 +197,7 @@ def main():
                'provenance': {'provider': a.provider, 'model_requested': a.model, 'model_reported': model,
                               'options': {k: v for k, v in options.items() if k != 'script'},
                               'date': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'),
-                              'guideline': GUIDELINE, 'commit': sha, 'input': os.path.basename(path)}}
+                              'guideline': GUIDELINE, **({'review_of': os.path.basename(os.path.normpath(a.review))} if a.review else {}), 'commit': sha, 'input': os.path.basename(path)}}
         json.dump(rec, open(dest, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         n = len((answer or {}).get('items') or [])
         return inp['record'] + ' ' + ('FAILED: ' + failure[:300] if failure else
