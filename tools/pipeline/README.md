@@ -118,3 +118,8 @@ WK が一ページの画面で確認したのは22件（`lists/next25_by_length_
 他社のモデルも同じ20件で比べる（`run_readers_others.sh`、WK の問い 2026-12-29）：Gemini 4 Carbon（K）、Gemini 3.8 Flash（G）、GPT-6.2 Sol（S）、Gemini 4 Carbon の下書きを Fable が読み直す（KF）。
 
 結果（W が58本で数えた。抽出だけ）：Opus 一人読みは、Haiku の誤り14（拾い落とし9・種類や向き4・相手1）が一つも残らず、本文にない関係も出さなかった。Fable 一人読みと二段の読み直し（HF・OF・KF）はそれを上回らず、時間は二倍。Gemini 4 Carbon と GPT-6.2 Sol は «وقرأ على»（私に）と «ابن أخي الفخر» を落とすか取り違えた。そこで、**読み手は Opus 5.6、二人目の読み手は Gemini 4 Carbon（独立に読ませ、食い違いだけを人に回す）** を候補とし、`run_confirm.sh` で確かめる（`READER=O`。結果は `batch_名前_O`）。confirm24_processed は `pick_processed.py SILVER_IDS second` で選んだ未使用の24件。
+
+## 本番（WK 2026-12-29、新方式への切り替え）
+
+`run_production.sh prod_NNN`。束は `pick_next.py` で本の順に200件ずつ。二人の読み手と、同定の主・検証が食い違った分は `judge.py`（Fable 5.2）が裁く。人物は三者のうち二つが一致すれば決まり、残りと「決まりの問い」だけを WK に回す。関係は食い違いのない伝記も読ませる（二人とも落としたものを拾うため）。最初の束は R（Fable、別セッション）が独立に校閲する。
+誤りの率は、伊藤さん・太田さんが答えを見る前に読んだ抜き取りで測る（5件ずつ）。

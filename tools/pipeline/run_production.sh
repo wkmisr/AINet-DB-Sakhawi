@@ -1,0 +1,22 @@
+#!/bin/bash
+# 本番の束を、拾い出しから三つ目の判定まで一つの命令で走らせる（新方式への切り替え：WK 2026-12-29）。WK の Mac で実行する。
+#   bash tools/pipeline/run_production.sh prod_001
+# 段：読む（Opus 5.6、独立に Gemini 4 Carbon）→ 同定（Haiku 5.5・GPT-6 Luna → Sonnet 5.5 → 検証 GPT-6.2 Sol）→ 番号付け
+#     → 食い違いと決まらなかった分を Fable 5.2 が裁く。
+# 終わった伝記は飛ばすので、途中で止まっても同じ命令でやり直せる。
+set -u
+NAME=${1:?usage: run_production.sh LIST_NAME}
+D="$(cd "$(dirname "$0")" && pwd)"; cd "$D/../.." || exit 1
+command -v caffeinate >/dev/null && caffeinate -i -w $$ &          # 走っている間は Mac を眠らせない
+export READER=O WORKERS=${WORKERS:-12}
+O=$HOME/aind_silver/batch_${NAME}_O; J=$O/judge; START=$(date +%s)
+bash "$D/run_all.sh" "$NAME" | grep -v "終わりました" || true
+[ -d "$O/entities_final" ] || { echo "途中で止まりました。この画面を Claude に見せてください。"; exit 1; }
+mkdir -p "$J"
+echo "=== 三つ目の判定（claude-fable-5-2）：関係 ==="
+python3 tools/pipeline/judge.py relations --inputs "$O/inputs" --a "$O/extract/O" --b "$O/extract/K" --model claude-fable-5-2 --out "$J/relations" --workers $WORKERS
+echo "=== 三つ目の判定（claude-fable-5-2）：人物 ==="
+python3 tools/pipeline/judge.py open --identify "$O/identify" --out "$J/persons_open"
+ls "$J"/persons_open/*.json >/dev/null 2>&1 && python3 tools/identify/trial/run_identify.py --provider anthropic --model claude-fable-5-2 --label J --out "$J/persons" --workers $WORKERS "$J"/persons_open/*.json
+python3 tools/pipeline/judge.py summary --dir "$O"
+echo "=== 全部終わり：$(( ($(date +%s) - START) / 60 )) 分。Claude に「終わりました」と伝えてください。 ==="
