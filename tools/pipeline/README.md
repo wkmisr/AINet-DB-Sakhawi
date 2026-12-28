@@ -114,3 +114,5 @@ WK が一ページの画面で確認したのは22件（`lists/next25_by_length_
 ## だれに本文を読ませるか（run_readers.sh、2026-12-29）
 
 処理済みの20件の比較で、Haiku が一度読むだけの抽出は拾い落としが多かった（正しい関係 44/58、旧方式 56/58）。旧方式にあった「強いモデルが全文を読み直す段」を入れるため、同じ20件を四通りで読ませて比べる：Opus 5.6 だけ（O）、Fable 5.2 だけ（F）、Haiku の下書きを Fable が読み直す（HF）、Opus の下書きを Fable が読み直す（OF）。読み直しは `run_extract.py --review`（指示文は `prompts/review.system.md` を足したもの。どの関係にも入っていない人物を、道具が下書きから挙げて渡す）。
+
+他社のモデルも同じ20件で比べる（`run_readers_others.sh`、WK の問い 2026-12-29）：Gemini 4 Carbon（K）、Gemini 3.8 Flash（G）、GPT-6.2 Sol（S）、Gemini 4 Carbon の下書きを Fable が読み直す（KF）。
