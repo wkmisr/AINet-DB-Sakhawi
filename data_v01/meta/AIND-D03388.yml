@@ -12,17 +12,6 @@ birth:
     notAfter: 839
     century: assumed
   mention: m4
-persons:
-- id: p1
-  label: عبد الرحمن ابن الطيب
-  for:
-  - m6
-  status: not_found
-- id: p2
-  label: محمد
-  for:
-  - r4
-  status: heading
 relations:
 - id: r1
   type: scholarly
@@ -48,7 +37,7 @@ relations:
 - id: r4
   type: kin
   subtype: father
-  active: AIND-D03388#p2
+  active: AIND-D03388#p1
   passive: AIND-D03388
   phrase: محمد
   trigger: rule
@@ -67,19 +56,22 @@ sources:
   mention: null
   persons:
   - mention: m11
-notes:
-- type: review
-  for: m1
-  lang: ja
-  text: «الهبيرة»：رساع の村。典拠表にない。
+persons:
+- id: p1
+  label: محمد
+  for:
+  - r4
+  status: heading
 mentions:
 - id: m1
   kind: place
   quote: بالهبيرة
   norm: الهبيرة
+  ref: TMP-L-00428
 - id: m2
   kind: place
   quote: رساع
+  ref: TMP-L-00429
 - id: m3
   kind: place
   quote: جازان
@@ -98,7 +90,7 @@ mentions:
 - id: m6
   kind: person
   quote: عبد الرحمن ابن الطيب
-  ref: AIND-D03388#p1
+  ref: TMP-P-001763
 - id: m7
   kind: person
   quote: يحيى العامري
@@ -150,4 +142,5 @@ provenance:
   reviewed:
     persons:
     - m12
+    - m6
     entities: []
