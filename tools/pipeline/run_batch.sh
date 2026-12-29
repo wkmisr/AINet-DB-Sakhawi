@@ -49,7 +49,7 @@ mkdir -p "$I/runs/S"
 python3 $T/cascade.py merge --inputs "$I/inputs" --low H="$I/runs/H" --low L="$I/runs/L" --upper "$I/runs/S" --label "H+L>S" --out "$I/runs/HL_S"
 echo "=== 6. 検証（gpt-6.2-sol）==="
 V="$I/verify/HL_S"
-python3 $T/verify_choice.py make --inputs "$I/inputs" --run "HL_S=$I/runs/HL_S" --out "$V"
+python3 $T/verify_choice.py make --inputs "$I/inputs" --run "HL_S=$I/runs/HL_S" --out "$V" ${SPARE:+--low H="$I/runs/H" --low L="$I/runs/L"}
 ls "$V"/choice/*.json >/dev/null 2>&1 && python3 $T/verify_choice.py run --provider openai --model gpt-6.2-sol --out "$V/runs/V" --workers $W "$V"/choice/*.json
 if ls "$V"/renew/*.json >/dev/null 2>&1; then
   python3 $T/run_identify.py --provider openai --model gpt-6.2-sol --label V_renew --out "$V/runs/V_renew" --workers $W "$V"/renew/*.json

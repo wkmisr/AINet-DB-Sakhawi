@@ -112,6 +112,10 @@ def agreement(identify):
 
 
 def is_open(r):
+    if r['agree'] == 'two':
+        return False
+    if os.environ.get('SPARE'):          # «cannot decide» never changed an answer (0 of 155 in prod_001): the main answer stays, marked
+        return r['agree'] != 'yes' and str(r['verifier']).split(' ')[0] not in ('cannot_decide', 'undetermined')
     v = [str(r[k]).split(' ')[0] for k in ('main', 'verifier')]
     return r['agree'] != 'yes' or any(x not in ('identified',) + NONE for x in v)
 

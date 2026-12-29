@@ -62,6 +62,8 @@ def cmd_make(a):
     rng = random.Random(a.seed)
     os.makedirs(os.path.join(a.out, 'choice'), exist_ok=True); os.makedirs(os.path.join(a.out, 'renew'), exist_ok=True)
     key, n = {}, collections.Counter()
+    low = [{r: conclusions(x) for r, x in run_.items()} for run_ in parse_runs(a.low).values()] if a.low else []
+    pick = random.Random(a.seed + 1)
     for rid in sorted(inputs):
         inp, con = inputs[rid], conclusions(run.get(rid))
         renew = set()
@@ -74,6 +76,12 @@ def cmd_make(a):
             if v in ('not_found', 'out_of_scope'):
                 renew.add(m['id'])
             if v != 'identified':
+                continue
+            # both cheap models gave this very entry: only a sample is checked, and every bare «ابن فلان» (the kind that did go wrong)
+            if low and all(((x.get(rid) or {}).get(m['id']) or {}).get('id') == c['id'] for x in low) \
+                    and not re.fullmatch(r'[وفبلك]*(?:ابن|بن) \S+', m['quote'].strip()) and pick.random() >= a.sample:
+                key[f"{rid}.{m['id']}"] = {'run': label, 'verdict': 'identified', 'id': c['id'], 'certainty': c['head'].get('certainty'), 'unchecked': True}
+                n['two agree, not checked'] += 1
                 continue
             ids = candidate_ids(c['head'], inp['presearch'].get(m['id']), a.top)
             cands = []
@@ -256,6 +264,11 @@ def cmd_compare(a):
     for name, k in sorted(K['mentions'].items()):
         rid, mid = name.split('.')
         main = k['verdict'] + (' ' + k['id'] if k.get('id') else '')
+        if k.get('unchecked'):
+            c[(True, 'two agree, not checked')] += 1
+            rows.append({'record': rid, 'mention': mid, 'words': words.get(name, ''), 'main': main, 'main_certainty': k.get('certainty') or '',
+                         'verifier': '', 'verifier_certainty': '', 'agree': 'two'})
+            continue
         if k['verdict'] == 'identified':
             p = os.path.join(a.vrun, name + '.json')
             ans = (json.load(open(p, encoding='utf-8')).get('answer') or {}) if os.path.exists(p) else {}
@@ -285,6 +298,8 @@ if __name__ == '__main__':
     sub = ap.add_subparsers(dest='cmd', required=True)
     m = sub.add_parser('make'); m.add_argument('--inputs', required=True); m.add_argument('--run', required=True, help='LABEL=DIR')
     m.add_argument('--out', required=True); m.add_argument('--top', type=int, default=5); m.add_argument('--seed', type=int, default=65)
+    m.add_argument('--low', action='append', help='LABEL=DIR of a cheap run; where all give the same entry, only --sample of the mentions is checked')
+    m.add_argument('--sample', type=float, default=0.1)
     r = sub.add_parser('run'); r.add_argument('inputs', nargs='+'); r.add_argument('--provider'); r.add_argument('--model')
     r.add_argument('--out'); r.add_argument('--max-calls', type=int, default=8); r.add_argument('--options', default='{}')
     r.add_argument('--redo', action='store_true'); r.add_argument('--workers', type=int, default=1); r.add_argument('--dry-run', action='store_true')
