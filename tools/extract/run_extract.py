@@ -185,7 +185,7 @@ def main():
     def one(path):
         inp = json.load(open(path, encoding='utf-8'))
         dest = os.path.join(a.out, inp['record'] + '.json')
-        if os.path.exists(dest) and not a.redo:
+        if providers.done(dest) and not a.redo:
             return f"{inp['record']} skipped (result exists)"
         prov = PROVIDERS[a.provider](a.model, dict(options))
         try:
@@ -207,7 +207,7 @@ def main():
     if a.batch:
         import batch
         todo = [i for i in (json.load(open(p, encoding='utf-8')) for p in a.inputs)
-                if a.redo or not os.path.exists(os.path.join(a.out, i['record'] + '.json'))]
+                if a.redo or not providers.done(os.path.join(a.out, i['record'] + '.json'))]
         batch.prefetch([lambda i=i: PROVIDERS[a.provider](a.model, dict(options)).start(system, user_message(i, draft_of(i)), [])
                         for i in todo], a.out, a.redo)
 

@@ -185,7 +185,7 @@ def cmd_run(a):
     def one(path):
         inp = json.load(open(path, encoding='utf-8'))
         dest = os.path.join(a.out, inp['record'] + '.json')
-        if os.path.exists(dest) and not a.redo:
+        if providers.done(dest) and not a.redo:
             return f"{inp['record']} skipped (result exists)"
         prov = providers.PROVIDERS[a.provider](a.model, dict(options))
         try:

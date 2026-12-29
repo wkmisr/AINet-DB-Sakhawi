@@ -204,6 +204,7 @@ def run_one(provider, tb, v, max_calls, system, tools):
 
 def cmd_run(a):
     from toolbox import Toolbox, TOOLS
+    import providers
     from providers import PROVIDERS
     from run_identify import commit
     system = system_prompt()
@@ -220,7 +221,7 @@ def cmd_run(a):
         v = json.load(open(path, encoding='utf-8'))
         name = f"{v['record']}.{v['mention']}"
         dest = os.path.join(a.out, name + '.json')
-        if os.path.exists(dest) and not a.redo:
+        if providers.done(dest) and not a.redo:
             return name + ' skipped (result exists)'
         prov = PROVIDERS[a.provider](a.model, dict(options))
         try:

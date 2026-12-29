@@ -37,6 +37,14 @@ def post(url, headers, body, tries=4):
             raise RuntimeError(f'cannot reach {url.split("?")[0]}: {e}')
 
 
+def done(path):
+    """A result is there, and it is not the record of a call that the service refused (no credit left, HTTP 5xx …)."""
+    if not os.path.exists(path):
+        return False
+    with open(path, encoding='utf-8') as f:
+        return not str(json.load(f).get('failure') or '').startswith(('HTTP', 'cannot reach'))
+
+
 def key(name):
     v = os.environ.get(name)
     if not v:
