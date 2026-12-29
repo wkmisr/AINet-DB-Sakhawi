@@ -164,7 +164,7 @@ def cmd_summary(o):
         out[f"{r['record']}.{r['mention']}"] = {'words': r['words'], 'main': r['main'], 'verifier': r['verifier'], 'judge': j, 'settled': win,
                                                'note': (c or {}).get('head', {}).get('note')}
     json.dump(out, open(os.path.join(o.dir, 'judge', 'persons.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    rel = [load(f) for f in glob.glob(os.path.join(o.dir, 'judge', 'relations', '*.json'))]
+    rel = [load(f) for f in glob.glob(os.path.join(o.dir, 'judge', 'relations', 'AIND-*.json'))]
     k = lambda x: sum(len((d['answer'] or {}).get(x) or []) for d in rel)
     print(f"人物：機械が割れた・決めなかった {n}、三つ目の判定で決まった {n - left}、残り {left}")
     print(f"関係：{len(rel)} 件の伝記、読みの食い違い {sum(len(d['diff']) for d in rel)}、直し {k('errors')}、二人とも落としたもの {k('missed')}、決まりの問い {k('rule_questions')}")

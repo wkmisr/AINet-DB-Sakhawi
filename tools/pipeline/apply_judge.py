@@ -146,7 +146,7 @@ def main():
     o = ap.parse_args(); fixes = load(o.fixes) if o.fixes else {}
     dest = os.path.join(o.batch, 'extract', o.out); os.makedirs(dest, exist_ok=True)
     new, count = {}, collections.Counter()
-    for f in sorted(glob.glob(os.path.join(o.batch, 'extract', o.first, '*.json'))):
+    for f in sorted(glob.glob(os.path.join(o.batch, 'extract', o.first, 'AIND-*.json'))):
         run = load(f); rid = os.path.basename(f)[:-5]; j = os.path.join(o.batch, 'judge', 'relations', rid + '.json')
         if run.get('answer') and os.path.exists(j):
             d = load(j); b = load(os.path.join(o.batch, 'extract', o.second, rid + '.json')).get('answer') or {'items': []}

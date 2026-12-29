@@ -59,6 +59,6 @@ else
   python3 $T/verify_choice.py compare --dir "$V" --vrun "$V/runs/V"
 fi
 wait
-[ "$READER" = O ] && echo "二人目の読み手：$(ls "$O/extract/K"/*.json 2>/dev/null | wc -l | tr -d " ") 件、失敗 $(grep -c FAILED "$O/second_reader.log") 件"
+[ "$READER" = O ] && echo "二人目の読み手：$(ls "$O/extract/K"/AIND-*.json 2>/dev/null | wc -l | tr -d " ") 件、失敗 $(grep -c FAILED "$O/second_reader.log") 件"
 echo "=== 終わり：$(( ($(date +%s) - START) / 60 )) 分。結果は $O ==="
 echo "Claude に「終わりました」と伝えてください（Claude が端末連携で $O を読みます）。"
