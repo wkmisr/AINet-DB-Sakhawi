@@ -245,7 +245,7 @@ def cmd_run(a):
     else:
         from concurrent.futures import ThreadPoolExecutor
         with ThreadPoolExecutor(a.workers) as ex:
-            for line in ex.map(one, a.inputs):
+            for line in ex.map(providers.safely(one), a.inputs):
                 print(line, flush=True)
 
 

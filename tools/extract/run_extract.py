@@ -75,8 +75,18 @@ def parse_answer(text):
     return json.loads(t)
 
 
+BROKEN = 'a list or an object stands where one number is expected (n, a, b, by, served, of)'
+
+
 def check(answer, inp):
     problems = []
+    try:
+        return _check(answer, inp, problems)
+    except (TypeError, AttributeError) as e:                # «by»: [1, 2] … : asked again; dropped if it comes back the same
+        return problems + [f'{BROKEN}: {e}']
+
+
+def _check(answer, inp, problems):
     try:
         import jsonschema
         schema = json.load(open(os.path.join(PROMPTS, 'output.schema.json'), encoding='utf-8'))
@@ -146,6 +156,8 @@ def run_one(provider, inp, system, draft=None):
                                   '\nReturn the complete JSON object again, corrected, and nothing else. '
                                   'Copy each quote from the text exactly.')
             continue
+        if any(p.startswith(BROKEN) for p in problems):
+            answer = None
         return answer, problems, usage, model, time.time() - t0, repaired
 
 
@@ -217,7 +229,7 @@ def main():
     else:
         from concurrent.futures import ThreadPoolExecutor
         with ThreadPoolExecutor(a.workers) as ex:
-            for line in ex.map(one, a.inputs):
+            for line in ex.map(providers.safely(one), a.inputs):
                 print(line, flush=True)
 
 

@@ -84,3 +84,13 @@ for name in ('scores.tsv', 'per_record.tsv', 'humans.tsv', 'kinds.tsv', 'cost.ts
     assert 'السبكي' not in body and 'القرآن' not in body, f'{name} must not carry text of the biography'
 assert 'ALL' in open(os.path.join(tmp, 'scores', 'humans.tsv'), encoding='utf-8').read()
 print('extraction flow ok;', tmp)
+
+# a broken answer is asked again, and does not stop the run
+import run_extract as _R   # noqa: E402
+_i = {'record': 'X', 'text': 'قرأ على أبيه'}
+_bad = {'record': 'X', 'items': [{'n': 1, 'kind': 'person', 'quote': 'أبيه', 'by': [1, 2]}], 'relations': []}
+_good = {'record': 'X', 'items': [{'n': 1, 'kind': 'person', 'quote': 'أبيه'}], 'relations': []}
+_m = lambda *a: _R.PROVIDERS['mock']('m', {'script': [{'text': json.dumps(x, ensure_ascii=False)} for x in a]})
+assert _R.run_one(_m(_bad, _good), _i, 's')[0] == _good and _R.run_one(_m(_bad, _bad), _i, 's')[0] is None
+assert 'FAILED: KeyError' in _R.providers.safely(lambda p: {}['x'])('a.json')
+print('broken answers ok')

@@ -16,7 +16,7 @@ follow the vendors' documentation as read on that day:
   Google     POST https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent
 Keys are read from ANTHROPIC_API_KEY, OPENAI_API_KEY, GEMINI_API_KEY.
 """
-import os, json, time, urllib.request, urllib.error
+import os, json, time, http.client, urllib.request, urllib.error
 
 
 def post(url, headers, body, tries=4):
@@ -31,10 +31,20 @@ def post(url, headers, body, tries=4):
             if e.code in (429, 500, 502, 503, 529) and n + 1 < tries:
                 time.sleep(5 * 2 ** n); continue
             raise RuntimeError(f'HTTP {e.code} from {url.split("?")[0]}: {msg}')
-        except urllib.error.URLError as e:
+        except (OSError, http.client.HTTPException, ValueError) as e:      # no line, a cut line, half an answer
             if n + 1 < tries:
                 time.sleep(5 * 2 ** n); continue
             raise RuntimeError(f'cannot reach {url.split("?")[0]}: {e}')
+
+
+def safely(one):
+    """One life that breaks the program must not take the others with it: it is told and left without a file, so a rerun asks again."""
+    def run(x):
+        try:
+            return one(x)
+        except Exception as e:
+            return f'{os.path.basename(str(x))} FAILED: {type(e).__name__}: {str(e)[:300]}'
+    return run
 
 
 def done(path):

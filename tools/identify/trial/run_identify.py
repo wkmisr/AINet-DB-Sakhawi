@@ -18,6 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from toolbox import Toolbox, TOOLS
 from make_input import user_message
+import providers
 from providers import PROVIDERS
 
 PROMPTS = os.path.join(HERE, '..', 'prompts')
@@ -186,7 +187,7 @@ def main():
     else:
         from concurrent.futures import ThreadPoolExecutor
         with ThreadPoolExecutor(a.workers) as ex:
-            for line in ex.map(one, a.inputs):
+            for line in ex.map(providers.safely(one), a.inputs):
                 print(line, flush=True)
 
 if __name__ == '__main__':

@@ -36,6 +36,9 @@ case $READER in
      read_ anthropic claude-opus-5-6 O --options '{"max_tokens": 32000}' ;;
   *) echo "READER は H か O です。"; exit 1 ;;
 esac
+# 読めていない伝記が残ったまま先へ進まない（本番002の1回目は1件の壊れた答えで60件が抜けた。2026-12-29）
+N=$(ls "$O"/inputs/AIND-*.json | wc -l | tr -d " "); G=$(ls "$O/extract/$READER"/AIND-*.json 2>/dev/null | wc -l | tr -d " ")
+[ "$N" = "$G" ] || { echo "抽出が $N 件のうち $G 件しかできていません。ここで止めます。"; exit 1; }
 echo "=== 3. 抽出の結果 → 同定の入力 ==="
 python3 -I $P/extract_to_mentions.py --inputs "$O/inputs" --run "$O/extract/$READER" --out "$I" || exit 1
 if ! ls "$I"/inputs/*.json >/dev/null 2>&1; then echo "同定に回す言及がありません。"; exit 0; fi

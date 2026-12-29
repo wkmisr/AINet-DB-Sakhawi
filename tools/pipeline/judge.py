@@ -66,7 +66,7 @@ def check(ans, inp, a, diff):
 
 def cmd_relations(o):
     import run_extract as R
-    from providers import PROVIDERS
+    from providers import PROVIDERS, safely
     from concurrent.futures import ThreadPoolExecutor
     system = R.system_prompt() + open(os.path.join(HERE, 'prompts', 'judge.system.md'), encoding='utf-8').read()
     os.makedirs(o.out, exist_ok=True); options = json.loads(o.options); sha = R.commit()
@@ -116,7 +116,7 @@ def cmd_relations(o):
         batch.prefetch([lambda q=q: PROVIDERS['anthropic'](o.model, dict(options)).start(system, message(*q), []) for q in qs], o.out, o.redo)
 
     with ThreadPoolExecutor(o.workers) as ex:
-        for line in ex.map(one, sorted(glob.glob(os.path.join(o.inputs, '*.json')))[:1 if o.dry_run else None]):
+        for line in ex.map(safely(one), sorted(glob.glob(os.path.join(o.inputs, '*.json')))[:1 if o.dry_run else None]):
             print(line, flush=True)
 
 
