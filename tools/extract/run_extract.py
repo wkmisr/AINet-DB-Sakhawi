@@ -162,6 +162,7 @@ def main():
     ap.add_argument('--model'); ap.add_argument('--label'); ap.add_argument('--out')
     ap.add_argument('--options', default='{}'); ap.add_argument('--redo', action='store_true')
     ap.add_argument('--dry-run', action='store_true'); ap.add_argument('--workers', type=int, default=1)
+    ap.add_argument('--batch', action='store_true', help="the first calls go through the vendor's Batch API (half the price, slower)")
     ap.add_argument('--review', help='a directory with the answers of an earlier run, given as drafts')
     a = ap.parse_args()
     system = system_prompt(bool(a.review))
@@ -202,6 +203,13 @@ def main():
         n = len((answer or {}).get('items') or [])
         return inp['record'] + ' ' + ('FAILED: ' + failure[:300] if failure else
                                       f"{n} items, {rec['seconds']}s, repaired: {repaired}, problems left: {len(problems)}")
+
+    if a.batch:
+        import batch
+        todo = [i for i in (json.load(open(p, encoding='utf-8')) for p in a.inputs)
+                if a.redo or not os.path.exists(os.path.join(a.out, i['record'] + '.json'))]
+        batch.prefetch([lambda i=i: PROVIDERS[a.provider](a.model, dict(options)).start(system, user_message(i, draft_of(i)), [])
+                        for i in todo], a.out, a.redo)
 
     if a.workers <= 1:
         for path in a.inputs:

@@ -10,12 +10,13 @@ D="$(cd "$(dirname "$0")" && pwd)"; cd "$D/../.." || exit 1
 command -v caffeinate >/dev/null && caffeinate -i -w $$ &          # 走っている間は Mac を眠らせない
 # 低い段の二つが同じ人を答えた言及は、1割の抜き取りと «ابن فلان» だけ検証する。検証役が決めなかった言及は、すべて三つ目の判定に回す（WK 2026-12-29）
 export READER=O WORKERS=${WORKERS:-12} SPARE=1
+export BATCH=${BATCH-1}      # 読む段と関係の判定は Batch API（WK 2026-12-29）。急ぐときだけ BATCH= を前に付けて通常の API に戻す
 O=$HOME/aind_silver/batch_${NAME}_O; J=$O/judge; START=$(date +%s)
 bash "$D/run_all.sh" "$NAME" | grep -v "終わりました" || true
 [ -d "$O/entities_final" ] || { echo "途中で止まりました。この画面を Claude に見せてください。"; exit 1; }
 mkdir -p "$J"
 echo "=== 三つ目の判定（claude-fable-5-2）：関係 ==="
-python3 tools/pipeline/judge.py relations --inputs "$O/inputs" --a "$O/extract/O" --b "$O/extract/K" --model claude-fable-5-2 --out "$J/relations" --workers $WORKERS
+python3 tools/pipeline/judge.py relations --inputs "$O/inputs" --a "$O/extract/O" --b "$O/extract/K" --model claude-fable-5-2 --out "$J/relations" --workers $WORKERS ${BATCH:+--batch}
 echo "=== 三つ目の判定（claude-fable-5-2）：人物 ==="
 python3 tools/pipeline/judge.py open --identify "$O/identify" --out "$J/persons_open"
 ls "$J"/persons_open/*.json >/dev/null 2>&1 && python3 tools/identify/trial/run_identify.py --provider anthropic --model claude-fable-5-2 --label J --out "$J/persons" --workers $WORKERS "$J"/persons_open/*.json

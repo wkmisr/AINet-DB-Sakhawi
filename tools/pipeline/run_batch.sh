@@ -15,6 +15,7 @@ LIST=tools/pipeline/lists/$NAME.txt
 # 処理済みの伝記で新旧を比べるとき（$NAME.blind がある一覧）は、その伝記の既存データをモデルに見せない
 [ -f "${LIST%.txt}.blind" ] && export AIND_HIDE="$PWD/$LIST" && echo "既存データを伏せて走らせます。"
 [ -f "$LIST" ] || { echo "一覧がありません: $LIST"; exit 1; }
+# BATCH=1：読む段（H・O・K とも）を Batch API で走らせる（半額。WK 2026-12-29）。同定・検証・番号付けは通常の API のまま。
 # READER：だれが本文を読むか。H = Haiku（これまで）、O = Opus 5.6（2026-12-29 の比較で採用の候補。二人目の読み手 Gemini 4 Carbon を同時に走らせる）
 READER=${READER:-H}; SUF=""; [ "$READER" = H ] || SUF=_$READER
 O=${OUT_DIR:-$HOME/aind_silver/batch_$NAME$SUF}
@@ -26,7 +27,7 @@ START=$(date +%s)
 echo "=== 1. 入力（コーパスから本文）==="
 python3 -I $P/make_inputs.py "$LIST" "$O" || exit 1
 echo "=== 2. 抽出 ==="
-read_() { python3 $E/run_extract.py --provider "$1" --model "$2" --label "$3" --out "$O/extract/$3" --workers $W "${@:4}" "$O"/inputs/*.json; }
+read_() { python3 $E/run_extract.py --provider "$1" --model "$2" --label "$3" --out "$O/extract/$3" --workers $W ${BATCH:+--batch} "${@:4}" "$O"/inputs/*.json; }
 case $READER in
   H) read_ anthropic claude-haiku-5-5 H --options '{"thinking": {"type": "disabled"}}' ;;
   O) # 前の比較（run_readers*.sh）の答えがあれば使う

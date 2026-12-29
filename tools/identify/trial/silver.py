@@ -117,7 +117,7 @@ def cost(provider, model, usage, prices):
         else:
             cr, cw = u.get('cachedContentTokenCount', 0), 0
             fresh, out = u.get('promptTokenCount', 0) - cr, u.get('candidatesTokenCount', 0) + u.get('thoughtsTokenCount', 0)
-        tot += (fresh * p['input'] + cr * p['cache_read'] + cw * p['cache_write'] + out * p['output']) / 1e6
+        tot += (fresh * p['input'] + cr * p['cache_read'] + cw * p['cache_write'] + out * p['output']) / 1e6 * (0.5 if u.get('batch') else 1)
     return tot
 
 

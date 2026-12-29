@@ -71,15 +71,21 @@ def cmd_relations(o):
     system = R.system_prompt() + open(os.path.join(HERE, 'prompts', 'judge.system.md'), encoding='utf-8').read()
     os.makedirs(o.out, exist_ok=True); options = json.loads(o.options); sha = R.commit()
 
-    def one(f):
-        inp = load(f); rid = inp['record']; dest = os.path.join(o.out, rid + '.json')
-        if os.path.exists(dest) and not o.redo:
+    def ask(f):
+        inp = load(f); rid = inp['record']
+        if os.path.exists(os.path.join(o.out, rid + '.json')) and not o.redo:
             return rid + ' skipped (result exists)'
         A = [os.path.join(d, rid + '.json') for d in (o.a, o.b)]
         if not all(map(os.path.exists, A)):
             return rid + ' FAILED: a reading is missing'
         a, b = (load(p).get('answer') or {'items': [], 'relations': []} for p in A)
-        diff = compare(relations(a, inp['text']), relations(b, inp['text']))
+        return inp, a, b, compare(relations(a, inp['text']), relations(b, inp['text']))
+
+    def one(f):
+        q = ask(f)
+        if isinstance(q, str):
+            return q
+        inp, a, b, diff = q; rid = inp['record']; dest = os.path.join(o.out, rid + '.json')
         if o.dry_run:
             return message(inp, a, b, diff)
         prov, usage, t0, ans, problems, repaired = PROVIDERS['anthropic'](o.model, dict(options)), [], time.time(), None, [], False
@@ -103,6 +109,11 @@ def cmd_relations(o):
                   open(dest, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         n = lambda k: len((ans or {}).get(k) or [])
         return f"{rid} differences {len(diff)}, errors {n('errors')}, missed {n('missed')}, rule questions {n('rule_questions')}, problems left {len(problems)}"
+
+    if o.batch and not o.dry_run:
+        import batch
+        qs = [q for q in map(ask, sorted(glob.glob(os.path.join(o.inputs, '*.json')))) if not isinstance(q, str)]
+        batch.prefetch([lambda q=q: PROVIDERS['anthropic'](o.model, dict(options)).start(system, message(*q), []) for q in qs], o.out, o.redo)
 
     with ThreadPoolExecutor(o.workers) as ex:
         for line in ex.map(one, sorted(glob.glob(os.path.join(o.inputs, '*.json')))[:1 if o.dry_run else None]):
@@ -207,6 +218,7 @@ def main():
         p.add_argument('--' + k, required=True)
     p.add_argument('--workers', type=int, default=4); p.add_argument('--options', default='{"max_tokens": 32000}')
     p.add_argument('--redo', action='store_true'); p.add_argument('--dry-run', action='store_true')
+    p.add_argument('--batch', action='store_true', help='the first calls go through the Batch API (half the price, slower)')
     p = sp.add_parser('open'); p.add_argument('--identify', required=True); p.add_argument('--out', required=True)
     p = sp.add_parser('summary'); p.add_argument('--dir', required=True)
     p = sp.add_parser('settle'); p.add_argument('--dir', required=True); p.add_argument('--fixes')
