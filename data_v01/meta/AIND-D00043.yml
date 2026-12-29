@@ -27,102 +27,92 @@ death:
     role: burial
 persons:
 - id: p1
-  label: الأذرعي
-  for:
-  - m7
-  status: undetermined
-- id: p2
-  label: أبو البقاء السبكي
-  for:
-  - m8
-  status: not_found
-- id: p3
   label: العماد بن كثير
   for:
   - m9
   status: not_found
-- id: p4
-  label: ابن القاري
-  for:
-  - m10
-  status: not_found
-- id: p5
+- id: p2
   label: والده
   for:
   - m26
   status: not_found
 relations:
 - id: r1
+  type: kin
+  subtype: father
+  active: AIND-D00043
+  passive: m1
+- id: r2
   type: scholarly
   subtype: teacher
   active: m5
   passive: AIND-D00043
   methods:
   - TMP-S-00004
-- id: r2
+- id: r3
   type: scholarly
   subtype: teacher
   active: m6
   passive: AIND-D00043
   methods:
   - TMP-S-00004
-- id: r3
+- id: r4
   type: scholarly
   subtype: teacher
   active: m7
   passive: AIND-D00043
   methods:
   - TMP-S-00004
-- id: r4
+- id: r5
   type: scholarly
   subtype: teacher
   active: m8
   passive: AIND-D00043
   methods:
   - TMP-S-00004
-- id: r5
+- id: r6
   type: scholarly
   subtype: teacher
   active: m9
   passive: AIND-D00043
   methods:
   - TMP-S-00004
-- id: r6
+- id: r7
   type: scholarly
   subtype: teacher
   active: m10
   passive: AIND-D00043
   methods:
   - TMP-S-00004
-- id: r7
+- id: r8
   type: scholarly
   subtype: teacher
   active: m11
   passive: AIND-D00043
   methods:
   - TMP-S-00004
-- id: r8
+- id: r9
   type: scholarly
   subtype: teacher
   active: m12
   passive: AIND-D00043
   methods:
   - TMP-S-00004
-- id: r9
+- id: r10
   type: scholarly
   subtype: teacher
   active: m13
   passive: AIND-D00043
   methods:
   - TMP-S-00004
-- id: r10
+- id: r11
   type: scholarly
   subtype: teacher
   active: AIND-D00043
   passive: m18
   methods:
   - TMP-S-00008
-- id: r11
+- id: r12
   type: kin
   subtype: father
   active: m26
@@ -156,10 +146,12 @@ sources:
   about: m26
 notes:
 - type: left_out
-  text: «عبد الله» (item 1) is not kept as a person mention
-- type: left_out
   text: «اخوته» (item 14) is not kept as a person mention
 mentions:
+- id: m1
+  kind: person
+  quote: عبد الله
+  ref: AIND-D04374
 - id: m2
   kind: month
   quote: جمادى الأولى
@@ -192,20 +184,23 @@ mentions:
   kind: person
   quote: الأذرعي
   norm: الاذرعي
-  ref: AIND-D00043#p1
+  ref: TMP-P-000122
+  cert: medium
 - id: m8
   kind: person
   quote: أبو البقاء السبكي
   norm: ابو البقاء السبكي
-  ref: AIND-D00043#p2
+  ref: TMP-P-000123
+  cert: medium
 - id: m9
   kind: person
   quote: العماد بن كثير
-  ref: AIND-D00043#p3
+  ref: AIND-D00043#p1
 - id: m10
   kind: person
   quote: ابن القاري
-  ref: AIND-D00043#p4
+  ref: TMP-P-000124
+  cert: medium
 - id: m11
   kind: person
   quote: الصلاح بن أبي عمر
@@ -290,7 +285,7 @@ mentions:
   kind: person
   quote: والده
   norm: الده
-  ref: AIND-D00043#p5
+  ref: AIND-D00043#p2
 provenance:
   created_by: tools/pipeline/assemble.py
   extraction:

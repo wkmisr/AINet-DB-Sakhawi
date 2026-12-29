@@ -4,7 +4,7 @@ source:
   uid: '590407008667'
 sex: M
 name:
-  full: إبراهيم بن عبد الوهاب سعد الدين اللدي الغزي أخو عبد الرحمن وذاك الأكبر والأجل ووالد الكمال محمد الآتيين ناب عن أخيه بدار السعادة بغزة ثم استقر في كتابة سرها وغيرها وتزوج ابنة الناصري محمد بن جمال الدين بعد أخيه واستمرت تحته حتى مات في مستهل شعبان سنة اثنتين وتسعين وكان عاقلا سيوسا وتوجه أبو زوجته لضبط تركته ظنا
+  full: إبراهيم بن عبد الوهاب سعد الدين اللدي الغزي أخو عبد الرحمن وذاك الأكبر والأجل ووالد الكمال محمد الآتيين
 death:
   id: d
   date:
@@ -17,26 +17,18 @@ persons:
   label: ابنة
   for:
   - m8
+  - m16
   status: not_found
 - id: p2
   label: الناصري محمد بن جمال الدين
   for:
   - m9
-  status: not_found
-- id: p3
-  label: أبو زوجته
-  for:
   - m15
   status: not_found
-- id: p4
-  label: زوجته
-  for:
-  - m16
-  status: not_found
-- id: p5
+- id: p3
   label: عبد الوهاب
   for:
-  - r9
+  - r8
   status: heading
 relations:
 - id: r1
@@ -77,13 +69,8 @@ relations:
   passive: AIND-D00172
 - id: r8
   type: kin
-  subtype: father-in-law
-  active: m9
-  passive: AIND-D00172
-- id: r9
-  type: kin
   subtype: father
-  active: AIND-D00172#p5
+  active: AIND-D00172#p3
   passive: AIND-D00172
   phrase: عبد الوهاب
   trigger: rule
@@ -106,6 +93,11 @@ events:
 assessments:
 - id: v1
   mention: m13
+notes:
+- type: review
+  for: m3
+  lang: ja
+  text: 兄（軍務監督）の代理。裁判の代理ではない
 mentions:
 - id: m1
   kind: person
@@ -118,7 +110,6 @@ mentions:
 - id: m3
   kind: office
   quote: ناب
-  ref: TMP-O-00096
   cert: low
 - id: m4
   kind: person
@@ -174,11 +165,11 @@ mentions:
   kind: person
   quote: أبو زوجته
   norm: ابو زوجته
-  ref: AIND-D00172#p3
+  ref: AIND-D00172#p2
 - id: m16
   kind: person
   quote: زوجته
-  ref: AIND-D00172#p4
+  ref: AIND-D00172#p1
 provenance:
   created_by: tools/pipeline/assemble.py
   extraction:

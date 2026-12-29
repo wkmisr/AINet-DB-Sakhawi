@@ -17,17 +17,6 @@ death:
     role: burial
   - mention: m11
     role: burial
-persons:
-- id: p1
-  label: أحمد
-  for:
-  - m1
-  status: not_found
-- id: p2
-  label: أحمد بن محمد
-  for:
-  - r3
-  status: heading
 relations:
 - id: r1
   type: kin
@@ -36,13 +25,8 @@ relations:
   passive: m1
 - id: r2
   type: kin
-  subtype: son
-  active: m8
-  passive: AIND-D00049
-- id: r3
-  type: kin
   subtype: father
-  active: AIND-D00049#p2
+  active: AIND-D00049#p1
   passive: AIND-D00049
   phrase: أحمد بن محمد
   trigger: rule
@@ -64,12 +48,19 @@ assessments:
   mention: m3
 - id: v2
   mention: m5
+persons:
+- id: p1
+  label: أحمد بن محمد
+  for:
+  - r2
+  status: heading
 mentions:
 - id: m1
   kind: person
   quote: أحمد
   norm: احمد
-  ref: AIND-D00049#p1
+  ref: AIND-D00422
+  cert: medium
 - id: m2
   kind: office
   quote: التاجر

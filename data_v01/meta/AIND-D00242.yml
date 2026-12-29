@@ -12,17 +12,6 @@ birth:
     notAfter: 789
     century: assumed
   mention: m1
-persons:
-- id: p1
-  label: الحجار
-  for:
-  - m7
-  status: not_found
-- id: p2
-  label: محمد بن إبراهيم
-  for:
-  - r6
-  status: heading
 relations:
 - id: r1
   type: scholarly
@@ -59,7 +48,7 @@ relations:
 - id: r6
   type: kin
   subtype: father
-  active: AIND-D00242#p2
+  active: AIND-D00242#p1
   passive: AIND-D00242
   phrase: محمد بن إبراهيم
   trigger: rule
@@ -85,6 +74,12 @@ events:
   persons:
   - mention: m15
   - mention: m16
+persons:
+- id: p1
+  label: محمد بن إبراهيم
+  for:
+  - r6
+  status: heading
 mentions:
 - id: m1
   kind: year
@@ -117,7 +112,8 @@ mentions:
 - id: m7
   kind: person
   quote: الحجار
-  ref: AIND-D00242#p1
+  ref: TMP-P-000275
+  cert: medium
 - id: m8
   kind: event
   quote: وحدث
