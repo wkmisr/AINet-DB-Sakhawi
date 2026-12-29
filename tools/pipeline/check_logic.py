@@ -4,7 +4,7 @@
 Prints: the subject himself as another person; a pair related both ways (father and son with one number: one of the two is a
 namesake); two different fathers or mothers; a person who died before the one he taught, led or accompanied was born.
 Death and birth years are read from the entries by rule («مات … سنة سبع وأربعين»; hundreds not written count as 8xx), so a
-line is a question, not a verdict. Found in prod_001: AIND-D00168, where both cheap models gave the grandson the
+line is a question, not a verdict. Found in prod_001: AIND-D00168, where the upper model and the verifier gave the son the
 grandfather's number."""
 import argparse, collections, glob, os, re, sys
 import yaml
