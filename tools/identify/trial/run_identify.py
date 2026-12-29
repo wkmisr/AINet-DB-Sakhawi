@@ -162,7 +162,7 @@ def main():
     def one(path):
         inp = json.load(open(path, encoding='utf-8'))
         dest = os.path.join(a.out, inp['record'] + '.json')
-        if os.path.exists(dest) and not a.redo:
+        if os.path.exists(dest) and not a.redo and not str(json.load(open(dest, encoding='utf-8')).get('failure') or '').startswith('HTTP'):   # a call that never went through is tried again
             return f"{inp['record']} skipped (result exists)"
         prov = PROVIDERS[a.provider](a.model, dict(options))
         try:
