@@ -1,0 +1,164 @@
+schema: aind-yaml/0.1
+id: AIND-D00169
+source:
+  uid: '854220341653'
+sex: M
+name:
+  full: إبراهيم بن عبد الوهاب بن إسماعيل بن عمر بن كثير بن ضوء بن درع برهان الدين أبو إسحاق بن المسند التاج بن الحافظ العماد القرشي البصروي الدمشقي المزي الشافعي الآتي أبوه ويعرف كسلفه بابن كثير
+birth:
+  id: b
+  date:
+    ah: 789
+  mention: m2
+  places:
+  - mention: m3
+persons:
+- id: p1
+  label: لأبي الحسين محمد بن حامد بن السري
+  for:
+  - m8
+  status: not_found
+- id: p2
+  label: ولد البستي
+  for:
+  - m9
+  status: not_found
+- id: p3
+  label: البستي
+  for:
+  - m10
+  status: not_found
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: m1
+  passive: AIND-D00169
+- id: r2
+  type: kin
+  subtype: cousin
+  active: m6
+  passive: m5
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: m6
+  passive: AIND-D00169
+  phrase: أحضر
+- id: r4
+  type: kin
+  subtype: maternal_uncle
+  active: m8
+  passive: m9
+- id: r5
+  type: kin
+  subtype: father
+  active: m10
+  passive: m9
+- id: r6
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00169
+  passive: m14
+  methods:
+  - TMP-S-00025
+- id: r7
+  type: kin
+  subtype: relative
+  active: m6
+  passive: AIND-D00169
+assessments:
+- id: v1
+  mention: m13
+mentions:
+- id: m1
+  kind: person
+  quote: أبوه
+  norm: ابوه
+  ref: AIND-D04760
+- id: m2
+  kind: year
+  quote: سنة تسع وثمانين وسبعمائة
+  norm: سنة تسع وثمانين وسبعماءة
+  value:
+    ah: 789
+- id: m3
+  kind: place
+  quote: ببعلبك
+  norm: بعلبك
+  ref: gn:277130
+- id: m4
+  kind: age
+  quote: الثالثة
+  value:
+    years: 3
+- id: m5
+  kind: person
+  quote: والده
+  norm: الده
+  ref: AIND-D04760
+- id: m6
+  kind: person
+  quote: ست القضاة أم عيسى ابنة عبد الوهاب بن عمر بن كثير
+  norm: ست القضاة ام عيسي ابنة عبد الوهاب بن عمر بن كثير
+  ref: AIND-D13184
+- id: m7
+  kind: work
+  quote: كتاب السنة
+- id: m8
+  kind: person
+  quote: لأبي الحسين محمد بن حامد بن السري
+  norm: لابي الحسين محمد بن حامد بن السري
+  ref: AIND-D00169#p1
+- id: m9
+  kind: person
+  quote: ولد البستي
+  ref: AIND-D00169#p2
+  cert: low
+- id: m10
+  kind: person
+  quote: البستي
+  ref: AIND-D00169#p3
+- id: m11
+  kind: person
+  quote: لقيته
+  ref: AIND-D07578
+- id: m12
+  kind: place
+  quote: بالمزة
+  norm: المزة
+  ref: TMP-L-00240
+- id: m13
+  kind: assessment
+  quote: وهو من بيت علم وحديث
+- id: m14
+  kind: person
+  quote: فقرأت
+  norm: فقرات
+  ref: AIND-D07578
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:04:01+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m5
+      - m6
+      - m8
+      - m9
+      - m10
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:40:23+00:00'
+  reviewed:
+    persons: []
+    entities: []

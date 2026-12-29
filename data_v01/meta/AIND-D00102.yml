@@ -1,0 +1,112 @@
+schema: aind-yaml/0.1
+id: AIND-D00102
+source:
+  uid: '497465426172'
+sex: M
+name:
+  full: إبراهيم بن حسن بن محمد بن علي بن أبي بكر بن محمد الدمشقي ويعرف كسلفه بابن المزلق استقر في نظر الجوالي في حياة أبيه وقدم هو وأخوه الشمس محمد القاهري بعد موته ولم يوافقا على الدخول في شيء من الوظائف بل رجعا بطالين فلم يلبث هذا أن مات وذلك في سنة تسع وسبعين وهو أخيرهما
+death:
+  id: d
+  date:
+    ah: 879
+    century: assumed
+  mention: m8
+persons:
+- id: p1
+  label: الشمس محمد
+  for:
+  - m4
+  status: not_found
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: m2
+  passive: AIND-D00102
+- id: r2
+  type: kin
+  subtype: brother
+  active: m4
+  passive: AIND-D00102
+- id: r3
+  type: social
+  subtype: companion
+  active: m4
+  passive: AIND-D00102
+states:
+- id: s1
+  type: office
+  mention: m1
+events:
+- id: e1
+  type: travel
+  mention: m3
+  persons:
+  - mention: m4
+- id: e2
+  type: other
+  mention: m6
+- id: e3
+  type: travel
+  mention: m7
+assessments:
+- id: v1
+  mention: m9
+mentions:
+- id: m1
+  kind: office
+  quote: نظر الجوالي
+  ref: TMP-O-00086
+- id: m2
+  kind: person
+  quote: أبيه
+  norm: ابيه
+  ref: AIND-D02630
+- id: m3
+  kind: event
+  quote: وقدم هو وأخوه الشمس محمد القاهري بعد موته
+  norm: وقدم هو واخوه الشمس محمد القاهري بعد موته
+- id: m4
+  kind: person
+  quote: الشمس محمد
+  ref: AIND-D00102#p1
+- id: m6
+  kind: event
+  quote: ولم يوافقا على الدخول في شيء من الوظائف
+  norm: ولم يوافقا علي الدخول في شء من الوظاءف
+- id: m7
+  kind: event
+  quote: بل رجعا بطالين
+- id: m8
+  kind: year
+  quote: سنة تسع وسبعين
+  value:
+    ah: 879
+    century: assumed
+- id: m9
+  kind: assessment
+  quote: وهو أخيرهما
+  norm: وهو اخيرهما
+  cert: low
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:02:59+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m2
+      - m4
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:39:14+00:00'
+  reviewed:
+    persons: []
+    entities: []

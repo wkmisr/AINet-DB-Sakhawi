@@ -1,0 +1,133 @@
+schema: aind-yaml/0.1
+id: AIND-D00307
+source:
+  uid: '320973308598'
+sex: M
+name:
+  full: إبراهيم بن محمد بن محمد برهان الدين الششتري المدني صهر صحابنا شمس الدين الجلال والد زوجته أم أولاده
+death:
+  id: d
+  date:
+    ah: 887
+    century: assumed
+  mention: m8
+persons:
+- id: p1
+  label: زوجته
+  for:
+  - m2
+  status: not_found
+- id: p2
+  label: محمد بن محمد
+  for:
+  - r6
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: father-in-law
+  active: AIND-D00307
+  passive: m1
+- id: r2
+  type: kin
+  subtype: father
+  active: AIND-D00307
+  passive: m2
+- id: r3
+  type: kin
+  subtype: spouse
+  active: m2
+  passive: m1
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: m3
+  passive: AIND-D00307
+  methods:
+  - TMP-S-00003
+- id: r5
+  type: social
+  subtype: companion
+  active: m7
+  passive: m5
+- id: r6
+  type: kin
+  subtype: father
+  active: AIND-D00307#p2
+  passive: AIND-D00307
+  phrase: محمد بن محمد
+  trigger: rule
+assessments:
+- id: v1
+  mention: m4
+- id: v2
+  mention: m6
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m7
+mentions:
+- id: m1
+  kind: person
+  quote: شمس الدين الجلال
+  ref: AIND-D06679
+  cert: medium
+- id: m2
+  kind: person
+  quote: زوجته
+  ref: AIND-D00307#p1
+- id: m3
+  kind: person
+  quote: الجمال الكازروني
+  ref: AIND-D06936
+  cert: medium
+- id: m4
+  kind: assessment
+  quote: وكان خيرا دينا
+- id: m5
+  kind: person
+  quote: سمعت
+  ref: AIND-D07578
+- id: m6
+  kind: assessment
+  quote: الثناء عليه
+- id: m7
+  kind: person
+  quote: ابن العماد
+  ref: AIND-D08956
+  cert: medium
+- id: m8
+  kind: year
+  quote: سنة سبع وثمانين
+  value:
+    ah: 887
+    century: assumed
+- id: m9
+  kind: place
+  quote: المدينة النبوية
+  ref: gn:109223
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:07:23+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m2
+      open:
+      - m1
+      - m3
+      - m7
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:42:36+00:00'
+  reviewed:
+    persons: []
+    entities: []

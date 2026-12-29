@@ -1,0 +1,134 @@
+schema: aind-yaml/0.1
+id: AIND-D00123
+source:
+  uid: '766387421489'
+sex: M
+name:
+  full: إبراهيم بن رمضان صارم الدين التركماني نائب أذنة وغيرها ونسبت إليه أمور منكرة أحضره السلطان بسببها إلى القاهرة فعزر وأودع السجن مهددا بالقتل فلم يلبث أن مات بعد اسبوع في ربيع الأول سنة خمسين حسبما ذكرته في الوفيات
+death:
+  id: d
+  date:
+    month_mention: m9
+    ah: 850-03
+    century: assumed
+  mention: m10
+states:
+- id: s1
+  type: office
+  mention: m1
+  places:
+  - ref: gn:325363
+events:
+- id: e1
+  type: travel
+  mention: m4
+  persons:
+  - mention: m5
+  places:
+  - mention: m6
+- id: e2
+  type: other
+  mention: m7
+- id: e3
+  type: other
+  mention: m8
+assessments:
+- id: v1
+  mention: m3
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m11
+  works:
+  - mention: m12
+persons:
+- id: p1
+  label: رمضان
+  for:
+  - r1
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: AIND-D00123#p1
+  passive: AIND-D00123
+  phrase: رمضان
+  trigger: rule
+mentions:
+- id: m1
+  kind: office
+  quote: نائب أذنة
+  norm: ناءب اذنة
+  ref: TMP-O-00053
+- id: m2
+  kind: place
+  quote: أذنة
+  norm: اذنة
+  ref: gn:325363
+- id: m3
+  kind: assessment
+  quote: ونسبت إليه أمور منكرة
+  norm: ونسبت اليه امور منكرة
+- id: m4
+  kind: event
+  quote: أحضره السلطان بسببها إلى القاهرة
+  norm: احضره السلطان بسببها الي القاهرة
+- id: m5
+  kind: person
+  quote: السلطان
+  ref: AIND-D02423
+  cert: medium
+- id: m6
+  kind: place
+  quote: القاهرة
+  ref: gn:360630
+- id: m7
+  kind: event
+  quote: فعزر
+- id: m8
+  kind: event
+  quote: وأودع السجن مهددا بالقتل
+  norm: واودع السجن مهددا بالقتل
+- id: m9
+  kind: month
+  quote: ربيع الأول
+  norm: ربيع الاول
+  value:
+    m: 3
+- id: m10
+  kind: year
+  quote: سنة خمسين
+  value:
+    ah: 850
+    century: assumed
+- id: m11
+  kind: person
+  quote: ذكرته
+  ref: AIND-D07578
+- id: m12
+  kind: work
+  quote: الوفيات
+  ref: TMP-T-00207
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:03:09+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m5
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:39:30+00:00'
+  reviewed:
+    persons: []
+    entities: []

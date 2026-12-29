@@ -1,0 +1,134 @@
+schema: aind-yaml/0.1
+id: AIND-D00246
+source:
+  uid: '741120934441'
+sex: M
+name:
+  full: إبراهيم بن محمد بن إبراهيم اليماني شيخ رباط بمكة بعد الشهاب بن المسدي واستمر حتى مات في آخر يوم الجمعة وأول ليلة السبت سابع عشر ذي الحجة سنة اثنتين وثمانين بمكة ودفن بالمعلاة وقد فرط في ذلك من كتب الرباط بعاريتها لمن لا يعرفه أو لمن يختلسها مما لا تحامل عليه صلاحيته وغفلته
+death:
+  id: d
+  date:
+    month_mention: m5
+    weekday: sat
+    ah: 882-12-17
+    century: assumed
+  mention: m6
+  places:
+  - mention: m7
+  - mention: m8
+    role: burial
+relations:
+- id: r1
+  type: social
+  subtype: predecessor
+  active: m4
+  passive: AIND-D00246
+- id: r2
+  type: kin
+  subtype: father
+  active: AIND-D00246#p1
+  passive: AIND-D00246
+  phrase: محمد بن إبراهيم
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m1
+events:
+- id: e1
+  type: other
+  mention: m9
+  orgs:
+  - mention: m10
+assessments:
+- id: v1
+  mention: m11
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m12
+persons:
+- id: p1
+  label: محمد بن إبراهيم
+  for:
+  - r2
+  status: heading
+mentions:
+- id: m1
+  kind: office
+  quote: شيخ رباط
+  ref: TMP-O-00303
+- id: m2
+  kind: institution
+  quote: رباط
+  cert: low
+- id: m3
+  kind: place
+  quote: بمكة
+  norm: مكة
+  ref: gn:104515
+- id: m4
+  kind: person
+  quote: الشهاب بن المسدي
+  ref: AIND-D01552
+- id: m5
+  kind: month
+  quote: آخر يوم الجمعة وأول ليلة السبت سابع عشر ذي الحجة
+  norm: اخر يوم الجمعة واول ليلة السبت سابع عشر ذي الحجة
+  value:
+    m: 12
+    d: 17
+    weekday: sat
+- id: m6
+  kind: year
+  quote: سنة اثنتين وثمانين
+  value:
+    ah: 882
+    century: assumed
+- id: m7
+  kind: place
+  quote: بمكة
+  norm: مكة
+  ref: gn:104515
+- id: m8
+  kind: place
+  quote: بالمعلاة
+  norm: المعلاة
+  ref: wd:Q42004
+- id: m9
+  kind: event
+  quote: وقد فرط في ذلك من كتب الرباط بعاريتها لمن لا يعرفه أو لمن يختلسها
+  norm: وقد فرط في ذلك من كتب الرباط بعاريتها لمن لا يعرفه او لمن يختلسها
+- id: m10
+  kind: institution
+  quote: الرباط
+- id: m11
+  kind: assessment
+  quote: مما لا تحامل عليه صلاحيته وغفلته
+- id: m12
+  kind: person
+  quote: العز بن فهد
+  ref: AIND-D03985
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:06:01+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m4
+      - m12
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:41:27+00:00'
+  reviewed:
+    persons: []
+    entities: []

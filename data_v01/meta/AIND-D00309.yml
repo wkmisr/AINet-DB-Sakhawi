@@ -1,0 +1,89 @@
+schema: aind-yaml/0.1
+id: AIND-D00309
+source:
+  uid: '827485848252'
+sex: M
+name:
+  full: إبراهيم بن محمد بن محمد المسند برهان الدين الدمشقي ويعرف بابن القطب
+death:
+  id: d
+  date:
+    month_mention: m1
+    weekday: tue
+    ah: 861-12-17
+    century: assumed
+  mention: m2
+  places:
+  - mention: m3
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00309
+  passive: m4
+  methods:
+  - TMP-S-00008
+- id: r2
+  type: kin
+  subtype: father
+  active: AIND-D00309#p1
+  passive: AIND-D00309
+  phrase: محمد بن محمد
+  trigger: rule
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m4
+persons:
+- id: p1
+  label: محمد بن محمد
+  for:
+  - r2
+  status: heading
+mentions:
+- id: m1
+  kind: month
+  quote: يوم الثلاثاء سابع عشر ذي الحجة
+  value:
+    m: 12
+    d: 17
+    weekday: tue
+- id: m2
+  kind: year
+  quote: سنة إحدى وستين
+  norm: سنة احدي وستين
+  value:
+    ah: 861
+    century: assumed
+- id: m3
+  kind: place
+  quote: بدمشق
+  norm: دمشق
+  ref: gn:170654
+- id: m4
+  kind: person
+  quote: ابن اللبودي
+  ref: AIND-D00710
+  cert: medium
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:07:23+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled: []
+      open:
+      - m4
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:42:26+00:00'
+  reviewed:
+    persons: []
+    entities: []

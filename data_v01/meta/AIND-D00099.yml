@@ -1,0 +1,140 @@
+schema: aind-yaml/0.1
+id: AIND-D00099
+source:
+  uid: '259543531767'
+sex: M
+name:
+  full: إبراهيم بن حسن بن علي الجراحي ثم القاهري الشافعي نزيل سعيد السعداء وأحد صوفيتها ولد فيما ذكره لي سنة اثنتي عشرة وثمانمائة وقرأ على الشمس الشنشي والعلم البلقيني وحضر دروس غيرهما ولم ينجب وصحب يشبك الفقيه وغيره من الأمراء وناب في القضاء ببعض القرى ثم خمد
+birth:
+  id: b
+  date:
+    ah: 812
+  mention: m5
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m6
+  passive: AIND-D00099
+  methods:
+  - TMP-S-00025
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m7
+  passive: AIND-D00099
+  methods:
+  - TMP-S-00025
+- id: r3
+  type: social
+  subtype: companion
+  active: AIND-D00099
+  passive: m10
+  phrase: صحب
+- id: r4
+  type: kin
+  subtype: father
+  active: AIND-D00099#p1
+  passive: AIND-D00099
+  phrase: حسن بن علي
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m3
+- id: s2
+  type: office
+  mention: m11
+events:
+- id: e1
+  type: travel
+  mention: m1
+  orgs:
+  - mention: m2
+- id: e2
+  type: learning
+  mention: m8
+- id: e3
+  type: other
+  mention: m12
+assessments:
+- id: v1
+  mention: m9
+persons:
+- id: p1
+  label: حسن بن علي
+  for:
+  - r4
+  status: heading
+mentions:
+- id: m1
+  kind: event
+  quote: نزيل سعيد السعداء
+- id: m2
+  kind: institution
+  quote: سعيد السعداء
+  ref: TMP-I-00018
+- id: m3
+  kind: office
+  quote: صوفيتها
+  ref: wd:Q2892720
+- id: m4
+  kind: person
+  quote: لي
+  ref: AIND-D07578
+- id: m5
+  kind: year
+  quote: سنة اثنتي عشرة وثمانمائة
+  norm: سنة اثنتي عشرة وثمانماءة
+  value:
+    ah: 812
+- id: m6
+  kind: person
+  quote: الشمس الشنشي
+  ref: AIND-D06793
+- id: m7
+  kind: person
+  quote: العلم البلقيني
+  ref: AIND-D03354
+- id: m8
+  kind: event
+  quote: وحضر دروس غيرهما
+- id: m9
+  kind: assessment
+  quote: ولم ينجب
+- id: m10
+  kind: person
+  quote: يشبك الفقيه
+  ref: AIND-D10358
+  cert: medium
+- id: m11
+  kind: office
+  quote: القضاء
+  ref: wd:Q217029
+- id: m12
+  kind: event
+  quote: خمد
+  cert: low
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:03:01+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m6
+      - m7
+      - m10
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:39:17+00:00'
+  reviewed:
+    persons: []
+    entities: []

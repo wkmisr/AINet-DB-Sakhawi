@@ -1,0 +1,172 @@
+schema: aind-yaml/0.1
+id: AIND-D00202
+source:
+  uid: '643125215699'
+sex: M
+name:
+  full: 'إبراهيم بن علي برهان الدين الدمشقي الشافعي المكتب ويعرف بابن الملاح ممن رأيته قرظ مجموع البدري في سنة تسع وستين وقال لي إنه كتب عليه بل كتبت عنه من نظمه : %~% عصيت عذولي والغرام أطعته %~% وخناس فكري بالسلويوسوس %~% %~% وإن شكت العشاق في الحب وحشة %~% فمحبوب قلبي في البرية يونس %~% مات سنة ثلاث وسبعين فيما قيل وقد قارب الثمانين وهو ممن أخذ الفضلاء عنه في الفقه والعربية المعاني والمنطق وغيرها وكتب بخطه نفائس ورأيت من قال أن عليا اسم جده ولم يعرف اسم أبيه وأنه كان خيرا بارعا في العربية والصرف والمنطق ذا مشاركة في الفقه وغيره وفوائد ونظم وخط حسن ممن كتب على الحبشي كتب عنه البدري رحمه الله'
+death:
+  id: d
+  date:
+    ah: 873
+    century: assumed
+  mention: m9
+persons:
+- id: p1
+  label: الحبشي
+  for:
+  - m16
+  status: not_found
+- id: p2
+  label: علي
+  for:
+  - r4
+  status: heading
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00202
+  passive: m7
+  phrase: كتب
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m16
+  passive: AIND-D00202
+  phrase: كتب
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00202
+  passive: m17
+  phrase: كتب
+- id: r4
+  type: kin
+  subtype: father
+  active: AIND-D00202#p2
+  passive: AIND-D00202
+  phrase: علي
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m1
+events:
+- id: e1
+  type: other
+  mention: m3
+  date:
+    ah: 869
+    century: assumed
+    mention: m5
+  works:
+  - mention: m4
+- id: e2
+  type: learning
+  mention: m11
+- id: e3
+  type: other
+  mention: m12
+assessments:
+- id: v1
+  mention: m15
+notes:
+- type: left_out
+  text: «يونس» (item 8) is not kept as a person mention
+- type: left_out
+  text: «عليا» (item 13) is not kept as a person mention
+- type: left_out
+  text: «أبيه» (item 14) is not kept as a person mention
+mentions:
+- id: m1
+  kind: office
+  quote: المكتب
+  ref: TMP-O-00269
+- id: m2
+  kind: person
+  quote: رأيته
+  norm: رايته
+  ref: AIND-D07578
+- id: m3
+  kind: event
+  quote: قرظ مجموع البدري في سنة تسع وستين
+  cert: low
+- id: m4
+  kind: work
+  quote: مجموع البدري
+  ref: TMP-T-00115
+- id: m5
+  kind: year
+  quote: سنة تسع وستين
+  value:
+    ah: 869
+    century: assumed
+- id: m6
+  kind: person
+  quote: لي
+  ref: AIND-D07578
+- id: m7
+  kind: person
+  quote: كتبت
+  ref: AIND-D07578
+- id: m9
+  kind: year
+  quote: سنة ثلاث وسبعين
+  value:
+    ah: 873
+    century: assumed
+- id: m10
+  kind: age
+  quote: قارب الثمانين
+  value:
+    years: 80
+- id: m11
+  kind: event
+  quote: أخذ الفضلاء عنه في الفقه والعربية المعاني والمنطق وغيرها
+  norm: اخذ الفضلاء عنه في الفقه والعربية المعاني والمنطق وغيرها
+- id: m12
+  kind: event
+  quote: وكتب بخطه نفائس
+  norm: وكتب بخطه نفاءس
+  cert: low
+- id: m15
+  kind: assessment
+  quote: كان خيرا بارعا في العربية والصرف والمنطق ذا مشاركة في الفقه وغيره وفوائد ونظم وخط حسن
+  norm: كان خيرا بارعا في العربية والصرف والمنطق ذا مشاركة في الفقه وغيره وفواءد ونظم وخط حسن
+  speaker: quoted
+- id: m16
+  kind: person
+  quote: الحبشي
+  ref: AIND-D00202#p1
+  speaker: quoted
+- id: m17
+  kind: person
+  quote: البدري
+  ref: AIND-D10718
+  cert: medium
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:04:59+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled: []
+      open:
+      - m8
+      - m13
+      - m14
+      - m16
+      - m17
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:40:58+00:00'
+  reviewed:
+    persons: []
+    entities: []

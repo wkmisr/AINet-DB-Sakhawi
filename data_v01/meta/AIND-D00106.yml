@@ -1,0 +1,153 @@
+schema: aind-yaml/0.1
+id: AIND-D00106
+source:
+  uid: '131386573063'
+sex: M
+name:
+  full: إبراهيم بن حسين بن علي المريني أخو الشهاب الآتي رجل خير تكسب بالترخيم وغيره وتكرر اجتماعه علي حتى بمكة في سنة ثمان وتسعين وكان قدمها لزوجته رفيقا لابن شيخه الشيخ مدين في موسم التي قبلها ثم رجع معه في الركب
+persons:
+- id: p1
+  label: لزوجته
+  for:
+  - m8
+  status: not_found
+- id: p2
+  label: حسين بن علي
+  for:
+  - r6
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: brother
+  active: m1
+  passive: AIND-D00106
+- id: r2
+  type: kin
+  subtype: spouse
+  active: m8
+  passive: AIND-D00106
+- id: r3
+  type: kin
+  subtype: son
+  active: m9
+  passive: m10
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: m10
+  passive: AIND-D00106
+  phrase: شيخه
+- id: r5
+  type: social
+  subtype: companion
+  active: AIND-D00106
+  passive: m9
+  phrase: رفيقا
+- id: r6
+  type: kin
+  subtype: father
+  active: AIND-D00106#p2
+  passive: AIND-D00106
+  phrase: حسين بن علي
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m3
+events:
+- id: e1
+  type: travel
+  mention: m7
+  date:
+    ah: 897
+    century: assumed
+    mention: m11
+  persons:
+  - mention: m8
+  - mention: m9
+  - mention: m10
+- id: e2
+  type: travel
+  mention: m12
+assessments:
+- id: v1
+  mention: m2
+mentions:
+- id: m1
+  kind: person
+  quote: الشهاب
+  ref: AIND-D00692
+  cert: medium
+- id: m2
+  kind: assessment
+  quote: رجل خير
+- id: m3
+  kind: office
+  quote: بالترخيم
+  norm: الترخيم
+- id: m4
+  kind: person
+  quote: علي
+  ref: AIND-D07578
+- id: m5
+  kind: place
+  quote: بمكة
+  norm: مكة
+  ref: gn:104515
+- id: m6
+  kind: year
+  quote: سنة ثمان وتسعين
+  value:
+    ah: 898
+    century: assumed
+- id: m7
+  kind: event
+  quote: وكان قدمها لزوجته رفيقا لابن شيخه الشيخ مدين في موسم التي قبلها
+- id: m8
+  kind: person
+  quote: لزوجته
+  norm: زوجته
+  ref: AIND-D00106#p1
+- id: m9
+  kind: person
+  quote: لابن شيخه
+  norm: ابن شيخه
+  ref: AIND-D10987
+- id: m10
+  kind: person
+  quote: مدين
+  ref: AIND-D09892
+- id: m11
+  kind: year
+  quote: التي قبلها
+  value:
+    ah: 897
+    century: assumed
+- id: m12
+  kind: event
+  quote: رجع معه في الركب
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:03:03+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m9
+      - m10
+      open:
+      - m1
+      - m8
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:39:19+00:00'
+  reviewed:
+    persons: []
+    entities: []

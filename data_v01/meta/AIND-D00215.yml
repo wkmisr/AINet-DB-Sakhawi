@@ -1,0 +1,189 @@
+schema: aind-yaml/0.1
+id: AIND-D00215
+source:
+  uid: '627140723181'
+sex: M
+name:
+  full: إبراهيم بن عمر برهان الدين القاهري الحنبلي ويعرف بابن الصواف
+death:
+  id: d
+  date:
+    month_mention: m8
+    ah: 808-09-20
+    century: assumed
+  mention: m9
+persons:
+- id: p1
+  label: موفق الدين
+  for:
+  - m1
+  status: undetermined
+- id: p2
+  label: أباه
+  for:
+  - m12
+  status: not_found
+- id: p3
+  label: أم البدر البغدادي
+  for:
+  - m13
+  status: not_found
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m1
+  passive: AIND-D00215
+  methods:
+  - TMP-S-00008
+- id: r2
+  type: kin
+  subtype: son
+  active: m5
+  passive: AIND-D00215
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00215
+  passive: m5
+  methods:
+  - TMP-S-00008
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00215
+  passive: m6
+  methods:
+  - TMP-S-00008
+- id: r5
+  type: kin
+  subtype: father
+  active: m12
+  passive: AIND-D00215
+- id: r6
+  type: kin
+  subtype: paternal_uncle
+  active: AIND-D00215
+  passive: m13
+- id: r7
+  type: kin
+  subtype: mother
+  active: m13
+  passive: m14
+states:
+- id: s1
+  type: office
+  mention: m3
+- id: s2
+  type: office
+  mention: m15
+  holder:
+  - mention: m14
+events:
+- id: e1
+  type: learning
+  mention: m4
+assessments:
+- id: v1
+  mention: m2
+- id: v2
+  mention: m7
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m10
+  works:
+  - mention: m11
+mentions:
+- id: m1
+  kind: person
+  quote: موفق الدين
+  ref: AIND-D00215#p1
+- id: m2
+  kind: assessment
+  quote: وفضل
+- id: m3
+  kind: office
+  quote: وناب في الحكم
+  ref: TMP-O-00096
+- id: m4
+  kind: event
+  quote: درس
+- id: m5
+  kind: person
+  quote: البدر حسن
+  ref: AIND-D02509
+- id: m6
+  kind: person
+  quote: الشمس محمد بن أحمد بن علي الغزولي
+  norm: الشمس محمد بن احمد بن علي الغزولي
+  ref: AIND-D06771
+- id: m7
+  kind: assessment
+  quote: وكان فقيها فاضلا
+- id: m8
+  kind: month
+  quote: العشرين من رمضان
+  value:
+    m: 9
+    d: 20
+- id: m9
+  kind: year
+  quote: سنة ثمان
+  value:
+    ah: 808
+    century: assumed
+- id: m10
+  kind: person
+  quote: شيخنا
+  ref: AIND-D01068
+- id: m11
+  kind: work
+  quote: أنبائه
+  norm: انباءه
+  ref: TMP-T-00034
+- id: m12
+  kind: person
+  quote: أباه
+  norm: اباه
+  ref: AIND-D00215#p2
+- id: m13
+  kind: person
+  quote: أم البدر البغدادي
+  norm: ام البدر البغدادي
+  ref: AIND-D00215#p3
+- id: m14
+  kind: person
+  quote: البدر البغدادي
+  ref: AIND-D08893
+- id: m15
+  kind: office
+  quote: قاضي الحنابلة
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:05:09+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m5
+      - m6
+      - m10
+      - m13
+      - m14
+      open:
+      - m1
+      - m12
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:40:56+00:00'
+  reviewed:
+    persons: []
+    entities: []

@@ -1,0 +1,150 @@
+schema: aind-yaml/0.1
+id: AIND-D00098
+source:
+  uid: '291499933940'
+sex: M
+name:
+  full: إبراهيم بن حسن بن عجلان بن رميثة الحسني المكي أخو أحمد وبركات وعلى الآتي ذكرهم
+death:
+  id: d
+  date:
+    month_mention: m4
+    ah: 855-12-04
+    century: assumed
+  mention: m5
+  places:
+  - mention: m6
+  - mention: m14
+relations:
+- id: r1
+  type: kin
+  subtype: brother
+  active: m1
+  passive: AIND-D00098
+- id: r2
+  type: kin
+  subtype: brother
+  active: m2
+  passive: AIND-D00098
+- id: r3
+  type: kin
+  subtype: brother
+  active: m3
+  passive: AIND-D00098
+- id: r4
+  type: kin
+  subtype: father
+  active: AIND-D00098#p1
+  passive: AIND-D00098
+  phrase: حسن بن عجلان بن رميثة
+  trigger: rule
+events:
+- id: e1
+  type: other
+  mention: m8
+  persons:
+  - mention: m9
+  places:
+  - mention: m10
+- id: e2
+  type: other
+  mention: m11
+  places:
+  - mention: m12
+  - mention: m13
+persons:
+- id: p1
+  label: حسن بن عجلان بن رميثة
+  for:
+  - r4
+  status: heading
+mentions:
+- id: m1
+  kind: person
+  quote: أحمد
+  norm: احمد
+  ref: AIND-D00660
+- id: m2
+  kind: person
+  quote: وبركات
+  ref: AIND-D02180
+- id: m3
+  kind: person
+  quote: وعلى
+  norm: وعلي
+  ref: AIND-D05111
+- id: m4
+  kind: month
+  quote: رابع ذي الحجة
+  value:
+    m: 12
+    d: 4
+- id: m5
+  kind: year
+  quote: سنة خمس وخمسين
+  value:
+    ah: 855
+    century: assumed
+- id: m6
+  kind: place
+  quote: دمياط
+  ref: gn:358048
+- id: m7
+  kind: person
+  quote: علي
+  ref: AIND-D05111
+- id: m8
+  kind: event
+  quote: وكان السلطان حبسهما أولا بالبرج
+  norm: وكان السلطان حبسهما اولا بالبرج
+- id: m9
+  kind: person
+  quote: السلطان
+  ref: AIND-D02423
+  cert: medium
+- id: m10
+  kind: place
+  quote: بالبرج
+  norm: البرج
+  ref: TMP-L-00027
+- id: m11
+  kind: event
+  quote: نقلهما إلى اسكندرية ثم إلى دمياط
+  norm: نقلهما الي اسكندرية ثم الي دمياط
+- id: m12
+  kind: place
+  quote: اسكندرية
+  ref: gn:361058
+- id: m13
+  kind: place
+  quote: دمياط
+  ref: gn:358048
+- id: m14
+  kind: place
+  quote: بها
+  ref: gn:358048
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:03:00+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m2
+      - m3
+      - m7
+      - m9
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:39:26+00:00'
+  reviewed:
+    persons: []
+    entities: []

@@ -1,0 +1,194 @@
+schema: aind-yaml/0.1
+id: AIND-D00037
+source:
+  uid: '425726050368'
+sex: M
+name:
+  full: إبراهيم بن أحمد بن غنام البعلي المدني أحد مؤذنيها المقرىء والد أحمد ومحمد الآتيين ويعرف بابن علبك ولد بالمدينة ونشأ بها وسمع على البرهانين ابن فرحون وابن صديق والعلم سليمان السقا والزين أبي بكر المراغي في آخرين ورأيت وصفه بالمؤدب بالموحدة مجودا فكأنه كان مع كونه مؤذنا يؤدب الأبناء وكذا وصف بالمقرئ ورأيت من عرض عليه في سنة تسع عشرة وهذا آخر عهدي به
+birth:
+  id: b
+  places:
+  - mention: m5
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: AIND-D00037
+  passive: m3
+- id: r2
+  type: kin
+  subtype: father
+  active: AIND-D00037
+  passive: m4
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: m6
+  passive: AIND-D00037
+  methods:
+  - TMP-S-00003
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: m7
+  passive: AIND-D00037
+  methods:
+  - TMP-S-00003
+- id: r5
+  type: scholarly
+  subtype: teacher
+  active: m8
+  passive: AIND-D00037
+  methods:
+  - TMP-S-00003
+- id: r6
+  type: scholarly
+  subtype: teacher
+  active: m9
+  passive: AIND-D00037
+  methods:
+  - TMP-S-00003
+- id: r7
+  type: kin
+  subtype: father
+  active: AIND-D00037#p1
+  passive: AIND-D00037
+  phrase: أحمد بن غنام
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m1
+  places:
+  - ref: gn:109223
+- id: s2
+  type: office
+  mention: m2
+- id: s3
+  type: office
+  mention: m10
+- id: s4
+  type: office
+  mention: m11
+- id: s5
+  type: office
+  mention: m12
+- id: s6
+  type: office
+  mention: m13
+events:
+- id: e1
+  type: learning
+  mention: m14
+  date:
+    ah: 819
+    century: assumed
+    mention: m15
+persons:
+- id: p1
+  label: أحمد بن غنام
+  for:
+  - r7
+  status: heading
+mentions:
+- id: m1
+  kind: office
+  quote: مؤذنيها
+  norm: مءذنيها
+  ref: wd:Q239718
+- id: m2
+  kind: office
+  quote: المقرىء
+  norm: المقرء
+  ref: wd:Q3595924
+- id: m3
+  kind: person
+  quote: أحمد
+  norm: احمد
+  ref: AIND-D00421
+- id: m4
+  kind: person
+  quote: ومحمد
+  ref: AIND-D11015
+- id: m5
+  kind: place
+  quote: بالمدينة
+  norm: المدينة
+  ref: gn:109223
+- id: m6
+  kind: person
+  quote: ابن فرحون
+  ref: TMP-P-000097
+  cert: medium
+- id: m7
+  kind: person
+  quote: وابن صديق
+  norm: ابن صديق
+  ref: AIND-D00271
+  cert: medium
+- id: m8
+  kind: person
+  quote: والعلم سليمان السقا
+  norm: العلم سليمان السقا
+  ref: AIND-D03134
+- id: m9
+  kind: person
+  quote: والزين أبي بكر المراغي
+  norm: الزين ابي بكر المراغي
+  ref: AIND-D10690
+- id: m10
+  kind: office
+  quote: بالمؤدب
+  norm: المءدب
+  ref: TMP-O-00029
+- id: m11
+  kind: office
+  quote: مؤذنا
+  norm: مءذنا
+  ref: wd:Q239718
+- id: m12
+  kind: office
+  quote: يؤدب الأبناء
+  norm: يءدب الابناء
+  ref: TMP-O-00029
+  cert: medium
+- id: m13
+  kind: office
+  quote: بالمقرئ
+  norm: المقرء
+  ref: wd:Q3595924
+- id: m14
+  kind: event
+  quote: عرض عليه في سنة تسع عشرة
+- id: m15
+  kind: year
+  quote: سنة تسع عشرة
+  value:
+    ah: 819
+    century: assumed
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:02:00+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m3
+      - m4
+      - m6
+      - m7
+      - m8
+      - m9
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:38:33+00:00'
+  reviewed:
+    persons: []
+    entities: []

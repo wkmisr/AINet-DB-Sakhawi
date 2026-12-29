@@ -1,0 +1,165 @@
+schema: aind-yaml/0.1
+id: AIND-D00220
+source:
+  uid: '860344025599'
+sex: M
+name:
+  full: إبراهيم بن فرج الله بن عبد الكافي الإسرائيلي اليهودي الداودي العافاني هلك في يوم الجمعة عشري ذي الحجة سنة أربع وأربعين وقد زاد على السبعين أرخه المقريزي قال ولم يخلف بعده من يهود مصر مثله في كثرة حفظه نصوص التوراة وكتب الأنبياء وفي تنكسه في دينه مع حسن علاجه لمعرفته بالطب وتكسبه به وكان يقر بنبوة النبي صلى الله عليه وسلم ويجهر بأنه رسول إلى العرب ويقول في المسيح عليه السلام أنه صديق خلافا لما يقوله اليهود لعنهم الله
+death:
+  id: d
+  date:
+    month_mention: m1
+    weekday: fri
+    ah: 844-12-20
+    century: assumed
+  mention: m2
+states:
+- id: s1
+  type: office
+  mention: m11
+assessments:
+- id: v1
+  mention: m5
+  assessor: m4
+- id: v2
+  mention: m9
+  assessor: m4
+- id: v3
+  mention: m10
+  assessor: m4
+- id: v4
+  mention: m12
+  assessor: m4
+- id: v5
+  mention: m14
+  assessor: m4
+- id: v6
+  mention: m15
+  assessor: m4
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m4
+notes:
+- type: left_out
+  text: «النبي» (item 13) is not kept as a person mention
+- type: left_out
+  text: «المسيح» (item 16) is not kept as a person mention
+persons:
+- id: p1
+  label: فرج الله بن عبد الكافي
+  for:
+  - r1
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: AIND-D00220#p1
+  passive: AIND-D00220
+  phrase: فرج الله بن عبد الكافي
+  trigger: rule
+mentions:
+- id: m1
+  kind: month
+  quote: يوم الجمعة عشري ذي الحجة
+  value:
+    m: 12
+    d: 20
+    weekday: fri
+- id: m2
+  kind: year
+  quote: سنة أربع وأربعين
+  norm: سنة اربع واربعين
+  value:
+    ah: 844
+    century: assumed
+- id: m3
+  kind: age
+  quote: زاد على السبعين
+  norm: زاد علي السبعين
+  value:
+    years: 70
+- id: m4
+  kind: person
+  quote: المقريزي
+  ref: AIND-D01026
+- id: m5
+  kind: assessment
+  quote: ولم يخلف بعده من يهود مصر مثله في كثرة حفظه نصوص التوراة وكتب الأنبياء
+  norm: ولم يخلف بعده من يهود مصر مثله في كثرة حفظه نصوص التوراة وكتب الانبياء
+  speaker: quoted
+  by: m4
+- id: m6
+  kind: place
+  quote: مصر
+  ref: gn:352261
+  speaker: quoted
+  by: m4
+- id: m7
+  kind: work
+  quote: التوراة
+  speaker: quoted
+  by: m4
+- id: m9
+  kind: assessment
+  quote: تنكسه في دينه
+  speaker: quoted
+  by: m4
+- id: m10
+  kind: assessment
+  quote: حسن علاجه لمعرفته بالطب
+  speaker: quoted
+  by: m4
+- id: m11
+  kind: office
+  quote: بالطب
+  norm: الطب
+  ref: TMP-O-00108
+  cert: medium
+  speaker: quoted
+  by: m4
+- id: m12
+  kind: assessment
+  quote: وكان يقر بنبوة النبي
+  cert: low
+  speaker: quoted
+  by: m4
+- id: m14
+  kind: assessment
+  quote: ويجهر بأنه رسول إلى العرب
+  norm: ويجهر بانه رسول الي العرب
+  cert: low
+  speaker: quoted
+  by: m4
+- id: m15
+  kind: assessment
+  quote: ويقول في المسيح عليه السلام أنه صديق خلافا لما يقوله اليهود
+  norm: ويقول في المسيح عليه السلام انه صديق خلافا لما يقوله اليهود
+  cert: low
+  speaker: quoted
+  by: m4
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:05:26+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m4
+      - m13
+      - m16
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:40:58+00:00'
+  reviewed:
+    persons: []
+    entities: []

@@ -1,0 +1,230 @@
+schema: aind-yaml/0.1
+id: AIND-D00283
+source:
+  uid: '241130537599'
+sex: M
+name:
+  full: إبراهيم بن محمد بن عبد المحسن بن خولان الدمشقي الحنفي
+death:
+  id: d
+  places:
+  - mention: m14
+  date:
+    ah: 803
+    century: assumed
+  mention: m15
+persons:
+- id: p1
+  label: أبي جعفر الغرناطي المعروف بابن الشرقي
+  for:
+  - m7
+  status: not_found
+- id: p2
+  label: أبي جعفر الغرناطي
+  for:
+  - m16
+  status: not_found
+- id: p3
+  label: محمد بن عبد المحسن بن خولان
+  for:
+  - r4
+  status: heading
+relations:
+- id: r1
+  type: social
+  subtype: colleague
+  active: m1
+  passive: AIND-D00283
+  phrase: رافق
+- id: r2
+  type: social
+  subtype: patron
+  active: m12
+  passive: AIND-D00283
+  phrase: يلازم
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: m16
+  passive: AIND-D00283
+  methods:
+  - TMP-S-00003
+- id: r4
+  type: kin
+  subtype: father
+  active: AIND-D00283#p3
+  passive: AIND-D00283
+  phrase: محمد بن عبد المحسن بن خولان
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m4
+- id: s2
+  type: office
+  mention: m10
+assessments:
+- id: v1
+  mention: m6
+  assessor: m1
+- id: v2
+  mention: m13
+  assessor: m1
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m1
+  works:
+  - mention: m2
+- id: c2
+  mention: null
+  persons:
+  - mention: m19
+  works:
+  - mention: m20
+mentions:
+- id: m1
+  kind: person
+  quote: شيخنا
+  ref: AIND-D01068
+- id: m2
+  kind: work
+  quote: معجمه
+  ref: TMP-T-00104
+- id: m3
+  kind: place
+  quote: بالقاهرة
+  norm: القاهرة
+  ref: gn:360630
+  speaker: quoted
+  by: m1
+- id: m4
+  kind: office
+  quote: وكالة بيت المال
+  norm: الة بيت المال
+  ref: TMP-O-00046
+  speaker: quoted
+  by: m1
+- id: m5
+  kind: place
+  quote: بدمشق
+  norm: دمشق
+  ref: gn:170654
+  speaker: quoted
+  by: m1
+- id: m6
+  kind: assessment
+  quote: وكانت لديه فضائل
+  norm: وكانت لديه فضاءل
+  speaker: quoted
+  by: m1
+- id: m7
+  kind: person
+  quote: أبي جعفر الغرناطي المعروف بابن الشرقي
+  norm: ابو جعفر الغرناطي المعروف بابن الشرقي
+  ref: AIND-D00283#p1
+  speaker: quoted
+  by: m1
+- id: m8
+  kind: person
+  quote: المقريزي
+  ref: AIND-D01026
+- id: m9
+  kind: work
+  quote: تاريخ مصر
+- id: m10
+  kind: office
+  quote: وكالة بيت المال
+  norm: الة بيت المال
+  ref: TMP-O-00046
+  speaker: quoted
+  by: m1
+- id: m11
+  kind: place
+  quote: بدمشق
+  norm: دمشق
+  ref: gn:170654
+  speaker: quoted
+  by: m1
+- id: m12
+  kind: person
+  quote: يلبغا السالمي
+  ref: AIND-D10416
+  cert: medium
+  speaker: quoted
+  by: m1
+- id: m13
+  kind: assessment
+  quote: وكان لطيف المحاضرة
+  speaker: quoted
+  by: m1
+- id: m14
+  kind: place
+  quote: بدمشق
+  norm: دمشق
+  ref: gn:170654
+  speaker: quoted
+  by: m1
+- id: m15
+  kind: year
+  quote: سنة ثلاث
+  value:
+    ah: 803
+    century: assumed
+  speaker: quoted
+  by: m1
+- id: m16
+  kind: person
+  quote: أبي جعفر الغرناطي
+  norm: ابو جعفر الغرناطي
+  ref: AIND-D00283#p2
+  speaker: quoted
+  by: m1
+- id: m17
+  kind: place
+  quote: حلب
+  ref: gn:170063
+  speaker: quoted
+  by: m1
+- id: m18
+  kind: place
+  quote: بالقاهرة
+  norm: القاهرة
+  ref: gn:360630
+  speaker: quoted
+  by: m1
+- id: m19
+  kind: person
+  quote: المقريزي
+  ref: AIND-D01026
+- id: m20
+  kind: work
+  quote: عقوده
+  ref: TMP-T-00122
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:06:46+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m12
+      open:
+      - m7
+      - m8
+      - m16
+      - m19
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:42:09+00:00'
+  reviewed:
+    persons: []
+    entities: []

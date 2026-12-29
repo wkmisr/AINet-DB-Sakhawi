@@ -1,0 +1,54 @@
+schema: aind-yaml/0.1
+id: AIND-D00057
+source:
+  uid: '392683323523'
+sex: M
+name:
+  full: إبراهيم بن أحمد الجبرتي ممن أخذ عن شيخنا وما علمت الآن من خبره شيئا
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m1
+  passive: AIND-D00057
+  methods:
+  - TMP-S-00008
+- id: r2
+  type: kin
+  subtype: father
+  active: AIND-D00057#p1
+  passive: AIND-D00057
+  phrase: أحمد
+  trigger: rule
+persons:
+- id: p1
+  label: أحمد
+  for:
+  - r2
+  status: heading
+mentions:
+- id: m1
+  kind: person
+  quote: شيخنا
+  ref: AIND-D01068
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:02:20+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:38:45+00:00'
+  reviewed:
+    persons: []
+    entities: []

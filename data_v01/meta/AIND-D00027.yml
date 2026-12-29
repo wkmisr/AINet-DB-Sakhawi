@@ -1,0 +1,129 @@
+schema: aind-yaml/0.1
+id: AIND-D00027
+source:
+  uid: '588217581615'
+sex: M
+name:
+  full: إبراهيم بن أحمد بن عبد الرحمن بن محمد بن يوسف بن أحمد بن عبد الدائم سعد الدين بن تقى الدين بن ناظر الجيش المحب الحلبي الاصل المصري القاهري خال الولوي ابن تقى الدين البلقيني فأمه كافية أخت هذا كان كاتبا في بعض الدواوين ورأيت نسبه هكذا بخط ابن قمر وقد سمع بقراءته على جارهم البدر بن البلسي سداسيات الرازي ومات في صفر سنة اثنتين وستين أو التي قبلها عفا الله عنه
+death:
+  id: d
+  date:
+    month_mention: m7
+    ah: 862-02
+    century: assumed
+  mention: m8
+relations:
+- id: r1
+  type: kin
+  subtype: maternal_uncle
+  active: AIND-D00027
+  passive: m1
+- id: r2
+  type: kin
+  subtype: mother
+  active: m2
+  passive: m1
+- id: r3
+  type: kin
+  subtype: sister
+  active: m2
+  passive: AIND-D00027
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: m5
+  passive: AIND-D00027
+  methods:
+  - TMP-S-00003
+- id: r5
+  type: kin
+  subtype: father
+  active: AIND-D00027#p1
+  passive: AIND-D00027
+  phrase: أحمد بن عبد الرحمن بن محمد بن يوسف بن أحمد بن عبد الدائم
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m3
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m4
+persons:
+- id: p1
+  label: أحمد بن عبد الرحمن بن محمد بن يوسف بن أحمد بن عبد الدائم
+  for:
+  - r5
+  status: heading
+mentions:
+- id: m1
+  kind: person
+  quote: الولوي ابن تقى الدين البلقيني
+  norm: الولوي ابن تقي الدين البلقيني
+  ref: AIND-D01520
+- id: m2
+  kind: person
+  quote: كافية
+  ref: AIND-D13559
+- id: m3
+  kind: office
+  quote: كاتبا
+  ref: TMP-O-00010
+- id: m4
+  kind: person
+  quote: ابن قمر
+  ref: AIND-D08055
+  cert: medium
+- id: m5
+  kind: person
+  quote: البدر بن البلسي
+  ref: TMP-P-000243
+  cert: medium
+- id: m6
+  kind: work
+  quote: سداسيات الرازي
+  ref: TMP-T-00023
+- id: m7
+  kind: month
+  quote: صفر
+  value:
+    m: 2
+- id: m8
+  kind: year
+  quote: سنة اثنتين وستين
+  value:
+    ah: 862
+    century: assumed
+- id: m9
+  kind: year
+  quote: التي قبلها
+  cert: low
+  value:
+    ah: 861
+    century: assumed
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:01:34+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m2
+      - m5
+      open:
+      - m4
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:38:25+00:00'
+  reviewed:
+    persons: []
+    entities: []

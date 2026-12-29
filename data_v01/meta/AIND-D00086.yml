@@ -1,0 +1,97 @@
+schema: aind-yaml/0.1
+id: AIND-D00086
+source:
+  uid: '203109171411'
+sex: M
+name:
+  full: إبراهيم بن أبي بكر بن محمود بن إبراهيم بن محمود بن أبي بكر صلاح الدين بن التقي بن النور بن المعلي الحموي الحنفي شقيق عبد الرحمن الآتي وأبوهما
+relations:
+- id: r1
+  type: kin
+  subtype: brother
+  active: m1
+  passive: AIND-D00086
+- id: r2
+  type: kin
+  subtype: father
+  active: m2
+  passive: AIND-D00086
+- id: r3
+  type: kin
+  subtype: father
+  active: m2
+  passive: m1
+- id: r4
+  type: social
+  subtype: predecessor
+  active: m3
+  passive: AIND-D00086
+states:
+- id: s1
+  type: office
+  mention: m5
+  dates:
+  - ah: 893
+    century: assumed
+    mention: m4
+assessments:
+- id: v1
+  mention: m6
+mentions:
+- id: m1
+  kind: person
+  quote: عبد الرحمن
+  ref: AIND-D03613
+- id: m2
+  kind: person
+  quote: وأبوهما
+  norm: وابوهما
+  ref: AIND-D10881
+- id: m3
+  kind: person
+  quote: أبيه
+  norm: ابيه
+  ref: AIND-D10881
+- id: m4
+  kind: year
+  quote: سنة ثلاث وتسعين
+  value:
+    ah: 893
+    century: assumed
+- id: m5
+  kind: office
+  quote: قضاء الحنفية
+  ref: TMP-O-00261
+- id: m6
+  kind: assessment
+  quote: وهو اصغر من أخيه سنا وفضلا
+  norm: وهو اصغر من اخيه سنا وفضلا
+- id: m7
+  kind: person
+  quote: أخيه
+  norm: اخيه
+  ref: AIND-D03613
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:02:49+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m2
+      - m3
+      - m7
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:39:10+00:00'
+  reviewed:
+    persons: []
+    entities: []

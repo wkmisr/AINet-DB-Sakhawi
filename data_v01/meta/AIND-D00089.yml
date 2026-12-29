@@ -1,0 +1,77 @@
+schema: aind-yaml/0.1
+id: AIND-D00089
+source:
+  uid: '168812347607'
+sex: M
+name:
+  full: إبراهيم بن ثابت نزيل بجاية مات سنة خمسين
+death:
+  id: d
+  date:
+    ah: 850
+    century: assumed
+  mention: m3
+events:
+- id: e1
+  type: travel
+  mention: m1
+  places:
+  - mention: m2
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m4
+persons:
+- id: p1
+  label: ثابت
+  for:
+  - r1
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: AIND-D00089#p1
+  passive: AIND-D00089
+  phrase: ثابت
+  trigger: rule
+mentions:
+- id: m1
+  kind: event
+  quote: نزيل بجاية
+- id: m2
+  kind: place
+  quote: بجاية
+  ref: gn:2505329
+- id: m3
+  kind: year
+  quote: سنة خمسين
+  value:
+    ah: 850
+    century: assumed
+- id: m4
+  kind: person
+  quote: ابن عزم
+  ref: AIND-D08351
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:02:49+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m4
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:39:05+00:00'
+  reviewed:
+    persons: []
+    entities: []

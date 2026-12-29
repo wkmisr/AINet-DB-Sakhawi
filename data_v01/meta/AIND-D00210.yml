@@ -1,0 +1,192 @@
+schema: aind-yaml/0.1
+id: AIND-D00210
+source:
+  uid: '831583683042'
+sex: M
+name:
+  full: إبراهيم بن عمر بن عثمان بن علي برهان الدين الخوارزمي الدمشقي الشافعي أخو الشهاب أحمد الآتي وذاك الأكبر ويعرف بابن قرا
+death:
+  id: d
+  places:
+  - mention: m5
+  date:
+    month_mention: m6
+    ah: 878-05-10
+    century: assumed
+  mention: m7
+relations:
+- id: r1
+  type: kin
+  subtype: brother
+  active: m1
+  passive: AIND-D00210
+- id: r2
+  type: kin
+  subtype: father
+  active: AIND-D00210#p1
+  passive: AIND-D00210
+  phrase: عمر بن عثمان بن علي
+  trigger: rule
+events:
+- id: e1
+  type: learning
+  mention: m3
+  date:
+    ah: 873
+    century: assumed
+    mention: m4
+- id: e2
+  type: other
+  mention: m18
+- id: e3
+  type: other
+  mention: m19
+assessments:
+- id: v1
+  mention: m8
+- id: v2
+  mention: m10
+- id: v3
+  mention: m12
+  assessor: m11
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m13
+persons:
+- id: p1
+  label: عمر بن عثمان بن علي
+  for:
+  - r2
+  status: heading
+mentions:
+- id: m1
+  kind: person
+  quote: الشهاب أحمد
+  norm: الشهاب احمد
+  ref: AIND-D01125
+- id: m2
+  kind: person
+  quote: رأيته
+  norm: رايته
+  ref: AIND-D07578
+  cert: low
+- id: m3
+  kind: event
+  quote: كتب في بعض الاستدعاآت سنة ثلاث وسبعين
+  norm: كتب في بعض الاستدعاات سنة ثلاث وسبعين
+- id: m4
+  kind: year
+  quote: سنة ثلاث وسبعين
+  value:
+    ah: 873
+    century: assumed
+- id: m5
+  kind: place
+  quote: بدمشق
+  norm: دمشق
+  ref: gn:170654
+- id: m6
+  kind: month
+  quote: عاشر جمادى الأولى
+  norm: عاشر جمادي الاولي
+  value:
+    m: 5
+    d: 10
+- id: m7
+  kind: year
+  quote: سنة ثمان وسبعين
+  value:
+    ah: 878
+    century: assumed
+- id: m8
+  kind: assessment
+  quote: وكان صالحا ذا تهجد كثير وصيام وعمامة صغيرة تشبه أبناء الترك وجلالة عند الخاصة والعامة
+  norm: وكان صالحا ذا تهجد كثير وصيام وعمامة صغيرة تشبه ابناء الترك وجلالة عند الخاصة والعامة
+- id: m9
+  kind: person
+  quote: أخوه
+  norm: اخوه
+  ref: AIND-D01125
+- id: m10
+  kind: assessment
+  quote: كان يجله كثيرا مما هو جدير به
+- id: m11
+  kind: person
+  quote: العلاء البخاري
+  ref: AIND-D09233
+  cert: medium
+- id: m12
+  kind: assessment
+  quote: أنت في بركة إبراهيم
+  norm: انت في بركة ابراهيم
+  speaker: quoted
+  by: m11
+- id: m13
+  kind: person
+  quote: أخيه
+  norm: اخيه
+  ref: AIND-D01125
+- id: m14
+  kind: person
+  quote: سليما
+  ref: AIND-D03180
+  speaker: quoted
+  by: m13
+- id: m15
+  kind: place
+  quote: دمشق
+  ref: gn:170654
+  speaker: quoted
+  by: m13
+- id: m16
+  kind: place
+  quote: الشام
+  ref: TMP-L-00002
+  speaker: quoted
+  by: m13
+- id: m17
+  kind: institution
+  quote: خمارة
+  cert: low
+  speaker: quoted
+  by: m13
+- id: m18
+  kind: event
+  quote: وذهبوا وأنا وإياه معهم ليريقوا ما فيها من الخمر
+  norm: وذهبوا وانا واياه معهم ليريقوا ما فيها من الخمر
+  speaker: quoted
+  by: m13
+- id: m19
+  kind: event
+  quote: أكب على قدميه وقبلهما
+  norm: اكب علي قدميه وقبلهما
+  cert: low
+  speaker: quoted
+  by: m13
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:05:04+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m9
+      - m13
+      - m14
+      open:
+      - m11
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:41:12+00:00'
+  reviewed:
+    persons: []
+    entities: []

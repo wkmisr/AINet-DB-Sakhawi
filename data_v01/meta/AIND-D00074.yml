@@ -1,0 +1,160 @@
+schema: aind-yaml/0.1
+id: AIND-D00074
+source:
+  uid: '115238502569'
+sex: M
+name:
+  full: إبراهيم بن أبي بكر بن أحمد بن علي الصالحي الدمشقي ويعرف بابن البيطار أخو بركة الآتية في النساء لقيته بصالحية دمشق وهو متوعك كثير البكاء والتأوه لما يقاسي من الألم فظن بعض من لا تمييز له في هذا إختلاطه فلم أقرأ عليه لذلك شيئا ولكن استجزته في استدعاء الولد فأجاز ومات بعد ذلك بنحو شهر في ثاني عشر رجب سنة تسع وخمسين في نحو الثمانين ودفن من الغد بسفح قاسيون وقد قرأ عليه بعض من هناك من طلبة الحديث جزءا من المختارة للضياء بحضوره له في الأولي على
+death:
+  id: d
+  date:
+    month_mention: m8
+    ah: 859-07-12
+    century: assumed
+  mention: m9
+  places:
+  - mention: m11
+    role: burial
+persons:
+- id: p1
+  label: الولد
+  for:
+  - m7
+  status: undetermined
+- id: p2
+  label: أبي بكر بن أحمد بن علي
+  for:
+  - r5
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: sister
+  active: m1
+  passive: AIND-D00074
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00074
+  passive: m6
+  methods:
+  - TMP-S-00004
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00074
+  passive: m7
+  methods:
+  - TMP-S-00004
+- id: r4
+  type: kin
+  subtype: son
+  active: m7
+  passive: m6
+  cert: low
+- id: r5
+  type: kin
+  subtype: father
+  active: AIND-D00074#p2
+  passive: AIND-D00074
+  phrase: أبي بكر بن أحمد بن علي
+  trigger: rule
+events:
+- id: e1
+  type: other
+  mention: m4
+- id: e2
+  type: learning
+  mention: m12
+  works:
+  - mention: m13
+assessments:
+- id: v1
+  mention: m5
+notes:
+- type: left_out
+  text: «للضياء» (item 14) is not kept as a person mention
+mentions:
+- id: m1
+  kind: person
+  quote: بركة
+  ref: AIND-D12907
+- id: m2
+  kind: person
+  quote: لقيته
+  ref: AIND-D07578
+- id: m3
+  kind: place
+  quote: بصالحية دمشق
+  norm: صالحية دمشق
+  ref: TMP-L-00003
+- id: m4
+  kind: event
+  quote: وهو متوعك كثير البكاء والتأوه لما يقاسي من الألم
+  norm: وهو متوعك كثير البكاء والتاوه لما يقاسي من الالم
+- id: m5
+  kind: assessment
+  quote: فظن بعض من لا تمييز له في هذا إختلاطه
+  norm: فظن بعض من لا تمييز له في هذا اختلاطه
+- id: m6
+  kind: person
+  quote: استجزته
+  ref: AIND-D07578
+- id: m7
+  kind: person
+  quote: الولد
+  ref: AIND-D00074#p1
+- id: m8
+  kind: month
+  quote: ثاني عشر رجب
+  value:
+    m: 7
+    d: 12
+- id: m9
+  kind: year
+  quote: سنة تسع وخمسين
+  value:
+    ah: 859
+    century: assumed
+- id: m10
+  kind: age
+  quote: نحو الثمانين
+  value:
+    years: 80
+- id: m11
+  kind: place
+  quote: بسفح قاسيون
+  norm: سفح قاسيون
+  ref: TMP-L-00278
+- id: m12
+  kind: event
+  quote: وقد قرأ عليه بعض من هناك من طلبة الحديث جزءا من المختارة للضياء بحضوره له في الأولي على
+  norm: وقد قرا عليه بعض من هناك من طلبة الحديث جزءا من المختارة للضياء بحضوره له في الاولي علي
+  cert: low
+- id: m13
+  kind: work
+  quote: المختارة
+  ref: TMP-T-00001
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:02:42+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m14
+      open:
+      - m7
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:39:00+00:00'
+  reviewed:
+    persons: []
+    entities: []

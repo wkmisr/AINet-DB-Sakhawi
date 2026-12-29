@@ -1,0 +1,96 @@
+schema: aind-yaml/0.1
+id: AIND-D00082
+source:
+  uid: '707822354625'
+sex: M
+name:
+  full: 'إبراهيم بن أبي بكر المسمى محمد بن محمد بن محمد علي الخوافي الشهير والده كما سيأتي قدم معه إلى القاهرة في سنة أربع وعشرين فقال لشيخنا حين مدح والده بما سيأتي : %~% شهاب المجد من شرف وقدر %~% علا مستغنيا عن الأتصاف %~% %~% محيط العلم طود العلم حقا %~% له الفضل العظيم بلا خلاف %~% وما علمت متى مات'
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: m1
+  passive: AIND-D00082
+- id: r2
+  type: social
+  subtype: companion
+  active: AIND-D00082
+  passive: m1
+  phrase: قدم
+- id: r3
+  type: social
+  subtype: other
+  active: AIND-D00082
+  passive: m5
+  phrase: قال
+  cert: low
+- id: r4
+  type: social
+  subtype: other
+  active: m5
+  passive: m1
+  phrase: مدح والده
+events:
+- id: e1
+  type: travel
+  mention: m2
+  date:
+    ah: 824
+    century: assumed
+    mention: m4
+  places:
+  - mention: m3
+mentions:
+- id: m1
+  kind: person
+  quote: والده
+  norm: الده
+  ref: AIND-D09164
+- id: m2
+  kind: event
+  quote: قدم معه إلى القاهرة في سنة أربع وعشرين
+  norm: قدم معه الي القاهرة في سنة اربع وعشرين
+- id: m3
+  kind: place
+  quote: القاهرة
+  ref: gn:360630
+- id: m4
+  kind: year
+  quote: سنة أربع وعشرين
+  norm: سنة اربع وعشرين
+  value:
+    ah: 824
+    century: assumed
+- id: m5
+  kind: person
+  quote: لشيخنا
+  norm: شيخنا
+  ref: AIND-D01068
+- id: m6
+  kind: person
+  quote: والده
+  norm: الده
+  ref: AIND-D09164
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:02:47+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m5
+      - m6
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:39:14+00:00'
+  reviewed:
+    persons: []
+    entities: []

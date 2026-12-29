@@ -1,0 +1,198 @@
+schema: aind-yaml/0.1
+id: AIND-D00067
+source:
+  uid: '190945689754'
+sex: M
+name:
+  full: إبراهيم بن الظاهر برقوق بن أنس الجركسي القاهري أخو الناصر فرح والمنصور عبد العزيز وهذا أصغر الثلاثة سكن مع أخيه المنصور بالقلعة فلما ملكوا أخاه بعد إختفاء أخيهما الناصر وعاد إلى المملكة استمرا مقيمين إلى أن أرسل بهما إلى اسكندرية ورتب لهما في كل يوم للنفقة خمسة آلاف ولم يلبث أن مات كل منهما في ليلة سابع ربيع الثاني سنة تسع يقال مسمومين ودفنا ثم نقلا لتربة أبيهما بالصحراء كما سيأتي في أخيه
+death:
+  id: d
+  date:
+    month_mention: m14
+    ah: 809-04-07
+    century: assumed
+  mention: m15
+  places:
+  - mention: m17
+    role: burial
+  - mention: m18
+    role: burial
+relations:
+- id: r1
+  type: kin
+  subtype: brother
+  active: m1
+  passive: AIND-D00067
+- id: r2
+  type: kin
+  subtype: brother
+  active: m2
+  passive: AIND-D00067
+- id: r3
+  type: social
+  subtype: companion
+  active: m4
+  passive: AIND-D00067
+  phrase: سكن
+- id: r4
+  type: kin
+  subtype: father
+  active: AIND-D00067#p1
+  passive: AIND-D00067
+  phrase: الظاهر برقوق بن أنس
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m6
+  holder:
+  - mention: m7
+- id: s2
+  type: office
+  mention: m9
+  holder:
+  - mention: m8
+events:
+- id: e1
+  type: travel
+  mention: m3
+  persons:
+  - mention: m4
+  places:
+  - mention: m5
+- id: e2
+  type: travel
+  mention: m10
+- id: e3
+  type: travel
+  mention: m11
+  places:
+  - mention: m12
+- id: e4
+  type: other
+  mention: m13
+- id: e5
+  type: other
+  mention: m16
+persons:
+- id: p1
+  label: الظاهر برقوق بن أنس
+  for:
+  - r4
+  status: heading
+mentions:
+- id: m1
+  kind: person
+  quote: الناصر فرح
+  ref: AIND-D06160
+- id: m2
+  kind: person
+  quote: والمنصور عبد العزيز
+  norm: المنصور عبد العزيز
+  ref: AIND-D03963
+- id: m3
+  kind: event
+  quote: سكن مع أخيه المنصور بالقلعة
+  norm: سكن مع اخيه المنصور بالقلعة
+- id: m4
+  kind: person
+  quote: المنصور
+  ref: AIND-D03963
+- id: m5
+  kind: place
+  quote: بالقلعة
+  norm: القلعة
+  ref: TMP-L-00193
+- id: m6
+  kind: office
+  quote: ملكوا
+  ref: TMP-O-00177
+  cert: low
+- id: m7
+  kind: person
+  quote: أخاه
+  norm: اخاه
+  ref: AIND-D03963
+- id: m8
+  kind: person
+  quote: الناصر
+  ref: AIND-D06160
+- id: m9
+  kind: office
+  quote: المملكة
+  ref: TMP-O-00177
+  cert: medium
+- id: m10
+  kind: event
+  quote: استمرا مقيمين
+- id: m11
+  kind: event
+  quote: أرسل بهما إلى اسكندرية
+  norm: ارسل بهما الي اسكندرية
+- id: m12
+  kind: place
+  quote: اسكندرية
+  ref: gn:361058
+- id: m13
+  kind: event
+  quote: ورتب لهما في كل يوم للنفقة خمسة آلاف
+  norm: ورتب لهما في كل يوم للنفقة خمسة الاف
+- id: m14
+  kind: month
+  quote: ليلة سابع ربيع الثاني
+  value:
+    m: 4
+    d: 7
+- id: m15
+  kind: year
+  quote: سنة تسع
+  value:
+    ah: 809
+    century: assumed
+- id: m16
+  kind: event
+  quote: يقال مسمومين
+  cert: low
+- id: m17
+  kind: institution
+  quote: لتربة أبيهما
+  norm: تربة ابيهما
+  ref: wd:Q56284343
+  cert: medium
+- id: m18
+  kind: place
+  quote: بالصحراء
+  norm: الصحراء
+  ref: TMP-L-00289
+- id: m19
+  kind: person
+  quote: أخيه
+  norm: اخيه
+  ref: AIND-D03963
+  cert: medium
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:02:38+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m2
+      - m4
+      - m7
+      - m8
+      - m19
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:39:03+00:00'
+  reviewed:
+    persons: []
+    entities: []

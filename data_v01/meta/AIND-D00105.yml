@@ -1,0 +1,90 @@
+schema: aind-yaml/0.1
+id: AIND-D00105
+source:
+  uid: '239377318143'
+sex: M
+name:
+  full: إبراهيم بن حسن بن إبراهيم بن حمزة بن أبي بكر بن عمر الخالدي المخزومي التلوي نسبة لقرية بظاهر اسعرد ويعرف بالحصني مع كونه لم يسكنها فضلا عن كونه منها كان جليلا مبجلا في جماعة الحصنيين ونحوهم مع فضل وخير
+death:
+  id: d
+  date:
+    ah: 869
+    century: assumed
+  mention: m4
+  places:
+  - mention: m5
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: AIND-D00105
+  passive: m6
+- id: r2
+  type: kin
+  subtype: father
+  active: AIND-D00105#p1
+  passive: AIND-D00105
+  phrase: حسن بن إبراهيم بن حمزة بن أبي بكر بن عمر
+  trigger: rule
+events:
+- id: e1
+  type: travel
+  mention: m2
+  polarity: negative
+assessments:
+- id: v1
+  mention: m3
+persons:
+- id: p1
+  label: حسن بن إبراهيم بن حمزة بن أبي بكر بن عمر
+  for:
+  - r2
+  status: heading
+mentions:
+- id: m1
+  kind: place
+  quote: اسعرد
+  ref: TMP-L-00343
+- id: m2
+  kind: event
+  quote: لم يسكنها
+- id: m3
+  kind: assessment
+  quote: كان جليلا مبجلا في جماعة الحصنيين ونحوهم مع فضل وخير
+- id: m4
+  kind: year
+  quote: سنة تسع وستين
+  value:
+    ah: 869
+    century: assumed
+- id: m5
+  kind: place
+  quote: بالقاهرة
+  norm: القاهرة
+  ref: gn:360630
+- id: m6
+  kind: person
+  quote: حسن
+  ref: AIND-D02508
+  cert: medium
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:02:54+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled: []
+      open:
+      - m6
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:39:15+00:00'
+  reviewed:
+    persons: []
+    entities: []

@@ -1,0 +1,209 @@
+schema: aind-yaml/0.1
+id: AIND-D00176
+source:
+  uid: '574913249709'
+sex: M
+name:
+  full: إبراهيم بن علي بن إبراهيم بن إسماعيل بن محمد برهان الدين المناوي الأصل القاهري أخو أحمد ومحمد الشويهد كان من أهل القرآن وممن يذكر بملاه بالنسبة لأخويه مع ضيق المصرف والتقلل من العيال والملازمة لحضور الصلاحية إلى أن انقطع وأقام مدة فخشي ابن أخيه المستحق لميراثه على ما بيده فحازه وزاد في التقتير عليه فلم يعدم من يرافعه حتى أخذ منه ووضع تحت يد الشافعي وفرض له ولجاريته ما يكفيهما حتى مات قريب التسعين بعد أن وقف داره على ابنتي أخويه رحمه الله
+death:
+  id: d
+  date:
+    ah: 890
+    century: assumed
+  mention: m19
+persons:
+- id: p1
+  label: ابن أخيه
+  for:
+  - m11
+  status: undetermined
+- id: p2
+  label: الشافعي
+  for:
+  - m16
+  status: undetermined
+- id: p3
+  label: ولجاريته
+  for:
+  - m18
+  status: not_found
+- id: p4
+  label: علي بن إبراهيم بن إسماعيل بن محمد
+  for:
+  - r5
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: brother
+  active: m1
+  passive: AIND-D00176
+- id: r2
+  type: kin
+  subtype: brother
+  active: m2
+  passive: AIND-D00176
+- id: r3
+  type: kin
+  subtype: siblings_child
+  active: m11
+  passive: AIND-D00176
+- id: r4
+  type: social
+  subtype: patron
+  active: AIND-D00176
+  passive: m18
+- id: r5
+  type: kin
+  subtype: father
+  active: AIND-D00176#p4
+  passive: AIND-D00176
+  phrase: علي بن إبراهيم بن إسماعيل بن محمد
+  trigger: rule
+events:
+- id: e1
+  type: learning
+  mention: m8
+  orgs:
+  - mention: m9
+- id: e2
+  type: other
+  mention: m10
+- id: e3
+  type: other
+  mention: m12
+- id: e4
+  type: other
+  mention: m13
+- id: e5
+  type: other
+  mention: m14
+- id: e6
+  type: other
+  mention: m15
+  persons:
+  - mention: m16
+- id: e7
+  type: other
+  mention: m17
+  persons:
+  - mention: m18
+- id: e8
+  type: other
+  mention: m20
+assessments:
+- id: v1
+  mention: m3
+- id: v2
+  mention: m5
+- id: v3
+  mention: m7
+notes:
+- type: left_out
+  text: «لأخويه» (item 6) is not kept as a person mention
+- type: left_out
+  text: «ابنتي أخويه» (item 21) is not kept as a person mention
+mentions:
+- id: m1
+  kind: person
+  quote: أحمد
+  norm: احمد
+  ref: AIND-D00973
+- id: m2
+  kind: person
+  quote: محمد الشويهد
+  ref: AIND-D07977
+- id: m3
+  kind: assessment
+  quote: كان من أهل القرآن
+  norm: كان من اهل القران
+- id: m4
+  kind: work
+  quote: القرآن
+  norm: القران
+  ref: TMP-T-00095
+- id: m5
+  kind: assessment
+  quote: وممن يذكر بملاه بالنسبة لأخويه
+  norm: وممن يذكر بملاه بالنسبة لاخويه
+- id: m7
+  kind: assessment
+  quote: ضيق المصرف والتقلل من العيال
+- id: m8
+  kind: event
+  quote: والملازمة لحضور الصلاحية
+  cert: low
+- id: m9
+  kind: institution
+  quote: الصلاحية
+- id: m10
+  kind: event
+  quote: انقطع وأقام مدة
+  norm: انقطع واقام مدة
+- id: m11
+  kind: person
+  quote: ابن أخيه
+  norm: ابن اخيه
+  ref: AIND-D00176#p1
+- id: m12
+  kind: event
+  quote: فحازه
+- id: m13
+  kind: event
+  quote: وزاد في التقتير عليه
+- id: m14
+  kind: event
+  quote: فلم يعدم من يرافعه حتى أخذ منه
+  norm: فلم يعدم من يرافعه حتي اخذ منه
+- id: m15
+  kind: event
+  quote: ووضع تحت يد الشافعي
+- id: m16
+  kind: person
+  quote: الشافعي
+  ref: AIND-D00176#p2
+- id: m17
+  kind: event
+  quote: وفرض له ولجاريته ما يكفيهما
+- id: m18
+  kind: person
+  quote: ولجاريته
+  ref: AIND-D00176#p3
+- id: m19
+  kind: year
+  quote: قريب التسعين
+  cert: low
+  value:
+    ah: 890
+    century: assumed
+- id: m20
+  kind: event
+  quote: وقف داره على ابنتي أخويه
+  norm: وقف داره علي ابنتي اخويه
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:04:10+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m2
+      - m18
+      open:
+      - m6
+      - m11
+      - m16
+      - m21
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:40:13+00:00'
+  reviewed:
+    persons: []
+    entities: []

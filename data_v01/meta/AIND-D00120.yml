@@ -1,0 +1,116 @@
+schema: aind-yaml/0.1
+id: AIND-D00120
+source:
+  uid: '948483129645'
+sex: M
+name:
+  full: إبراهيم بن داود السرحموشي الدمشقي كان رجلا حسنا يحب الفقراء ويكثر الضيافة مع فقره وقد ولي في آخر عمره مشيخة الخانقاه النجيبية وسكنها إلى أن مات في رمضان سنة خمس وله ستون سنة
+death:
+  id: d
+  date:
+    month_mention: m7
+    ah: 805-09
+    century: assumed
+  mention: m8
+states:
+- id: s1
+  type: office
+  mention: m4
+events:
+- id: e1
+  type: travel
+  mention: m6
+assessments:
+- id: v1
+  mention: m1
+- id: v2
+  mention: m2
+- id: v3
+  mention: m3
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m10
+  works:
+  - mention: m11
+persons:
+- id: p1
+  label: داود
+  for:
+  - r1
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: AIND-D00120#p1
+  passive: AIND-D00120
+  phrase: داود
+  trigger: rule
+mentions:
+- id: m1
+  kind: assessment
+  quote: كان رجلا حسنا
+- id: m2
+  kind: assessment
+  quote: يحب الفقراء
+- id: m3
+  kind: assessment
+  quote: ويكثر الضيافة مع فقره
+- id: m4
+  kind: office
+  quote: مشيخة الخانقاه النجيبية
+  ref: wd:Q7492880
+- id: m5
+  kind: institution
+  quote: الخانقاه النجيبية
+- id: m6
+  kind: event
+  quote: وسكنها
+- id: m7
+  kind: month
+  quote: رمضان
+  value:
+    m: 9
+- id: m8
+  kind: year
+  quote: سنة خمس
+  value:
+    ah: 805
+    century: assumed
+- id: m9
+  kind: age
+  quote: وله ستون سنة
+  value:
+    years: 60
+- id: m10
+  kind: person
+  quote: شيخنا
+  ref: AIND-D01068
+- id: m11
+  kind: work
+  quote: أنبائه
+  norm: انباءه
+  ref: TMP-T-00034
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:03:09+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m10
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:39:23+00:00'
+  reviewed:
+    persons: []
+    entities: []

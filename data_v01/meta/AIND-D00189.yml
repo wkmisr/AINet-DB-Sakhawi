@@ -1,0 +1,188 @@
+schema: aind-yaml/0.1
+id: AIND-D00189
+source:
+  uid: '960323649981'
+sex: M
+name:
+  full: إبراهيم بن علاء الدين علي بن عبد الرحيم بن محمد بن إسماعيل بن علي القلقشندي القدسي الآتي أبوه وجده استقر بعده فيما كان باسمه من نصف الخطابة بالأقصى وباشرها إلى أن مات وهو راجع من الحج في بطن مر في ذي الحجة سنة تسع وسبعين وقد زاد على الأربعين وكان أحد مدرسي الكريمية والطازية تلقاهما عن أبيه ومن معيدي الصلاحية تلقاها عن عمه شهاب الدين وغير ذلك ودرس يسيرا مع انجماع عن الناس وستر وهو ممن سمع معنا هناك رحمه الله
+death:
+  id: d
+  places:
+  - mention: m6
+  date:
+    month_mention: m7
+    ah: 879-12
+    century: assumed
+  mention: m8
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: m1
+  passive: AIND-D00189
+- id: r2
+  type: kin
+  subtype: grandfather
+  active: m2
+  passive: AIND-D00189
+- id: r3
+  type: social
+  subtype: predecessor
+  active: m1
+  passive: AIND-D00189
+  phrase: استقر بعده
+  cert: low
+- id: r5
+  type: kin
+  subtype: paternal_uncle
+  active: m16
+  passive: AIND-D00189
+- id: r6
+  type: social
+  subtype: predecessor
+  active: m16
+  passive: AIND-D00189
+  phrase: تلقاها
+- id: r7
+  type: social
+  subtype: colleague
+  active: m19
+  passive: AIND-D00189
+  phrase: سمع
+states:
+- id: s1
+  type: office
+  mention: m3
+  holder:
+  - ref: AIND-D00189
+  - mention: m1
+  orgs:
+  - ref: wd:Q12192963
+- id: s2
+  type: office
+  mention: m10
+- id: s3
+  type: office
+  mention: m14
+  orgs:
+  - ref: TMP-I-00177
+events:
+- id: e1
+  type: travel
+  mention: m5
+- id: e2
+  type: learning
+  mention: m17
+assessments:
+- id: v1
+  mention: m18
+mentions:
+- id: m1
+  kind: person
+  quote: أبوه
+  norm: ابوه
+  ref: AIND-D05221
+- id: m2
+  kind: person
+  quote: وجده
+  norm: جده
+  ref: AIND-D03877
+- id: m3
+  kind: office
+  quote: نصف الخطابة
+  ref: wd:Q932945
+- id: m4
+  kind: institution
+  quote: بالأقصى
+  norm: الاقصي
+  ref: wd:Q12192963
+- id: m5
+  kind: event
+  quote: وهو راجع من الحج
+- id: m6
+  kind: place
+  quote: بطن مر
+  ref: TMP-L-00194
+  cert: medium
+- id: m7
+  kind: month
+  quote: ذي الحجة
+  norm: ذو الحجة
+  value:
+    m: 12
+- id: m8
+  kind: year
+  quote: سنة تسع وسبعين
+  value:
+    ah: 879
+    century: assumed
+- id: m9
+  kind: age
+  quote: زاد على الأربعين
+  norm: زاد علي الاربعين
+  value:
+    years: 40
+- id: m10
+  kind: office
+  quote: مدرسي الكريمية والطازية
+  ref: wd:Q352842
+- id: m11
+  kind: institution
+  quote: الكريمية
+- id: m12
+  kind: institution
+  quote: والطازية
+  norm: الطازية
+- id: m13
+  kind: person
+  quote: أبيه
+  norm: ابيه
+  ref: AIND-D05221
+- id: m14
+  kind: office
+  quote: معيدي الصلاحية
+  ref: TMP-O-00243
+- id: m15
+  kind: institution
+  quote: الصلاحية
+  ref: TMP-I-00177
+  cert: medium
+- id: m16
+  kind: person
+  quote: شهاب الدين
+  ref: AIND-D00845
+- id: m17
+  kind: event
+  quote: ودرس يسيرا
+- id: m18
+  kind: assessment
+  quote: انجماع عن الناس وستر
+- id: m19
+  kind: person
+  quote: معنا
+  ref: AIND-D07578
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:04:25+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m2
+      - m13
+      - m16
+      - m19
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:40:39+00:00'
+  reviewed:
+    persons: []
+    entities: []

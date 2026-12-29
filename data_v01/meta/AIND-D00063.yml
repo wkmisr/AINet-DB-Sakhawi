@@ -1,0 +1,127 @@
+schema: aind-yaml/0.1
+id: AIND-D00063
+source:
+  uid: '664142872724'
+sex: M
+name:
+  full: إبراهيم بن اسماعيل بن موسى السهروردي الكتبي نزيل القاهرة ووالد محمود الآتي ولد مزاحم القرن وقدم القاهرة فتكسب بالكتب وغيرها وكان طوالا سكينته يجلس كثيرا بالقرب من الحسينية
+birth:
+  id: b
+  date:
+    notBefore: 795
+    notAfter: 805
+  mention: m5
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: AIND-D00063
+  passive: m4
+- id: r2
+  type: kin
+  subtype: father
+  active: AIND-D00063#p1
+  passive: AIND-D00063
+  phrase: اسماعيل بن موسى
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m1
+- id: s2
+  type: office
+  mention: m8
+events:
+- id: e1
+  type: travel
+  mention: m2
+  places:
+  - mention: m3
+- id: e2
+  type: travel
+  mention: m6
+  places:
+  - mention: m7
+- id: e3
+  type: other
+  mention: m10
+  places:
+  - mention: m11
+assessments:
+- id: v1
+  mention: m9
+persons:
+- id: p1
+  label: اسماعيل بن موسى
+  for:
+  - r2
+  status: heading
+mentions:
+- id: m1
+  kind: office
+  quote: الكتبي
+  ref: TMP-O-00020
+  cert: medium
+- id: m2
+  kind: event
+  quote: نزيل القاهرة
+- id: m3
+  kind: place
+  quote: القاهرة
+  ref: gn:360630
+- id: m4
+  kind: person
+  quote: محمود
+  ref: AIND-D09820
+- id: m5
+  kind: year
+  quote: مزاحم القرن
+  cert: low
+  value:
+    notBefore: 795
+    notAfter: 805
+- id: m6
+  kind: event
+  quote: وقدم القاهرة
+- id: m7
+  kind: place
+  quote: القاهرة
+  ref: gn:360630
+- id: m8
+  kind: office
+  quote: بالكتب
+  norm: الكتب
+  ref: TMP-O-00020
+- id: m9
+  kind: assessment
+  quote: وكان طوالا سكينته
+  cert: low
+- id: m10
+  kind: event
+  quote: يجلس كثيرا بالقرب من الحسينية
+  cert: low
+- id: m11
+  kind: place
+  quote: الحسينية
+  ref: TMP-L-00007
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:02:24+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m4
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:38:48+00:00'
+  reviewed:
+    persons: []
+    entities: []

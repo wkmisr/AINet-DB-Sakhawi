@@ -1,0 +1,228 @@
+schema: aind-yaml/0.1
+id: AIND-D00153
+source:
+  uid: '993945190764'
+sex: M
+name:
+  full: إبراهيم بن النجم عبد الكريم بن عمر الدمشقي ثم القاهري ابن أخي الخواجا الشمس محمد بن الزين
+persons:
+- id: p1
+  label: بابنة عمه
+  for:
+  - m16
+  status: not_found
+- id: p2
+  label: النجم عبد
+  for:
+  - r6
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: paternal_uncle
+  active: m1
+  passive: AIND-D00153
+- id: r2
+  type: social
+  subtype: companion
+  active: m5
+  passive: AIND-D00153
+- id: r3
+  type: kin
+  subtype: spouse
+  active: m16
+  passive: AIND-D00153
+- id: r4
+  type: kin
+  subtype: cousin
+  active: m16
+  passive: AIND-D00153
+- id: r5
+  type: kin
+  subtype: father
+  active: m17
+  passive: m16
+- id: r6
+  type: kin
+  subtype: father
+  active: AIND-D00153#p2
+  passive: AIND-D00153
+  phrase: النجم عبد
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m7
+- id: s2
+  type: office
+  mention: m13
+events:
+- id: e1
+  type: travel
+  mention: m2
+  persons:
+  - mention: m5
+  places:
+  - mention: m3
+  - mention: m4
+- id: e2
+  type: travel
+  mention: m6
+- id: e3
+  type: other
+  mention: m9
+  persons:
+  - mention: m11
+  places:
+  - mention: m10
+- id: e4
+  type: travel
+  mention: m12
+  places:
+  - mention: m14
+- id: e5
+  type: travel
+  mention: m18
+  persons:
+  - mention: m19
+- id: e6
+  type: travel
+  mention: m20
+  date:
+    ah: 898
+    century: assumed
+    mention: m21
+- id: e7
+  type: travel
+  mention: m22
+  date:
+    ah: 899
+    century: assumed
+    mention: m23
+assessments:
+- id: v1
+  mention: m8
+- id: v2
+  mention: m15
+mentions:
+- id: m1
+  kind: person
+  quote: الشمس محمد بن الزين
+  ref: AIND-D08360
+- id: m2
+  kind: event
+  quote: أقام بمكة ثم بالمدينة مع عمه ووحده
+  norm: اقام بمكة ثم بالمدينة مع عمه ووحده
+- id: m3
+  kind: place
+  quote: بمكة
+  norm: مكة
+  ref: gn:104515
+- id: m4
+  kind: place
+  quote: بالمدينة
+  norm: المدينة
+  ref: gn:109223
+- id: m5
+  kind: person
+  quote: عمه
+  ref: AIND-D08360
+- id: m6
+  kind: event
+  quote: وسافر في التجارة
+- id: m7
+  kind: office
+  quote: التجارة
+  ref: wd:Q215536
+  cert: medium
+- id: m8
+  kind: assessment
+  quote: وتفحل
+  cert: low
+- id: m9
+  kind: event
+  quote: وابتني بمكة دارا بالقرب من دار عمه
+- id: m10
+  kind: place
+  quote: بمكة
+  norm: مكة
+  ref: gn:104515
+- id: m11
+  kind: person
+  quote: عمه
+  ref: AIND-D08360
+- id: m12
+  kind: event
+  quote: سافر في التجارة لكالكوت وغيرها
+- id: m13
+  kind: office
+  quote: التجارة
+  ref: wd:Q215536
+  cert: medium
+- id: m14
+  kind: place
+  quote: لكالكوت
+  ref: gn:1265873
+- id: m15
+  kind: assessment
+  quote: سكون ورغبة في الخير
+- id: m16
+  kind: person
+  quote: بابنة عمه
+  ref: AIND-D00153#p1
+- id: m17
+  kind: person
+  quote: عمه
+  ref: AIND-D08360
+- id: m18
+  kind: event
+  quote: عاد بعد موت عمه بقليل
+- id: m19
+  kind: person
+  quote: عمه
+  ref: AIND-D08360
+- id: m20
+  kind: event
+  quote: فحج في سنة ثمان وتسعين
+- id: m21
+  kind: year
+  quote: سنة ثمان وتسعين
+  value:
+    ah: 898
+    century: assumed
+- id: m22
+  kind: event
+  quote: رجع مع الركب لقابل
+- id: m23
+  kind: year
+  quote: لقابل
+  cert: low
+  value:
+    ah: 899
+    century: assumed
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:03:41+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m5
+      - m11
+      - m17
+      - m19
+      open:
+      - m16
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:39:59+00:00'
+  reviewed:
+    persons: []
+    entities: []

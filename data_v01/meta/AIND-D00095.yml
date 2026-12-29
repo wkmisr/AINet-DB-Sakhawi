@@ -1,0 +1,121 @@
+schema: aind-yaml/0.1
+id: AIND-D00095
+source:
+  uid: '980741521640'
+sex: M
+name:
+  full: إبراهيم بن البدر حسن بن إبراهيم بن حسن بن عليبة الآتي جده قريبا وأبوه وشقيقه على أمهما صيبه لأبيه ماتا بالطاعون في جمادى الأول سنة سبع وتسعين وهذا دون سن البلوغ عوضها الله الجنة
+death:
+  id: d
+  date:
+    month_mention: m7
+    ah: 897-05
+    century: assumed
+  mention: m8
+persons:
+- id: p1
+  label: أمهما
+  for:
+  - m4
+  status: not_found
+relations:
+- id: r1
+  type: kin
+  subtype: grandfather
+  active: m1
+  passive: AIND-D00095
+- id: r2
+  type: kin
+  subtype: father
+  active: m2
+  passive: AIND-D00095
+- id: r3
+  type: kin
+  subtype: brother
+  active: m3
+  passive: AIND-D00095
+- id: r4
+  type: kin
+  subtype: mother
+  active: m4
+  passive: AIND-D00095
+- id: r5
+  type: kin
+  subtype: mother
+  active: m4
+  passive: m3
+events:
+- id: e1
+  type: other
+  mention: m6
+mentions:
+- id: m1
+  kind: person
+  quote: جده
+  ref: AIND-D00104
+- id: m2
+  kind: person
+  quote: وأبوه
+  norm: ابوه
+  ref: AIND-D02507
+- id: m3
+  kind: person
+  quote: على
+  norm: علي
+  ref: AIND-D05107
+  cert: medium
+- id: m4
+  kind: person
+  quote: أمهما
+  norm: امهما
+  ref: AIND-D00095#p1
+- id: m5
+  kind: person
+  quote: لأبيه
+  norm: ابيه
+  ref: AIND-D02507
+- id: m6
+  kind: event
+  quote: بالطاعون
+  cert: low
+- id: m7
+  kind: month
+  quote: جمادى الأول
+  norm: جمادي الاول
+  value:
+    m: 5
+- id: m8
+  kind: year
+  quote: سنة سبع وتسعين
+  value:
+    ah: 897
+    century: assumed
+- id: m9
+  kind: age
+  quote: دون سن البلوغ
+  cert: low
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:02:57+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m3
+      open:
+      - m2
+      - m4
+      - m5
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:39:21+00:00'
+  reviewed:
+    persons: []
+    entities: []

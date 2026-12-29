@@ -1,0 +1,142 @@
+schema: aind-yaml/0.1
+id: AIND-D00071
+source:
+  uid: '494953037985'
+sex: M
+name:
+  full: إبراهيم بن بيغوث صارم الدين ولي بعد أبيه وكان نائب صفر حجوبية الحجاب بدمشق وداره من أجل بيوتها ومات مقتولا في تجريدة سوار سنة ثلاث وسبعين وكان عارفا بأمور دنياه عاريا عن فضيلة وسيأتي له ذكر في أبيه وله ولد اسمه أبو بكر سمع على بمكة في سنة أربع وتسعين وسيأتي إن شاء الله
+death:
+  id: d
+  date:
+    ah: 873
+    century: assumed
+  mention: m7
+persons:
+- id: p1
+  label: أبو بكر
+  for:
+  - m11
+  status: not_found
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: m1
+  passive: AIND-D00071
+- id: r2
+  type: social
+  subtype: predecessor
+  active: m1
+  passive: AIND-D00071
+- id: r3
+  type: kin
+  subtype: son
+  active: m11
+  passive: AIND-D00071
+states:
+- id: s1
+  type: office
+  mention: m2
+  holder:
+  - mention: m1
+- id: s2
+  type: office
+  mention: m4
+assessments:
+- id: v1
+  mention: m8
+- id: v2
+  mention: m9
+notes:
+- type: left_out
+  text: «على» (item 12) is not kept as a person mention
+mentions:
+- id: m1
+  kind: person
+  quote: أبيه
+  norm: ابيه
+  ref: AIND-D02247
+- id: m2
+  kind: office
+  quote: نائب صفر
+  norm: ناءب صفر
+  ref: TMP-O-00053
+  cert: low
+- id: m3
+  kind: place
+  quote: صفر
+  cert: low
+- id: m4
+  kind: office
+  quote: حجوبية الحجاب
+  ref: TMP-O-00066
+- id: m5
+  kind: place
+  quote: بدمشق
+  norm: دمشق
+  ref: gn:170654
+- id: m6
+  kind: person
+  quote: سوار
+  ref: AIND-D03198
+  cert: medium
+- id: m7
+  kind: year
+  quote: سنة ثلاث وسبعين
+  value:
+    ah: 873
+    century: assumed
+- id: m8
+  kind: assessment
+  quote: وكان عارفا بأمور دنياه
+  norm: وكان عارفا بامور دنياه
+- id: m9
+  kind: assessment
+  quote: عاريا عن فضيلة
+- id: m10
+  kind: person
+  quote: أبيه
+  norm: ابيه
+  ref: AIND-D02247
+- id: m11
+  kind: person
+  quote: أبو بكر
+  norm: ابو بكر
+  ref: AIND-D00071#p1
+- id: m13
+  kind: place
+  quote: بمكة
+  norm: مكة
+  ref: gn:104515
+- id: m14
+  kind: year
+  quote: سنة أربع وتسعين
+  norm: سنة اربع وتسعين
+  value:
+    ah: 894
+    century: assumed
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:02:47+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m6
+      - m10
+      - m11
+      open:
+      - m12
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:38:53+00:00'
+  reviewed:
+    persons: []
+    entities: []

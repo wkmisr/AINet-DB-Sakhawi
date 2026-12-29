@@ -1,0 +1,194 @@
+schema: aind-yaml/0.1
+id: AIND-D00214
+source:
+  uid: '699211448813'
+sex: M
+name:
+  full: إبراهيم بن عمر بن موسى صارم الدين النابتي صاحب الحديدة كان مباركا فاضلا يفهم شيئا من العلوم وينظر في التواريخ وكتب الصوفية وأحب بأخرة كتب ابن العربي ولازم النظر فيها واغتبط بتحصيلها بحيث اجتمع عنده منها جملة بل واقتنى من سائر الكتب شيئا كثيرا ووقفها بعد موته على أهل الخرم فلم يتم ذلك لاستيلاء زوج ابنته المقبول بن أبي بكر الزيلعي صاحب الحال عليها وحملها معه إلى قريته اللحية ثم وضعها في خزانة فلم ينتفع بها أحد
+death:
+  id: d
+  date:
+    month_mention: m18
+    ah: 876-05
+    century: assumed
+  mention: m19
+persons:
+- id: p1
+  label: ابنته
+  for:
+  - m13
+  status: not_found
+- id: p2
+  label: المقبول بن أبي بكر الزيلعي
+  for:
+  - m14
+  status: undetermined
+- id: p3
+  label: عمر بن موسى
+  for:
+  - r4
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: daughter
+  active: m13
+  passive: AIND-D00214
+- id: r2
+  type: kin
+  subtype: spouse
+  active: m14
+  passive: m13
+- id: r3
+  type: kin
+  subtype: father-in-law
+  active: AIND-D00214
+  passive: m14
+- id: r4
+  type: kin
+  subtype: father
+  active: AIND-D00214#p3
+  passive: AIND-D00214
+  phrase: عمر بن موسى
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m1
+events:
+- id: e1
+  type: learning
+  mention: m4
+- id: e2
+  type: learning
+  mention: m5
+- id: e3
+  type: learning
+  mention: m7
+- id: e4
+  type: other
+  mention: m8
+- id: e5
+  type: other
+  mention: m9
+- id: e6
+  type: other
+  mention: m10
+  places:
+  - mention: m11
+- id: e7
+  type: other
+  mention: m12
+  persons:
+  - mention: m13
+  - mention: m14
+- id: e8
+  type: other
+  mention: m15
+  places:
+  - mention: m16
+- id: e9
+  type: other
+  mention: m17
+assessments:
+- id: v1
+  mention: m3
+notes:
+- type: left_out
+  text: «ابن العربي» (item 6) is not kept as a person mention
+mentions:
+- id: m1
+  kind: office
+  quote: صاحب الحديدة
+  ref: TMP-O-00163
+  cert: low
+- id: m2
+  kind: place
+  quote: الحديدة
+- id: m3
+  kind: assessment
+  quote: كان مباركا فاضلا يفهم شيئا من العلوم
+  norm: كان مباركا فاضلا يفهم شيءا من العلوم
+- id: m4
+  kind: event
+  quote: وينظر في التواريخ وكتب الصوفية
+- id: m5
+  kind: event
+  quote: وأحب بأخرة كتب ابن العربي
+  norm: واحب باخرة كتب ابن العربي
+- id: m7
+  kind: event
+  quote: ولازم النظر فيها
+- id: m8
+  kind: event
+  quote: واغتبط بتحصيلها بحيث اجتمع عنده منها جملة
+- id: m9
+  kind: event
+  quote: واقتنى من سائر الكتب شيئا كثيرا
+  norm: واقتني من ساءر الكتب شيءا كثيرا
+- id: m10
+  kind: event
+  quote: ووقفها بعد موته على أهل الخرم
+  norm: ووقفها بعد موته علي اهل الخرم
+- id: m11
+  kind: place
+  quote: الخرم
+  cert: low
+- id: m12
+  kind: event
+  quote: فلم يتم ذلك لاستيلاء زوج ابنته المقبول بن أبي بكر الزيلعي صاحب الحال عليها
+  norm: فلم يتم ذلك لاستيلاء زوج ابنته المقبول بن ابي بكر الزيلعي صاحب الحال عليها
+- id: m13
+  kind: person
+  quote: ابنته
+  ref: AIND-D00214#p1
+- id: m14
+  kind: person
+  quote: المقبول بن أبي بكر الزيلعي
+  norm: المقبول بن ابي بكر الزيلعي
+  ref: AIND-D00214#p2
+- id: m15
+  kind: event
+  quote: وحملها معه إلى قريته اللحية
+  norm: وحملها معه الي قريته اللحية
+- id: m16
+  kind: place
+  quote: اللحية
+- id: m17
+  kind: event
+  quote: ثم وضعها في خزانة
+- id: m18
+  kind: month
+  quote: جمادى الأولى
+  norm: جمادي الاولي
+  value:
+    m: 5
+- id: m19
+  kind: year
+  quote: سنة ست وسبعين
+  value:
+    ah: 876
+    century: assumed
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:05:12+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m6
+      - m13
+      open:
+      - m14
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:40:57+00:00'
+  reviewed:
+    persons: []
+    entities: []

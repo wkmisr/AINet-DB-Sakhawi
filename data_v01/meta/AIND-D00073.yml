@@ -1,0 +1,198 @@
+schema: aind-yaml/0.1
+id: AIND-D00073
+source:
+  uid: '223967445154'
+sex: M
+name:
+  full: 'إبراهيم بن أبي بكر بن إبراهيم بن محمد بن اسماعيل بن محمد بن حسن صارم الدين العامري اليماني الحرضي والد محمد الطيب الآتي وقريب شيخ يحيى بن أبي بكر بن محمد العامري فقيه أخذ عن أبي بكر بن محمد والد قريبه يحيى رفيقا لقريبه ثم أخذ عن يحيى رواية وأقرأ الفقه في حياة يحيى ثم بعده وحج وزار وهو الآن سنة أربع وتسعين حي ابن ست وخمسين وقد كتب لي في موسمها وأنا بمكة يستجيزني وقال : %~% سلام على العبيق من الأناب %~% مذاقته ألذ من الرضاب %~% %~% على الشيخ الأجل الحافظ الثبت %~% من ذكراه زين للكتاب %~% %~% مدى الأيام ما هبت جنوب %~% وما همرت حيا وطب السحاب %~% فأجزته نفع الله به'
+persons:
+- id: p1
+  label: أبي بكر بن محمد
+  for:
+  - m4
+  status: not_found
+- id: p2
+  label: أبي بكر بن إبراهيم بن محمد بن اسماعيل بن محمد بن حسن
+  for:
+  - r8
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: AIND-D00073
+  passive: m1
+- id: r2
+  type: kin
+  subtype: relative
+  active: m2
+  passive: AIND-D00073
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: m4
+  passive: AIND-D00073
+  methods:
+  - TMP-S-00008
+- id: r4
+  type: kin
+  subtype: father
+  active: m4
+  passive: m5
+- id: r5
+  type: social
+  subtype: colleague
+  active: m6
+  passive: AIND-D00073
+  phrase: رفيقا
+- id: r6
+  type: scholarly
+  subtype: teacher
+  active: m7
+  passive: AIND-D00073
+  methods:
+  - TMP-S-00008
+- id: r7
+  type: scholarly
+  subtype: teacher
+  active: m16
+  passive: AIND-D00073
+  phrase: يستجيزني
+  methods:
+  - TMP-S-00004
+- id: r8
+  type: kin
+  subtype: father
+  active: AIND-D00073#p2
+  passive: AIND-D00073
+  phrase: أبي بكر بن إبراهيم بن محمد بن اسماعيل بن محمد بن حسن
+  trigger: rule
+events:
+- id: e1
+  type: learning
+  mention: m8
+  persons:
+  - mention: m9
+- id: e2
+  type: travel
+  mention: m10
+- id: e3
+  type: travel
+  mention: m11
+assessments:
+- id: v1
+  mention: m3
+mentions:
+- id: m1
+  kind: person
+  quote: محمد الطيب
+  ref: AIND-D06490
+- id: m2
+  kind: person
+  quote: يحيى بن أبي بكر بن محمد العامري
+  norm: يحيي بن ابي بكر بن محمد العامري
+  ref: AIND-D10240
+- id: m3
+  kind: assessment
+  quote: فقيه
+  cert: low
+- id: m4
+  kind: person
+  quote: أبي بكر بن محمد
+  norm: ابو بكر بن محمد
+  ref: AIND-D00073#p1
+- id: m5
+  kind: person
+  quote: يحيى
+  norm: يحيي
+  ref: AIND-D10240
+- id: m6
+  kind: person
+  quote: لقريبه
+  norm: قريبه
+  ref: AIND-D10240
+- id: m7
+  kind: person
+  quote: يحيى
+  norm: يحيي
+  ref: AIND-D10240
+- id: m8
+  kind: event
+  quote: وأقرأ الفقه في حياة يحيى
+  norm: واقرا الفقه في حياة يحيي
+- id: m9
+  kind: person
+  quote: يحيى
+  norm: يحيي
+  ref: AIND-D10240
+- id: m10
+  kind: event
+  quote: وحج
+- id: m11
+  kind: event
+  quote: وزار
+- id: m12
+  kind: year
+  quote: سنة أربع وتسعين
+  norm: سنة اربع وتسعين
+  value:
+    ah: 894
+    century: assumed
+- id: m13
+  kind: age
+  quote: ابن ست وخمسين
+  value:
+    years: 56
+- id: m14
+  kind: person
+  quote: لي
+  ref: AIND-D07578
+- id: m15
+  kind: place
+  quote: بمكة
+  norm: مكة
+  ref: gn:104515
+- id: m16
+  kind: person
+  quote: يستجيزني
+  ref: AIND-D07578
+- id: m17
+  kind: person
+  quote: الشيخ الأجل الحافظ الثبت
+  norm: الشيخ الاجل الحافظ الثبت
+  ref: AIND-D07578
+  cert: low
+  speaker: quoted
+- id: m18
+  kind: person
+  quote: فأجزته
+  norm: فاجزته
+  ref: AIND-D07578
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:02:52+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m2
+      - m4
+      - m5
+      - m6
+      - m7
+      - m9
+      - m17
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:39:19+00:00'
+  reviewed:
+    persons: []
+    entities: []

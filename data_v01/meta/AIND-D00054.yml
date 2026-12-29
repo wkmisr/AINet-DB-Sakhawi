@@ -1,0 +1,83 @@
+schema: aind-yaml/0.1
+id: AIND-D00054
+source:
+  uid: '766827823227'
+sex: M
+name:
+  full: إبراهيم بن أحمد الشريف البرهان الطباطبي نزيل خانقاه سرياقوس وختن الكمال محمود بن علي الهندي يحتمل أنه الماضي فيمن جده عبد الكافي فيحرر
+persons:
+- id: p1
+  label: عبد الكافي
+  for:
+  - m4
+  status: not_found
+- id: p2
+  label: أحمد
+  for:
+  - r3
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: father-in-law
+  active: m3
+  passive: AIND-D00054
+  cert: low
+- id: r2
+  type: kin
+  subtype: grandfather
+  active: m4
+  passive: AIND-D00054
+  cert: low
+- id: r3
+  type: kin
+  subtype: father
+  active: AIND-D00054#p2
+  passive: AIND-D00054
+  phrase: أحمد
+  trigger: rule
+events:
+- id: e1
+  type: travel
+  mention: m1
+  orgs:
+  - mention: m2
+mentions:
+- id: m1
+  kind: event
+  quote: نزيل خانقاه سرياقوس
+- id: m2
+  kind: institution
+  quote: خانقاه سرياقوس
+  ref: TMP-I-00022
+- id: m3
+  kind: person
+  quote: الكمال محمود بن علي الهندي
+  ref: AIND-D09852
+- id: m4
+  kind: person
+  quote: عبد الكافي
+  ref: AIND-D00054#p1
+  cert: low
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:02:21+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m3
+      open:
+      - m4
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:38:57+00:00'
+  reviewed:
+    persons: []
+    entities: []

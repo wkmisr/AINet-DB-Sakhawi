@@ -1,0 +1,186 @@
+schema: aind-yaml/0.1
+id: AIND-D00254
+source:
+  uid: '908830179898'
+sex: M
+name:
+  full: إبراهيم بن محمد بن أحمد البرهان الشنويهي القاهري الشافعي ممن حفظ القرآن والتنبيه وتفقه بالأبناسي والبلقيني في حياتهما بالقراسنقرية وغيرها وممن أخذ عنه من شيوخنا البدر النمابة والعلم البلقيني والشهاب الحجازي وكان فقيها صالحا ذا عمل في التفسير والحديث
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m4
+  passive: AIND-D00254
+  methods:
+  - TMP-S-00032
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m5
+  passive: AIND-D00254
+  methods:
+  - TMP-S-00032
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00254
+  passive: m8
+  methods:
+  - TMP-S-00008
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00254
+  passive: m9
+  methods:
+  - TMP-S-00008
+- id: r5
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00254
+  passive: m10
+  methods:
+  - TMP-S-00008
+- id: r6
+  type: kin
+  subtype: father
+  active: AIND-D00254
+  passive: m14
+- id: r7
+  type: kin
+  subtype: father
+  active: AIND-D00254
+  passive: m15
+- id: r8
+  type: kin
+  subtype: father
+  active: AIND-D00254#p1
+  passive: AIND-D00254
+  phrase: محمد بن أحمد
+  trigger: rule
+events:
+- id: e1
+  type: learning
+  mention: m1
+  works:
+  - mention: m2
+  - mention: m3
+assessments:
+- id: v1
+  mention: m11
+sources:
+- id: c1
+  mention: null
+  works:
+  - mention: m16
+  about: m14
+- id: c2
+  mention: null
+  works:
+  - mention: m16
+  about: m15
+notes:
+- type: left_out
+  text: «شيوخنا» (item 7) is not kept as a person mention
+persons:
+- id: p1
+  label: محمد بن أحمد
+  for:
+  - r8
+  status: heading
+mentions:
+- id: m1
+  kind: event
+  quote: حفظ القرآن والتنبيه
+  norm: حفظ القران والتنبيه
+- id: m2
+  kind: work
+  quote: القرآن
+  norm: القران
+  ref: TMP-T-00095
+- id: m3
+  kind: work
+  quote: التنبيه
+  ref: wd:Q108806953
+- id: m4
+  kind: person
+  quote: بالأبناسي
+  norm: الابناسي
+  ref: AIND-D00335
+  cert: medium
+- id: m5
+  kind: person
+  quote: البلقيني
+  ref: AIND-D05849
+- id: m6
+  kind: institution
+  quote: بالقراسنقرية
+  norm: القراسنقرية
+  ref: TMP-I-00017
+- id: m8
+  kind: person
+  quote: البدر النمابة
+  ref: AIND-D02617
+  cert: medium
+- id: m9
+  kind: person
+  quote: العلم البلقيني
+  ref: AIND-D03354
+  cert: medium
+- id: m10
+  kind: person
+  quote: الشهاب الحجازي
+  ref: AIND-D01411
+- id: m11
+  kind: assessment
+  quote: وكان فقيها صالحا ذا عمل في التفسير والحديث
+- id: m12
+  kind: person
+  quote: البلقيني
+  ref: AIND-D05849
+- id: m13
+  kind: year
+  quote: سنة أربع وثمانمائة
+  norm: سنة اربع وثمانماءة
+  value:
+    ah: 804
+- id: m14
+  kind: person
+  quote: زينب
+  ref: AIND-D13072
+- id: m15
+  kind: person
+  quote: زليخا
+  ref: AIND-D13063
+- id: m16
+  kind: work
+  quote: معجم النساء
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:06:15+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m9
+      - m14
+      - m15
+      open:
+      - m4
+      - m5
+      - m7
+      - m8
+      - m10
+      - m12
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:41:40+00:00'
+  reviewed:
+    persons: []
+    entities: []

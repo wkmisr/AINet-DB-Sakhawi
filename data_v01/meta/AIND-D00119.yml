@@ -1,0 +1,113 @@
+schema: aind-yaml/0.1
+id: AIND-D00119
+source:
+  uid: '495875785004'
+sex: M
+name:
+  full: إبراهيم بن داود بن التاج أبي الوفاء محمد بن علي بن أحمد برهان الدين الحسيني المقدسي ابن أخي الشيخ أبي بكر وأخو المقري عبد الكريم الآتيين ويعرف كأبيه بابن الوفاء
+birth:
+  id: b
+  date:
+    ah: 819
+  mention: m4
+persons:
+- id: p1
+  label: كأبيه
+  for:
+  - m3
+  status: not_found
+relations:
+- id: r1
+  type: kin
+  subtype: paternal_uncle
+  active: m1
+  passive: AIND-D00119
+- id: r2
+  type: kin
+  subtype: brother
+  active: m2
+  passive: AIND-D00119
+- id: r3
+  type: kin
+  subtype: father
+  active: m3
+  passive: AIND-D00119
+- id: r5
+  type: social
+  subtype: other
+  active: m7
+  passive: AIND-D00119
+- id: r6
+  type: social
+  subtype: other
+  active: m7
+  passive: m5
+assessments:
+- id: v1
+  mention: m8
+mentions:
+- id: m1
+  kind: person
+  quote: أبي بكر
+  norm: ابو بكر
+  ref: AIND-D10839
+- id: m2
+  kind: person
+  quote: عبد الكريم
+  ref: AIND-D04253
+- id: m3
+  kind: person
+  quote: كأبيه
+  norm: ابيه
+  ref: AIND-D00119#p1
+- id: m4
+  kind: year
+  quote: سنة تسع عشرة وثمانمائة
+  norm: سنة تسع عشرة وثمانماءة
+  value:
+    ah: 819
+- id: m5
+  kind: person
+  quote: ولأخيه
+  norm: اخيه
+  ref: AIND-D04253
+- id: m6
+  kind: year
+  quote: سنة أربع وخمسين
+  norm: سنة اربع وخمسين
+  value:
+    ah: 854
+    century: assumed
+- id: m7
+  kind: person
+  quote: الكمال بن أبي شريف
+  norm: الكمال بن ابي شريف
+  ref: AIND-D08720
+- id: m8
+  kind: assessment
+  quote: وكان فاضلا
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:03:06+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m2
+      - m3
+      - m5
+      - m7
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:39:33+00:00'
+  reviewed:
+    persons: []
+    entities: []

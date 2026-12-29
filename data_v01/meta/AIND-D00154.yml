@@ -1,0 +1,243 @@
+schema: aind-yaml/0.1
+id: AIND-D00154
+source:
+  uid: '901909578094'
+sex: M
+name:
+  full: إبراهيم بن عبد الكريم الكردي الحلبي دخل بلاد العجم وأخذ عن الشريف الجرجاني وغيره وأقام بمكة وكان حسن الخلق كثير البشر بالطلبة انتفعوا به كثيرا في عدة فنون أجلها المعاني والبيان فانه كان يقررها تقريرا واضحا
+death:
+  id: d
+  date:
+    month_mention: m9
+    ah: 840-01
+    century: assumed
+  mention: m10
+  places:
+  - mention: m17
+persons:
+- id: p1
+  label: والده
+  for:
+  - m14
+  status: not_found
+- id: p2
+  label: خليلا
+  for:
+  - m15
+  status: not_found
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m3
+  passive: AIND-D00154
+  methods:
+  - TMP-S-00008
+- id: r2
+  type: kin
+  subtype: father
+  active: m14
+  passive: AIND-D00154
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00154
+  passive: m24
+  methods:
+  - TMP-S-00008
+events:
+- id: e1
+  type: travel
+  mention: m1
+  places:
+  - mention: m2
+- id: e2
+  type: travel
+  mention: m4
+  places:
+  - mention: m5
+- id: e3
+  type: learning
+  mention: m7
+- id: e4
+  type: travel
+  mention: m19
+- id: e5
+  type: learning
+  mention: m20
+  works:
+  - mention: m21
+  - mention: m22
+  - mention: m23
+assessments:
+- id: v1
+  mention: m6
+- id: v2
+  mention: m8
+- id: v3
+  mention: m18
+  assessor: m13
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m11
+  works:
+  - mention: m12
+- id: c2
+  mention: null
+  persons:
+  - mention: m13
+mentions:
+- id: m1
+  kind: event
+  quote: دخل بلاد العجم
+- id: m2
+  kind: place
+  quote: بلاد العجم
+  ref: TMP-L-00004
+- id: m3
+  kind: person
+  quote: الشريف الجرجاني
+  ref: AIND-D05506
+- id: m4
+  kind: event
+  quote: وأقام بمكة
+  norm: واقام بمكة
+- id: m5
+  kind: place
+  quote: بمكة
+  norm: مكة
+  ref: gn:104515
+- id: m6
+  kind: assessment
+  quote: وكان حسن الخلق كثير البشر بالطلبة
+- id: m7
+  kind: event
+  quote: انتفعوا به كثيرا في عدة فنون أجلها المعاني والبيان
+  norm: انتفعوا به كثيرا في عدة فنون اجلها المعاني والبيان
+  cert: low
+- id: m8
+  kind: assessment
+  quote: كان يقررها تقريرا واضحا
+- id: m9
+  kind: month
+  quote: آخر المحرم
+  norm: اخر المحرم
+  value:
+    m: 1
+  speaker: quoted
+  by: m11
+- id: m10
+  kind: year
+  quote: سنة أربعين
+  norm: سنة اربعين
+  value:
+    ah: 840
+    century: assumed
+  speaker: quoted
+  by: m11
+- id: m11
+  kind: person
+  quote: شيخنا
+  ref: AIND-D01068
+- id: m12
+  kind: work
+  quote: أنبائه
+  norm: انباءه
+  ref: TMP-T-00034
+- id: m13
+  kind: person
+  quote: ابن فهد
+  ref: AIND-D09211
+  cert: low
+- id: m14
+  kind: person
+  quote: والده
+  norm: الده
+  ref: AIND-D00154#p1
+- id: m15
+  kind: person
+  quote: خليلا
+  ref: AIND-D00154#p2
+  cert: low
+  speaker: quoted
+  by: m13
+- id: m16
+  kind: month
+  quote: ليلة الأحد ثامن عشر المحرم
+  norm: ليلة الاحد ثامن عشر المحرم
+  value:
+    m: 1
+    d: 18
+    weekday: sun
+  speaker: quoted
+  by: m13
+- id: m17
+  kind: place
+  quote: بمكة
+  norm: مكة
+  ref: gn:104515
+  speaker: quoted
+  by: m13
+- id: m18
+  kind: assessment
+  quote: بالعلامة
+  speaker: quoted
+  by: m13
+- id: m19
+  kind: event
+  quote: قطنها
+  speaker: quoted
+- id: m20
+  kind: event
+  quote: وأقرأ تفسير البيضاوي ومنهاجه وكذا المصابيح والعربية وغيرها
+  norm: واقرا تفسير البيضاوي ومنهاجه وكذا المصابيح والعربية وغيرها
+  speaker: quoted
+- id: m21
+  kind: work
+  quote: تفسير البيضاوي
+  ref: TMP-T-00041
+  speaker: quoted
+- id: m22
+  kind: work
+  quote: ومنهاجه
+  ref: TMP-T-00112
+  cert: medium
+  speaker: quoted
+- id: m23
+  kind: work
+  quote: المصابيح
+  ref: TMP-T-00181
+  speaker: quoted
+- id: m24
+  kind: person
+  quote: أبو الوقت عبد الأول المرشدي
+  norm: ابو الوقت عبد الاول المرشدي
+  ref: AIND-D03480
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:03:47+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m3
+      - m11
+      - m13
+      - m24
+      open:
+      - m14
+      - m15
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:39:44+00:00'
+  reviewed:
+    persons: []
+    entities: []

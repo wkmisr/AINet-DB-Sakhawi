@@ -1,0 +1,127 @@
+schema: aind-yaml/0.1
+id: AIND-D00055
+source:
+  uid: '863993069692'
+sex: M
+name:
+  full: إبراهيم بن أحمد برهان الدين القليوبي ثم القاهري المقرىء أحد قراء الصفة بالبيبرسية والأسباع ونحوهما وممن سمع ختم الشفا على الشرف بن الكويك وأجاز لنا
+death:
+  id: d
+  date:
+    notBefore: 851
+    notAfter: 859
+    century: assumed
+  mention: m8
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m6
+  passive: AIND-D00055
+  methods:
+  - TMP-S-00003
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00055
+  passive: m7
+  methods:
+  - TMP-S-00004
+- id: r3
+  type: kin
+  subtype: father
+  active: AIND-D00055#p1
+  passive: AIND-D00055
+  phrase: أحمد
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m1
+- id: s2
+  type: office
+  mention: m2
+  orgs:
+  - ref: wd:Q6400398
+- id: s3
+  type: office
+  mention: m4
+assessments:
+- id: v1
+  mention: m10
+persons:
+- id: p1
+  label: أحمد
+  for:
+  - r3
+  status: heading
+mentions:
+- id: m1
+  kind: office
+  quote: المقرىء
+  norm: المقرء
+  ref: wd:Q3595924
+- id: m2
+  kind: office
+  quote: قراء الصفة
+  ref: TMP-O-00249
+- id: m3
+  kind: institution
+  quote: بالبيبرسية
+  norm: البيبرسية
+  ref: wd:Q6400398
+- id: m4
+  kind: office
+  quote: والأسباع
+  norm: الاسباع
+  cert: low
+- id: m5
+  kind: work
+  quote: الشفا
+  ref: wd:Q4120006
+- id: m6
+  kind: person
+  quote: الشرف بن الكويك
+  ref: AIND-D08850
+  cert: medium
+- id: m7
+  kind: person
+  quote: لنا
+  ref: AIND-D07578
+- id: m8
+  kind: year
+  quote: بعد الخمسين تقريبا
+  value:
+    notBefore: 851
+    notAfter: 859
+    century: assumed
+- id: m9
+  kind: age
+  quote: جاز السبعين
+  value:
+    years: 70
+- id: m10
+  kind: assessment
+  quote: وكان خيرا
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:02:21+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m6
+      - m7
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:38:44+00:00'
+  reviewed:
+    persons: []
+    entities: []

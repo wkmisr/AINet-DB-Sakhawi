@@ -1,0 +1,178 @@
+schema: aind-yaml/0.1
+id: AIND-D00142
+source:
+  uid: '167868629330'
+sex: M
+name:
+  full: إبراهيم بن عبدالرحمن بن عبدالوهاب البرهان بن الزين اللدي الأصل الغزي ناظر جيشها وابن ناظره ويعرف قديما بابن فليب استقر بعد أبيه ويقال انه فاق عليه كرما وحسنا مع الخبرة بالمباشرة وقدم القاهرة غير مرة منها في سنة تسع وثمانين وسافر منها مع أبي البقاء بن الجيعان فزار المدينة ثم حج وعاد فمات في رجوعه في يوم الخميس خامس عشري ذي الحجة منها بالابرقين وجهز مع جماعة فدفن بالينبوع بجامع هلمان خارج البلد ولم يكمل ثمانية وعشرين عفا الله عنه
+death:
+  id: d
+  date:
+    month_mention: m14
+    m: 12
+    d: 25
+    weekday: thu
+  places:
+  - mention: m15
+  - mention: m16
+    role: burial
+  - mention: m17
+    role: burial
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: m3
+  passive: AIND-D00142
+- id: r2
+  type: social
+  subtype: predecessor
+  active: m3
+  passive: AIND-D00142
+- id: r3
+  type: social
+  subtype: companion
+  active: AIND-D00142
+  passive: m9
+states:
+- id: s1
+  type: office
+  mention: m1
+  places:
+  - ref: TMP-L-00042
+- id: s2
+  type: office
+  mention: m2
+  holder:
+  - mention: m3
+  places:
+  - ref: TMP-L-00042
+events:
+- id: e1
+  type: travel
+  mention: m5
+  date:
+    ah: 889
+    century: assumed
+    mention: m7
+  places:
+  - mention: m6
+- id: e2
+  type: travel
+  mention: m8
+  persons:
+  - mention: m9
+- id: e3
+  type: travel
+  mention: m10
+  places:
+  - mention: m11
+- id: e4
+  type: travel
+  mention: m12
+- id: e5
+  type: travel
+  mention: m13
+assessments:
+- id: v1
+  mention: m4
+mentions:
+- id: m1
+  kind: office
+  quote: ناظر جيشها
+  ref: TMP-O-00045
+- id: m2
+  kind: office
+  quote: ناظره
+  ref: TMP-O-00045
+  cert: medium
+- id: m3
+  kind: person
+  quote: أبيه
+  norm: ابيه
+  ref: AIND-D03674
+- id: m4
+  kind: assessment
+  quote: فاق عليه كرما وحسنا مع الخبرة بالمباشرة
+- id: m5
+  kind: event
+  quote: وقدم القاهرة غير مرة منها في سنة تسع وثمانين
+- id: m6
+  kind: place
+  quote: القاهرة
+  ref: gn:360630
+- id: m7
+  kind: year
+  quote: سنة تسع وثمانين
+  value:
+    ah: 889
+    century: assumed
+- id: m8
+  kind: event
+  quote: وسافر منها مع أبي البقاء بن الجيعان
+  norm: وسافر منها مع ابي البقاء بن الجيعان
+- id: m9
+  kind: person
+  quote: أبي البقاء بن الجيعان
+  norm: ابو البقاء بن الجيعان
+  ref: AIND-D10627
+- id: m10
+  kind: event
+  quote: فزار المدينة
+- id: m11
+  kind: place
+  quote: المدينة
+  ref: gn:109223
+- id: m12
+  kind: event
+  quote: حج
+- id: m13
+  kind: event
+  quote: وعاد
+- id: m14
+  kind: month
+  quote: يوم الخميس خامس عشري ذي الحجة
+  value:
+    m: 12
+    d: 25
+    weekday: thu
+- id: m15
+  kind: place
+  quote: بالابرقين
+  norm: الابرقين
+- id: m16
+  kind: place
+  quote: بالينبوع
+  norm: الينبوع
+  ref: TMP-L-00081
+- id: m17
+  kind: institution
+  quote: بجامع هلمان
+  norm: جامع هلمان
+- id: m18
+  kind: age
+  quote: ولم يكمل ثمانية وعشرين
+  value:
+    years: 28
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:03:30+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m3
+      open:
+      - m9
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:39:35+00:00'
+  reviewed:
+    persons: []
+    entities: []
