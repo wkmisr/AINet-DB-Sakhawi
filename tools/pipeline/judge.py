@@ -114,10 +114,6 @@ def agreement(identify):
 def is_open(r):
     if r['agree'] == 'two':
         return False
-    # SPARE: «not found» against «undetermined» is left as it is (0 of 73 changed in prod_001, and no wrong person can come of it).
-    # A person named by the main answer that the verifier could not confirm does go to the judge: he found two wrong ones among 82.
-    if os.environ.get('SPARE') and str(r['main']).split(' ')[0] in NONE and str(r['verifier']).split(' ')[0] == 'undetermined':
-        return False
     v = [str(r[k]).split(' ')[0] for k in ('main', 'verifier')]
     return r['agree'] != 'yes' or any(x not in ('identified',) + NONE for x in v)
 
