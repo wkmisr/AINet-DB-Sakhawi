@@ -18,7 +18,7 @@ main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;
 h2{font-size:17px;margin:0 0 8px}p{margin:0 0 8px}
 #text{font-size:23px;line-height:2.15;margin:0}
 #text span{cursor:pointer;border-radius:4px;padding:2px 0}#text span:hover{background:var(--soft)}
-#text span.got{border-bottom:3px solid var(--ok)}#text span.sel{background:var(--mark)}#text span.now{outline:3px solid var(--ac)}
+#text span.own{background:var(--soft);cursor:default;color:var(--sub)}#text span.got{border-bottom:3px solid var(--ok)}#text span.sel{background:var(--mark)}#text span.now{outline:3px solid var(--ac)}
 .row{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:7px 0}
 .grp{font-weight:700;font-size:14px;min-width:5.2em}
 .q{font-size:21px;font-weight:600}
@@ -64,24 +64,24 @@ function compare(l,s){const mine=s.rels.map((r,i)=>({...r,i})),mac=l.rels.map((r
  for(const m of mine)if(!um.has(m.i))rows.push({k:'h'+m.i,c:'me',m});
  return rows}
 function text(){const l=L[cur],s=st(),w=words(l);let o='',at=0;const g=s.rels.map(r=>r.s);
- w.forEach(([a,b],i)=>{o+=esc(l.text.slice(at,a));const c=[(sel&&i>=Math.min(...sel)&&i<=Math.max(...sel))?'sel':'',g.some(x=>hit(x,[a,b]))?'got':''].join(' ').trim();o+='<span data-i="'+i+'"'+(c?' class="'+c+'"':'')+'>'+esc(l.text.slice(a,b))+'</span>';at=b});
+ w.forEach(([a,b],i)=>{o+=esc(l.text.slice(at,a));const c=[a<l.own[1]&&b>l.own[0]?'own':'',(sel&&i>=Math.min(...sel)&&i<=Math.max(...sel))?'sel':'',g.some(x=>hit(x,[a,b]))?'got':''].join(' ').trim();o+='<span data-i="'+i+'"'+(c?' class="'+c+'"':'')+'>'+esc(l.text.slice(a,b))+'</span>';at=b});
  $('text').innerHTML=o+esc(l.text.slice(at))}
 const Q=x=>'<span class="ar q">'+esc(x)+'</span>';
 function stage1(l,s){const p=span(l),t=p&&l.text.slice(...p);
- let h='<div class="box"><h2>1. 本文だけを読んで、関係のある人を拾う</h2><p>人の名前（または «أبيه» のような語）を押し、関係を選んでください。二語以上なら、初めと終わりの語を押します。</p>'+
+ let h='<div class="box"><h2>1. 本文だけを読んで、関係のある人を拾う</h2><p>人の名前（または «أبيه» のような語）を押し、関係を選んでください。二語以上なら、初めと終わりの語を押します。色のついた所は被伝者本人の名前なので、拾いません。</p>'+
  '<div class="row"><b>選んだ語：</b>'+(p?Q(t)+'<button data-do="clear">選び直す</button>':'<span class="sub">まだ選んでいません</span>')+'</div><p class="sub">この人は、被伝者の…</p>'+
  G.map(g=>'<div class="row"><span class="grp">'+g[0]+'</span>'+g.slice(1).map(([k,n])=>'<button data-do="add" data-t="'+k+'"'+(p?'':' disabled')+'>'+n+'</button>').join('')+'</div>').join('')+
  '<details'+(s.rels.length||cur?'':' open')+'><summary>拾わないもの</summary><ul><li>典拠として名が出るだけの人（«ذكره شيخنا»、«قاله ابن حجي»）</li><li>見出しの系譜の父と祖父。本文であらためて語られるとき（«قرأ على أبيه»）は拾います</li><li>だれか特定できない人（«بعض أصحابنا»）</li><li>被伝者が加わらない、ほかの人どうしの関係</li></ul></details></div>';
  h+='<div class="box"><h2>拾ったもの（'+s.rels.length+'）</h2>'+(s.rels.length?s.rels.map((r,i)=>'<div class="item row">'+Q(r.q)+'<span>＝ 被伝者の<b>'+R[r.t]+'</b></span><button data-do="del" data-i="'+i+'">消す</button></div>').join(''):'<p class="sub">まだありません</p>')+
  '<div class="row"><button class="pri" data-do="reveal">'+(s.rels.length?'読み終えた。':'関係のある人はいない。')+'機械の答えと比べる</button></div><p class="sub">比べたあとは、拾ったものを変えられません。</p></div>';
  return h}
-function who(r,s){if(r.n)return'<div class="sub">著者サハーウィー本人（一人称）</div>';if(!r.id&&!r.v)return'';const e=E[r.id],k='m'+r.i,v=s.who[k];
+function who(r,s){if(r.skip)return'';if(r.n)return'<div class="sub">著者サハーウィー本人（一人称）</div>';if(!r.id&&!r.v)return'';const e=E[r.id],k='m'+r.i,v=s.who[k];
  let h='<div class="sub">機械の同定：'+(r.id?'':'本伝なし、または決まらない')+'</div>';if(!r.id)return h;
  h+='<div class="ar head">'+esc(e?e.head:r.id)+'</div>'+(e&&e.died?'<div class="ar">'+esc(e.died)+'</div>':'')+(e&&e.text?'<details><summary>この人の伝記を読む</summary><p class="ar full">'+esc(e.text)+'</p></details>':'');
  return h+'<div class="row">'+[['ok','○ この人でよい'],['no','× 違う人'],['unsure','わからない']].map(([a,n])=>'<button data-do="who" data-k="'+k+'" data-v="'+a+'" class="'+(v===a?'on':'')+'">'+n+'</button>').join('')+'</div>'}
-const left=(rows,s)=>rows.filter(x=>(x.c!=='same'&&!s.judge[x.k])||(x.r&&x.r.id&&!x.r.n&&!s.who['m'+x.r.i])).length;
+const left=(rows,s)=>rows.filter(x=>(x.c!=='same'&&!s.judge[x.k])||(x.r&&x.r.id&&!x.r.n&&!x.r.skip&&!s.who['m'+x.r.i])).length;
 function stage2(l,s){const rows=compare(l,s),B=(x,o)=>'<div class="row">'+o.map(([a,n])=>'<button data-do="judge" data-k="'+x.k+'" data-v="'+a+'" class="'+(s.judge[x.k]===a?'on':'')+'">'+n+'</button>').join('')+'</div>';
- const one=x=>{const fin=(x.c==='same'||s.judge[x.k])&&!(x.r&&x.r.id&&!x.r.n&&!s.who['m'+x.r.i]);let h='<div class="item'+(fin?' fin':'')+'">'+(x.r?Q(l.text.slice(...x.r.s)):Q(x.m.q));
+ const one=x=>{const fin=(x.c==='same'||s.judge[x.k])&&!(x.r&&x.r.id&&!x.r.n&&!x.r.skip&&!s.who['m'+x.r.i]);let h='<div class="item'+(fin?' fin':'')+'">'+(x.r?Q(l.text.slice(...x.r.s)):Q(x.m.q));
   if(x.c==='same')h+=' ＝ 被伝者の<b>'+R[x.r.t]+'</b>'+(x.m?'（一致）':'');
   if(x.c==='type')h+='<div><span class="tag">種類が違います</span>　あなた：<b>'+R[x.m.t]+'</b>　機械：<b>'+R[x.r.t]+'</b></div>'+B(x,[['mac','機械が正しい'],['me','自分が正しい'],['both','どちらでもよい']]);
   if(x.c==='mac')h+='<div><span class="tag">機械だけが拾いました</span>　被伝者の<b>'+R[x.r.t]+'</b></div>'+B(x,[['mac','正しい（見落とした）'],['me','誤り。関係はない'],['wrongtype','関係はあるが、種類が違う'],['both','どちらともいえない']]);
@@ -96,7 +96,7 @@ function draw(top){const l=L[cur],s=st();$('rid').textContent=(cur+1)+'. '+l.id;
  $('prev').disabled=!cur;$('next').disabled=cur===L.length-1;if(top){scrollTo(0,0);$('left').scrollTop=0}}
 function go(i){if(i<0||i>=L.length)return;tick();cur=i;sel=null;draw(true)}
 $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);$('pick').onchange=e=>go(+e.target.value);
-$('text').onclick=e=>{const i=e.target.dataset.i;if(i===undefined||st().stage!==1)return;sel=!sel||sel.length===2?[+i]:[sel[0],+i];if(sel.length===2&&Math.abs(sel[0]-sel[1])>12)sel=[+i];draw()};
+$('text').onclick=e=>{const i=e.target.dataset.i;if(i===undefined||st().stage!==1||e.target.classList.contains('own'))return;sel=!sel||sel.length===2?[+i]:[sel[0],+i];if(sel.length===2&&Math.abs(sel[0]-sel[1])>12)sel=[+i];draw()};
 $('right').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const l=L[cur],s=st(),d=b.dataset;
  switch(d.do){case'clear':sel=null;draw();return;case'add':{const p=span(l);if(!p)return;s.rels.push({s:p,q:l.text.slice(...p),t:d.t});sel=null;break}
  case'del':s.rels.splice(+d.i,1);break;case'reveal':tick();s.stage=2;sel=null;save();draw(true);return;
