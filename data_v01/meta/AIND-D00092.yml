@@ -1,0 +1,98 @@
+schema: aind-yaml/0.1
+id: AIND-D00092
+source:
+  uid: '708975788260'
+sex: M
+name:
+  full: إبراهيم بن حاجي صارم الدين بن شيخ تربة برقوق وقاضي العسكر زين الدين الحنفي
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: m4
+  passive: AIND-D00092
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m5
+  passive: AIND-D00092
+  methods:
+  - TMP-S-00003
+states:
+- id: s1
+  type: office
+  mention: m1
+  holder:
+  - mention: m4
+  orgs:
+  - ref: wd:Q56284343
+- id: s2
+  type: office
+  mention: m3
+  holder:
+  - mention: m4
+notes:
+- type: review
+  for: m4
+  lang: ja
+  text: 本伝 «شيخ التربة الظاهرية خارج القاهرة»。名・ラカブ・職が合う
+mentions:
+- id: m1
+  kind: office
+  quote: شيخ تربة برقوق
+  ref: wd:Q7492880
+  cert: medium
+- id: m2
+  kind: institution
+  quote: تربة برقوق
+  ref: wd:Q56284343
+  cert: medium
+- id: m3
+  kind: office
+  quote: قاضي العسكر
+  ref: TMP-O-00041
+- id: m4
+  kind: person
+  quote: زين الدين الحنفي
+  ref: AIND-D02478
+  cert: low
+- id: m5
+  kind: person
+  quote: الجمال الحنبلي
+  ref: AIND-D04509
+- id: m6
+  kind: work
+  quote: ثمانيات النجيب
+  ref: TMP-T-00006
+- id: m7
+  kind: work
+  quote: وسباعياته
+  ref: TMP-T-00007
+- id: m8
+  kind: person
+  quote: البقاعي
+  ref: AIND-D00207
+  cert: medium
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:02:56+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled: []
+      open:
+      - m4
+      - m5
+      - m8
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:39:24+00:00'
+  reviewed:
+    persons: []
+    entities: []

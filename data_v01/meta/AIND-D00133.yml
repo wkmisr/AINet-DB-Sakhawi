@@ -1,0 +1,119 @@
+schema: aind-yaml/0.1
+id: AIND-D00133
+source:
+  uid: '500439187774'
+sex: M
+name:
+  full: إبراهيم بن المؤيد شيخ أخو الذي قبله وبينهما في الوفاة عشر سنين
+death:
+  id: d
+  places:
+  - mention: m2
+  - mention: m3
+    role: burial
+  - mention: m5
+    role: burial
+  - mention: m7
+    role: burial
+  persons:
+  - mention: m6
+    role: buried_near
+  date:
+    notAfter: 833
+relations:
+- id: r1
+  type: kin
+  subtype: brother
+  active: m1
+  passive: AIND-D00133
+- id: r2
+  type: kin
+  subtype: father
+  active: m6
+  passive: AIND-D00133
+events:
+- id: e1
+  type: other
+  mention: m4
+  date:
+    month_mention: m8
+    weekday: mon
+    ah: 833-08-15
+    century: assumed
+    mention: m9
+  places:
+  - mention: m5
+    role: burial
+notes:
+- type: review
+  for: rec
+  lang: ja
+  text: 833年8月15日は改葬の日。没したのはその前のペスト
+mentions:
+- id: m1
+  kind: person
+  quote: الذي قبله
+  ref: AIND-D00132
+- id: m2
+  kind: place
+  quote: بالاسكندرية
+  norm: الاسكندرية
+  ref: gn:361058
+- id: m3
+  kind: place
+  quote: بها
+  ref: gn:361058
+- id: m4
+  kind: event
+  quote: حملت جثته إلى القاهرة
+  norm: حملت جثته الي القاهرة
+- id: m5
+  kind: place
+  quote: القاهرة
+  ref: gn:360630
+- id: m6
+  kind: person
+  quote: أبيه
+  norm: ابيه
+  ref: AIND-D03345
+- id: m7
+  kind: institution
+  quote: القبة من جامعه المؤيدي
+  norm: القبة من جامعه المءيدي
+  ref: TMP-I-00028
+  cert: medium
+- id: m8
+  kind: month
+  quote: يوم الاثنين منتصف شعبان
+  value:
+    m: 8
+    d: 15
+    weekday: mon
+- id: m9
+  kind: year
+  quote: سنة ثلاث وثلاثين
+  value:
+    ah: 833
+    century: assumed
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:03:18+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m6
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:39:33+00:00'
+  reviewed:
+    persons: []
+    entities: []

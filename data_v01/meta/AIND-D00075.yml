@@ -1,0 +1,110 @@
+schema: aind-yaml/0.1
+id: AIND-D00075
+source:
+  uid: '851628261547'
+sex: M
+name:
+  full: إبراهيم بن الزكي أبي بكر بن عبد الرحمن المصري القباني العطار بمكة أخو أحمد وعلي وعمر المذكورين في محالهم
+relations:
+- id: r1
+  type: kin
+  subtype: brother
+  active: m4
+  passive: AIND-D00075
+- id: r2
+  type: kin
+  subtype: brother
+  active: m5
+  passive: AIND-D00075
+- id: r3
+  type: kin
+  subtype: brother
+  active: m6
+  passive: AIND-D00075
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: m7
+  passive: AIND-D00075
+  methods:
+  - TMP-S-00003
+- id: r5
+  type: kin
+  subtype: father
+  active: AIND-D00075#p1
+  passive: AIND-D00075
+  phrase: الزكي أبي
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m1
+- id: s2
+  type: office
+  mention: m2
+persons:
+- id: p1
+  label: الزكي أبي
+  for:
+  - r5
+  status: heading
+mentions:
+- id: m1
+  kind: office
+  quote: القباني
+  ref: TMP-O-00034
+  cert: low
+- id: m2
+  kind: office
+  quote: العطار
+  ref: TMP-O-00012
+- id: m3
+  kind: place
+  quote: بمكة
+  norm: مكة
+  ref: gn:104515
+- id: m4
+  kind: person
+  quote: أحمد
+  norm: احمد
+  ref: AIND-D00594
+- id: m5
+  kind: person
+  quote: علي
+  ref: AIND-D05080
+- id: m6
+  kind: person
+  quote: عمر
+  ref: AIND-D05813
+- id: m7
+  kind: person
+  quote: علي
+  ref: AIND-D07578
+- id: m8
+  kind: place
+  quote: بمكة
+  norm: مكة
+  ref: gn:104515
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:02:40+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m4
+      - m5
+      - m6
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:38:56+00:00'
+  reviewed:
+    persons: []
+    entities: []

@@ -1,0 +1,138 @@
+schema: aind-yaml/0.1
+id: AIND-D00158
+source:
+  uid: '492063162741'
+sex: M
+name:
+  full: إبراهيم بن عبد الله بن أبي أيوب الصدر أبو الفضل بن الشرف أبي القسم السلماسي ثم التبريزي الشافعي ويعرف بالزنهاري نسبة لبعض المعتقدين
+birth:
+  id: b
+  date:
+    ah: 828
+    century: assumed
+  mention: m9
+  places:
+  - mention: m10
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m6
+  passive: AIND-D00158
+  methods:
+  - TMP-S-00003
+  - TMP-S-00004
+- id: r2
+  type: kin
+  subtype: father
+  active: AIND-D00158#p1
+  passive: AIND-D00158
+  phrase: عبد الله بن أبي أيوب
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m11
+  places:
+  - ref: TMP-L-00060
+events:
+- id: e1
+  type: travel
+  mention: m4
+- id: e2
+  type: travel
+  mention: m5
+  polarity: negative
+- id: e3
+  type: other
+  mention: m13
+- id: e4
+  type: learning
+  mention: m14
+persons:
+- id: p1
+  label: عبد الله بن أبي أيوب
+  for:
+  - r2
+  status: heading
+mentions:
+- id: m1
+  kind: person
+  quote: لقيني
+  ref: AIND-D07578
+- id: m2
+  kind: place
+  quote: بمكة
+  norm: مكة
+  ref: gn:104515
+- id: m3
+  kind: year
+  quote: سنة ست وثمانين
+  value:
+    ah: 886
+    century: assumed
+- id: m4
+  kind: event
+  quote: الحج
+  cert: low
+- id: m5
+  kind: event
+  quote: ولم يحج قبلها
+- id: m6
+  kind: person
+  quote: مني
+  ref: AIND-D07578
+- id: m7
+  kind: work
+  quote: المسلسل
+  ref: TMP-T-00019
+  cert: low
+- id: m8
+  kind: person
+  quote: وأخبرني
+  norm: واخبرني
+  ref: AIND-D07578
+- id: m9
+  kind: year
+  quote: سنة ثمان وعشرين
+  value:
+    ah: 828
+    century: assumed
+- id: m10
+  kind: place
+  quote: بسلماس
+- id: m11
+  kind: office
+  quote: قضاء تبريز
+  ref: wd:Q217029
+- id: m12
+  kind: place
+  quote: تبريز
+  ref: TMP-L-00060
+- id: m13
+  kind: event
+  quote: ثم أعرض عنه
+  norm: ثم اعرض عنه
+- id: m14
+  kind: event
+  quote: وأنه درس في فنون
+  norm: وانه درس في فنون
+- id: m15
+  kind: person
+  quote: وكتبت
+  ref: AIND-D07578
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:03:41+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:39:52+00:00'
+  reviewed:
+    persons: []
+    entities: []

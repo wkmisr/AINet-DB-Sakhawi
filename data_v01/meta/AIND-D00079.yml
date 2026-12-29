@@ -1,0 +1,70 @@
+schema: aind-yaml/0.1
+id: AIND-D00079
+source:
+  uid: '688163651769'
+sex: M
+name:
+  full: إبراهيم بن أبي بكر بن عبد الله برهان الدين بن تمرية
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m2
+  passive: AIND-D00079
+  methods:
+  - TMP-S-00003
+- id: r2
+  type: kin
+  subtype: father
+  active: AIND-D00079#p1
+  passive: AIND-D00079
+  phrase: أبي بكر بن عبد الله
+  trigger: rule
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m1
+persons:
+- id: p1
+  label: أبي بكر بن عبد الله
+  for:
+  - r2
+  status: heading
+mentions:
+- id: m1
+  kind: person
+  quote: رأيته
+  norm: رايته
+  ref: AIND-D07578
+  cert: low
+- id: m2
+  kind: person
+  quote: التقي بن فهد
+  ref: AIND-D09211
+- id: m3
+  kind: place
+  quote: بمكة
+  norm: مكة
+  ref: gn:104515
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:02:43+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m2
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:39:00+00:00'
+  reviewed:
+    persons: []
+    entities: []

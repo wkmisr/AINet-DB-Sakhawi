@@ -1,0 +1,88 @@
+schema: aind-yaml/0.1
+id: AIND-D00072
+source:
+  uid: '499826819234'
+sex: M
+name:
+  full: إبراهيم بن أبي البركات بن موسى برهان الدين بن سعد الدين بن أبي الهول أحد كتاب المماليك وأخو خليل الآتي
+relations:
+- id: r1
+  type: kin
+  subtype: brother
+  active: m2
+  passive: AIND-D00072
+- id: r2
+  type: social
+  subtype: other
+  active: AIND-D00072
+  passive: m3
+  phrase: يتردد
+- id: r3
+  type: kin
+  subtype: father
+  active: AIND-D00072#p1
+  passive: AIND-D00072
+  phrase: أبي البركات بن موسى
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m1
+events:
+- id: e1
+  type: travel
+  mention: m5
+assessments:
+- id: v1
+  mention: m4
+- id: v2
+  mention: m6
+persons:
+- id: p1
+  label: أبي البركات بن موسى
+  for:
+  - r3
+  status: heading
+mentions:
+- id: m1
+  kind: office
+  quote: كتاب المماليك
+  ref: TMP-O-00028
+- id: m2
+  kind: person
+  quote: خليل
+  ref: AIND-D02889
+- id: m3
+  kind: person
+  quote: الي
+  ref: AIND-D07578
+- id: m4
+  kind: assessment
+  quote: كثير التلاوة
+- id: m5
+  kind: event
+  quote: وسافر في عدة تجاريد
+- id: m6
+  kind: assessment
+  quote: فاضل جدا
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:02:37+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m2
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:38:57+00:00'
+  reviewed:
+    persons: []
+    entities: []

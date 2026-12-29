@@ -1,0 +1,257 @@
+schema: aind-yaml/0.1
+id: AIND-D00069
+source:
+  uid: '634820493468'
+sex: M
+name:
+  full: إبراهيم بن بركة سعد الدين القبطي المصري الوزير ويعرف بالبشيري
+birth:
+  id: b
+  date:
+    month_mention: m2
+    ah: 766-11-07
+  mention: m3
+death:
+  id: d
+  date:
+    month_mention: m16
+    weekday: wed
+    ah: 818-02-14
+    century: assumed
+  mention: m17
+persons:
+- id: p1
+  label: التقي بن المحب
+  for:
+  - m6
+  status: not_found
+- id: p2
+  label: جمال الدين التتري
+  for:
+  - m10
+  status: undetermined
+- id: p3
+  label: بركة
+  for:
+  - r4
+  status: heading
+relations:
+- id: r1
+  type: social
+  subtype: patron
+  active: m6
+  passive: AIND-D00069
+  phrase: خدم
+- id: r2
+  type: social
+  subtype: patron
+  active: m10
+  passive: AIND-D00069
+  phrase: باشر
+- id: r3
+  type: social
+  subtype: predecessor
+  active: m10
+  passive: AIND-D00069
+- id: r4
+  type: kin
+  subtype: father
+  active: AIND-D00069#p3
+  passive: AIND-D00069
+  phrase: بركة
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m1
+- id: s2
+  type: office
+  mention: m5
+  holder:
+  - mention: m6
+- id: s3
+  type: office
+  mention: m8
+- id: s4
+  type: office
+  mention: m12
+events:
+- id: e1
+  type: other
+  mention: m4
+  persons:
+  - mention: m6
+- id: e2
+  type: other
+  mention: m7
+- id: e3
+  type: other
+  mention: m9
+  persons:
+  - mention: m10
+- id: e4
+  type: other
+  mention: m11
+- id: e5
+  type: other
+  mention: m13
+  date:
+    ah: 816
+    century: assumed
+    mention: m14
+- id: e6
+  type: other
+  mention: m15
+- id: e7
+  type: other
+  mention: m18
+  polarity: negative
+- id: e8
+  type: other
+  mention: m19
+  polarity: negative
+- id: e9
+  type: other
+  mention: m23
+  places:
+  - mention: m25
+  orgs:
+  - mention: m24
+assessments:
+- id: v1
+  mention: m20
+- id: v2
+  mention: m21
+- id: v3
+  mention: m22
+mentions:
+- id: m1
+  kind: office
+  quote: الوزير
+  ref: wd:Q175240
+- id: m2
+  kind: month
+  quote: ليلة سابع ذي القعدة
+  value:
+    m: 11
+    d: 7
+- id: m3
+  kind: year
+  quote: سنة ست وستين وسبعمائة
+  norm: سنة ست وستين وسبعماءة
+  value:
+    ah: 766
+- id: m4
+  kind: event
+  quote: وخدم لما ترعرع في بيت ناظر الجيش التقي بن المحب
+- id: m5
+  kind: office
+  quote: ناظر الجيش
+  ref: TMP-O-00045
+- id: m6
+  kind: person
+  quote: التقي بن المحب
+  ref: AIND-D00069#p1
+- id: m7
+  kind: event
+  quote: تنقل في الخدمة عند الأمراء وغيرهم
+  norm: تنقل في الخدمة عند الامراء وغيرهم
+  cert: low
+- id: m8
+  kind: office
+  quote: نظر الدولة
+  ref: TMP-O-00024
+- id: m9
+  kind: event
+  quote: وباشر عند جمال الدين التتري
+  cert: low
+- id: m10
+  kind: person
+  quote: جمال الدين التتري
+  ref: AIND-D00069#p2
+- id: m11
+  kind: event
+  quote: واعتمد عليه في أمر الوزارة
+  norm: واعتمد عليه في امر الوزارة
+  cert: low
+- id: m12
+  kind: office
+  quote: بالوزارة
+  norm: الوزارة
+  ref: wd:Q175240
+- id: m13
+  kind: event
+  quote: قبض عليه في الدولة المؤيدية في سنة ست عشرة
+  norm: قبض عليه في الدولة المءيدية في سنة ست عشرة
+- id: m14
+  kind: year
+  quote: سنة ست عشرة
+  value:
+    ah: 816
+    century: assumed
+- id: m15
+  kind: event
+  quote: فلزم منزله
+- id: m16
+  kind: month
+  quote: ليلة الأربعاء رابع عشر صفر
+  norm: ليلة الاربعاء رابع عشر صفر
+  value:
+    m: 2
+    d: 14
+    weekday: wed
+- id: m17
+  kind: year
+  quote: سنة ثماني عشرة
+  value:
+    ah: 818
+    century: assumed
+- id: m18
+  kind: event
+  quote: ولم يتفق له عند القبض أن يضرب
+  norm: ولم يتفق له عند القبض ان يضرب
+- id: m19
+  kind: event
+  quote: ولا تمكنت أعداؤه
+  norm: ولا تمكنت اعداءه
+- id: m20
+  kind: assessment
+  quote: وكان عارفا بالمباشرة
+- id: m21
+  kind: assessment
+  quote: سلك طريق الوزراء السالفين في الحشم والترتيب
+- id: m22
+  kind: assessment
+  quote: جيد الاسلام
+- id: m23
+  kind: event
+  quote: جدد الجامع بالقرب من منزل سكنه ببركة الرطلي
+- id: m24
+  kind: institution
+  quote: الجامع بالقرب من منزل سكنه ببركة الرطلي
+- id: m25
+  kind: place
+  quote: ببركة الرطلي
+  norm: بركة الرطلي
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:02:39+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled: []
+      open:
+      - m6
+      - m10
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:38:53+00:00'
+  reviewed:
+    persons: []
+    entities: []

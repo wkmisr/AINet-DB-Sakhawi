@@ -1,0 +1,141 @@
+schema: aind-yaml/0.1
+id: AIND-D00162
+source:
+  uid: '377629966720'
+sex: M
+name:
+  full: إبراهيم بن عبد الله سيف الدين الشامي المهمندار ويلقب خرر
+death:
+  id: d
+  date:
+    month_mention: m8
+    ah: 831-11
+    century: assumed
+  mention: m9
+relations:
+- id: r1
+  type: social
+  subtype: companion
+  active: m5
+  passive: AIND-D00162
+- id: r2
+  type: social
+  subtype: patron
+  active: m5
+  passive: AIND-D00162
+- id: r3
+  type: kin
+  subtype: father
+  active: AIND-D00162#p1
+  passive: AIND-D00162
+  phrase: عبد الله
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m1
+- id: s2
+  type: office
+  mention: m6
+- id: s3
+  type: office
+  mention: m7
+events:
+- id: e1
+  type: travel
+  mention: m4
+  persons:
+  - mention: m5
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m2
+  works:
+  - mention: m3
+persons:
+- id: p1
+  label: عبد الله
+  for:
+  - r3
+  status: heading
+mentions:
+- id: m1
+  kind: office
+  quote: المهمندار
+  ref: TMP-O-00105
+- id: m2
+  kind: person
+  quote: شيخنا
+  ref: AIND-D01068
+- id: m3
+  kind: work
+  quote: أنبائه
+  norm: انباءه
+  ref: TMP-T-00034
+- id: m4
+  kind: event
+  quote: قدم مع المؤيد
+  norm: قدم مع المءيد
+  speaker: quoted
+  by: m2
+- id: m5
+  kind: person
+  quote: المؤيد
+  norm: المءيد
+  ref: AIND-D03345
+  cert: medium
+  speaker: quoted
+  by: m2
+- id: m6
+  kind: office
+  quote: المهمندار
+  ref: TMP-O-00105
+  speaker: quoted
+  by: m2
+- id: m7
+  kind: office
+  quote: ولاية
+  ref: TMP-O-00069
+  cert: low
+  speaker: quoted
+  by: m2
+- id: m8
+  kind: month
+  quote: العشر الأخير من ذي القعدة
+  norm: العشر الاخير من ذي القعدة
+  value:
+    m: 11
+  speaker: quoted
+  by: m2
+- id: m9
+  kind: year
+  quote: سنة إحدى وثلاثين
+  norm: سنة احدي وثلاثين
+  value:
+    ah: 831
+    century: assumed
+  speaker: quoted
+  by: m2
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:03:48+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m2
+      - m5
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:39:57+00:00'
+  reviewed:
+    persons: []
+    entities: []

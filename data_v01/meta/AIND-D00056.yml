@@ -1,0 +1,95 @@
+schema: aind-yaml/0.1
+id: AIND-D00056
+source:
+  uid: '711341375617'
+sex: M
+name:
+  full: إبراهيم بن أحمد أبو اسحاق الأنصاري المغربي المالقي قاضيها المالكي ويعرف بالبدوي
+death:
+  id: d
+  places:
+  - mention: m4
+  date:
+    ah: 852
+    century: assumed
+  mention: m5
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00056
+  passive: m2
+  methods:
+  - TMP-S-00008
+- id: r2
+  type: kin
+  subtype: father
+  active: AIND-D00056#p1
+  passive: AIND-D00056
+  phrase: أحمد
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m1
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m2
+notes:
+- type: left_out
+  text: «لابن كثير» (item 3) is not kept as a person mention
+persons:
+- id: p1
+  label: أحمد
+  for:
+  - r2
+  status: heading
+mentions:
+- id: m1
+  kind: office
+  quote: قاضيها
+  ref: wd:Q217029
+- id: m2
+  kind: person
+  quote: أبو عبد الله محمد بن علي بن محمد ابن علي بن الأزرق
+  norm: ابو عبد الله محمد بن علي بن محمد ابن علي بن الازرق
+  ref: AIND-D08600
+- id: m4
+  kind: place
+  quote: بمالقة
+  norm: مالقة
+  ref: gn:2514256
+  speaker: quoted
+  by: m2
+- id: m5
+  kind: year
+  quote: سنة اثنتين وخمسين
+  value:
+    ah: 852
+    century: assumed
+  speaker: quoted
+  by: m2
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:02:24+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m2
+      open:
+      - m3
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:38:47+00:00'
+  reviewed:
+    persons: []
+    entities: []

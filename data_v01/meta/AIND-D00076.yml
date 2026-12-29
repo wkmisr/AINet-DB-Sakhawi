@@ -1,0 +1,90 @@
+schema: aind-yaml/0.1
+id: AIND-D00076
+source:
+  uid: '536807997616'
+sex: M
+name:
+  full: إبراهيم بن أبي بكر بن عبد الله برهان الدين القاهري الحنفي أحد مشايخ الزوار بالقرافتين
+death:
+  id: d
+  date:
+    month_mention: m3
+    weekday: fri
+    ah: 860-10-13
+    century: assumed
+  mention: m4
+states:
+- id: s1
+  type: office
+  mention: m1
+  places:
+  - ref: wd:Q2066414
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m5
+persons:
+- id: p1
+  label: أبي بكر بن عبد الله
+  for:
+  - r1
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: AIND-D00076#p1
+  passive: AIND-D00076
+  phrase: أبي بكر بن عبد الله
+  trigger: rule
+mentions:
+- id: m1
+  kind: office
+  quote: مشايخ الزوار
+  ref: TMP-O-00035
+- id: m2
+  kind: place
+  quote: بالقرافتين
+  norm: القرافتين
+  ref: wd:Q2066414
+  cert: medium
+- id: m3
+  kind: month
+  quote: يوم الجمعة ثالث عشر شوال
+  value:
+    m: 10
+    d: 13
+    weekday: fri
+- id: m4
+  kind: year
+  quote: سنة ستين
+  value:
+    ah: 860
+    century: assumed
+- id: m5
+  kind: person
+  quote: المنير
+  ref: TMP-P-000342
+  cert: medium
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:02:40+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled: []
+      open:
+      - m5
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:38:56+00:00'
+  reviewed:
+    persons: []
+    entities: []

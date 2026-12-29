@@ -1,0 +1,192 @@
+schema: aind-yaml/0.1
+id: AIND-D00068
+source:
+  uid: '690210472092'
+sex: M
+name:
+  full: إبراهيم بن بركات بن حسن بن عجلان الحسني ابن صاحب الحجاز وأخو الجمالي محمد صاحبه وهو أكبر من أخيه الآتي
+persons:
+- id: p1
+  label: أخيه
+  for:
+  - m5
+  status: undetermined
+- id: p2
+  label: صاحبها
+  for:
+  - m11
+  status: undetermined
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: m1
+  passive: AIND-D00068
+- id: r2
+  type: kin
+  subtype: brother
+  active: m3
+  passive: AIND-D00068
+- id: r3
+  type: social
+  subtype: rival
+  active: AIND-D00068
+  passive: m7
+- id: r4
+  type: social
+  subtype: companion
+  active: AIND-D00068
+  passive: m15
+states:
+- id: s1
+  type: office
+  mention: m4
+  holder:
+  - mention: m3
+  places:
+  - ref: gn:109600
+events:
+- id: e1
+  type: other
+  mention: m6
+  persons:
+  - mention: m7
+- id: e2
+  type: travel
+  mention: m8
+  places:
+  - mention: m9
+- id: e3
+  type: other
+  mention: m10
+  persons:
+  - mention: m11
+- id: e4
+  type: other
+  mention: m12
+- id: e5
+  type: other
+  mention: m14
+  date:
+    ah: 897
+    century: assumed
+    mention: m13
+  persons:
+  - mention: m15
+- id: e6
+  type: travel
+  mention: m16
+  date:
+    ah: 898
+    century: assumed
+    mention: m18
+  persons:
+  - mention: m17
+mentions:
+- id: m1
+  kind: person
+  quote: صاحب الحجاز
+  ref: AIND-D02180
+- id: m2
+  kind: place
+  quote: الحجاز
+  ref: gn:109600
+- id: m3
+  kind: person
+  quote: الجمالي محمد
+  ref: AIND-D07156
+- id: m4
+  kind: office
+  quote: صاحبه
+  ref: TMP-O-00163
+  cert: medium
+- id: m5
+  kind: person
+  quote: أخيه
+  norm: اخيه
+  ref: AIND-D00068#p1
+- id: m6
+  kind: event
+  quote: رام بأخرة المخالفة على أخيه
+  norm: رام باخرة المخالفة علي اخيه
+- id: m7
+  kind: person
+  quote: أخيه
+  norm: اخيه
+  ref: AIND-D07156
+- id: m8
+  kind: event
+  quote: توجه بهم إلى جازان
+  norm: توجه بهم الي جازان
+- id: m9
+  kind: place
+  quote: جازان
+  ref: gn:105299
+- id: m10
+  kind: event
+  quote: فلم يوافق من صاحبها
+- id: m11
+  kind: person
+  quote: صاحبها
+  ref: AIND-D00068#p2
+- id: m12
+  kind: event
+  quote: وأصلح بينهما
+  norm: واصلح بينهما
+- id: m13
+  kind: year
+  quote: سنة سبع وتسعين
+  value:
+    ah: 897
+    century: assumed
+- id: m14
+  kind: event
+  quote: منضم لأخيه
+  norm: منضم لاخيه
+  cert: low
+- id: m15
+  kind: person
+  quote: لأخيه
+  norm: اخيه
+  ref: AIND-D07156
+- id: m16
+  kind: event
+  quote: ورأيته معه في الزيارة من السنة التي تليها
+  norm: ورايته معه في الزيارة من السنة التي تليها
+- id: m17
+  kind: person
+  quote: ورأيته
+  norm: ورايته
+  ref: AIND-D07578
+- id: m18
+  kind: year
+  quote: السنة التي تليها
+  value:
+    ah: 898
+    century: assumed
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:02:37+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m3
+      - m7
+      - m15
+      open:
+      - m5
+      - m11
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:39:05+00:00'
+  reviewed:
+    persons: []
+    entities: []

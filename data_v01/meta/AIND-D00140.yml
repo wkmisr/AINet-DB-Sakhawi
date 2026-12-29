@@ -1,0 +1,194 @@
+schema: aind-yaml/0.1
+id: AIND-D00140
+source:
+  uid: '638452760908'
+sex: M
+name:
+  full: إبراهيم بن عبد الرحمن بن عبد الله بن علي بن عبد المحسن بن جمال الثنا الخواجا كمال الدين الشيباني المصري نزيل مكة وأحد التجار
+death:
+  id: d
+  date:
+    ah: 848
+    century: assumed
+  mention: m11
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00140
+  passive: m12
+  phrase: كتب
+- id: r2
+  type: kin
+  subtype: father
+  active: m17
+  passive: m15
+- id: r3
+  type: kin
+  subtype: father
+  active: m17
+  passive: m16
+- id: r4
+  type: kin
+  subtype: siblings_child
+  active: m15
+  passive: AIND-D00140
+  cert: low
+- id: r5
+  type: kin
+  subtype: siblings_child
+  active: m16
+  passive: AIND-D00140
+  cert: low
+- id: r6
+  type: kin
+  subtype: brother
+  active: m17
+  passive: AIND-D00140
+  cert: low
+- id: r7
+  type: kin
+  subtype: father
+  active: AIND-D00140#p1
+  passive: AIND-D00140
+  phrase: عبد الرحمن بن عبد الله بن علي بن عبد المحسن بن جمال
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m3
+events:
+- id: e1
+  type: travel
+  mention: m1
+  places:
+  - mention: m2
+- id: e2
+  type: travel
+  mention: m4
+  places:
+  - mention: m5
+- id: e3
+  type: travel
+  mention: m6
+  places:
+  - mention: m7
+  - mention: m8
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m9
+  works:
+  - mention: m10
+persons:
+- id: p1
+  label: عبد الرحمن بن عبد الله بن علي بن عبد المحسن بن جمال
+  for:
+  - r7
+  status: heading
+mentions:
+- id: m1
+  kind: event
+  quote: نزيل مكة
+- id: m2
+  kind: place
+  quote: مكة
+  ref: gn:104515
+- id: m3
+  kind: office
+  quote: التجار
+  ref: wd:Q215536
+- id: m4
+  kind: event
+  quote: سافر لدمشق وغيرها
+- id: m5
+  kind: place
+  quote: لدمشق
+  norm: دمشق
+  ref: gn:170654
+- id: m6
+  kind: event
+  quote: وزار القدس والخليل
+- id: m7
+  kind: place
+  quote: القدس
+  ref: gn:281184
+- id: m8
+  kind: place
+  quote: والخليل
+  norm: الخليل
+  ref: gn:285066
+  cert: medium
+- id: m9
+  kind: person
+  quote: ابن فهد
+  ref: AIND-D09211
+- id: m10
+  kind: work
+  quote: معجمه
+  ref: TMP-T-00138
+  cert: medium
+- id: m11
+  kind: year
+  quote: سنة ثمان أظنه وأربعين
+  norm: سنة ثمان اظنه واربعين
+  cert: low
+  value:
+    ah: 848
+    century: assumed
+- id: m12
+  kind: person
+  quote: ابن فهد
+  ref: AIND-D09211
+  cert: low
+- id: m13
+  kind: year
+  quote: سنة إحدى وأربعين
+  norm: سنة احدي واربعين
+  value:
+    ah: 841
+    century: assumed
+- id: m14
+  kind: place
+  quote: بجدة
+  norm: جدة
+  ref: TMP-L-00036
+- id: m15
+  kind: person
+  quote: أحمد
+  norm: احمد
+  ref: AIND-D00897
+- id: m16
+  kind: person
+  quote: وعبد الله
+  ref: AIND-D04480
+- id: m17
+  kind: person
+  quote: عبد الله بن عبد الرحمن
+  ref: AIND-D04461
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:03:29+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m9
+      - m12
+      - m15
+      - m16
+      - m17
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:39:37+00:00'
+  reviewed:
+    persons: []
+    entities: []

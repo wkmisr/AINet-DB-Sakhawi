@@ -1,0 +1,172 @@
+schema: aind-yaml/0.1
+id: AIND-D00261
+source:
+  uid: '565257962066'
+sex: M
+name:
+  full: إبراهيم بن محمد بن أبي بكر بن عمر بن مسلم الصالحي الدمشقي ويعرف بابن المدركل
+birth:
+  id: b
+  date:
+    ah: 735
+  mention: m1
+death:
+  id: d
+  date:
+    ah: 803
+    century: assumed
+  mention: m12
+  places:
+  - mention: m13
+persons:
+- id: p1
+  label: محمد بن يوسف
+  for:
+  - m2
+  status: not_found
+- id: p2
+  label: محمد بن أبي بكر بن عمر بن مسلم
+  for:
+  - r4
+  status: heading
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m2
+  passive: AIND-D00261
+  methods:
+  - TMP-S-00003
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m4
+  passive: AIND-D00261
+  methods:
+  - TMP-S-00003
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00261
+  passive: m8
+  methods:
+  - TMP-S-00003
+- id: r4
+  type: kin
+  subtype: father
+  active: AIND-D00261#p2
+  passive: AIND-D00261
+  phrase: محمد بن أبي بكر بن عمر بن مسلم
+  trigger: rule
+events:
+- id: e1
+  type: learning
+  mention: m7
+- id: e2
+  type: other
+  mention: m11
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m8
+  works:
+  - mention: m9
+- id: c2
+  mention: null
+  persons:
+  - mention: m14
+notes:
+- type: left_out
+  text: «البرزالي» (item 6) is not kept as a person mention
+mentions:
+- id: m1
+  kind: year
+  quote: سنة خمس وثلاثين وسبعمائة
+  norm: سنة خمس وثلاثين وسبعماءة
+  value:
+    ah: 735
+- id: m2
+  kind: person
+  quote: محمد بن يوسف
+  ref: AIND-D00261#p1
+- id: m3
+  kind: work
+  quote: المسلسل
+  ref: TMP-T-00019
+- id: m4
+  kind: person
+  quote: زينب ابنة الكمال
+  ref: TMP-P-000347
+  cert: medium
+- id: m5
+  kind: work
+  quote: موافقاتها تخريج البرزالي
+- id: m7
+  kind: event
+  quote: وحدث
+- id: m8
+  kind: person
+  quote: شيخنا
+  ref: AIND-D01068
+- id: m9
+  kind: work
+  quote: المسلسل
+  ref: TMP-T-00019
+- id: m10
+  kind: work
+  quote: الموافقات
+  ref: TMP-T-00068
+- id: m11
+  kind: event
+  quote: الكائنة العظمى
+  norm: الكاءنة العظمي
+  cert: low
+  speaker: quoted
+  by: m8
+- id: m12
+  kind: year
+  quote: سنة ثلاث
+  value:
+    ah: 803
+    century: assumed
+  speaker: quoted
+  by: m8
+- id: m13
+  kind: place
+  quote: بدمشق
+  norm: دمشق
+  ref: gn:170654
+- id: m14
+  kind: person
+  quote: المقريزي
+  ref: AIND-D01026
+- id: m15
+  kind: work
+  quote: عقوده
+  ref: TMP-T-00122
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:06:09+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m2
+      - m4
+      - m8
+      - m14
+      open:
+      - m6
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:41:33+00:00'
+  reviewed:
+    persons: []
+    entities: []

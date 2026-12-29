@@ -1,0 +1,208 @@
+schema: aind-yaml/0.1
+id: AIND-D00284
+source:
+  uid: '625580442241'
+sex: M
+name:
+  full: إبراهيم بن محمد بن عثمان بن إسحاق الشيخ برهان الدين الدجوي ثم المصري النحوي
+death:
+  id: d
+  date:
+    month_mention: m14
+    weekday: fri
+    ah: 802-03-28
+    century: assumed
+  mention: m15
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m1
+  passive: AIND-D00284
+  methods:
+  - TMP-S-00008
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m2
+  passive: AIND-D00284
+  methods:
+  - TMP-S-00008
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00284
+  passive: m8
+  methods:
+  - TMP-S-00008
+- id: r4
+  type: kin
+  subtype: father
+  active: AIND-D00284#p1
+  passive: AIND-D00284
+  phrase: محمد بن عثمان بن إسحاق
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m12
+- id: s2
+  type: office
+  mention: m13
+events:
+- id: e1
+  type: learning
+  mention: m4
+- id: e2
+  type: learning
+  mention: m6
+  works:
+  - mention: m7
+assessments:
+- id: v1
+  mention: m3
+- id: v2
+  mention: m5
+- id: v3
+  mention: m9
+  assessor: m8
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m10
+  works:
+  - mention: m11
+- id: c2
+  mention: null
+  persons:
+  - mention: m18
+  works:
+  - mention: m19
+persons:
+- id: p1
+  label: محمد بن عثمان بن إسحاق
+  for:
+  - r4
+  status: heading
+mentions:
+- id: m1
+  kind: person
+  quote: الشهاب بن المرحل
+  ref: TMP-P-000276
+  cert: medium
+- id: m2
+  kind: person
+  quote: الجمال بن هشام
+  ref: TMP-P-001630
+  cert: medium
+- id: m3
+  kind: assessment
+  quote: وبرع فيها
+- id: m4
+  kind: event
+  quote: وتصدى لإقرائها دهرا
+  norm: وتصدي لاقراءها دهرا
+- id: m5
+  kind: assessment
+  quote: وانتفع به الناس فيها
+- id: m6
+  kind: event
+  quote: أكثر ما كان يعتني بحل ألفية ابن مالك
+  norm: اكثر ما كان يعتني بحل الفية ابن مالك
+  cert: low
+- id: m7
+  kind: work
+  quote: ألفية ابن مالك
+  norm: الفية ابن مالك
+  ref: TMP-T-00080
+- id: m8
+  kind: person
+  quote: التقي المقريزي
+  ref: AIND-D01026
+- id: m9
+  kind: assessment
+  quote: وكانت فيه دعابة
+  speaker: quoted
+  by: m8
+- id: m10
+  kind: person
+  quote: شيخنا
+  ref: AIND-D01068
+- id: m11
+  kind: work
+  quote: أنبائه
+  norm: انباءه
+  ref: TMP-T-00034
+- id: m12
+  kind: office
+  quote: بالشهادات
+  norm: الشهادات
+  ref: TMP-O-00050
+  speaker: quoted
+  by: m10
+- id: m13
+  kind: office
+  quote: وبالعقود
+  norm: العقود
+  speaker: quoted
+  by: m10
+- id: m14
+  kind: month
+  quote: يوم الجمعة ثامن عشري ربيع الأول
+  norm: يوم الجمعة ثامن عشري ربيع الاول
+  value:
+    m: 3
+    d: 28
+    weekday: fri
+- id: m15
+  kind: year
+  quote: سنة اثنتين
+  value:
+    ah: 802
+    century: assumed
+- id: m16
+  kind: person
+  quote: شيخنا
+  ref: AIND-D01068
+- id: m17
+  kind: age
+  quote: بلغ الثمانين
+  value:
+    years: 80
+  speaker: quoted
+  by: m16
+- id: m18
+  kind: person
+  quote: المقريزي
+  ref: AIND-D01026
+- id: m19
+  kind: work
+  quote: عقوده
+  ref: TMP-T-00122
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:06:42+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m2
+      - m8
+      - m10
+      - m16
+      - m18
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:41:51+00:00'
+  reviewed:
+    persons: []
+    entities: []

@@ -1,0 +1,68 @@
+schema: aind-yaml/0.1
+id: AIND-D00042
+source:
+  uid: '333497499718'
+sex: M
+name:
+  full: إبراهيم بن أحمد بن محمد بن عبد الحميد الفيومي الأزهري الشافعي ويعرف بشردمة
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m2
+  passive: AIND-D00042
+  methods:
+  - TMP-S-00003
+- id: r2
+  type: kin
+  subtype: father
+  active: AIND-D00042#p1
+  passive: AIND-D00042
+  phrase: أحمد بن محمد بن عبد الحميد
+  trigger: rule
+assessments:
+- id: v1
+  mention: m4
+notes:
+- type: left_out
+  text: «معنا» (item 1) is not kept as a person mention
+persons:
+- id: p1
+  label: أحمد بن محمد بن عبد الحميد
+  for:
+  - r2
+  status: heading
+mentions:
+- id: m2
+  kind: person
+  quote: ومني
+  norm: مني
+  ref: AIND-D07578
+- id: m3
+  kind: work
+  quote: الامالي
+  ref: TMP-T-00030
+- id: m4
+  kind: assessment
+  quote: وكان فقيرا صالحا
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:02:09+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled: []
+      open:
+      - m1
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:38:38+00:00'
+  reviewed:
+    persons: []
+    entities: []

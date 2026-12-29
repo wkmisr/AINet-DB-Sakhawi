@@ -1,0 +1,168 @@
+schema: aind-yaml/0.1
+id: AIND-D00108
+source:
+  uid: '550934413579'
+sex: M
+name:
+  full: إبراهيم بن حسين بن محمد برهان الدين البعلي الشافعي التاجر ويعرف بابن العجمي
+birth:
+  id: b
+  date:
+    ah: 784
+  mention: m2
+  places:
+  - mention: m3
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m5
+  passive: AIND-D00108
+  methods:
+  - TMP-S-00025
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m7
+  passive: AIND-D00108
+  phrase: اشتغل
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: m9
+  passive: AIND-D00108
+  methods:
+  - TMP-S-00003
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00108
+  passive: m13
+  methods:
+  - TMP-S-00025
+- id: r5
+  type: kin
+  subtype: father
+  active: AIND-D00108#p1
+  passive: AIND-D00108
+  phrase: حسين بن محمد
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m1
+- id: s2
+  type: office
+  mention: m17
+events:
+- id: e1
+  type: travel
+  mention: m15
+assessments:
+- id: v1
+  mention: m16
+persons:
+- id: p1
+  label: حسين بن محمد
+  for:
+  - r5
+  status: heading
+mentions:
+- id: m1
+  kind: office
+  quote: التاجر
+  ref: wd:Q215536
+- id: m2
+  kind: year
+  quote: سنة أربع وثمانين وسبعمائة
+  norm: سنة اربع وثمانين وسبعماءة
+  value:
+    ah: 784
+- id: m3
+  kind: place
+  quote: ببعلبك
+  norm: بعلبك
+  ref: gn:277130
+- id: m4
+  kind: work
+  quote: القرآن
+  norm: القران
+  ref: TMP-T-00095
+- id: m5
+  kind: person
+  quote: قاضي المنيظرة
+  ref: TMP-P-000216
+  cert: medium
+- id: m6
+  kind: place
+  quote: المنيظرة
+- id: m7
+  kind: person
+  quote: ابن السقيف
+  ref: AIND-D10093
+- id: m8
+  kind: work
+  quote: البخاري
+  ref: wd:Q1023470
+- id: m9
+  kind: person
+  quote: الزين عبد الرحمن ابن الزعبوب
+  ref: TMP-P-000256
+  cert: medium
+- id: m10
+  kind: place
+  quote: الحجاز
+  ref: gn:109600
+  cert: low
+- id: m11
+  kind: person
+  quote: ولقيته
+  ref: AIND-D07578
+- id: m12
+  kind: place
+  quote: ببعلبك
+  norm: بعلبك
+  ref: gn:277130
+- id: m13
+  kind: person
+  quote: فقرأت
+  norm: فقرات
+  ref: AIND-D07578
+- id: m14
+  kind: work
+  quote: الثلاثيات
+  ref: TMP-T-00018
+- id: m15
+  kind: event
+  quote: وقد حج
+- id: m16
+  kind: assessment
+  quote: وكان خيرا
+- id: m17
+  kind: office
+  quote: يتجر في البرمات
+  ref: wd:Q215536
+  cert: medium
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:02:59+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m5
+      - m7
+      - m9
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:39:21+00:00'
+  reviewed:
+    persons: []
+    entities: []

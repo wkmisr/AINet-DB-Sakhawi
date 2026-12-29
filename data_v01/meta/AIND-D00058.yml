@@ -1,0 +1,93 @@
+schema: aind-yaml/0.1
+id: AIND-D00058
+source:
+  uid: '550049415303'
+sex: M
+name:
+  full: إبراهيم بن أحمد العقيلي المغربي الغرناطي مفتيها المالكي ويعرف بابن فتوح
+death:
+  id: d
+  places:
+  - mention: m3
+  date:
+    ah: 867
+    century: assumed
+  mention: m4
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00058
+  passive: m2
+  methods:
+  - TMP-S-00014
+- id: r2
+  type: kin
+  subtype: father
+  active: AIND-D00058#p1
+  passive: AIND-D00058
+  phrase: أحمد
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m1
+  places:
+  - ref: gn:2517117
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m2
+persons:
+- id: p1
+  label: أحمد
+  for:
+  - r2
+  status: heading
+mentions:
+- id: m1
+  kind: office
+  quote: مفتيها
+  ref: TMP-O-00004
+- id: m2
+  kind: person
+  quote: أبو عبد الله بن الأزرق
+  norm: ابو عبد الله بن الازرق
+  ref: AIND-D08600
+- id: m3
+  kind: place
+  quote: بغرناطة
+  norm: غرناطة
+  ref: gn:2517117
+  speaker: quoted
+  by: m2
+- id: m4
+  kind: year
+  quote: سنة سبع وستين
+  value:
+    ah: 867
+    century: assumed
+  speaker: quoted
+  by: m2
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:02:29+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m2
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:38:47+00:00'
+  reviewed:
+    persons: []
+    entities: []

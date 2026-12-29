@@ -1,0 +1,236 @@
+schema: aind-yaml/0.1
+id: AIND-D00066
+source:
+  uid: '599974215828'
+sex: M
+name:
+  full: إبراهيم بن بابي بفتح الموحدتين صارم الدين العواد المغني
+death:
+  id: d
+  date:
+    month_mention: m6
+    weekday: fri
+    ah: 821-03-01
+    century: assumed
+  mention: m7
+  places:
+  - mention: m8
+relations:
+- id: r1
+  type: social
+  subtype: patron
+  active: m3
+  passive: AIND-D00066
+- id: r2
+  type: kin
+  subtype: father
+  active: AIND-D00066#p1
+  passive: AIND-D00066
+  phrase: بابي
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m1
+- id: s2
+  type: office
+  mention: m2
+- id: s3
+  type: office
+  mention: m14
+  persons:
+  - mention: m15
+    role: served
+- id: s4
+  type: office
+  mention: m16
+  persons:
+  - mention: m15
+    role: served
+events:
+- id: e1
+  type: other
+  mention: m10
+- id: e2
+  type: other
+  mention: m22
+assessments:
+- id: v1
+  mention: m4
+  assessor: m12
+- id: v2
+  mention: m5
+  assessor: m12
+- id: v3
+  mention: m11
+  assessor: m12
+- id: v4
+  mention: m17
+- id: v5
+  mention: m18
+- id: v6
+  mention: m19
+- id: v7
+  mention: m20
+- id: v8
+  mention: m21
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m12
+  works:
+  - mention: m13
+persons:
+- id: p1
+  label: بابي
+  for:
+  - r2
+  status: heading
+mentions:
+- id: m1
+  kind: office
+  quote: العواد
+  ref: TMP-O-00021
+- id: m2
+  kind: office
+  quote: المغني
+  ref: TMP-O-00022
+- id: m3
+  kind: person
+  quote: المؤيد شيخ
+  norm: المءيد شيخ
+  ref: AIND-D03345
+  speaker: quoted
+  by: m12
+- id: m4
+  kind: assessment
+  quote: أبي النفس
+  norm: ابو النفس
+  speaker: quoted
+  by: m12
+- id: m5
+  kind: assessment
+  quote: إليه المنتهى في جودة الضرب بالعود
+  norm: اليه المنتهي في جودة الضرب بالعود
+  speaker: quoted
+  by: m12
+- id: m6
+  kind: month
+  quote: ليلة الجمعة مستهل ربيع الأول
+  norm: ليلة الجمعة مستهل ربيع الاول
+  value:
+    m: 3
+    d: 1
+    weekday: fri
+  speaker: quoted
+  by: m12
+- id: m7
+  kind: year
+  quote: سنة إحدى وعشرين
+  norm: سنة احدي وعشرين
+  value:
+    ah: 821
+    century: assumed
+  speaker: quoted
+  by: m12
+- id: m8
+  kind: place
+  quote: ببستان الحلي
+  norm: بستان الحلي
+  ref: TMP-L-00005
+  speaker: quoted
+  by: m12
+- id: m9
+  kind: place
+  quote: النيل
+  ref: TMP-L-00404
+  speaker: quoted
+  by: m12
+- id: m10
+  kind: event
+  quote: وكان قد إستأجره وعمره
+  norm: وكان قد استاجره وعمره
+  cert: low
+  speaker: quoted
+  by: m12
+- id: m11
+  kind: assessment
+  quote: ولم يخلف بعده مثله
+  speaker: quoted
+  by: m12
+- id: m12
+  kind: person
+  quote: شيخنا
+  ref: AIND-D01068
+- id: m13
+  kind: work
+  quote: إنبائه
+  norm: انباءه
+  ref: TMP-T-00034
+- id: m14
+  kind: office
+  quote: ندماء
+  ref: TMP-O-00023
+  speaker: quoted
+- id: m15
+  kind: person
+  quote: المؤيد
+  norm: المءيد
+  ref: AIND-D03345
+  speaker: quoted
+- id: m16
+  kind: office
+  quote: ومغنيه
+  ref: TMP-O-00022
+  speaker: quoted
+- id: m17
+  kind: assessment
+  quote: كان اعجوبة زمانه في ضرب العود والغناء
+  speaker: quoted
+- id: m18
+  kind: assessment
+  quote: ولم يكن جيد الصوت
+  speaker: quoted
+- id: m19
+  kind: assessment
+  quote: بل كان راسا في العود وفي فن الموسيقى
+  norm: بل كان راسا في العود وفي فن الموسيقي
+  speaker: quoted
+- id: m20
+  kind: assessment
+  quote: انتهت إليه الرياسة في ذلك
+  norm: انتهت اليه الرياسة في ذلك
+  speaker: quoted
+- id: m21
+  kind: assessment
+  quote: وفي حديثه باللغة العربية عجمة
+  speaker: quoted
+- id: m22
+  kind: event
+  quote: وخلف مالا جزيلا
+  cert: low
+  speaker: quoted
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:02:37+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m3
+      - m12
+      - m15
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:38:48+00:00'
+  reviewed:
+    persons: []
+    entities: []

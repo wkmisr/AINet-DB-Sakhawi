@@ -1,0 +1,90 @@
+schema: aind-yaml/0.1
+id: AIND-D00170
+source:
+  uid: '427856757143'
+sex: M
+name:
+  full: إبراهيم بن عبد الوهاب بن أبي بكر بن أحمد بن محمد بن التاج الحسني الصلتي ثم الدمشقي الشافعي الآتي أبوه بثروة
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: m1
+  passive: AIND-D00170
+states:
+- id: s1
+  type: office
+  mention: m3
+events:
+- id: e1
+  type: travel
+  mention: m4
+  date:
+    ah: 897
+    century: assumed
+    mention: m5
+assessments:
+- id: v1
+  mention: m2
+- id: v2
+  mention: m7
+mentions:
+- id: m1
+  kind: person
+  quote: أبوه
+  norm: ابوه
+  ref: AIND-D04763
+- id: m2
+  kind: assessment
+  quote: بثروة وتوجه للتجارة
+  cert: low
+- id: m3
+  kind: office
+  quote: للتجارة
+  norm: التجارة
+  ref: wd:Q215536
+- id: m4
+  kind: event
+  quote: جاور في سنة سبع وتسعين
+- id: m5
+  kind: year
+  quote: سنة سبع وتسعين
+  value:
+    ah: 897
+    century: assumed
+- id: m6
+  kind: person
+  quote: ورأيته
+  norm: ورايته
+  ref: AIND-D07578
+- id: m7
+  kind: assessment
+  quote: على خير بالنسبة لأبيه
+  norm: علي خير بالنسبة لابيه
+- id: m8
+  kind: person
+  quote: لأبيه
+  norm: ابيه
+  ref: AIND-D04763
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:03:55+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m8
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:39:59+00:00'
+  reviewed:
+    persons: []
+    entities: []

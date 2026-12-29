@@ -1,0 +1,200 @@
+schema: aind-yaml/0.1
+id: AIND-D00110
+source:
+  uid: '992674316559'
+sex: M
+name:
+  full: إبراهيم بن حمزة بن أبي بكر بن يحيى بن أحمد بن خضر بن فياض بن سوار بن هشام بن مدركة السيد برهان الدين بن عز الدين الهاشمي الجعفري الحلبي الحنفي
+birth:
+  id: b
+  date:
+    month_mention: m6
+    ah: 777-09
+    century: assumed
+  mention: m7
+  places:
+  - mention: m8
+death:
+  id: d
+  date:
+    month_mention: m19
+    weekday: sun
+    ah: 849-01-17
+    century: assumed
+  mention: m20
+persons:
+- id: p1
+  label: أبوه
+  for:
+  - m2
+  status: not_found
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: m2
+  passive: AIND-D00110
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m10
+  passive: AIND-D00110
+  methods:
+  - TMP-S-00003
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: m13
+  passive: m10
+  phrase: أنا
+states:
+- id: s1
+  type: office
+  mention: m3
+  holder:
+  - mention: m2
+- id: s2
+  type: office
+  mention: m16
+- id: s3
+  type: office
+  mention: m17
+  places:
+  - ref: gn:170063
+- id: s4
+  type: office
+  mention: m18
+events:
+- id: e1
+  type: learning
+  mention: m14
+assessments:
+- id: v1
+  mention: m5
+- id: v2
+  mention: m9
+sources:
+- id: c1
+  mention: null
+  works:
+  - mention: m1
+mentions:
+- id: m1
+  kind: work
+  quote: معجمي
+  ref: TMP-T-00217
+  cert: medium
+- id: m2
+  kind: person
+  quote: أبوه
+  norm: ابوه
+  ref: AIND-D00110#p1
+- id: m3
+  kind: office
+  quote: نظر الجامع والديوان
+  ref: TMP-O-00032
+  cert: medium
+- id: m4
+  kind: institution
+  quote: الجامع
+  cert: low
+- id: m5
+  kind: assessment
+  quote: ويذكر بالكرم والرياسة
+  cert: low
+- id: m6
+  kind: month
+  quote: العشر الأول من رمضان
+  norm: العشر الاول من رمضان
+  value:
+    m: 9
+- id: m7
+  kind: year
+  quote: سنة سبع وسبعين
+  value:
+    ah: 777
+    century: assumed
+- id: m8
+  kind: place
+  quote: بحلب
+  norm: حلب
+  ref: gn:170063
+- id: m9
+  kind: assessment
+  quote: غير مرضى الطريقة
+  norm: غير مرضي الطريقة
+- id: m10
+  kind: person
+  quote: ابن صديق
+  ref: AIND-D00271
+- id: m11
+  kind: work
+  quote: الصحيح
+  ref: wd:Q1023470
+- id: m13
+  kind: person
+  quote: الحجار
+  ref: TMP-P-000275
+  cert: medium
+  speaker: quoted
+  by: m10
+- id: m14
+  kind: event
+  quote: وحدث بذلك
+- id: m15
+  kind: place
+  quote: ببلده
+  ref: gn:170063
+  cert: medium
+- id: m16
+  kind: office
+  quote: نظر الجيش
+  ref: TMP-O-00045
+- id: m17
+  kind: office
+  quote: ووكالة بيت المال
+  norm: وكالة بيت المال
+  ref: TMP-O-00046
+- id: m18
+  kind: office
+  quote: وعمالة أوقاف الحنفية
+  norm: عمالة اوقاف الحنفية
+  ref: TMP-O-00047
+- id: m19
+  kind: month
+  quote: يوم الأحد سابع عشر المحرم
+  norm: يوم الاحد سابع عشر المحرم
+  value:
+    m: 1
+    d: 17
+    weekday: sun
+- id: m20
+  kind: year
+  quote: سنة تسع وأربعين
+  norm: سنة تسع واربعين
+  value:
+    ah: 849
+    century: assumed
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:03:11+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m2
+      - m10
+      open:
+      - m13
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:39:19+00:00'
+  reviewed:
+    persons: []
+    entities: []

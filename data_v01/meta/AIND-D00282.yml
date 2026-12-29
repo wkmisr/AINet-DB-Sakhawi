@@ -1,0 +1,139 @@
+schema: aind-yaml/0.1
+id: AIND-D00282
+source:
+  uid: '649966125690'
+sex: M
+name:
+  full: إبراهيم بن محمد بن عبد الله الهادي الصنعاني الآتي أبوه وابنه علي
+persons:
+- id: p1
+  label: علي
+  for:
+  - m2
+  status: not_found
+- id: p2
+  label: ولده
+  for:
+  - m8
+  status: not_found
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: m1
+  passive: AIND-D00282
+- id: r2
+  type: kin
+  subtype: son
+  active: m2
+  passive: AIND-D00282
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: m8
+  passive: m7
+  phrase: أنشد
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00282
+  passive: m8
+  phrase: أنشد
+  cert: low
+events:
+- id: e1
+  type: travel
+  mention: m5
+  date:
+    notBefore: 871
+    notAfter: 879
+    mention: m6
+assessments:
+- id: v1
+  mention: m3
+notes:
+- type: left_out
+  text: «زينب» (item 9) is not kept as a person mention
+- type: left_out
+  text: «وسعاد» (item 10) is not kept as a person mention
+- type: left_out
+  text: «زهير» (item 11) is not kept as a person mention
+- type: left_out
+  text: «وزياد» (item 12) is not kept as a person mention
+mentions:
+- id: m1
+  kind: person
+  quote: أبوه
+  norm: ابوه
+  ref: AIND-D07875
+- id: m2
+  kind: person
+  quote: علي
+  ref: AIND-D00282#p1
+- id: m3
+  kind: assessment
+  quote: كهل فاضل من أدباء صنعاء
+  norm: كهل فاضل من ادباء صنعاء
+- id: m4
+  kind: place
+  quote: صنعاء
+  ref: TMP-L-00066
+- id: m5
+  kind: event
+  quote: الموجودين بها بعد السبعين وثمانمائة
+  norm: الموجودين بها بعد السبعين وثمانماءة
+  cert: low
+- id: m6
+  kind: year
+  quote: بعد السبعين وثمانمائة
+  norm: بعد السبعين وثمانماءة
+  value:
+    notBefore: 871
+    notAfter: 879
+- id: m7
+  kind: person
+  quote: أنشدني
+  norm: انشدني
+  ref: AIND-D07578
+- id: m8
+  kind: person
+  quote: ولده
+  ref: AIND-D00282#p2
+- id: m13
+  kind: place
+  quote: طيبة
+  ref: gn:109223
+  cert: medium
+  speaker: quoted
+- id: m14
+  kind: place
+  quote: ومعاد
+  cert: low
+  speaker: quoted
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:06:39+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m2
+      - m8
+      - m11
+      - m12
+      open:
+      - m9
+      - m10
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:41:55+00:00'
+  reviewed:
+    persons: []
+    entities: []

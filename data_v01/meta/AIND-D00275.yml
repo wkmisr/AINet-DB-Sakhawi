@@ -1,0 +1,208 @@
+schema: aind-yaml/0.1
+id: AIND-D00275
+source:
+  uid: '278438871657'
+sex: M
+name:
+  full: إبراهيم بن محمد بن عبد الرزاق العلم بن أبي المنصور الطنساوي ثم القاهري المصري تخرج في المباشرة بأبيه وعمه أبي سعيد عبد الله وكانا مباشرين في المفرد فتمهر بحيث باشر فيه أيضا بل
+death:
+  id: d
+  date:
+    ah: 865
+    century: assumed
+  mention: m15
+persons:
+- id: p1
+  label: بأبيه
+  for:
+  - m2
+  status: not_found
+- id: p2
+  label: أبي سعيد عبد الله
+  for:
+  - m3
+  status: not_found
+- id: p3
+  label: الزين بن الجاموس الدمشقي
+  for:
+  - m14
+  status: undetermined
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: m2
+  passive: AIND-D00275
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m2
+  passive: AIND-D00275
+  phrase: تخرج
+- id: r3
+  type: kin
+  subtype: paternal_uncle
+  active: m3
+  passive: AIND-D00275
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: m3
+  passive: AIND-D00275
+  phrase: تخرج
+- id: r5
+  type: scholarly
+  subtype: teacher
+  active: m9
+  passive: AIND-D00275
+  phrase: يقرأ
+- id: r6
+  type: social
+  subtype: companion
+  active: m10
+  passive: AIND-D00275
+- id: r7
+  type: social
+  subtype: companion
+  active: m11
+  passive: AIND-D00275
+- id: r8
+  type: social
+  subtype: companion
+  active: m13
+  passive: AIND-D00275
+- id: r9
+  type: social
+  subtype: other
+  active: AIND-D00275
+  passive: m14
+  phrase: طارح
+states:
+- id: s1
+  type: office
+  mention: m1
+- id: s2
+  type: office
+  mention: m4
+  holder:
+  - mention: m2
+  - mention: m3
+- id: s3
+  type: office
+  mention: m6
+- id: s4
+  type: office
+  mention: m7
+events:
+- id: e1
+  type: other
+  mention: m12
+assessments:
+- id: v1
+  mention: m5
+- id: v2
+  mention: m8
+mentions:
+- id: m1
+  kind: office
+  quote: المباشرة
+  ref: TMP-O-00390
+  cert: medium
+- id: m2
+  kind: person
+  quote: بأبيه
+  norm: ابيه
+  ref: AIND-D00275#p1
+- id: m3
+  kind: person
+  quote: أبي سعيد عبد الله
+  norm: ابو سعيد عبد الله
+  ref: AIND-D00275#p2
+- id: m4
+  kind: office
+  quote: مباشرين في المفرد
+  ref: TMP-O-00390
+- id: m5
+  kind: assessment
+  quote: فتمهر
+  cert: low
+- id: m6
+  kind: office
+  quote: باشر فيه
+  ref: TMP-O-00390
+- id: m7
+  kind: office
+  quote: كتاب المماليك
+  ref: TMP-O-00028
+- id: m8
+  kind: assessment
+  quote: حسن الخط والملتقى ولطف العشرة ومزيد الكرم والبذل وإكرام أهل العلم والفضل ومخالطتهم
+  norm: حسن الخط والملتقي ولطف العشرة ومزيد الكرم والبذل واكرام اهل العلم والفضل ومخالطتهم
+- id: m9
+  kind: person
+  quote: المحيوي الدماطي
+  ref: AIND-D10292
+- id: m10
+  kind: person
+  quote: الحجازي
+  ref: AIND-D01411
+  cert: medium
+- id: m11
+  kind: person
+  quote: الشاب التائب
+  norm: الشاب التاءب
+  ref: AIND-D01077
+  cert: medium
+- id: m12
+  kind: event
+  quote: وأسكنه عنده
+  norm: واسكنه عنده
+- id: m13
+  kind: person
+  quote: أصيل الخضري
+  norm: اصيل الخضري
+  ref: AIND-D06527
+  cert: medium
+- id: m14
+  kind: person
+  quote: الزين بن الجاموس الدمشقي
+  ref: AIND-D00275#p3
+- id: m15
+  kind: year
+  quote: سنة خمس وستين
+  value:
+    ah: 865
+    century: assumed
+- id: m16
+  kind: age
+  quote: زاد على الستين
+  norm: زاد علي الستين
+  value:
+    years: 60
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:06:29+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m3
+      - m9
+      - m10
+      open:
+      - m2
+      - m11
+      - m13
+      - m14
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:41:50+00:00'
+  reviewed:
+    persons: []
+    entities: []

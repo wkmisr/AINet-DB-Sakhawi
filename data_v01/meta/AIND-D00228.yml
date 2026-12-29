@@ -1,0 +1,215 @@
+schema: aind-yaml/0.1
+id: AIND-D00228
+source:
+  uid: '843361288715'
+sex: M
+name:
+  full: إبراهيم بن مبارك بن سالم بن علي بن إبراهيم بن إسماعيل بن يحيى المري الذهلي الشيباني البكري الوائلي الزئبقي البزازي القبطي
+birth:
+  id: b
+  date:
+    ah: 839
+  mention: m2
+relations:
+- id: r1
+  type: social
+  subtype: other
+  active: AIND-D00228
+  passive: m8
+  phrase: مدح
+- id: r2
+  type: social
+  subtype: other
+  active: AIND-D00228
+  passive: m9
+  phrase: مدح
+- id: r3
+  type: social
+  subtype: other
+  active: AIND-D00228
+  passive: m15
+  phrase: مدح
+- id: r4
+  type: social
+  subtype: other
+  active: AIND-D00228
+  passive: m16
+  phrase: مدح
+- id: r5
+  type: social
+  subtype: other
+  active: AIND-D00228
+  passive: m17
+  phrase: مدح
+- id: r6
+  type: kin
+  subtype: brother
+  active: m16
+  passive: m17
+- id: r7
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00228
+  passive: m18
+  phrase: كتب
+- id: r8
+  type: kin
+  subtype: father
+  active: AIND-D00228#p1
+  passive: AIND-D00228
+  phrase: مبارك بن سالم بن علي بن إبراهيم بن إسماعيل بن يحيى
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m7
+  holder:
+  - mention: m8
+  places:
+  - ref: gn:104515
+- id: s2
+  type: office
+  mention: m13
+  holder:
+  - mention: m15
+  places:
+  - ref: gn:105299
+events:
+- id: e1
+  type: travel
+  mention: m3
+  date:
+    ah: 859
+    century: assumed
+    mention: m5
+  places:
+  - mention: m4
+- id: e2
+  type: travel
+  mention: m6
+- id: e3
+  type: travel
+  mention: m10
+  places:
+  - mention: m11
+- id: e4
+  type: other
+  mention: m12
+persons:
+- id: p1
+  label: مبارك بن سالم بن علي بن إبراهيم بن إسماعيل بن يحيى
+  for:
+  - r8
+  status: heading
+mentions:
+- id: m2
+  kind: year
+  quote: تقريبا سنة تسع وثلاثين وثمانمائة
+  norm: تقريبا سنة تسع وثلاثين وثمانماءة
+  value:
+    ah: 839
+- id: m3
+  kind: event
+  quote: توجه لمكة في أوائل سنة تسع وخمسين
+  norm: توجه لمكة في اواءل سنة تسع وخمسين
+- id: m4
+  kind: place
+  quote: لمكة
+  norm: مكة
+  ref: gn:104515
+- id: m5
+  kind: year
+  quote: أوائل سنة تسع وخمسين
+  norm: اواءل سنة تسع وخمسين
+  value:
+    ah: 859
+    century: assumed
+- id: m6
+  kind: event
+  quote: فقطنها
+- id: m7
+  kind: office
+  quote: صاحبها
+  ref: TMP-O-00163
+- id: m8
+  kind: person
+  quote: محمد بن بركات
+  ref: AIND-D07156
+- id: m9
+  kind: person
+  quote: البرهان بن ظهيرة
+  ref: AIND-D00196
+- id: m10
+  kind: event
+  quote: وسافر منها لليمن مرارا
+- id: m11
+  kind: place
+  quote: لليمن
+  norm: اليمن
+  ref: TMP-L-00037
+- id: m12
+  kind: event
+  quote: وتزوج بها
+  cert: low
+- id: m13
+  kind: office
+  quote: صاحب جازان
+  ref: TMP-O-00163
+- id: m14
+  kind: place
+  quote: جازان
+  ref: gn:105299
+- id: m15
+  kind: person
+  quote: دريب بن خلد
+  ref: AIND-D02968
+- id: m16
+  kind: person
+  quote: علي
+  ref: AIND-D05188
+- id: m17
+  kind: person
+  quote: وعامر ابني طاهر
+  ref: AIND-D03462
+- id: m18
+  kind: person
+  quote: النجم بن فهد
+  ref: AIND-D05979
+- id: m19
+  kind: year
+  quote: سنة ثمان وستين
+  value:
+    ah: 868
+    century: assumed
+- id: m21
+  kind: place
+  quote: بالعقيق
+  norm: العقيق
+  cert: low
+  speaker: quoted
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:05:32+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m8
+      - m9
+      - m15
+      - m16
+      - m17
+      - m18
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:41:17+00:00'
+  reviewed:
+    persons: []
+    entities: []

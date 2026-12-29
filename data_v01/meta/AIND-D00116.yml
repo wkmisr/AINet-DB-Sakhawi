@@ -1,0 +1,119 @@
+schema: aind-yaml/0.1
+id: AIND-D00116
+source:
+  uid: '800940097815'
+sex: M
+name:
+  full: إبراهيم بن خليل بن إبراهيم القرا غلام بفتح القاف والمهملة وضم المعجمة وتخفيف اللام لفظة مركبة أي الغلام الأسود المدير في الدولة ويعرف بالمدبر وبابن جميلة بالجيم مصغرا
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m5
+  passive: AIND-D00116
+  methods:
+  - TMP-S-00003
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m6
+  passive: AIND-D00116
+  methods:
+  - TMP-S-00003
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: m7
+  passive: AIND-D00116
+  methods:
+  - TMP-S-00003
+- id: r4
+  type: kin
+  subtype: father
+  active: AIND-D00116#p1
+  passive: AIND-D00116
+  phrase: خليل بن إبراهيم
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m1
+events:
+- id: e1
+  type: travel
+  mention: m2
+  places:
+  - mention: m3
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m8
+  polarity: negative
+persons:
+- id: p1
+  label: خليل بن إبراهيم
+  for:
+  - r4
+  status: heading
+mentions:
+- id: m1
+  kind: office
+  quote: المدير في الدولة
+- id: m2
+  kind: event
+  quote: وكان مسكنه قرب سويقة الفيل
+  cert: low
+- id: m3
+  kind: place
+  quote: سويقة الفيل
+- id: m4
+  kind: work
+  quote: ابن ماجه
+  ref: wd:Q1187931
+- id: m5
+  kind: person
+  quote: الجوهري
+  ref: AIND-D01126
+  cert: medium
+- id: m6
+  kind: person
+  quote: والغماري
+  norm: الغماري
+  ref: AIND-D08929
+  cert: medium
+- id: m7
+  kind: person
+  quote: والابناسي
+  norm: الابناسي
+  ref: AIND-D00335
+  cert: medium
+- id: m8
+  kind: person
+  quote: البقاعي
+  ref: AIND-D00207
+  cert: medium
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:03:08+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m5
+      - m7
+      open:
+      - m6
+      - m8
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:39:29+00:00'
+  reviewed:
+    persons: []
+    entities: []

@@ -1,0 +1,206 @@
+schema: aind-yaml/0.1
+id: AIND-D00245
+source:
+  uid: '456801649189'
+sex: M
+name:
+  full: إبراهيم بن محمد بن إبراهيم برهان الدين الشرواني الشافعي
+persons:
+- id: p1
+  label: الأمين بن البخاري
+  for:
+  - m3
+  status: not_found
+- id: p2
+  label: ولد
+  for:
+  - m14
+  status: not_found
+- id: p3
+  label: محمد بن إبراهيم
+  for:
+  - r7
+  status: heading
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00245
+  passive: m1
+  methods:
+  - TMP-S-00008
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00245
+  passive: m3
+  methods:
+  - TMP-S-00008
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00245
+  passive: m13
+  methods:
+  - TMP-S-00025
+- id: r4
+  type: social
+  subtype: rival
+  active: m13
+  passive: m12
+  phrase: عاكس
+- id: r5
+  type: kin
+  subtype: son
+  active: m14
+  passive: AIND-D00245
+- id: r6
+  type: social
+  subtype: companion
+  active: m14
+  passive: AIND-D00245
+- id: r7
+  type: kin
+  subtype: father
+  active: AIND-D00245#p3
+  passive: AIND-D00245
+  phrase: محمد بن إبراهيم
+  trigger: rule
+events:
+- id: e1
+  type: travel
+  mention: m4
+  date:
+    ah: 865
+    century: assumed
+    mention: m6
+  places:
+  - mention: m5
+- id: e2
+  type: travel
+  mention: m7
+- id: e3
+  type: learning
+  mention: m10
+assessments:
+- id: v1
+  mention: m2
+  assessor: m1
+- id: v2
+  mention: m9
+  assessor: m3
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m1
+- id: c2
+  mention: null
+  persons:
+  - mention: m3
+mentions:
+- id: m1
+  kind: person
+  quote: الشهاب المتبولي الحسيني
+  ref: AIND-D01659
+- id: m2
+  kind: assessment
+  quote: كان مع تقدمه في العقليات بارعا فيها
+  speaker: quoted
+  by: m1
+- id: m3
+  kind: person
+  quote: الأمين بن البخاري
+  norm: الامين بن البخاري
+  ref: AIND-D00245#p1
+- id: m4
+  kind: event
+  quote: وقدم القاهرة في سنة خمس وستين
+  speaker: quoted
+  by: m3
+- id: m5
+  kind: place
+  quote: القاهرة
+  ref: gn:360630
+  speaker: quoted
+  by: m3
+- id: m6
+  kind: year
+  quote: سنة خمس وستين
+  value:
+    ah: 865
+    century: assumed
+  speaker: quoted
+  by: m3
+- id: m7
+  kind: event
+  quote: فحج من البحر
+  speaker: quoted
+  by: m3
+- id: m8
+  kind: person
+  quote: الشمس الشرواني
+  ref: AIND-D09431
+  speaker: quoted
+  by: m3
+- id: m9
+  kind: assessment
+  quote: كان متبحرا في جميع العلوم
+  speaker: quoted
+  by: m3
+- id: m10
+  kind: event
+  quote: يقرئ الفقه وغيره
+  norm: يقرء الفقه وغيره
+  speaker: quoted
+  by: m3
+- id: m11
+  kind: work
+  quote: شرح خطبة الحاوي
+  speaker: quoted
+  by: m3
+- id: m12
+  kind: person
+  quote: الزين قاسم الحنفي
+  ref: AIND-D06236
+  cert: medium
+  speaker: quoted
+  by: m3
+- id: m13
+  kind: person
+  quote: التاج بن شرف
+  ref: AIND-D04796
+  speaker: quoted
+  by: m3
+- id: m14
+  kind: person
+  quote: ولد
+  ref: AIND-D00245#p2
+  speaker: quoted
+  by: m3
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:06:06+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m3
+      - m8
+      - m13
+      open:
+      - m12
+      - m14
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:41:46+00:00'
+  reviewed:
+    persons: []
+    entities: []

@@ -1,0 +1,200 @@
+schema: aind-yaml/0.1
+id: AIND-D00172
+source:
+  uid: '590407008667'
+sex: M
+name:
+  full: إبراهيم بن عبد الوهاب سعد الدين اللدي الغزي أخو عبد الرحمن وذاك الأكبر والأجل ووالد الكمال محمد الآتيين
+death:
+  id: d
+  date:
+    month_mention: m11
+    ah: 892-08-01
+    century: assumed
+  mention: m12
+persons:
+- id: p1
+  label: ابنة
+  for:
+  - m8
+  - m16
+  status: not_found
+- id: p2
+  label: الناصري محمد بن جمال الدين
+  for:
+  - m9
+  - m15
+  status: not_found
+- id: p3
+  label: عبد الوهاب
+  for:
+  - r8
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: brother
+  active: m1
+  passive: AIND-D00172
+- id: r2
+  type: kin
+  subtype: father
+  active: AIND-D00172
+  passive: m2
+- id: r3
+  type: social
+  subtype: deputy
+  active: AIND-D00172
+  passive: m4
+  phrase: ناب
+- id: r4
+  type: kin
+  subtype: spouse
+  active: m8
+  passive: AIND-D00172
+- id: r5
+  type: kin
+  subtype: father
+  active: m9
+  passive: m8
+- id: r6
+  type: kin
+  subtype: spouse
+  active: m10
+  passive: m8
+- id: r7
+  type: kin
+  subtype: father-in-law
+  active: m15
+  passive: AIND-D00172
+- id: r8
+  type: kin
+  subtype: father
+  active: AIND-D00172#p3
+  passive: AIND-D00172
+  phrase: عبد الوهاب
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m3
+- id: s2
+  type: office
+  mention: m7
+  places:
+  - ref: TMP-L-00042
+events:
+- id: e1
+  type: travel
+  mention: m14
+  persons:
+  - mention: m15
+  - mention: m16
+assessments:
+- id: v1
+  mention: m13
+notes:
+- type: review
+  for: m3
+  lang: ja
+  text: 兄（軍務監督）の代理。裁判の代理ではない
+mentions:
+- id: m1
+  kind: person
+  quote: عبد الرحمن
+  ref: AIND-D03674
+- id: m2
+  kind: person
+  quote: الكمال محمد
+  ref: AIND-D06518
+- id: m3
+  kind: office
+  quote: ناب
+  cert: low
+- id: m4
+  kind: person
+  quote: أخيه
+  norm: اخيه
+  ref: AIND-D03674
+- id: m5
+  kind: institution
+  quote: بدار السعادة
+  norm: دار السعادة
+- id: m6
+  kind: place
+  quote: بغزة
+  norm: غزة
+  ref: TMP-L-00042
+- id: m7
+  kind: office
+  quote: كتابة سرها
+  ref: TMP-O-00008
+- id: m8
+  kind: person
+  quote: ابنة
+  ref: AIND-D00172#p1
+- id: m9
+  kind: person
+  quote: الناصري محمد بن جمال الدين
+  ref: AIND-D00172#p2
+- id: m10
+  kind: person
+  quote: أخيه
+  norm: اخيه
+  ref: AIND-D03674
+- id: m11
+  kind: month
+  quote: مستهل شعبان
+  value:
+    m: 8
+    d: 1
+- id: m12
+  kind: year
+  quote: سنة اثنتين وتسعين
+  value:
+    ah: 892
+    century: assumed
+- id: m13
+  kind: assessment
+  quote: وكان عاقلا سيوسا
+- id: m14
+  kind: event
+  quote: وتوجه أبو زوجته لضبط تركته ظنا
+  norm: وتوجه ابو زوجته لضبط تركته ظنا
+- id: m15
+  kind: person
+  quote: أبو زوجته
+  norm: ابو زوجته
+  ref: AIND-D00172#p2
+- id: m16
+  kind: person
+  quote: زوجته
+  ref: AIND-D00172#p1
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:04:07+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m2
+      - m4
+      - m8
+      - m10
+      - m16
+      open:
+      - m9
+      - m15
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:40:42+00:00'
+  reviewed:
+    persons: []
+    entities: []

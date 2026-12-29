@@ -1,0 +1,147 @@
+schema: aind-yaml/0.1
+id: AIND-D00179
+source:
+  uid: '790647275952'
+sex: M
+name:
+  full: إبراهيم بن علي بن إبراهيم البرهان العسقلاني التتائي الأزهري المالكي
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m3
+  passive: AIND-D00179
+  methods:
+  - TMP-S-00014
+  - TMP-S-00003
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: m8
+  passive: AIND-D00179
+  phrase: جماعة
+- id: r4
+  type: kin
+  subtype: father
+  active: AIND-D00179#p1
+  passive: AIND-D00179
+  phrase: علي بن إبراهيم
+  trigger: rule
+events:
+- id: e1
+  type: learning
+  mention: m1
+  works:
+  - mention: m2
+- id: e2
+  type: learning
+  mention: m9
+- id: e3
+  type: learning
+  mention: m11
+- id: e4
+  type: other
+  mention: m13
+- id: e5
+  type: other
+  mention: m14
+- id: e6
+  type: learning
+  mention: m15
+assessments:
+- id: v1
+  mention: m10
+- id: v2
+  mention: m12
+notes:
+- type: left_out
+  text: «النووي» (item 7) is not kept as a person mention
+persons:
+- id: p1
+  label: علي بن إبراهيم
+  for:
+  - r4
+  status: heading
+mentions:
+- id: m1
+  kind: event
+  quote: قرأ في الاصطلاح الكثير من التقريب
+  norm: قرا في الاصطلاح الكثير من التقريب
+- id: m2
+  kind: work
+  quote: التقريب
+  ref: TMP-T-00098
+  cert: medium
+- id: m3
+  kind: person
+  quote: ولازمني
+  ref: AIND-D07578
+- id: m4
+  kind: work
+  quote: الأمالي
+  norm: الامالي
+  ref: TMP-T-00030
+  cert: low
+- id: m5
+  kind: person
+  quote: مني
+  ref: AIND-D07578
+- id: m6
+  kind: work
+  quote: ترجمة النووي من تأليفي
+  norm: ترجمة النووي من تاليفي
+  ref: TMP-T-00005
+- id: m8
+  kind: person
+  quote: النور السنهوري
+  ref: AIND-D05252
+  cert: medium
+- id: m9
+  kind: event
+  quote: اشتغل في الفقه والعربية وغيرهما
+- id: m10
+  kind: assessment
+  quote: وتميز في الفقه مع ذكاء وفهم
+- id: m11
+  kind: event
+  quote: وربما أقرأ
+  norm: وربما اقرا
+- id: m12
+  kind: assessment
+  quote: ونظم ما يكون فيه المقبول
+  cert: low
+- id: m13
+  kind: event
+  quote: وينسب إليه عمل الكيمياء
+  norm: وينسب اليه عمل الكيمياء
+  cert: low
+- id: m14
+  kind: event
+  quote: يجيئه كثير ممن يعانيها مع تبرمه منها وتصريحه بأنها لا تصح
+  norm: يجيءه كثير ممن يعانيها مع تبرمه منها وتصريحه بانها لا تصح
+  cert: low
+- id: m15
+  kind: event
+  quote: وقد تقلل من الاشتغال
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:04:12+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m7
+      - m8
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:40:19+00:00'
+  reviewed:
+    persons: []
+    entities: []

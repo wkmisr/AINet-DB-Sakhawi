@@ -1,0 +1,134 @@
+schema: aind-yaml/0.1
+id: AIND-D00049
+source:
+  uid: '113976016991'
+sex: M
+name:
+  full: إبراهيم بن أحمد بن محمد الحتاتي بضم المهملة ومثناتين أبو أحمد التاجر الآتي عام مدولب مقبل على شأنه
+death:
+  id: d
+  date:
+    month_mention: m6
+    ah: 887-03
+    century: assumed
+  mention: m7
+  places:
+  - mention: m10
+    role: burial
+  - mention: m11
+    role: burial
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: AIND-D00049
+  passive: m1
+- id: r2
+  type: kin
+  subtype: father
+  active: AIND-D00049#p1
+  passive: AIND-D00049
+  phrase: أحمد بن محمد
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m2
+  holder:
+  - mention: m1
+- id: s2
+  type: office
+  mention: m4
+events:
+- id: e1
+  type: other
+  mention: m9
+assessments:
+- id: v1
+  mention: m3
+- id: v2
+  mention: m5
+persons:
+- id: p1
+  label: أحمد بن محمد
+  for:
+  - r2
+  status: heading
+mentions:
+- id: m1
+  kind: person
+  quote: أحمد
+  norm: احمد
+  ref: AIND-D00422
+  cert: medium
+- id: m2
+  kind: office
+  quote: التاجر
+  ref: wd:Q215536
+  cert: low
+- id: m3
+  kind: assessment
+  quote: عام
+  cert: low
+- id: m4
+  kind: office
+  quote: مدولب
+  ref: TMP-O-00209
+- id: m5
+  kind: assessment
+  quote: مقبل على شأنه
+  norm: مقبل علي شانه
+- id: m6
+  kind: month
+  quote: ربيع الأول
+  norm: ربيع الاول
+  value:
+    m: 3
+- id: m7
+  kind: year
+  quote: سنة سبع وثمانين
+  value:
+    ah: 887
+    century: assumed
+- id: m8
+  kind: person
+  quote: وولده
+  norm: ولده
+  ref: AIND-D00422
+  cert: medium
+- id: m9
+  kind: event
+  quote: وكان له مشهد حفل
+  cert: low
+- id: m10
+  kind: institution
+  quote: مقام الليث
+  ref: TMP-I-00290
+  cert: medium
+- id: m11
+  kind: place
+  quote: بالقاهرة
+  norm: القاهرة
+  ref: gn:360630
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:02:23+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      open:
+      - m8
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:38:44+00:00'
+  reviewed:
+    persons: []
+    entities: []

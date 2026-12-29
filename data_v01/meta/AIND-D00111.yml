@@ -1,0 +1,142 @@
+schema: aind-yaml/0.1
+id: AIND-D00111
+source:
+  uid: '799404982544'
+sex: M
+name:
+  full: إبراهيم بن خالد بن سليمان برهان الدين الداراني الحنبلي
+death:
+  id: d
+  date:
+    ah: 820
+    century: assumed
+  mention: m10
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m1
+  passive: AIND-D00111
+  methods:
+  - TMP-S-00003
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00111
+  passive: m5
+  methods:
+  - TMP-S-00003
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00111
+  passive: m6
+  methods:
+  - TMP-S-00003
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00111
+  passive: m9
+  methods:
+  - TMP-S-00004
+- id: r5
+  type: kin
+  subtype: daughter
+  active: m9
+  passive: m7
+- id: r6
+  type: kin
+  subtype: father
+  active: AIND-D00111#p1
+  passive: AIND-D00111
+  phrase: خالد بن سليمان
+  trigger: rule
+events:
+- id: e1
+  type: learning
+  mention: m4
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m7
+  works:
+  - mention: m8
+persons:
+- id: p1
+  label: خالد بن سليمان
+  for:
+  - r6
+  status: heading
+mentions:
+- id: m1
+  kind: person
+  quote: الميدومي
+  ref: TMP-P-000173
+  cert: medium
+- id: m2
+  kind: work
+  quote: المسلسل
+  ref: TMP-T-00019
+- id: m3
+  kind: work
+  quote: جزء البطاقة
+  ref: TMP-T-00020
+- id: m4
+  kind: event
+  quote: وحدث
+- id: m5
+  kind: person
+  quote: الجمال بن موسى المراكشي
+  norm: الجمال بن موسي المراكشي
+  ref: AIND-D09466
+- id: m6
+  kind: person
+  quote: الموفق
+  ref: AIND-D04932
+- id: m7
+  kind: person
+  quote: شيخنا
+  ref: AIND-D01068
+- id: m8
+  kind: work
+  quote: معجمه
+  ref: TMP-T-00104
+- id: m9
+  kind: person
+  quote: رابعة
+  ref: AIND-D13043
+  speaker: quoted
+  by: m7
+- id: m10
+  kind: year
+  quote: حدود العشرين
+  value:
+    ah: 820
+    century: assumed
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:03:00+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m5
+      - m6
+      - m7
+      - m9
+      open:
+      - m1
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:39:21+00:00'
+  reviewed:
+    persons: []
+    entities: []

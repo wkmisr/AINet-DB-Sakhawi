@@ -1,0 +1,191 @@
+schema: aind-yaml/0.1
+id: AIND-D00023
+source:
+  uid: '911426453549'
+sex: M
+name:
+  full: إبراهيم بن أحمد بن خلف البني ثم القاهري المالكي التاجر بسوق العمى خارج باب الفتوح ووالد أحمد ومحمد الآتيين
+death:
+  id: d
+  date:
+    month_mention: m18
+    ah: 868-07
+    century: assumed
+  mention: m19
+persons:
+- id: p1
+  label: أحمد
+  for:
+  - m4
+  status: not_found
+- id: p2
+  label: أحمد بن خلف
+  for:
+  - r5
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: AIND-D00023
+  passive: m4
+- id: r2
+  type: kin
+  subtype: father
+  active: AIND-D00023
+  passive: m5
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: m11
+  passive: AIND-D00023
+  phrase: اشتغل
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: m12
+  passive: AIND-D00023
+  phrase: اشتغل
+- id: r5
+  type: kin
+  subtype: father
+  active: AIND-D00023#p2
+  passive: AIND-D00023
+  phrase: أحمد بن خلف
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m1
+events:
+- id: e1
+  type: learning
+  mention: m7
+  works:
+  - mention: m8
+  - mention: m9
+  - mention: m10
+- id: e2
+  type: other
+  mention: m13
+  orgs:
+  - mention: m14
+- id: e3
+  type: travel
+  mention: m15
+- id: e4
+  type: travel
+  mention: m16
+assessments:
+- id: v1
+  mention: m6
+- id: v2
+  mention: m17
+mentions:
+- id: m1
+  kind: office
+  quote: التاجر
+  ref: wd:Q215536
+- id: m2
+  kind: institution
+  quote: بسوق العمى
+  norm: سوق العمي
+  ref: TMP-I-00024
+- id: m3
+  kind: place
+  quote: باب الفتوح
+  norm: اب الفتوح
+  ref: TMP-L-00230
+- id: m4
+  kind: person
+  quote: أحمد
+  norm: احمد
+  ref: AIND-D00023#p1
+- id: m5
+  kind: person
+  quote: ومحمد
+  ref: AIND-D06467
+- id: m6
+  kind: assessment
+  quote: كان خيرا متعبدا كثير التلاوة
+- id: m7
+  kind: event
+  quote: حفظ في صغره العمدة والملحة والرسالة
+- id: m8
+  kind: work
+  quote: العمدة
+  ref: TMP-T-00110
+- id: m9
+  kind: work
+  quote: والملحة
+  norm: الملحة
+  ref: TMP-T-00206
+- id: m10
+  kind: work
+  quote: والرسالة
+  norm: الرسالة
+  ref: TMP-T-00029
+- id: m11
+  kind: person
+  quote: عبادة
+  ref: AIND-D03468
+- id: m12
+  kind: person
+  quote: وطاهر
+  ref: AIND-D03412
+  cert: medium
+- id: m13
+  kind: event
+  quote: وينزل في الخانقاه الجمالية وغيرها
+  cert: low
+- id: m14
+  kind: institution
+  quote: الخانقاه الجمالية
+  ref: TMP-I-00019
+- id: m15
+  kind: event
+  quote: وحج
+- id: m16
+  kind: event
+  quote: وجاور
+- id: m17
+  kind: assessment
+  quote: واقتصر على التكسب مع العبادة والتلاوة
+  norm: واقتصر علي التكسب مع العبادة والتلاوة
+  cert: low
+- id: m18
+  kind: month
+  quote: عشر رجب
+  cert: low
+  value:
+    m: 7
+- id: m19
+  kind: year
+  quote: سنة ثمان وستين
+  value:
+    ah: 868
+    century: assumed
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:01:31+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m5
+      - m11
+      open:
+      - m4
+      - m12
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:38:17+00:00'
+  reviewed:
+    persons: []
+    entities: []

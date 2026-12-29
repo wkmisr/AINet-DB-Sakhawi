@@ -1,0 +1,137 @@
+schema: aind-yaml/0.1
+id: AIND-D00237
+source:
+  uid: '452468933148'
+sex: M
+name:
+  full: إبراهيم بن محمد بن إبراهيم بن الشيخ أبي القسم أبو إسحاق المشدالي الأصل التونسي البجائي المغربي المالكي قريب أبي الفضل الشهير
+persons:
+- id: p1
+  label: أبي عبد الله المراغي
+  for:
+  - m7
+  status: undetermined
+- id: p2
+  label: محمد بن إبراهيم بن الشيخ أبي
+  for:
+  - r6
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: relative
+  active: m1
+  passive: AIND-D00237
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m4
+  passive: AIND-D00237
+  methods:
+  - TMP-S-00003
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: m7
+  passive: AIND-D00237
+  methods:
+  - TMP-S-00025
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: m9
+  passive: AIND-D00237
+  methods:
+  - TMP-S-00008
+- id: r5
+  type: social
+  subtype: companion
+  active: AIND-D00237
+  passive: m12
+- id: r6
+  type: kin
+  subtype: father
+  active: AIND-D00237#p2
+  passive: AIND-D00237
+  phrase: محمد بن إبراهيم بن الشيخ أبي
+  trigger: rule
+assessments:
+- id: v1
+  mention: m10
+- id: v2
+  mention: m11
+mentions:
+- id: m1
+  kind: person
+  quote: أبي الفضل
+  norm: ابو الفضل
+  ref: AIND-D09017
+- id: m2
+  kind: person
+  quote: لقيني
+  ref: AIND-D07578
+- id: m3
+  kind: place
+  quote: الحرمين
+  ref: TMP-L-00197
+- id: m4
+  kind: person
+  quote: مني
+  ref: AIND-D07578
+- id: m6
+  kind: work
+  quote: شرحي للألفية
+  norm: شرحي للالفية
+  ref: TMP-T-00033
+  cert: medium
+- id: m7
+  kind: person
+  quote: أبي عبد الله المراغي
+  norm: ابو عبد الله المراغي
+  ref: AIND-D00237#p1
+- id: m8
+  kind: place
+  quote: بالمدينة
+  norm: المدينة
+  ref: gn:109223
+- id: m9
+  kind: person
+  quote: السراج معمر بن عبد القوي
+  ref: AIND-D09956
+- id: m10
+  kind: assessment
+  quote: لم يتصون
+- id: m11
+  kind: assessment
+  quote: ونسبت إليه أشياء مصاحبته لابن سويد تشهد بصحتها
+  norm: ونسبت اليه اشياء مصاحبته لابن سويد تشهد بصحتها
+- id: m12
+  kind: person
+  quote: لابن سويد
+  norm: ابن سويد
+  ref: AIND-D08808
+  cert: medium
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:05:51+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m9
+      open:
+      - m7
+      - m12
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:41:22+00:00'
+  reviewed:
+    persons: []
+    entities: []

@@ -1,0 +1,181 @@
+schema: aind-yaml/0.1
+id: AIND-D00242
+source:
+  uid: '217298502179'
+sex: M
+name:
+  full: إبراهيم بن محمد بن إبراهيم برهان الدين أبو الجبلي
+birth:
+  id: b
+  date:
+    notBefore: 787
+    notAfter: 789
+    century: assumed
+  mention: m1
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m6
+  passive: AIND-D00242
+  methods:
+  - TMP-S-00003
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m7
+  passive: m6
+  phrase: أنابه
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00242
+  passive: m11
+  methods:
+  - TMP-S-00025
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00242
+  passive: m15
+  methods:
+  - TMP-S-00004
+- id: r5
+  type: kin
+  subtype: father
+  active: m16
+  passive: m15
+- id: r6
+  type: kin
+  subtype: father
+  active: AIND-D00242#p1
+  passive: AIND-D00242
+  phrase: محمد بن إبراهيم
+  trigger: rule
+events:
+- id: e1
+  type: learning
+  mention: m2
+  works:
+  - mention: m3
+- id: e2
+  type: learning
+  mention: m4
+- id: e3
+  type: learning
+  mention: m8
+- id: e4
+  type: learning
+  mention: m13
+  date:
+    ah: 821
+    century: assumed
+    mention: m14
+  persons:
+  - mention: m15
+  - mention: m16
+persons:
+- id: p1
+  label: محمد بن إبراهيم
+  for:
+  - r6
+  status: heading
+mentions:
+- id: m1
+  kind: year
+  quote: قبل التسعين بيسير
+  value:
+    notBefore: 787
+    notAfter: 789
+    century: assumed
+- id: m2
+  kind: event
+  quote: وقرأ القرآن
+  norm: وقرا القران
+- id: m3
+  kind: work
+  quote: القرآن
+  norm: القران
+  ref: TMP-T-00095
+- id: m4
+  kind: event
+  quote: وحضر دروس الفقه
+- id: m5
+  kind: work
+  quote: الصحيح
+  ref: wd:Q1023470
+- id: m6
+  kind: person
+  quote: الزين عبد الرحمن بن الزعبوب
+  ref: TMP-P-000256
+  cert: medium
+- id: m7
+  kind: person
+  quote: الحجار
+  ref: TMP-P-000275
+  cert: medium
+- id: m8
+  kind: event
+  quote: وحدث
+- id: m9
+  kind: person
+  quote: لقيته
+  ref: AIND-D07578
+- id: m10
+  kind: place
+  quote: ببعلبك
+  norm: بعلبك
+  ref: gn:277130
+- id: m11
+  kind: person
+  quote: فقرأت
+  norm: فقرات
+  ref: AIND-D07578
+- id: m12
+  kind: work
+  quote: الصحيح
+  ref: wd:Q1023470
+- id: m13
+  kind: event
+  quote: أجاز في سنة إحدى وعشرين في استدعاء فيه ابن شيخنا وغيره
+  norm: اجاز في سنة احدي وعشرين في استدعاء فيه ابن شيخنا وغيره
+- id: m14
+  kind: year
+  quote: سنة إحدى وعشرين
+  norm: سنة احدي وعشرين
+  value:
+    ah: 821
+    century: assumed
+- id: m15
+  kind: person
+  quote: ابن شيخنا
+  ref: AIND-D06758
+  cert: medium
+- id: m16
+  kind: person
+  quote: شيخنا
+  ref: AIND-D01068
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:05:57+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m6
+      - m15
+      - m16
+      open:
+      - m7
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:41:29+00:00'
+  reviewed:
+    persons: []
+    entities: []

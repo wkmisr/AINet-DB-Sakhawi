@@ -1,0 +1,236 @@
+schema: aind-yaml/0.1
+id: AIND-D00247
+source:
+  uid: '232913895977'
+sex: M
+name:
+  full: إبراهيم بن محمد بن أحمد بن إبراهيم بن موسى بن أيوب الأبناسي الأصل المقدسي القاهري الشافعي الآتي جده الأعلى فمن دونه
+birth:
+  id: b
+  date:
+    ah: 872
+  mention: m2
+  places:
+  - mention: m3
+persons:
+- id: p1
+  label: القمني
+  for:
+  - m11
+  status: undetermined
+- id: p2
+  label: الطلخاوي
+  for:
+  - m20
+  status: undetermined
+- id: p3
+  label: ابنته
+  for:
+  - m21
+  status: not_found
+- id: p4
+  label: محمد بن أحمد بن إبراهيم بن موسى بن أيوب
+  for:
+  - r10
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: relative
+  active: m1
+  passive: AIND-D00247
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m8
+  passive: AIND-D00247
+  phrase: اشتغل
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: m9
+  passive: AIND-D00247
+  phrase: أسمع
+  methods:
+  - TMP-S-00025
+- id: r5
+  type: scholarly
+  subtype: teacher
+  active: m20
+  passive: AIND-D00247
+  phrase: يقرأ
+- id: r6
+  type: kin
+  subtype: father-in-law
+  active: m20
+  passive: AIND-D00247
+- id: r7
+  type: kin
+  subtype: spouse
+  active: m21
+  passive: AIND-D00247
+- id: r8
+  type: kin
+  subtype: daughter
+  active: m21
+  passive: m20
+- id: r9
+  type: scholarly
+  subtype: teacher
+  active: m11
+  passive: AIND-D00247
+  phrase: أسمعه
+  cert: low
+- id: r10
+  type: kin
+  subtype: father
+  active: AIND-D00247#p4
+  passive: AIND-D00247
+  phrase: محمد بن أحمد بن إبراهيم بن موسى بن أيوب
+  trigger: rule
+events:
+- id: e1
+  type: learning
+  mention: m4
+  works:
+  - mention: m5
+  - mention: m6
+  - mention: m7
+- id: e2
+  type: travel
+  mention: m12
+  date:
+    ah: 882
+    century: assumed
+    mention: m13
+- id: e3
+  type: learning
+  mention: m14
+- id: e4
+  type: learning
+  mention: m15
+- id: e5
+  type: other
+  mention: m18
+  persons:
+  - mention: m20
+  orgs:
+  - mention: m19
+mentions:
+- id: m1
+  kind: person
+  quote: الأعلى
+  norm: الاعلي
+  ref: AIND-D00335
+- id: m2
+  kind: year
+  quote: سنة اثنتين وسبعين وثمانمائة
+  norm: سنة اثنتين وسبعين وثمانماءة
+  value:
+    ah: 872
+- id: m3
+  kind: institution
+  quote: بالزاوية
+  norm: الزاوية
+- id: m4
+  kind: event
+  quote: وحفظ القرآن وغيره كالأجرمية وبعض المنهاج
+  norm: وحفظ القران وغيره كالاجرمية وبعض المنهاج
+- id: m5
+  kind: work
+  quote: القرآن
+  norm: القران
+  ref: TMP-T-00095
+- id: m6
+  kind: work
+  quote: كالأجرمية
+  norm: الاجرمية
+  ref: wd:Q4699994
+- id: m7
+  kind: work
+  quote: المنهاج
+  ref: wd:Q6806081
+- id: m8
+  kind: person
+  quote: الزيني عبد الرحيم الأبناسي
+  norm: الزيني عبد الرحيم الابناسي
+  ref: AIND-D03846
+  cert: medium
+- id: m9
+  kind: person
+  quote: علي
+  ref: AIND-D07578
+- id: m10
+  kind: place
+  quote: صعيد يوسف العجمي
+  ref: TMP-L-00045
+  cert: low
+- id: m11
+  kind: person
+  quote: القمني
+  ref: AIND-D00247#p1
+  cert: low
+- id: m12
+  kind: event
+  quote: وحج في صغره سنة اثنتين وثمانين
+- id: m13
+  kind: year
+  quote: سنة اثنتين وثمانين
+  value:
+    ah: 882
+    century: assumed
+- id: m14
+  kind: event
+  quote: وسمع هناك على بعض المسندين
+  norm: وسمع هناك علي بعض المسندين
+- id: m15
+  kind: event
+  quote: وأجاز له غيرهم
+  norm: واجاز له غيرهم
+- id: m16
+  kind: person
+  quote: علي
+  ref: AIND-D07578
+- id: m17
+  kind: work
+  quote: تقريب النووي
+  ref: TMP-T-00098
+- id: m18
+  kind: event
+  quote: جلس في دكان الطلخاوي
+- id: m19
+  kind: institution
+  quote: دكان الطلخاوي
+- id: m20
+  kind: person
+  quote: الطلخاوي
+  ref: AIND-D00247#p2
+- id: m21
+  kind: person
+  quote: ابنته
+  ref: AIND-D00247#p3
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:06:16+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m8
+      - m21
+      open:
+      - m11
+      - m20
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:42:06+00:00'
+  reviewed:
+    persons: []
+    entities: []

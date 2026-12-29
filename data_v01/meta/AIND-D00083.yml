@@ -1,0 +1,137 @@
+schema: aind-yaml/0.1
+id: AIND-D00083
+source:
+  uid: '890522042574'
+sex: M
+name:
+  full: إبراهيم بن أبي بكر بن محمد بن محمد بن أبي الخير محمد بن محمد بن عبد الله بن محمد بن فهد الهاشمي المكي وأبوه يسمى أحمد
+birth:
+  id: b
+  date:
+    month_mention: m2
+    ah: 854-06
+  mention: m3
+  places:
+  - mention: m4
+death:
+  id: d
+  places:
+  - mention: m9
+  date:
+    month_mention: m10
+    ah: 859-07
+    century: assumed
+  mention: m11
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: m1
+  passive: AIND-D00083
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m7
+  passive: AIND-D00083
+  phrase: أحضر
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: m7
+  passive: m6
+  phrase: قراءتي
+- id: r4
+  type: kin
+  subtype: grandfather
+  active: m8
+  passive: AIND-D00083
+- id: r5
+  type: scholarly
+  subtype: teacher
+  active: m8
+  passive: AIND-D00083
+  phrase: أحضر
+events:
+- id: e1
+  type: learning
+  mention: m5
+mentions:
+- id: m1
+  kind: person
+  quote: وأبوه
+  norm: ابوه
+  ref: AIND-D10863
+- id: m2
+  kind: month
+  quote: جمادى الآخرة
+  norm: جمادي الاخرة
+  value:
+    m: 6
+- id: m3
+  kind: year
+  quote: سنة أربع وخمسين وثمانمائة
+  norm: سنة اربع وخمسين وثمانماءة
+  value:
+    ah: 854
+- id: m4
+  kind: place
+  quote: بمكة
+  norm: مكة
+  ref: gn:104515
+- id: m5
+  kind: event
+  quote: واستجيز له جماعة
+- id: m6
+  kind: person
+  quote: بقراءتي
+  ref: AIND-D07578
+  cert: low
+- id: m7
+  kind: person
+  quote: أبي الفتح المراغي
+  norm: ابو الفتح المراغي
+  ref: AIND-D07181
+- id: m8
+  kind: person
+  quote: جده
+  ref: AIND-D09211
+  cert: medium
+- id: m9
+  kind: place
+  quote: بها
+  ref: gn:104515
+- id: m10
+  kind: month
+  quote: رجب
+  value:
+    m: 7
+- id: m11
+  kind: year
+  quote: سنة تسع وخمسين
+  value:
+    ah: 859
+    century: assumed
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:02:52+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m6
+      open:
+      - m7
+      - m8
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:39:09+00:00'
+  reviewed:
+    persons: []
+    entities: []

@@ -1,0 +1,101 @@
+schema: aind-yaml/0.1
+id: AIND-D00077
+source:
+  uid: '938584572082'
+sex: M
+name:
+  full: إبراهيم بن أبي بكر بن عبد الله الشنويهي ثم القاهري الحنبلي أحد صوفية الأشرفية ونزيل القراسنقرية
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m5
+  passive: AIND-D00077
+  methods:
+  - TMP-S-00003
+- id: r2
+  type: kin
+  subtype: father
+  active: AIND-D00077#p1
+  passive: AIND-D00077
+  phrase: أبي بكر بن عبد الله
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m1
+events:
+- id: e1
+  type: travel
+  mention: m3
+  orgs:
+  - mention: m4
+- id: e2
+  type: learning
+  mention: m7
+- id: e3
+  type: learning
+  mention: m8
+persons:
+- id: p1
+  label: أبي بكر بن عبد الله
+  for:
+  - r2
+  status: heading
+mentions:
+- id: m1
+  kind: office
+  quote: أحد صوفية الأشرفية
+  norm: احد صوفية الاشرفية
+  ref: wd:Q2892720
+  cert: low
+- id: m2
+  kind: institution
+  quote: الأشرفية
+  norm: الاشرفية
+  ref: wd:Q12241647
+- id: m3
+  kind: event
+  quote: ونزيل القراسنقرية
+- id: m4
+  kind: institution
+  quote: القراسنقرية
+  ref: TMP-I-00017
+- id: m5
+  kind: person
+  quote: ابن الجزري
+  ref: AIND-D09163
+  cert: medium
+- id: m6
+  kind: work
+  quote: مشيخة الفخر
+  ref: TMP-T-00004
+- id: m7
+  kind: event
+  quote: وأخذ عنه بعض الطلبة
+  norm: واخذ عنه بعض الطلبة
+- id: m8
+  kind: event
+  quote: وكتب في الأستدعاآت
+  norm: وكتب في الاستدعاات
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:02:41+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled: []
+      open:
+      - m5
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:38:59+00:00'
+  reviewed:
+    persons: []
+    entities: []

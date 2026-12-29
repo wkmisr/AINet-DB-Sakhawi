@@ -1,0 +1,217 @@
+schema: aind-yaml/0.1
+id: AIND-D00304
+source:
+  uid: '427055645362'
+sex: M
+name:
+  full: إبراهيم بن محمد بن محمد بن محمد بن عمر البرهان النابلسي الحنبلي والد أحمد الآتي ويعرف بابن فلاح
+persons:
+- id: p1
+  label: وزير
+  for:
+  - m4
+  status: not_found
+- id: p2
+  label: لصاحب الموصل
+  for:
+  - m5
+  status: not_found
+- id: p3
+  label: محمود الغزنوي
+  for:
+  - m20
+  status: not_found
+- id: p4
+  label: محمد بن محمد بن محمد بن عمر
+  for:
+  - r5
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: AIND-D00304
+  passive: m1
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m3
+  passive: AIND-D00304
+  phrase: حدث
+- id: r3
+  type: social
+  subtype: patron
+  active: m5
+  passive: m4
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: m20
+  passive: AIND-D00304
+  phrase: حكى
+- id: r5
+  type: kin
+  subtype: father
+  active: AIND-D00304#p4
+  passive: AIND-D00304
+  phrase: محمد بن محمد بن محمد بن عمر
+  trigger: rule
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m2
+notes:
+- type: left_out
+  text: «وصاحب الموصل» (item 7) is not kept as a person mention
+- type: left_out
+  text: «محمد بن علي بن منصور الأصبهاني المعروف بالجواد» (item 12) is not kept as a person mention
+- type: left_out
+  text: «الوزير» (item 15) is not kept as a person mention
+- type: left_out
+  text: «بلالا» (item 22) is not kept as a person mention
+- type: left_out
+  text: «رسول الله» (item 23) is not kept as a person mention
+- type: left_out
+  text: «أبا ذر» (item 24) is not kept as a person mention
+- type: left_out
+  text: «وأبا الدرداء» (item 25) is not kept as a person mention
+- type: left_out
+  text: «والنبي» (item 26) is not kept as a person mention
+- type: left_out
+  text: «الجنيد البغدادي» (item 27) is not kept as a person mention
+mentions:
+- id: m1
+  kind: person
+  quote: أحمد
+  norm: احمد
+  ref: AIND-D00453
+- id: m2
+  kind: person
+  quote: ولده
+  ref: AIND-D00453
+- id: m3
+  kind: person
+  quote: عبد الملك بن أبي بكر الموصلي الأصل ثم المقدسي
+  norm: عبد الملك بن ابي بكر الموصلي الاصل ثم المقدسي
+  ref: AIND-D04705
+- id: m4
+  kind: person
+  quote: وزير
+  ref: AIND-D00304#p1
+  cert: low
+  speaker: quoted
+  by: m3
+- id: m5
+  kind: person
+  quote: لصاحب الموصل
+  norm: صاحب الموصل
+  ref: AIND-D00304#p2
+  speaker: quoted
+  by: m3
+- id: m6
+  kind: place
+  quote: الموصل
+  ref: TMP-L-00071
+  speaker: quoted
+  by: m3
+- id: m8
+  kind: place
+  quote: الموصل
+  ref: TMP-L-00071
+  speaker: quoted
+  by: m3
+- id: m9
+  kind: place
+  quote: مكة
+  ref: gn:104515
+  speaker: quoted
+  by: m3
+- id: m10
+  kind: place
+  quote: المدينة
+  ref: gn:109223
+  speaker: quoted
+  by: m3
+- id: m11
+  kind: institution
+  quote: رباط جمال الدين
+  speaker: quoted
+  by: m3
+- id: m13
+  kind: institution
+  quote: المسجد
+  ref: TMP-I-00120
+  cert: medium
+- id: m14
+  kind: institution
+  quote: الرباط
+  speaker: quoted
+  by: m3
+- id: m16
+  kind: person
+  quote: عبد الملك
+  ref: AIND-D04705
+- id: m17
+  kind: place
+  quote: المدينة
+  ref: gn:109223
+  speaker: quoted
+  by: m16
+- id: m18
+  kind: institution
+  quote: القبر
+  cert: low
+  speaker: quoted
+  by: m16
+- id: m19
+  kind: institution
+  quote: الرباط
+  speaker: quoted
+  by: m16
+- id: m20
+  kind: person
+  quote: محمود الغزنوي
+  ref: AIND-D00304#p3
+- id: m21
+  kind: place
+  quote: ملطية
+  ref: gn:304922
+  speaker: quoted
+  by: m20
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:07:33+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m2
+      - m3
+      - m16
+      - m20
+      - m22
+      - m23
+      - m24
+      - m25
+      - m26
+      - m27
+      open:
+      - m4
+      - m5
+      - m7
+      - m12
+      - m15
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:42:34+00:00'
+  reviewed:
+    persons: []
+    entities: []

@@ -1,0 +1,145 @@
+schema: aind-yaml/0.1
+id: AIND-D00048
+source:
+  uid: '141004111966'
+sex: M
+name:
+  full: إبراهيم بن أحمد بن محمد البلالي الدمياطي الأزهري الشافعي
+birth:
+  id: b
+  date:
+    ah: 857
+  mention: m1
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m3
+  passive: AIND-D00048
+  methods:
+  - TMP-S-00014
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m11
+  passive: AIND-D00048
+  phrase: حضور
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: m12
+  passive: AIND-D00048
+  methods:
+  - TMP-S-00003
+- id: r4
+  type: kin
+  subtype: father
+  active: AIND-D00048#p1
+  passive: AIND-D00048
+  phrase: أحمد بن محمد
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m10
+events:
+- id: e1
+  type: learning
+  mention: m2
+- id: e2
+  type: learning
+  mention: m5
+- id: e3
+  type: travel
+  mention: m6
+  places:
+  - mention: m7
+- id: e4
+  type: travel
+  mention: m8
+  places:
+  - mention: m9
+assessments:
+- id: v1
+  mention: m4
+persons:
+- id: p1
+  label: أحمد بن محمد
+  for:
+  - r4
+  status: heading
+mentions:
+- id: m1
+  kind: year
+  quote: سنة سبع وخمسين وثمانمائة
+  norm: سنة سبع وخمسين وثمانماءة
+  value:
+    ah: 857
+- id: m2
+  kind: event
+  quote: واشتغل
+- id: m3
+  kind: person
+  quote: البدر المارداني
+  ref: AIND-D08638
+- id: m4
+  kind: assessment
+  quote: وبرع فيهما
+- id: m5
+  kind: event
+  quote: وأقرأ ذلك
+  norm: واقرا ذلك
+- id: m6
+  kind: event
+  quote: وجاور بمكة سنين
+- id: m7
+  kind: place
+  quote: بمكة
+  norm: مكة
+  ref: gn:104515
+- id: m8
+  kind: event
+  quote: ثم قدم القاهرة
+- id: m9
+  kind: place
+  quote: القاهرة
+  ref: gn:360630
+- id: m10
+  kind: office
+  quote: شاهدا
+  ref: TMP-O-00050
+- id: m11
+  kind: person
+  quote: عبد الحق
+  ref: AIND-D03521
+  cert: medium
+- id: m12
+  kind: person
+  quote: مني
+  ref: AIND-D07578
+- id: m13
+  kind: work
+  quote: ترجمة النووي
+  ref: TMP-T-00005
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:02:17+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m3
+      - m11
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:38:45+00:00'
+  reviewed:
+    persons: []
+    entities: []

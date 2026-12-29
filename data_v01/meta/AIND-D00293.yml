@@ -1,0 +1,208 @@
+schema: aind-yaml/0.1
+id: AIND-D00293
+source:
+  uid: '943718400660'
+sex: M
+name:
+  full: إبراهيم بن محمد بن لاجين الرئيس صارم الدين بن الوزير ناصر الدين بن الحسام الصقري
+death:
+  id: d
+  date:
+    month_mention: m12
+    weekday: tue
+    ah: 833-06-18
+    century: assumed
+  mention: m13
+persons:
+- id: p1
+  label: جده
+  for:
+  - m22
+  status: not_found
+- id: p2
+  label: محمد بن لاجين
+  for:
+  - r2
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: grandfather
+  active: m22
+  passive: AIND-D00293
+- id: r2
+  type: kin
+  subtype: father
+  active: AIND-D00293#p2
+  passive: AIND-D00293
+  phrase: محمد بن لاجين
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m7
+  places:
+  - ref: gn:360630
+- id: s2
+  type: office
+  mention: m21
+events:
+- id: e1
+  type: other
+  mention: m10
+- id: e2
+  type: other
+  mention: m11
+- id: e3
+  type: other
+  mention: m14
+- id: e4
+  type: learning
+  mention: m18
+- id: e5
+  type: learning
+  mention: m19
+- id: e6
+  type: learning
+  mention: m20
+assessments:
+- id: v1
+  mention: m1
+- id: v2
+  mention: m2
+- id: v3
+  mention: m3
+- id: v4
+  mention: m4
+- id: v5
+  mention: m5
+- id: v6
+  mention: m6
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m16
+  works:
+  - mention: m17
+mentions:
+- id: m1
+  kind: assessment
+  quote: كان عنده فضل وفضيلة
+- id: m2
+  kind: assessment
+  quote: يكتب الخط الحسن
+- id: m3
+  kind: assessment
+  quote: ويشارك في الفضيلة
+- id: m4
+  kind: assessment
+  quote: ويميل إلى الأدب مع حسن عشرة ومحاضرة
+  norm: ويميل الي الادب مع حسن عشرة ومحاضرة
+- id: m5
+  kind: assessment
+  quote: وكونه من بيت رياسة
+- id: m6
+  kind: assessment
+  quote: يتزيا بزي الجند
+  cert: low
+- id: m7
+  kind: office
+  quote: حسبة القاهرة
+  ref: TMP-O-00055
+- id: m8
+  kind: place
+  quote: القاهرة
+  ref: gn:360630
+- id: m9
+  kind: person
+  quote: المؤيد شيخ
+  norm: المءيد شيخ
+  ref: AIND-D03345
+- id: m10
+  kind: event
+  quote: انحطت رتبته قليلا
+- id: m11
+  kind: event
+  quote: تراجع حاله
+- id: m12
+  kind: month
+  quote: ليلة الثلاثاء ثامن عشر جمادى الآخرة
+  norm: ليلة الثلاثاء ثامن عشر جمادي الاخرة
+  value:
+    m: 6
+    d: 18
+    weekday: tue
+- id: m13
+  kind: year
+  quote: سنة ثلاث وثلاثين
+  value:
+    ah: 833
+    century: assumed
+- id: m14
+  kind: event
+  quote: بالطاعون
+  cert: low
+- id: m15
+  kind: age
+  quote: نيف وخمسين سنة
+  value:
+    years: 50
+- id: m16
+  kind: person
+  quote: شيخنا
+  ref: AIND-D01068
+- id: m17
+  kind: work
+  quote: أنبائه
+  norm: انباءه
+  ref: TMP-T-00034
+- id: m18
+  kind: event
+  quote: نشأ طالبا للعلم
+  norm: نشا طالبا للعلم
+  speaker: quoted
+  by: m16
+- id: m19
+  kind: event
+  quote: فتأدب
+  norm: فتادب
+  speaker: quoted
+  by: m16
+- id: m20
+  kind: event
+  quote: وتعلم الحساب والكتابة والأدب والخط البارع
+  norm: وتعلم الحساب والكتابة والادب والخط البارع
+  speaker: quoted
+  by: m16
+- id: m21
+  kind: office
+  quote: الحسبة
+  ref: TMP-O-00055
+- id: m22
+  kind: person
+  quote: جده
+  ref: AIND-D00293#p1
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:06:59+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m9
+      - m16
+      open:
+      - m22
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:42:02+00:00'
+  reviewed:
+    persons: []
+    entities: []

@@ -1,0 +1,86 @@
+schema: aind-yaml/0.1
+id: AIND-D00085
+source:
+  uid: '565870330066'
+sex: M
+name:
+  full: إبراهيم بن أبي بكر بن محمد القدسي ثم القاهري الحريري العقاد أحب السماع ودار مع متوسطي الطلبة مدة
+relations:
+- id: r1
+  type: social
+  subtype: companion
+  active: AIND-D00085
+  passive: m5
+  phrase: اختص
+  cert: low
+- id: r2
+  type: kin
+  subtype: father
+  active: AIND-D00085#p1
+  passive: AIND-D00085
+  phrase: أبي بكر بن محمد
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m1
+- id: s2
+  type: office
+  mention: m2
+events:
+- id: e1
+  type: learning
+  mention: m3
+- id: e2
+  type: learning
+  mention: m4
+persons:
+- id: p1
+  label: أبي بكر بن محمد
+  for:
+  - r2
+  status: heading
+mentions:
+- id: m1
+  kind: office
+  quote: الحريري
+  cert: low
+- id: m2
+  kind: office
+  quote: العقاد
+  ref: TMP-O-00326
+- id: m3
+  kind: event
+  quote: أحب السماع
+  norm: احب السماع
+  cert: low
+- id: m4
+  kind: event
+  quote: ودار مع متوسطي الطلبة مدة
+- id: m5
+  kind: person
+  quote: بالمحب بن صاق
+  norm: المحب بن صاق
+  ref: TMP-P-000193
+  cert: medium
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:02:47+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m5
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:39:04+00:00'
+  reviewed:
+    persons: []
+    entities: []

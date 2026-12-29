@@ -1,0 +1,128 @@
+schema: aind-yaml/0.1
+id: AIND-D00081
+source:
+  uid: '361955852480'
+sex: M
+name:
+  full: إبراهيم بن أبي بكر بن محمد بن محمد بن أحمد بن محمد بن عبدالخالق بن عثمان سعد الدين بن الزيني أبي الصدق بن البدر الأنصاري الدمشقي الأصل القاهري الشافعي الأحدب يعرف كسلفه بابن مزهر وهو أكبر بني أبيه
+death:
+  id: d
+  date:
+    month_mention: m7
+    ah: 895-09
+    century: assumed
+  mention: m8
+persons:
+- id: p1
+  label: سعد الملوك
+  for:
+  - m5
+  status: not_found
+- id: p2
+  label: المشار إليها
+  for:
+  - m9
+  status: not_found
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: m1
+  passive: AIND-D00081
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m2
+  passive: AIND-D00081
+  methods:
+  - TMP-S-00003
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: m3
+  passive: AIND-D00081
+  methods:
+  - TMP-S-00003
+- id: r4
+  type: kin
+  subtype: spouse
+  active: m5
+  passive: AIND-D00081
+- id: r5
+  type: kin
+  subtype: father
+  active: m6
+  passive: m5
+mentions:
+- id: m1
+  kind: person
+  quote: أبيه
+  norm: ابيه
+  ref: AIND-D10854
+- id: m2
+  kind: person
+  quote: الشاوي
+  ref: TMP-P-000088
+  cert: medium
+- id: m3
+  kind: person
+  quote: ثواب
+  ref: TMP-P-000089
+  cert: medium
+- id: m4
+  kind: person
+  quote: أبوه
+  norm: ابوه
+  ref: AIND-D10854
+- id: m5
+  kind: person
+  quote: سعد الملوك
+  ref: AIND-D00081#p1
+- id: m6
+  kind: person
+  quote: الشرف الأنصاري
+  norm: الشرف الانصاري
+  ref: AIND-D10072
+- id: m7
+  kind: month
+  quote: رمضان
+  value:
+    m: 9
+- id: m8
+  kind: year
+  quote: سنة خمس وتسعين
+  value:
+    ah: 895
+    century: assumed
+- id: m9
+  kind: person
+  quote: المشار إليها
+  norm: المشار اليها
+  ref: AIND-D00081#p2
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:02:48+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m3
+      - m4
+      - m5
+      - m6
+      - m9
+      open:
+      - m2
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:39:06+00:00'
+  reviewed:
+    persons: []
+    entities: []

@@ -1,0 +1,244 @@
+schema: aind-yaml/0.1
+id: AIND-D00097
+source:
+  uid: '386970681587'
+sex: M
+name:
+  full: إبراهيم بن الحسن بن عبد الله الرهاوي ثم الحلبي الشافعي ويعرف بالرهاوي
+birth:
+  id: b
+  date:
+    ah: 805
+  mention: m1
+  places:
+  - mention: m2
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m6
+  passive: AIND-D00097
+  methods:
+  - TMP-S-00003
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m7
+  passive: AIND-D00097
+  methods:
+  - TMP-S-00003
+- id: r3
+  type: social
+  subtype: patron
+  active: m9
+  passive: AIND-D00097
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: m9
+  passive: AIND-D00097
+  methods:
+  - TMP-S-00003
+- id: r5
+  type: social
+  subtype: patron
+  active: m15
+  passive: AIND-D00097
+- id: r6
+  type: kin
+  subtype: grandson
+  active: m17
+  passive: m15
+- id: r7
+  type: social
+  subtype: deputy
+  active: AIND-D00097
+  passive: m17
+- id: r8
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00097
+  passive: m21
+  methods:
+  - TMP-S-00003
+- id: r9
+  type: kin
+  subtype: father
+  active: AIND-D00097#p1
+  passive: AIND-D00097
+  phrase: الحسن بن عبد الله
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m8
+  persons:
+  - mention: m9
+    role: served
+  places:
+  - ref: TMP-L-00152
+- id: s2
+  type: office
+  mention: m14
+  persons:
+  - mention: m15
+    role: served
+- id: s3
+  type: office
+  mention: m16
+- id: s4
+  type: office
+  mention: m19
+events:
+- id: e1
+  type: travel
+  mention: m3
+  date:
+    notBefore: 831
+    notAfter: 839
+    century: assumed
+    mention: m5
+  places:
+  - mention: m4
+- id: e2
+  type: other
+  mention: m18
+- id: e3
+  type: learning
+  mention: m20
+notes:
+- type: left_out
+  text: «للمحاملي» (item 12) is not kept as a person mention
+persons:
+- id: p1
+  label: الحسن بن عبد الله
+  for:
+  - r9
+  status: heading
+mentions:
+- id: m1
+  kind: year
+  quote: سنة خمس وثمانمائة
+  norm: سنة خمس وثمانماءة
+  value:
+    ah: 805
+- id: m2
+  kind: place
+  quote: بالرها
+  norm: الرها
+- id: m3
+  kind: event
+  quote: وقدم حلب بعد الثلاثين
+- id: m4
+  kind: place
+  quote: حلب
+  ref: gn:170063
+- id: m5
+  kind: year
+  quote: بعد الثلاثين
+  value:
+    notBefore: 831
+    notAfter: 839
+    century: assumed
+- id: m6
+  kind: person
+  quote: البرهان
+  ref: AIND-D00267
+- id: m7
+  kind: person
+  quote: وشيخنا
+  norm: شيخنا
+  ref: AIND-D01068
+- id: m8
+  kind: office
+  quote: التوقيع
+  ref: TMP-O-00058
+  cert: medium
+- id: m9
+  kind: person
+  quote: ابن خطيب الناصرية
+  ref: AIND-D05432
+- id: m10
+  kind: place
+  quote: بدمشق
+  norm: دمشق
+  ref: gn:170654
+- id: m11
+  kind: work
+  quote: الدعاء
+  ref: TMP-T-00011
+- id: m13
+  kind: person
+  quote: الخيضري
+  ref: AIND-D08862
+  cert: medium
+- id: m14
+  kind: office
+  quote: التوقيع
+  ref: TMP-O-00058
+  cert: medium
+- id: m15
+  kind: person
+  quote: للمحب بن الشحنة
+  norm: المحب بن الشحنة
+  ref: AIND-D09237
+- id: m16
+  kind: office
+  quote: القضاء
+  ref: wd:Q217029
+- id: m17
+  kind: person
+  quote: أبي البقاء
+  norm: ابو البقاء
+  ref: AIND-D09234
+- id: m18
+  kind: event
+  quote: ثم أعرض عنها
+  norm: ثم اعرض عنها
+- id: m19
+  kind: office
+  quote: الشهادة
+  ref: TMP-O-00050
+- id: m20
+  kind: event
+  quote: وحدث
+- id: m21
+  kind: person
+  quote: الشريف بن أبي المنصور
+  norm: الشريف بن ابي المنصور
+  ref: TMP-P-000197
+  cert: medium
+- id: m22
+  kind: year
+  quote: سنة خمس وتسعين
+  value:
+    ah: 895
+    century: assumed
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:02:56+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m6
+      - m7
+      - m9
+      - m12
+      - m15
+      - m17
+      - m21
+      open:
+      - m13
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:39:20+00:00'
+  reviewed:
+    persons: []
+    entities: []

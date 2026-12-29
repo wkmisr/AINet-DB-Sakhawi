@@ -1,0 +1,174 @@
+schema: aind-yaml/0.1
+id: AIND-D00117
+source:
+  uid: '238651703579'
+sex: M
+name:
+  full: إبراهيم بن خليل بن عمر بن أحمد بن خليل بن إبراهيم الفارسكوري الحائك ويعرف بابن النبشاوي بفتح النون والموحدة والمعجمة
+birth:
+  id: b
+  date:
+    ah: 810
+  mention: m2
+  places:
+  - mention: m3
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00117
+  passive: m11
+  phrase: كتبا
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00117
+  passive: m12
+  phrase: كتبا
+- id: r3
+  type: kin
+  subtype: father
+  active: AIND-D00117#p1
+  passive: AIND-D00117
+  phrase: خليل بن عمر بن أحمد بن خليل بن إبراهيم
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m1
+- id: s2
+  type: office
+  mention: m7
+events:
+- id: e1
+  type: learning
+  mention: m4
+  works:
+  - mention: m5
+- id: e2
+  type: learning
+  mention: m6
+- id: e3
+  type: learning
+  mention: m8
+- id: e4
+  type: other
+  mention: m9
+assessments:
+- id: v1
+  mention: m14
+- id: v2
+  mention: m15
+- id: v3
+  mention: m16
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m11
+- id: c2
+  mention: null
+  persons:
+  - mention: m12
+notes:
+- type: left_out
+  text: «النبي» (item 10) is not kept as a person mention
+persons:
+- id: p1
+  label: خليل بن عمر بن أحمد بن خليل بن إبراهيم
+  for:
+  - r3
+  status: heading
+mentions:
+- id: m1
+  kind: office
+  quote: الحائك
+  norm: الحاءك
+  ref: TMP-O-00205
+- id: m2
+  kind: year
+  quote: أوائل سنة عشر وثمانمائة تقريبا
+  norm: اواءل سنة عشر وثمانماءة تقريبا
+  value:
+    ah: 810
+- id: m3
+  kind: place
+  quote: بفارسكور
+  norm: فارسكور
+  ref: TMP-L-00243
+- id: m4
+  kind: event
+  quote: وقرأ بها القرآن
+  norm: وقرا بها القران
+- id: m5
+  kind: work
+  quote: القرآن
+  norm: القران
+  ref: TMP-T-00095
+- id: m6
+  kind: event
+  quote: وصلى به
+  norm: وصلي به
+- id: m7
+  kind: office
+  quote: بالحياكة
+  norm: الحياكة
+  ref: TMP-O-00205
+- id: m8
+  kind: event
+  quote: وتعانى النظم
+  norm: وتعاني النظم
+- id: m9
+  kind: event
+  quote: فمدح النبي صلى الله عليه وسلم بقصائد عدة
+  norm: فمدح النبي صلي الله عليه وسلم بقصاءد عدة
+  cert: low
+- id: m11
+  kind: person
+  quote: ابن فهد
+  ref: AIND-D05979
+- id: m12
+  kind: person
+  quote: والبقاعي
+  norm: البقاعي
+  ref: AIND-D00207
+  cert: medium
+- id: m13
+  kind: year
+  quote: سنة ثمان وثلاثين
+  value:
+    ah: 838
+    century: assumed
+- id: m14
+  kind: assessment
+  quote: وكان جيدا وقورا رقيقا
+- id: m15
+  kind: assessment
+  quote: عليه آثار الخير والسكينة
+  norm: عليه اثار الخير والسكينة
+- id: m16
+  kind: assessment
+  quote: لا يخلو عن فضيلة في النحو
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:03:05+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m10
+      - m11
+      open:
+      - m12
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:39:29+00:00'
+  reviewed:
+    persons: []
+    entities: []

@@ -1,0 +1,165 @@
+schema: aind-yaml/0.1
+id: AIND-D00070
+source:
+  uid: '502200795295'
+sex: M
+name:
+  full: إبراهيم بن برية برهان الدين مستوفي البيمارستان المنصوري وأحد مسالمة النصارى من كتاب الأقباط
+death:
+  id: d
+  places:
+  - mention: m9
+  - mention: m10
+  date:
+    ah: 801
+    century: assumed
+  mention: m11
+persons:
+- id: p1
+  label: السلطان
+  for:
+  - m14
+  status: undetermined
+- id: p2
+  label: برية
+  for:
+  - r2
+  status: heading
+relations:
+- id: r1
+  type: social
+  subtype: patron
+  active: m14
+  passive: m12
+- id: r2
+  type: kin
+  subtype: father
+  active: AIND-D00070#p2
+  passive: AIND-D00070
+  phrase: برية
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m1
+  orgs:
+  - ref: TMP-I-00034
+- id: s2
+  type: office
+  mention: m4
+- id: s3
+  type: office
+  mention: m13
+  persons:
+  - mention: m14
+    role: served
+  holder:
+  - mention: m12
+events:
+- id: e1
+  type: other
+  mention: m5
+- id: e2
+  type: other
+  mention: m6
+- id: e3
+  type: other
+  mention: m7
+- id: e4
+  type: other
+  mention: m8
+  persons:
+  - mention: m12
+  places:
+  - mention: m9
+  - mention: m10
+assessments:
+- id: v1
+  mention: m3
+mentions:
+- id: m1
+  kind: office
+  quote: مستوفي البيمارستان المنصوري
+  ref: TMP-O-00082
+  cert: medium
+- id: m2
+  kind: institution
+  quote: البيمارستان المنصوري
+  ref: TMP-I-00034
+- id: m3
+  kind: assessment
+  quote: أحد مسالمة النصارى
+  norm: احد مسالمة النصاري
+  cert: low
+- id: m4
+  kind: office
+  quote: كتاب الأقباط
+  norm: كتاب الاقباط
+  ref: TMP-O-00010
+  cert: medium
+- id: m5
+  kind: event
+  quote: ارتد عن الإسلام
+  norm: ارتد عن الاسلام
+- id: m6
+  kind: event
+  quote: وعرض عليه مرارا الرجوع فأبى
+  norm: وعرض عليه مرارا الرجوع فابي
+- id: m7
+  kind: event
+  quote: أصر على ردته
+  norm: اصر علي ردته
+- id: m8
+  kind: event
+  quote: فضربت عنقه بباب القلة من القلعة في سنة احدى بحضرة الطواشي شاهين الحسني
+  norm: فضربت عنقه بباب القلة من القلعة في سنة احدي بحضرة الطواشي شاهين الحسني
+- id: m9
+  kind: place
+  quote: بباب القلة
+  norm: باب القلة
+- id: m10
+  kind: place
+  quote: القلعة
+  ref: TMP-L-00193
+- id: m11
+  kind: year
+  quote: سنة احدى
+  norm: سنة احدي
+  value:
+    ah: 801
+    century: assumed
+- id: m12
+  kind: person
+  quote: شاهين الحسني
+  ref: AIND-D03277
+  cert: medium
+- id: m13
+  kind: office
+  quote: خاصكية
+  ref: TMP-O-00015
+- id: m14
+  kind: person
+  quote: السلطان
+  ref: AIND-D00070#p1
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:02:35+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m12
+      open:
+      - m14
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:38:56+00:00'
+  reviewed:
+    persons: []
+    entities: []

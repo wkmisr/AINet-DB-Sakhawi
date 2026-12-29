@@ -1,0 +1,196 @@
+schema: aind-yaml/0.1
+id: AIND-D00035
+source:
+  uid: '737580941371'
+sex: M
+name:
+  full: إبراهيم بن أحمد بن علي برهان الدين السويفي ثم القاهري أخو نور الدين علي الإمام الآتي
+birth:
+  id: b
+  date:
+    ah: 793
+  mention: m3
+death:
+  id: d
+  date:
+    month_mention: m16
+    ah: 863-10
+    century: assumed
+  mention: m17
+relations:
+- id: r1
+  type: kin
+  subtype: brother
+  active: m1
+  passive: AIND-D00035
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m5
+  passive: AIND-D00035
+  methods:
+  - TMP-S-00003
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: m7
+  passive: AIND-D00035
+  methods:
+  - TMP-S-00003
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: m8
+  passive: AIND-D00035
+  methods:
+  - TMP-S-00003
+- id: r5
+  type: scholarly
+  subtype: teacher
+  active: m9
+  passive: AIND-D00035
+  methods:
+  - TMP-S-00003
+- id: r6
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00035
+  passive: m11
+  methods:
+  - TMP-S-00003
+- id: r7
+  type: kin
+  subtype: father
+  active: AIND-D00035#p1
+  passive: AIND-D00035
+  phrase: أحمد بن علي
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m2
+  holder:
+  - mention: m1
+events:
+- id: e1
+  type: learning
+  mention: m10
+- id: e2
+  type: travel
+  mention: m13
+- id: e3
+  type: travel
+  mention: m14
+assessments:
+- id: v1
+  mention: m15
+persons:
+- id: p1
+  label: أحمد بن علي
+  for:
+  - r7
+  status: heading
+mentions:
+- id: m1
+  kind: person
+  quote: نور الدين علي
+  ref: AIND-D05007
+- id: m2
+  kind: office
+  quote: الإمام
+  norm: الامام
+  ref: wd:Q125482
+  cert: medium
+- id: m3
+  kind: year
+  quote: سنة ثلاث وتسعين وسبعمائة
+  norm: سنة ثلاث وتسعين وسبعماءة
+  value:
+    ah: 793
+- id: m4
+  kind: place
+  quote: بالقاهرة
+  norm: القاهرة
+  ref: gn:360630
+- id: m5
+  kind: person
+  quote: ابن أبي المجد
+  norm: ابن ابي المجد
+  ref: TMP-P-000048
+  cert: medium
+- id: m6
+  kind: work
+  quote: الصحيح
+  ref: wd:Q1023470
+- id: m7
+  kind: person
+  quote: الزين العراقي
+  ref: AIND-D03861
+- id: m8
+  kind: person
+  quote: والهيتمي
+  norm: الهيتمي
+  ref: AIND-D05078
+  cert: medium
+- id: m9
+  kind: person
+  quote: والتنوخي
+  norm: التنوخي
+  ref: TMP-P-000026
+  cert: medium
+- id: m10
+  kind: event
+  quote: وحدث
+- id: m11
+  kind: person
+  quote: سمعت
+  ref: AIND-D07578
+- id: m12
+  kind: work
+  quote: الصحيح
+  ref: wd:Q1023470
+- id: m13
+  kind: event
+  quote: وحج
+- id: m14
+  kind: event
+  quote: وجاور
+- id: m15
+  kind: assessment
+  quote: وكان خيرا
+- id: m16
+  kind: month
+  quote: شوال
+  value:
+    m: 10
+- id: m17
+  kind: year
+  quote: سنة ثلاث وستين
+  value:
+    ah: 863
+    century: assumed
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction-trial/0.5
+    date: '2026-12-29T00:01:48+00:00'
+    commit: 5893fd3a232e6309713d778e9796aff486d145ee
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m5
+      - m7
+      - m8
+      open:
+      - m9
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T01:38:31+00:00'
+  reviewed:
+    persons: []
+    entities: []
