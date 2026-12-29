@@ -325,6 +325,9 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
         nq = norm_ar(quote, p)
         if kind == 'person':
             st, ref, cert, how = final_person(rid, n, main, aside, verdicts, over)
+            if how == 'machine: out_of_scope' and any(n in (r['a'], r['b']) and r['type'] != 'source' for r in rels):
+                x = main[f'm{n}']                   # outside the book, but tied to someone in the life: he stays, by his registry row or by name
+                st, ref, cert = ('identified', x['registry_id'], x.get('certainty') or 'medium') if x.get('registry_id') else ('not_found', None, None)
             report.append((rid, f'm{n}', 'person:' + st, how + ('' if not ref else ' ' + ref)))
             if st == 'dropped':
                 dropped.add(n); continue
