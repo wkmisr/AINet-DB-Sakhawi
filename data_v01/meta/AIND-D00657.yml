@@ -1,0 +1,206 @@
+schema: aind-yaml/0.1
+id: AIND-D00657
+source:
+  uid: '978057168257'
+sex: M
+name:
+  full: أحمد بن حسن بن داود بن سالم بن معالي الشهاب العباسي الحموي الحنبلي
+birth:
+  id: b
+  date:
+    ah: 795
+  mention: m1
+  places:
+  - mention: m2
+death:
+  id: d
+  date:
+    ah: 873
+    century: assumed
+  mention: m18
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m9
+  passive: AIND-D00657
+  methods:
+  - TMP-S-00032
+- id: r2
+  type: kin
+  subtype: son
+  active: m17
+  passive: AIND-D00657
+- id: r3
+  type: social
+  subtype: predecessor
+  active: AIND-D00657
+  passive: m17
+- id: r4
+  type: kin
+  subtype: father
+  active: AIND-D00657#p1
+  passive: AIND-D00657
+  phrase: حسن بن داود بن سالم بن معالي
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m13
+  places:
+  - ref: gn:170017
+  dates:
+  - ah: 825
+    century: assumed
+    mention: m14
+events:
+- id: e1
+  type: learning
+  mention: m3
+  works:
+  - mention: m4
+  - mention: m5
+  - mention: m6
+  - mention: m7
+  - mention: m8
+- id: e2
+  type: learning
+  mention: m11
+- id: e3
+  type: other
+  mention: m15
+  date:
+    notBefore: 861
+    notAfter: 869
+    century: assumed
+    mention: m16
+assessments:
+- id: v1
+  mention: m12
+  assessor: m10
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m10
+persons:
+- id: p1
+  label: حسن بن داود بن سالم بن معالي
+  for:
+  - r4
+  status: heading
+mentions:
+- id: m1
+  kind: year
+  quote: سنة خمس وتسعين وسبعمائة
+  norm: سنة خمس وتسعين وسبعماءة
+  value:
+    ah: 795
+- id: m2
+  kind: place
+  quote: بحماة
+  norm: حماة
+  ref: gn:170017
+- id: m3
+  kind: event
+  quote: فحفظ القرآن والمحرر في الفروع والطوفي في أصولهم وألفيتي الحديث وابن مالك والشذور
+  norm: فحفظ القران والمحرر في الفروع والطوفي في اصولهم والفيتي الحديث وابن مالك والشذور
+- id: m4
+  kind: work
+  quote: القرآن
+  norm: القران
+  ref: TMP-T-00095
+- id: m5
+  kind: work
+  quote: والمحرر في الفروع
+  norm: المحرر في الفروع
+  ref: TMP-T-00154
+- id: m6
+  kind: work
+  quote: والطوفي في أصولهم
+  norm: الطوفي في اصولهم
+- id: m7
+  kind: work
+  quote: وألفيتي الحديث وابن مالك
+  norm: الفيتي الحديث وابن مالك
+- id: m8
+  kind: work
+  quote: والشذور
+  norm: الشذور
+  ref: TMP-T-00067
+  cert: medium
+- id: m9
+  kind: person
+  quote: بالعلاء ابن المغلي
+  norm: العلاء ابن المغلي
+  ref: AIND-D05641
+- id: m10
+  kind: person
+  quote: ابن أبي عذيبة
+  norm: ابن ابي عذيبة
+  ref: AIND-D01457
+  cert: medium
+- id: m11
+  kind: event
+  quote: سمع الكثير من مشايخ عصره
+  speaker: quoted
+  by: m10
+- id: m12
+  kind: assessment
+  quote: بالشيخ الإمام
+  norm: بالشيخ الامام
+  speaker: quoted
+  by: m10
+- id: m13
+  kind: office
+  quote: قضاء بلده
+  ref: wd:Q217029
+- id: m14
+  kind: year
+  quote: سنة خمس وعشرين
+  value:
+    ah: 825
+    century: assumed
+- id: m15
+  kind: event
+  quote: كف بعد الستين
+- id: m16
+  kind: year
+  quote: بعد الستين
+  value:
+    notBefore: 861
+    notAfter: 869
+    century: assumed
+- id: m17
+  kind: person
+  quote: الموفق عبد الرحمن
+  ref: AIND-D03553
+- id: m18
+  kind: year
+  quote: سنة ثلاث وسبعين
+  value:
+    ah: 873
+    century: assumed
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:51:43+00:00'
+    commit: fdf92543bd0705948142cac758d3837c08d18df5
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m9
+      - m10
+      - m17
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

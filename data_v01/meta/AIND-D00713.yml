@@ -1,0 +1,193 @@
+schema: aind-yaml/0.1
+id: AIND-D00713
+source:
+  uid: '217189451258'
+sex: M
+name:
+  full: أحمد بن خليل بن أحمد الشهاب بن الغرس السخاوي الأصل القاهري البرجواني
+birth:
+  id: b
+  date:
+    month_mention: m1
+    ah: 839-11-29
+  mention: m2
+relations:
+- id: r1
+  type: social
+  subtype: other
+  active: AIND-D00713
+  passive: m7
+  phrase: كتب
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00713
+  passive: m8
+  methods:
+  - TMP-S-00003
+- id: r3
+  type: social
+  subtype: other
+  active: m10
+  passive: AIND-D00713
+  phrase: يحسن
+- id: r4
+  type: social
+  subtype: companion
+  active: AIND-D00713
+  passive: m16
+  phrase: المخالطة
+- id: r5
+  type: kin
+  subtype: father
+  active: AIND-D00713#p1
+  passive: AIND-D00713
+  phrase: خليل بن أحمد
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m18
+  orgs:
+  - ref: TMP-I-00021
+events:
+- id: e1
+  type: other
+  mention: m3
+- id: e2
+  type: other
+  mention: m4
+- id: e3
+  type: travel
+  mention: m11
+- id: e4
+  type: travel
+  mention: m12
+- id: e5
+  type: travel
+  mention: m13
+  places:
+  - mention: m14
+- id: e6
+  type: travel
+  mention: m15
+- id: e7
+  type: learning
+  mention: m17
+- id: e8
+  type: other
+  mention: m21
+assessments:
+- id: v1
+  mention: m5
+- id: v2
+  mention: m20
+persons:
+- id: p1
+  label: خليل بن أحمد
+  for:
+  - r5
+  status: heading
+mentions:
+- id: m1
+  kind: month
+  quote: تاسع عشري ذي القعدة
+  value:
+    m: 11
+    d: 29
+- id: m2
+  kind: year
+  quote: سنة تسع وثلاثين وثمانمائة
+  norm: سنة تسع وثلاثين وثمانماءة
+  value:
+    ah: 839
+- id: m3
+  kind: event
+  quote: ونشأ في ثروة وعز
+  norm: ونشا في ثروة وعز
+  cert: low
+- id: m4
+  kind: event
+  quote: تقاعد به الزمن
+- id: m5
+  kind: assessment
+  quote: ذكاء وفطنة وذوق
+- id: m6
+  kind: work
+  quote: العرافي العود
+  cert: low
+- id: m7
+  kind: person
+  quote: لي
+  ref: AIND-D07578
+- id: m8
+  kind: person
+  quote: وسمعت
+  ref: AIND-D07578
+- id: m10
+  kind: person
+  quote: الزيني بن مزهر
+  ref: AIND-D10854
+  cert: medium
+- id: m11
+  kind: event
+  quote: حج في البحر
+- id: m12
+  kind: event
+  quote: وجاور
+- id: m13
+  kind: event
+  quote: ودخل كثيرا من البلاد الشامية
+- id: m14
+  kind: place
+  quote: البلاد الشامية
+  ref: TMP-L-00196
+- id: m15
+  kind: event
+  quote: وتغرب
+- id: m16
+  kind: person
+  quote: لابن تغري بردي
+  norm: ابن تغري بردي
+  ref: AIND-D10460
+- id: m17
+  kind: event
+  quote: عمل المواعيد
+- id: m18
+  kind: office
+  quote: وباشر في أوقاف الباسطية
+  norm: وباشر في اوقاف الباسطية
+  ref: TMP-O-00390
+  cert: medium
+- id: m19
+  kind: institution
+  quote: الباسطية
+  ref: TMP-I-00021
+- id: m20
+  kind: assessment
+  quote: بديع الذكاء
+- id: m21
+  kind: event
+  quote: مفرط الفاقة
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:51:43+00:00'
+    commit: fdf92543bd0705948142cac758d3837c08d18df5
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m10
+      - m16
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

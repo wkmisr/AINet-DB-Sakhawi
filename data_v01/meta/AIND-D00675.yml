@@ -1,0 +1,208 @@
+schema: aind-yaml/0.1
+id: AIND-D00675
+source:
+  uid: '760980964765'
+sex: M
+name:
+  full: أحمد بن حسن الشهاب الطنابي ثم القاهري الحنفي المؤدب جد البدر الدميري الآتي في المحمدين لأمه
+death:
+  id: d
+  date:
+    ah: 831
+    century: assumed
+  mention: m15
+  places:
+  - mention: m16
+    role: burial
+persons:
+- id: p1
+  label: البدر الدميري
+  for:
+  - m2
+  status: undetermined
+- id: p2
+  label: المحتسب
+  for:
+  - m7
+  status: undetermined
+- id: p3
+  label: البهاء البلقيني
+  for:
+  - m9
+  status: undetermined
+- id: p4
+  label: المناوي
+  for:
+  - m10
+  status: undetermined
+- id: p5
+  label: الضاني
+  for:
+  - m11
+  status: undetermined
+- id: p6
+  label: حسن
+  for:
+  - r6
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: grandfather
+  active: AIND-D00675
+  passive: m2
+- id: r2
+  type: social
+  subtype: deputy
+  active: AIND-D00675
+  passive: m7
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00675
+  passive: m9
+  phrase: انتفع
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00675
+  passive: m10
+  phrase: انتفع
+- id: r5
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00675
+  passive: m11
+  phrase: انتفع
+- id: r6
+  type: kin
+  subtype: father
+  active: AIND-D00675#p6
+  passive: AIND-D00675
+  phrase: حسن
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m1
+- id: s2
+  type: office
+  mention: m4
+- id: s3
+  type: office
+  mention: m6
+- id: s4
+  type: office
+  mention: m12
+- id: s5
+  type: office
+  mention: m13
+  orgs:
+  - ref: wd:Q6400398
+assessments:
+- id: v1
+  mention: m8
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m2
+mentions:
+- id: m1
+  kind: office
+  quote: المؤدب
+  norm: المءدب
+  ref: TMP-O-00029
+- id: m2
+  kind: person
+  quote: البدر الدميري
+  ref: AIND-D00675#p1
+- id: m3
+  kind: person
+  quote: لي
+  ref: AIND-D07578
+- id: m4
+  kind: office
+  quote: يؤدب الأطفال
+  norm: يءدب الاطفال
+  ref: TMP-O-00029
+- id: m5
+  kind: place
+  quote: بحانوت الزجاجيين
+  norm: حانوت الزجاجيين
+  ref: TMP-L-00418
+- id: m6
+  kind: office
+  quote: نيابة عن المحتسب في النظر في فقهاء المكاتب
+  ref: TMP-O-00055
+  cert: medium
+- id: m7
+  kind: person
+  quote: المحتسب
+  ref: AIND-D00675#p2
+- id: m8
+  kind: assessment
+  quote: بصولة وحرمة وديانة
+- id: m9
+  kind: person
+  quote: البهاء البلقيني
+  ref: AIND-D00675#p3
+- id: m10
+  kind: person
+  quote: المناوي
+  ref: AIND-D00675#p4
+- id: m11
+  kind: person
+  quote: الضاني
+  ref: AIND-D00675#p5
+- id: m12
+  kind: office
+  quote: العقود
+  ref: TMP-O-00051
+  cert: medium
+- id: m13
+  kind: office
+  quote: القراءة بصفة البيبرسية
+  ref: TMP-O-00249
+  cert: medium
+- id: m14
+  kind: institution
+  quote: البيبرسية
+  ref: wd:Q6400398
+- id: m15
+  kind: year
+  quote: سنة إحدى وثلاثين
+  norm: سنة احدي وثلاثين
+  value:
+    ah: 831
+    century: assumed
+- id: m16
+  kind: place
+  quote: بحوش سعيد السعداء
+  norm: حوش سعيد السعداء
+  ref: TMP-L-00344
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:51:43+00:00'
+    commit: fdf92543bd0705948142cac758d3837c08d18df5
+  identification:
+    run: HL_S_J
+    cascade:
+      settled: []
+      open:
+      - m2
+      - m7
+      - m9
+      - m10
+      - m11
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

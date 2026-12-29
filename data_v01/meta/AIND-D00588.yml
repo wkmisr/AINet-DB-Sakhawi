@@ -1,0 +1,207 @@
+schema: aind-yaml/0.1
+id: AIND-D00588
+source:
+  uid: '495158559985'
+sex: M
+name:
+  full: أحمد بن أبي بكر حسين شهاب الدين القاهري الصيرفي ويعرف بابن حيينة
+death:
+  id: d
+  date:
+    month_mention: m18
+    weekday: sun
+    ah: 884-09-21
+    century: assumed
+  mention: m19
+  places:
+  - mention: m20
+    role: burial
+persons:
+- id: p1
+  label: ابن الجمالي ناصر الخاص
+  for:
+  - m10
+  status: undetermined
+- id: p2
+  label: أبي بكر
+  for:
+  - r4
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: son
+  active: m12
+  passive: m11
+- id: r2
+  type: social
+  subtype: predecessor
+  active: m10
+  passive: m11
+- id: r3
+  type: social
+  subtype: predecessor
+  active: m11
+  passive: m12
+- id: r4
+  type: kin
+  subtype: father
+  active: AIND-D00588#p2
+  passive: AIND-D00588
+  phrase: أبي بكر
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m1
+- id: s2
+  type: office
+  mention: m4
+  orgs:
+  - ref: wd:Q6400398
+- id: s3
+  type: office
+  mention: m9
+events:
+- id: e1
+  type: learning
+  mention: m2
+  works:
+  - mention: m3
+- id: e2
+  type: other
+  mention: m6
+- id: e3
+  type: other
+  mention: m7
+- id: e4
+  type: other
+  mention: m8
+- id: e5
+  type: other
+  mention: m13
+- id: e6
+  type: other
+  mention: m14
+- id: e7
+  type: other
+  mention: m15
+- id: e8
+  type: other
+  mention: m16
+- id: e9
+  type: other
+  mention: m17
+mentions:
+- id: m1
+  kind: office
+  quote: الصيرفي
+  cert: low
+- id: m2
+  kind: event
+  quote: حفظ القرآن
+  norm: حفظ القران
+- id: m3
+  kind: work
+  quote: القرآن
+  norm: القران
+  ref: TMP-T-00095
+- id: m4
+  kind: office
+  quote: الصرف بالبيبرسية
+  ref: TMP-O-00230
+  cert: medium
+- id: m5
+  kind: institution
+  quote: بالبيبرسية
+  norm: البيبرسية
+  ref: wd:Q6400398
+- id: m6
+  kind: event
+  quote: ثم فصل عنها بعد أن تمول
+  norm: ثم فصل عنها بعد ان تمول
+- id: m7
+  kind: event
+  quote: وأنشأ دارا فأكثر
+  norm: وانشا دارا فاكثر
+- id: m8
+  kind: event
+  quote: وتنزل في جهات
+  cert: low
+- id: m9
+  kind: office
+  quote: صرف الجوالي
+- id: m10
+  kind: person
+  quote: ابن الجمالي ناصر الخاص
+  ref: AIND-D00588#p1
+- id: m11
+  kind: person
+  quote: الزين بن عبد الباسط
+  ref: AIND-D10722
+- id: m12
+  kind: person
+  quote: ولده
+  ref: AIND-D07192
+- id: m13
+  kind: event
+  quote: ووضع يده فيما قيل على مال ليستوفي منه بعض ما كان أورده للذخيرة مما استهلك فيه بزعمه ماله
+  norm: ووضع يده فيما قيل علي مال ليستوفي منه بعض ما كان اورده للذخيرة مما استهلك فيه بزعمه ماله
+- id: m14
+  kind: event
+  quote: فرسم عليه لاسترجاعه منه
+- id: m15
+  kind: event
+  quote: وأقام في الترسيم نحو ست سنين
+  norm: واقام في الترسيم نحو ست سنين
+- id: m16
+  kind: event
+  quote: أهين بالضرب وغيره
+  norm: اهين بالضرب وغيره
+- id: m17
+  kind: event
+  quote: وقاسى ذلا بعد عز وثروة
+  norm: وقاسي ذلا بعد عز وثروة
+- id: m18
+  kind: month
+  quote: ليلة الأحد حادي عشري رمضان
+  norm: ليلة الاحد حادي عشري رمضان
+  value:
+    m: 9
+    d: 21
+    weekday: sun
+- id: m19
+  kind: year
+  quote: سنة أربع وثمانين
+  norm: سنة اربع وثمانين
+  value:
+    ah: 884
+    century: assumed
+- id: m20
+  kind: place
+  quote: بحوش البيبرسية
+  norm: حوش البيبرسية
+  ref: TMP-L-00352
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:25:03+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled: []
+      open:
+      - m10
+      - m11
+      - m12
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

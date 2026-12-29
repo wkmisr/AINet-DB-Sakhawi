@@ -1,0 +1,157 @@
+schema: aind-yaml/0.1
+id: AIND-D00339
+source:
+  uid: '702483006183'
+sex: M
+name:
+  full: إبراهيم بن موسى بن محمد بن علي المنوفي ثم القاهري الحنفي ويعرف بابن زين الدين
+persons:
+- id: p1
+  label: جده
+  for:
+  - m1
+  status: not_found
+- id: p2
+  label: أحمد
+  for:
+  - m3
+  status: not_found
+relations:
+- id: r1
+  type: kin
+  subtype: grandfather
+  active: m1
+  passive: AIND-D00339
+- id: r2
+  type: kin
+  subtype: brother
+  active: m3
+  passive: AIND-D00339
+- id: r3
+  type: kin
+  subtype: father
+  active: m4
+  passive: AIND-D00339
+- id: r4
+  type: kin
+  subtype: father
+  active: m4
+  passive: m3
+- id: r5
+  type: kin
+  subtype: father-in-law
+  active: m9
+  passive: AIND-D00339
+  phrase: صاهر
+- id: r6
+  type: social
+  subtype: patron
+  active: m11
+  passive: AIND-D00339
+  phrase: خدم
+events:
+- id: e1
+  type: learning
+  mention: m2
+  persons:
+  - mention: m3
+  - mention: m4
+  works:
+  - mention: m5
+  - mention: m6
+- id: e2
+  type: learning
+  mention: m7
+- id: e3
+  type: other
+  mention: m8
+- id: e4
+  type: other
+  mention: m10
+  persons:
+  - mention: m11
+- id: e5
+  type: other
+  mention: m12
+- id: e6
+  type: other
+  mention: m13
+mentions:
+- id: m1
+  kind: person
+  quote: جده
+  ref: AIND-D00339#p1
+- id: m2
+  kind: event
+  quote: سمع هو وأخوه أحمد وأبوهما في مسلم والنسائي بقراءتي
+  norm: سمع هو واخوه احمد وابوهما في مسلم والنساءي بقراءتي
+- id: m3
+  kind: person
+  quote: أحمد
+  norm: احمد
+  ref: AIND-D00339#p2
+- id: m4
+  kind: person
+  quote: وأبوهما
+  norm: وابوهما
+  ref: AIND-D10085
+  cert: medium
+- id: m5
+  kind: work
+  quote: مسلم
+  ref: wd:Q886659
+- id: m6
+  kind: work
+  quote: والنسائي
+  norm: النساءي
+  ref: wd:Q2175237
+- id: m7
+  kind: event
+  quote: واشتغل
+- id: m8
+  kind: event
+  quote: وتنزل في الجهات
+- id: m9
+  kind: person
+  quote: البدر بن الشمس الجلالي
+  ref: AIND-D09197
+- id: m10
+  kind: event
+  quote: وخدم تنبك قرا
+- id: m11
+  kind: person
+  quote: تنبك قرا
+  ref: AIND-D02309
+  cert: medium
+- id: m12
+  kind: event
+  quote: وتمول
+- id: m13
+  kind: event
+  quote: استلبه ما حصله أوجله
+  norm: استلبه ما حصله اوجله
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:25:03+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m9
+      open:
+      - m1
+      - m3
+      - m4
+      - m11
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

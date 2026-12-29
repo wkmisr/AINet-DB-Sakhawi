@@ -1,0 +1,127 @@
+schema: aind-yaml/0.1
+id: AIND-D00328
+source:
+  uid: '857743557335'
+sex: M
+name:
+  full: إبراهيم بن محمود بن إبراهيم بن محمود بن عبد الحميد بن هلال الدولة عمر ابن منير الحارثي الصالحي الآتي أبوه ويعرف بابن هلال الدولة
+birth:
+  id: b
+  date:
+    ah: 773
+  mention: m2
+death:
+  id: d
+  date:
+    ah: 848
+    century: assumed
+  mention: m10
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: m1
+  passive: AIND-D00328
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m4
+  passive: AIND-D00328
+  methods:
+  - TMP-S-00003
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: m7
+  passive: m4
+  phrase: أنابه
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00328
+  passive: m9
+  phrase: سمعه
+events:
+- id: e1
+  type: learning
+  mention: m8
+notes:
+- type: left_out
+  text: «يحيى بن بكير» (item 6) is not kept as a person mention
+mentions:
+- id: m1
+  kind: person
+  quote: أبوه
+  norm: ابوه
+  ref: AIND-D09861
+- id: m2
+  kind: year
+  quote: سنة ثلاث وسبعين وسبعمائة
+  norm: سنة ثلاث وسبعين وسبعماءة
+  value:
+    ah: 773
+- id: m3
+  kind: year
+  quote: سنة إحدى أو ثلاث وتسعين
+  norm: سنة احدي او ثلاث وتسعين
+  value:
+    notBefore: 791
+    notAfter: 793
+    century: assumed
+- id: m4
+  kind: person
+  quote: التقي أبي بكر بن محمد ابن الزكي عبد الرحمن المزي
+  norm: التقي ابي بكر بن محمد ابن الزكي عبد الرحمن المزي
+  ref: TMP-P-001339
+  cert: medium
+- id: m5
+  kind: work
+  quote: فوائد الليث بن سعد
+  norm: فواءد الليث بن سعد
+  ref: TMP-T-00202
+- id: m7
+  kind: person
+  quote: الحجار
+  ref: TMP-P-000275
+  cert: medium
+- id: m8
+  kind: event
+  quote: وحدث به
+- id: m9
+  kind: person
+  quote: كابن فهد
+  norm: ابن فهد
+  ref: AIND-D09211
+  cert: low
+- id: m10
+  kind: year
+  quote: أوائل سنة ثمان وأربعين
+  norm: اواءل سنة ثمان واربعين
+  value:
+    ah: 848
+    century: assumed
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:24:58+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m4
+      - m6
+      - m9
+      open:
+      - m7
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

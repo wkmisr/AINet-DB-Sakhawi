@@ -1,0 +1,150 @@
+schema: aind-yaml/0.1
+id: AIND-D00712
+source:
+  uid: '926475617781'
+sex: M
+name:
+  full: أحمد بن خليل بن أحمد بن علي بن أحمد بن غانم بن أبي بكر بن محمد بن موسى بن غانم بن عبد الرحمن شهاب الدين الأنصاري الخزرجي العبادي المقدسي المصري الشافعي ويعرف بابن غانم وبالجنيد خادم الربعة بالمؤيدية
+birth:
+  id: b
+  date:
+    month_mention: m9
+    ah: 773-07
+  mention: m10
+death:
+  id: d
+  date:
+    ah: 860
+    century: assumed
+  mention: m11
+persons:
+- id: p1
+  label: ابن الرملي
+  for:
+  - m7
+  status: undetermined
+- id: p2
+  label: خليل بن أحمد بن علي بن أحمد بن غانم بن أبي بكر بن محمد بن موسى بن غانم بن عبد الرحمن
+  for:
+  - r3
+  status: heading
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m3
+  passive: AIND-D00712
+  methods:
+  - TMP-S-00003
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00712
+  passive: m8
+  methods:
+  - TMP-S-00004
+- id: r3
+  type: kin
+  subtype: father
+  active: AIND-D00712#p2
+  passive: AIND-D00712
+  phrase: خليل بن أحمد بن علي بن أحمد بن غانم بن أبي بكر بن محمد بن موسى بن غانم بن عبد الرحمن
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m1
+  orgs:
+  - ref: TMP-I-00028
+events:
+- id: e1
+  type: other
+  mention: m6
+  persons:
+  - mention: m7
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m8
+mentions:
+- id: m1
+  kind: office
+  quote: خادم الربعة
+  ref: TMP-O-00353
+  cert: medium
+- id: m2
+  kind: institution
+  quote: بالمؤيدية
+  norm: المءيدية
+  ref: TMP-I-00028
+- id: m3
+  kind: person
+  quote: أبي الخير بن العلائي
+  norm: ابو الخير بن العلاءي
+  ref: AIND-D00716
+- id: m4
+  kind: place
+  quote: بالقدس
+  norm: القدس
+  ref: gn:281184
+- id: m5
+  kind: person
+  quote: الشمس القلقشندي
+  ref: AIND-D07109
+- id: m6
+  kind: event
+  quote: وتحيل على الإثبات التي عند ابن الرملي في ذلك
+  norm: وتحيل علي الاثبات التي عند ابن الرملي في ذلك
+  cert: low
+- id: m7
+  kind: person
+  quote: ابن الرملي
+  ref: AIND-D00712#p1
+- id: m8
+  kind: person
+  quote: البقاعي
+  ref: AIND-D00207
+  cert: medium
+- id: m9
+  kind: month
+  quote: منتصف رجب
+  value:
+    m: 7
+- id: m10
+  kind: year
+  quote: سنة ثلاث وسبعين وسبعمائة
+  norm: سنة ثلاث وسبعين وسبعماءة
+  value:
+    ah: 773
+- id: m11
+  kind: year
+  quote: حدود سنة ستين أو قبل ذلك
+  norm: حدود سنة ستين او قبل ذلك
+  value:
+    ah: 860
+    century: assumed
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:51:43+00:00'
+    commit: fdf92543bd0705948142cac758d3837c08d18df5
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m3
+      - m5
+      open:
+      - m7
+      - m8
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

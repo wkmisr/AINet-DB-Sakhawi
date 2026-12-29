@@ -1,0 +1,136 @@
+schema: aind-yaml/0.1
+id: AIND-D00662
+source:
+  uid: '225854883211'
+sex: M
+name:
+  full: أحمد بن حسن الرباط بن علي بن أبي بكر البقاعي عم إبراهيم بن عمر الماضي ووالد يوسف الذي ورثه
+birth:
+  id: b
+  date:
+    notBefore: 761
+    notAfter: 769
+  mention: m4
+  places:
+  - mention: m5
+death:
+  id: d
+  places:
+  - mention: m7
+  date:
+    ah: 820
+  mention: m8
+persons:
+- id: p1
+  label: يوسف
+  for:
+  - m2
+  status: not_found
+- id: p2
+  label: حسن
+  for:
+  - r4
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: paternal_uncle
+  active: AIND-D00662
+  passive: m1
+- id: r2
+  type: kin
+  subtype: father
+  active: AIND-D00662
+  passive: m2
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00662
+  passive: m3
+  phrase: علمه
+- id: r4
+  type: kin
+  subtype: father
+  active: AIND-D00662#p2
+  passive: AIND-D00662
+  phrase: حسن
+  trigger: rule
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m3
+mentions:
+- id: m1
+  kind: person
+  quote: إبراهيم بن عمر
+  norm: ابراهيم بن عمر
+  ref: AIND-D00207
+- id: m2
+  kind: person
+  quote: يوسف
+  ref: AIND-D00662#p1
+- id: m3
+  kind: person
+  quote: ابن أخيه
+  norm: ابن اخيه
+  ref: AIND-D00207
+- id: m4
+  kind: year
+  quote: قبل سنة سبعين وسبعمائة
+  norm: قبل سنة سبعين وسبعماءة
+  value:
+    notBefore: 761
+    notAfter: 769
+  speaker: quoted
+  by: m3
+- id: m5
+  kind: place
+  quote: بخربة روحا
+  norm: خربة روحا
+  ref: TMP-L-00314
+  speaker: quoted
+  by: m3
+- id: m6
+  kind: place
+  quote: البقاع
+  ref: TMP-L-00073
+  speaker: quoted
+  by: m3
+- id: m7
+  kind: place
+  quote: بها
+  ref: TMP-L-00314
+  speaker: quoted
+  by: m3
+- id: m8
+  kind: year
+  quote: سنة عشرين وثمانمائة
+  norm: سنة عشرين وثمانماءة
+  value:
+    ah: 820
+  speaker: quoted
+  by: m3
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:51:43+00:00'
+    commit: fdf92543bd0705948142cac758d3837c08d18df5
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m2
+      open:
+      - m3
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

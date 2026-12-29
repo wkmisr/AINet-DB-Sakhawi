@@ -1,0 +1,226 @@
+schema: aind-yaml/0.1
+id: AIND-D00634
+source:
+  uid: '319811487069'
+sex: M
+name:
+  full: أحمد بن ثقبة بمثلثة وفتحات بن رميثة واسم رميثة منجد بن أبي نمر محمد ابن أبي سعد حسن بن علي بن قتادة الشريف شهاب الدين الحسني المكي أميرها
+death:
+  id: d
+  date:
+    month_mention: m14
+    ah: 812-01
+    century: assumed
+  mention: m15
+  places:
+  - mention: m16
+    role: burial
+persons:
+- id: p1
+  label: محمد
+  for:
+  - m9
+  status: not_found
+- id: p2
+  label: خطيب مكة
+  for:
+  - m12
+  status: undetermined
+- id: p3
+  label: ثقبة
+  for:
+  - r5
+  status: heading
+relations:
+- id: r1
+  type: social
+  subtype: colleague
+  active: m2
+  passive: AIND-D00634
+  phrase: شريكا
+- id: r2
+  type: social
+  subtype: patron
+  active: m4
+  passive: AIND-D00634
+  phrase: بتفويض
+- id: r3
+  type: kin
+  subtype: cousin
+  active: m7
+  passive: AIND-D00634
+- id: r4
+  type: kin
+  subtype: son
+  active: m9
+  passive: m7
+- id: r5
+  type: kin
+  subtype: father
+  active: AIND-D00634#p3
+  passive: AIND-D00634
+  phrase: ثقبة
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m1
+  places:
+  - ref: gn:104515
+- id: s2
+  type: office
+  mention: m3
+  holder:
+  - mention: m2
+  places:
+  - ref: gn:104515
+- id: s3
+  type: office
+  mention: m8
+  holder:
+  - mention: m9
+  places:
+  - ref: gn:104515
+events:
+- id: e1
+  type: other
+  mention: m5
+- id: e2
+  type: other
+  mention: m6
+  persons:
+  - mention: m7
+- id: e3
+  type: other
+  mention: m11
+  persons:
+  - mention: m12
+  places:
+  - mention: m13
+assessments:
+- id: v1
+  mention: m10
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m18
+  works:
+  - mention: m19
+mentions:
+- id: m1
+  kind: office
+  quote: أميرها
+  norm: اميرها
+  ref: TMP-O-00163
+- id: m2
+  kind: person
+  quote: لعنان بن نعاس
+  ref: AIND-D06051
+  cert: medium
+- id: m3
+  kind: office
+  quote: ولايته الأولى
+  norm: ولايته الاولي
+  ref: TMP-O-00163
+  cert: medium
+- id: m4
+  kind: person
+  quote: عنان
+  ref: AIND-D06051
+- id: m5
+  kind: event
+  quote: كان ضريرا
+- id: m6
+  kind: event
+  quote: كحل لما مات ابن عمه أحمد بن عجلان بن رميثة
+  norm: كحل لما مات ابن عمه احمد بن عجلان بن رميثة
+- id: m7
+  kind: person
+  quote: أحمد بن عجلان بن رميثة
+  norm: احمد بن عجلان بن رميثة
+  ref: wd:Q30685598
+  cert: medium
+- id: m8
+  kind: office
+  quote: وأمر
+  norm: امر
+  ref: TMP-O-00163
+  cert: medium
+- id: m9
+  kind: person
+  quote: محمد
+  ref: AIND-D00634#p1
+- id: m10
+  kind: assessment
+  quote: كان من أجل بني حسن وأسعدهم وأكثرهم خيلا وسلاحا
+  norm: كان من اجل بني حسن واسعدهم واكثرهم خيلا وسلاحا
+- id: m11
+  kind: event
+  quote: وكان خطيب مكة يذكرهما في خطبته
+  cert: low
+- id: m12
+  kind: person
+  quote: خطيب مكة
+  ref: AIND-D00634#p2
+- id: m13
+  kind: place
+  quote: مكة
+  ref: gn:104515
+- id: m14
+  kind: month
+  quote: آخر المحرم
+  norm: اخر المحرم
+  value:
+    m: 1
+- id: m15
+  kind: year
+  quote: سنة اثنتي عشرة
+  value:
+    ah: 812
+    century: assumed
+- id: m16
+  kind: place
+  quote: بالمعلاة
+  norm: المعلاة
+  ref: wd:Q42004
+- id: m17
+  kind: age
+  quote: قارب السبعين أو بلغها
+  norm: قارب السبعين او بلغها
+  value:
+    years: 70
+- id: m18
+  kind: person
+  quote: الفاسي
+  ref: AIND-D06757
+- id: m19
+  kind: work
+  quote: تاريخ مكة
+  ref: TMP-T-00037
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:25:09+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m4
+      - m7
+      - m9
+      - m18
+      open:
+      - m2
+      - m12
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

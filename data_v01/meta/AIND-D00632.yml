@@ -1,0 +1,222 @@
+schema: aind-yaml/0.1
+id: AIND-D00632
+source:
+  uid: '602356581710'
+sex: M
+name:
+  full: أحمد الشهاب بن الأتابكي تاني بك
+birth:
+  id: b
+  date:
+    ah: 815
+  mention: m1
+death:
+  id: d
+  date:
+    month_mention: m5
+    weekday: fri
+    ah: 877-10-20
+    century: assumed
+  mention: m6
+  places:
+  - mention: m7
+  - mention: m8
+    role: burial
+  - mention: m9
+    role: burial
+persons:
+- id: p1
+  label: ابنته
+  for:
+  - m19
+  status: not_found
+- id: p2
+  label: الأمير المعين الآن عوضه
+  for:
+  - m21
+  status: undetermined
+relations:
+- id: r1
+  type: social
+  subtype: companion
+  active: m18
+  passive: AIND-D00632
+  phrase: سافر
+- id: r2
+  type: kin
+  subtype: father-in-law
+  active: AIND-D00632
+  passive: m18
+- id: r3
+  type: kin
+  subtype: daughter
+  active: m19
+  passive: AIND-D00632
+- id: r4
+  type: kin
+  subtype: spouse
+  active: m18
+  passive: m19
+- id: r5
+  type: social
+  subtype: predecessor
+  active: AIND-D00632
+  passive: m21
+states:
+- id: s1
+  type: office
+  mention: m11
+- id: s2
+  type: office
+  mention: m16
+events:
+- id: e1
+  type: travel
+  mention: m10
+- id: e2
+  type: other
+  mention: m12
+- id: e3
+  type: other
+  mention: m13
+  places:
+  - mention: m14
+- id: e4
+  type: travel
+  mention: m15
+  persons:
+  - mention: m17
+- id: e5
+  type: other
+  mention: m20
+mentions:
+- id: m1
+  kind: year
+  quote: سنة خمس عشرة وثمانمائة
+  norm: سنة خمس عشرة وثمانماءة
+  value:
+    ah: 815
+- id: m2
+  kind: person
+  quote: المؤيد
+  norm: المءيد
+  ref: AIND-D03345
+- id: m3
+  kind: person
+  quote: المستعين
+  ref: AIND-D03472
+- id: m4
+  kind: age
+  quote: ابن أربعين يوما
+  norm: ابن اربعين يوما
+- id: m5
+  kind: month
+  quote: ليلة الجمعة لعشرين من شوال
+  value:
+    m: 10
+    d: 20
+    weekday: fri
+- id: m6
+  kind: year
+  quote: سنة سبع وسبعين
+  value:
+    ah: 877
+    century: assumed
+- id: m7
+  kind: place
+  quote: ببركة الحاج
+  norm: بركة الحاج
+  ref: wd:Q19951869
+- id: m8
+  kind: institution
+  quote: بتربة أبيه
+  norm: تربة ابيه
+- id: m9
+  kind: place
+  quote: بباب القرافة
+  norm: باب القرافة
+  ref: TMP-L-00167
+- id: m10
+  kind: event
+  quote: وكان قد توجه أمير الأول
+  norm: وكان قد توجه امير الاول
+- id: m11
+  kind: office
+  quote: أمير الأول
+  norm: امير الاول
+  ref: TMP-O-00329
+  cert: medium
+- id: m12
+  kind: event
+  quote: لشدة مرضه
+- id: m13
+  kind: event
+  quote: لم يمكنه طلوع القلعة اليوم الماضي للبس الخلعة
+- id: m14
+  kind: place
+  quote: القلعة
+  ref: TMP-L-00193
+- id: m15
+  kind: event
+  quote: تكرر سفره أمير الحاج في أيام الظاهر خشقدم
+  norm: تكرر سفره امير الحاج في ايام الظاهر خشقدم
+- id: m16
+  kind: office
+  quote: أمير الحاج
+  norm: امير الحاج
+  ref: TMP-O-00134
+- id: m17
+  kind: person
+  quote: الظاهر خشقدم
+  ref: AIND-D02830
+- id: m18
+  kind: person
+  quote: التقي الحصني
+  ref: AIND-D10830
+- id: m19
+  kind: person
+  quote: ابنته
+  ref: AIND-D00632#p1
+- id: m20
+  kind: event
+  quote: به يستدين سيما في هذه
+- id: m21
+  kind: person
+  quote: الأمير المعين الآن عوضه
+  norm: الامير المعين الان عوضه
+  ref: AIND-D00632#p2
+- id: m22
+  kind: person
+  quote: السلطان
+  ref: AIND-D06305
+  cert: medium
+- id: m23
+  kind: place
+  quote: منية مرجا
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:25:14+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m2
+      - m3
+      - m17
+      - m18
+      - m19
+      - m21
+      - m22
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

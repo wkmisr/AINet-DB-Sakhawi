@@ -1,0 +1,227 @@
+schema: aind-yaml/0.1
+id: AIND-D00327
+source:
+  uid: '672879608533'
+sex: M
+name:
+  full: إبراهيم بن محمد برهان الدين الكردي ثم المكي نزيل الحرمين والد محمد مؤدب الأبناء بمكة ويعرف والده بشمس العقري
+death:
+  id: d
+  places:
+  - mention: m19
+  - mention: m22
+    role: burial
+  date:
+    month_mention: m20
+    weekday: tue
+    ah: 853-01-22
+    century: assumed
+  mention: m21
+relations:
+- id: r1
+  type: kin
+  subtype: son
+  active: m3
+  passive: AIND-D00327
+- id: r2
+  type: kin
+  subtype: father
+  active: m6
+  passive: AIND-D00327
+- id: r3
+  type: social
+  subtype: predecessor
+  active: m10
+  passive: AIND-D00327
+- id: r4
+  type: social
+  subtype: predecessor
+  active: AIND-D00327
+  passive: m24
+states:
+- id: s1
+  type: office
+  mention: m4
+  holder:
+  - mention: m3
+  places:
+  - ref: gn:104515
+- id: s2
+  type: office
+  mention: m7
+  orgs:
+  - ref: TMP-I-00131
+- id: s3
+  type: office
+  mention: m23
+  holder:
+  - mention: m24
+  orgs:
+  - ref: TMP-I-00131
+events:
+- id: e1
+  type: travel
+  mention: m1
+  places:
+  - mention: m2
+- id: e2
+  type: other
+  mention: m11
+  places:
+  - mention: m12
+- id: e3
+  type: other
+  mention: m13
+  date:
+    ah: 846
+    century: assumed
+    mention: m14
+- id: e4
+  type: other
+  mention: m15
+- id: e5
+  type: travel
+  mention: m17
+- id: e6
+  type: travel
+  mention: m18
+assessments:
+- id: v1
+  mention: m16
+mentions:
+- id: m1
+  kind: event
+  quote: نزيل الحرمين
+- id: m2
+  kind: place
+  quote: الحرمين
+  ref: TMP-L-00197
+- id: m3
+  kind: person
+  quote: محمد
+  ref: AIND-D06591
+  cert: medium
+- id: m4
+  kind: office
+  quote: مؤدب الأبناء
+  norm: مءدب الابناء
+  ref: TMP-O-00029
+  cert: medium
+- id: m5
+  kind: place
+  quote: بمكة
+  norm: مكة
+  ref: gn:104515
+- id: m6
+  kind: person
+  quote: بشمس العقري
+  ref: TMP-P-001335
+  cert: medium
+- id: m7
+  kind: office
+  quote: مشيخة البيمارستان
+  ref: wd:Q7492880
+- id: m8
+  kind: institution
+  quote: البيمارستان
+  ref: TMP-I-00034
+- id: m9
+  kind: place
+  quote: بمكة
+  norm: مكة
+  ref: gn:104515
+- id: m10
+  kind: person
+  quote: الشمس البلدي
+  ref: AIND-D07410
+- id: m11
+  kind: event
+  quote: وهو المجدد في أوقافه المكان المجاور لباب الدربية
+  norm: وهو المجدد في اوقافه المكان المجاور لباب الدربية
+- id: m12
+  kind: place
+  quote: لباب الدربية
+  norm: باب الدربية
+  ref: TMP-L-00333
+  cert: medium
+- id: m13
+  kind: event
+  quote: اشتراه من ريعه في سنة ست وأربعين
+  norm: اشتراه من ريعه في سنة ست واربعين
+- id: m14
+  kind: year
+  quote: سنة ست وأربعين
+  norm: سنة ست واربعين
+  value:
+    ah: 846
+    century: assumed
+- id: m15
+  kind: event
+  quote: وكف من يروم أخذه
+  norm: وكف من يروم اخذه
+- id: m16
+  kind: assessment
+  quote: وله شهرة بالصلاح والخير
+- id: m17
+  kind: event
+  quote: وكثرة الزيارة للنبي صلى الله عليه وسلم على قدميه
+  norm: وكثرة الزيارة للنبي صلي الله عليه وسلم علي قدميه
+- id: m18
+  kind: event
+  quote: كان يزور في كل سنة
+- id: m19
+  kind: place
+  quote: بمكة
+  norm: مكة
+  ref: gn:104515
+- id: m20
+  kind: month
+  quote: يوم الثلاثاء ثاني عشري المحرم
+  value:
+    m: 1
+    d: 22
+    weekday: tue
+- id: m21
+  kind: year
+  quote: سنة ثلاث وخمسين
+  value:
+    ah: 853
+    century: assumed
+- id: m22
+  kind: place
+  quote: بالمعلاة
+  norm: المعلاة
+  ref: wd:Q42004
+- id: m23
+  kind: office
+  quote: المشيخة
+  ref: wd:Q7492880
+- id: m24
+  kind: person
+  quote: الشمس بن قليب
+  ref: TMP-P-001338
+  cert: medium
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:24:58+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m10
+      - m24
+      open:
+      - m3
+      - m6
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

@@ -1,0 +1,160 @@
+schema: aind-yaml/0.1
+id: AIND-D00637
+source:
+  uid: '994104575328'
+sex: M
+name:
+  full: أحمد بن جار الله بن صالح بن أبي المنصور أحمد بن عبد الكريم ثم الجلال ابن الشهاب الشباني الطبري الأصل المكي الحنفي أخو علي الآتي أيضا
+death:
+  id: d
+  date:
+    ah: 828-12-11
+    century: assumed
+    month_mention: m12
+  mention: m8
+  places:
+  - mention: m11
+  - mention: m13
+    role: burial
+  - mention: m14
+    role: burial
+relations:
+- id: r1
+  type: kin
+  subtype: brother
+  active: m1
+  passive: AIND-D00637
+- id: r2
+  type: social
+  subtype: predecessor
+  active: AIND-D00637
+  passive: m4
+- id: r3
+  type: social
+  subtype: companion
+  active: m10
+  passive: AIND-D00637
+  phrase: أقام
+- id: r4
+  type: kin
+  subtype: father
+  active: AIND-D00637#p1
+  passive: AIND-D00637
+  phrase: جار الله بن صالح بن أبي المنصور
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m2
+  holder:
+  - ref: AIND-D00637
+  - mention: m4
+  places:
+  - ref: TMP-L-00036
+events:
+- id: e1
+  type: other
+  mention: m5
+  places:
+  - mention: m7
+- id: e2
+  type: travel
+  mention: m6
+  places:
+  - mention: m7
+- id: e3
+  type: travel
+  mention: m9
+  persons:
+  - mention: m10
+  places:
+  - mention: m11
+persons:
+- id: p1
+  label: جار الله بن صالح بن أبي المنصور
+  for:
+  - r4
+  status: heading
+mentions:
+- id: m1
+  kind: person
+  quote: علي
+  ref: AIND-D05101
+- id: m2
+  kind: office
+  quote: نيابة قضاء جدة
+  ref: TMP-O-00096
+- id: m3
+  kind: place
+  quote: جدة
+  ref: TMP-L-00036
+- id: m4
+  kind: person
+  quote: على
+  norm: علي
+  ref: AIND-D05101
+- id: m5
+  kind: event
+  quote: ضربة بساقه من لصوص خرجوا عليهم بمضيق حين توجهه لعرفة سنة ثمان وعشرين
+- id: m6
+  kind: event
+  quote: توجهه لعرفة
+- id: m7
+  kind: place
+  quote: لعرفة
+- id: m8
+  kind: year
+  quote: سنة ثمان وعشرين
+  value:
+    ah: 828
+    century: assumed
+- id: m9
+  kind: event
+  quote: فأقام هو وأخوه بها لعجزه عن الحج
+  norm: فاقام هو واخوه بها لعجزه عن الحج
+- id: m10
+  kind: person
+  quote: وأخوه
+  norm: اخوه
+  ref: AIND-D05101
+- id: m11
+  kind: place
+  quote: بها
+- id: m12
+  kind: month
+  quote: ليلة الحادي عشر أول أيام التشريق
+  norm: ليلة الحادي عشر اول ايام التشريق
+  value:
+    m: 12
+    d: 11
+- id: m13
+  kind: place
+  quote: المعلاة
+  ref: wd:Q42004
+- id: m14
+  kind: place
+  quote: بها
+  ref: wd:Q42004
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:25:09+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m4
+      - m10
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

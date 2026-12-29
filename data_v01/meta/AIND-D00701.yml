@@ -1,0 +1,210 @@
+schema: aind-yaml/0.1
+id: AIND-D00701
+source:
+  uid: '269307872729'
+sex: M
+name:
+  full: أحمد بن الحسين بن النصيبي المقدسي الخليلي
+birth:
+  id: b
+  date:
+    ah: 740
+  mention: m1
+death:
+  id: d
+  date:
+    notBefore: 822
+    notAfter: 829
+    century: assumed
+  mention: m14
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m2
+  passive: AIND-D00701
+  methods:
+  - TMP-S-00003
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00701
+  passive: m6
+  methods:
+  - TMP-S-00003
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00701
+  passive: m7
+  methods:
+  - TMP-S-00003
+- id: r4
+  type: social
+  subtype: colleague
+  active: m7
+  passive: m6
+- id: r5
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00701
+  passive: m8
+  methods:
+  - TMP-S-00003
+- id: r6
+  type: scholarly
+  subtype: teacher
+  active: m8
+  passive: m9
+  phrase: حدث
+- id: r7
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00701
+  passive: m10
+  methods:
+  - TMP-S-00004
+- id: r8
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00701
+  passive: m11
+  methods:
+  - TMP-S-00004
+- id: r9
+  type: kin
+  subtype: son
+  active: m11
+  passive: m10
+- id: r10
+  type: kin
+  subtype: father
+  active: AIND-D00701#p1
+  passive: AIND-D00701
+  phrase: الحسين بن النصيبي
+  trigger: rule
+events:
+- id: e1
+  type: learning
+  mention: m5
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m10
+- id: c2
+  mention: null
+  persons:
+  - mention: m15
+persons:
+- id: p1
+  label: الحسين بن النصيبي
+  for:
+  - r10
+  status: heading
+mentions:
+- id: m1
+  kind: year
+  quote: سنة أربعين وسبعمائة
+  norm: سنة اربعين وسبعماءة
+  value:
+    ah: 740
+- id: m2
+  kind: person
+  quote: الميدومي
+  ref: TMP-P-000173
+  cert: medium
+- id: m3
+  kind: work
+  quote: نسخة إبراهيم بن سعد
+  norm: نسخة ابراهيم بن سعد
+  ref: TMP-T-00094
+- id: m4
+  kind: work
+  quote: ومجالس الخلال العشرة
+  norm: مجالس الخلال العشرة
+- id: m5
+  kind: event
+  quote: وحدث
+- id: m6
+  kind: person
+  quote: كابن موسى الحافظ
+  norm: ابن موسي الحافظ
+  ref: AIND-D09466
+- id: m7
+  kind: person
+  quote: الأبي
+  norm: الابي
+  ref: AIND-D04932
+- id: m8
+  kind: person
+  quote: والتقي أبي بكر القلقشندي
+  norm: التقي ابي بكر القلقشندي
+  ref: AIND-D10816
+- id: m9
+  kind: person
+  quote: وحدثنا
+  ref: AIND-D07578
+- id: m10
+  kind: person
+  quote: لشيخنا
+  norm: شيخنا
+  ref: AIND-D01068
+- id: m11
+  kind: person
+  quote: ولولده
+  norm: ولده
+  ref: AIND-D06758
+  cert: medium
+- id: m12
+  kind: year
+  quote: سنة إحدى وعشرين
+  norm: سنة احدي وعشرين
+  value:
+    ah: 821
+    century: assumed
+- id: m13
+  kind: work
+  quote: معجمه
+  ref: TMP-T-00104
+- id: m14
+  kind: year
+  quote: بعدها
+  cert: low
+  value:
+    notBefore: 822
+    notAfter: 829
+    century: assumed
+- id: m15
+  kind: person
+  quote: ابن فهد
+  ref: AIND-D09211
+  cert: low
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:51:43+00:00'
+    commit: fdf92543bd0705948142cac758d3837c08d18df5
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m6
+      - m7
+      - m8
+      - m9
+      - m10
+      - m11
+      - m15
+      open:
+      - m2
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

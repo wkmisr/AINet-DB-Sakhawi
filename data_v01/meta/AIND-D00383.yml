@@ -1,0 +1,71 @@
+schema: aind-yaml/0.1
+id: AIND-D00383
+source:
+  uid: '675026746534'
+sex: M
+name:
+  full: 'إبراهيم صارم الدين الذهبي الدمشقي أحد قراء السبع كتب عنه البدري في مجموعه قوله : %~% وللشامة السوداء في سرة الذي %~% هويت معان فائقات مدققه %~% %~% كنقطة مسك فوق حقة مرمر %~% فإن أنكروها قلت فهي محققه %~%'
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00383
+  passive: m2
+  phrase: كتب عنه
+states:
+- id: s1
+  type: office
+  mention: m1
+events:
+- id: e1
+  type: travel
+  mention: m4
+  date:
+    ah: 892
+    century: assumed
+    mention: m5
+mentions:
+- id: m1
+  kind: office
+  quote: قراء السبع
+  ref: wd:Q3595924
+  cert: low
+- id: m2
+  kind: person
+  quote: البدري
+  ref: AIND-D10718
+  cert: medium
+- id: m3
+  kind: work
+  quote: مجموعه
+  ref: TMP-T-00115
+- id: m4
+  kind: event
+  quote: وقد حج في سنة اثنتين وتسعين موسميا
+- id: m5
+  kind: year
+  quote: سنة اثنتين وتسعين
+  value:
+    ah: 892
+    century: assumed
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:24:58+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m2
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

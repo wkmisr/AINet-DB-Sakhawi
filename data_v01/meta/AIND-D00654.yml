@@ -1,0 +1,175 @@
+schema: aind-yaml/0.1
+id: AIND-D00654
+source:
+  uid: '774310462846'
+sex: M
+name:
+  full: أحمد بن حسن بن أحمد الطائي الصعدي اليماني
+birth:
+  id: b
+  date:
+    notBefore: 855
+    notAfter: 856
+    century: assumed
+  mention: m11
+  places:
+  - mention: m12
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m5
+  passive: AIND-D00654
+  methods:
+  - TMP-S-00003
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: m19
+  passive: AIND-D00654
+  methods:
+  - TMP-S-00025
+- id: r4
+  type: kin
+  subtype: father
+  active: AIND-D00654#p1
+  passive: AIND-D00654
+  phrase: حسن بن أحمد
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m18
+  holder:
+  - mention: m19
+events:
+- id: e1
+  type: learning
+  mention: m13
+- id: e2
+  type: travel
+  mention: m17
+- id: e3
+  type: travel
+  mention: m21
+persons:
+- id: p1
+  label: حسن بن أحمد
+  for:
+  - r4
+  status: heading
+mentions:
+- id: m1
+  kind: person
+  quote: لقيته
+  ref: AIND-D07578
+- id: m2
+  kind: place
+  quote: بمكة
+  norm: مكة
+  ref: gn:104515
+- id: m3
+  kind: month
+  quote: رمضان
+  value:
+    m: 9
+- id: m4
+  kind: year
+  quote: سنة سبع وتسعين
+  value:
+    ah: 897
+    century: assumed
+- id: m5
+  kind: person
+  quote: مني
+  ref: AIND-D07578
+- id: m6
+  kind: work
+  quote: المسلسل
+  ref: TMP-T-00019
+- id: m7
+  kind: work
+  quote: السيرة الهشامية
+  ref: TMP-T-00265
+- id: m9
+  kind: work
+  quote: قصيدة البوصيري الهمزية
+- id: m10
+  kind: person
+  quote: وكتبت
+  ref: AIND-D07578
+- id: m11
+  kind: year
+  quote: آخر سنة خمس وخمسين أو أول التي تليها
+  norm: اخر سنة خمس وخمسين او اول التي تليها
+  value:
+    notBefore: 855
+    notAfter: 856
+    century: assumed
+- id: m12
+  kind: place
+  quote: بصعدة
+  norm: صعدة
+  ref: TMP-L-00423
+- id: m13
+  kind: event
+  quote: واشتغل قليلا
+- id: m14
+  kind: person
+  quote: يحيى العامري
+  norm: يحيي العامري
+  ref: AIND-D10240
+- id: m15
+  kind: year
+  quote: هذه السنة
+  cert: low
+  value:
+    ah: 897
+    century: assumed
+- id: m16
+  kind: place
+  quote: بالمدينة النبوية
+  norm: المدينة النبوية
+  ref: gn:109223
+- id: m17
+  kind: event
+  quote: كان فيها للزيارة
+- id: m18
+  kind: office
+  quote: قاضيها
+  ref: wd:Q217029
+- id: m19
+  kind: person
+  quote: خير الدين بن القصبي المالكي
+  ref: AIND-D08670
+- id: m20
+  kind: work
+  quote: الموطأ
+  norm: الموطا
+  ref: wd:Q1050556
+- id: m21
+  kind: event
+  quote: ورجع إلى بلاده
+  norm: ورجع الي بلاده
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:51:53+00:00'
+    commit: fdf92543bd0705948142cac758d3837c08d18df5
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m14
+      open:
+      - m19
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

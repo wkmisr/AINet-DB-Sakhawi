@@ -1,0 +1,85 @@
+schema: aind-yaml/0.1
+id: AIND-D00375
+source:
+  uid: '440737465137'
+sex: M
+name:
+  full: إبراهيم برهان الدين الزرعي الدمشقي الشافعي والد أحمد الآتي
+death:
+  id: d
+  date:
+    notBefore: 871
+    notAfter: 873
+    century: assumed
+  mention: m3
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: AIND-D00375
+  passive: m1
+assessments:
+- id: v1
+  mention: m4
+- id: v2
+  mention: m7
+  assessor: m6
+mentions:
+- id: m1
+  kind: person
+  quote: أحمد
+  norm: احمد
+  ref: AIND-D00469
+- id: m2
+  kind: person
+  quote: ولده
+  ref: AIND-D00469
+- id: m3
+  kind: year
+  quote: بعيد السبعين
+  cert: low
+  value:
+    notBefore: 871
+    notAfter: 873
+    century: assumed
+- id: m4
+  kind: assessment
+  quote: وكان فقيها
+- id: m5
+  kind: person
+  quote: ولده
+  ref: AIND-D00469
+- id: m6
+  kind: person
+  quote: ابنه
+  ref: AIND-D00469
+- id: m7
+  kind: assessment
+  quote: أنه كبر
+  norm: انه كبر
+  speaker: quoted
+  by: m6
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:24:58+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m2
+      - m5
+      - m6
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

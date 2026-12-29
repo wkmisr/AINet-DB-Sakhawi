@@ -1,0 +1,98 @@
+schema: aind-yaml/0.1
+id: AIND-D00317
+source:
+  uid: '605972071109'
+sex: M
+name:
+  full: إبراهيم بن محمد برهان الدين الأذرعي الدمشقي الشافعي ويعرف بأبي سفط
+death:
+  id: d
+  date:
+    month_mention: m4
+    ah: 862-01-04
+    century: assumed
+  mention: m5
+relations:
+- id: r1
+  type: social
+  subtype: companion
+  active: m6
+  passive: AIND-D00317
+  phrase: صاحبه
+- id: r2
+  type: kin
+  subtype: father
+  active: AIND-D00317#p1
+  passive: AIND-D00317
+  phrase: محمد
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m2
+assessments:
+- id: v1
+  mention: m1
+- id: v2
+  mention: m3
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m6
+persons:
+- id: p1
+  label: محمد
+  for:
+  - r2
+  status: heading
+mentions:
+- id: m1
+  kind: assessment
+  quote: وكان ذا فضيلة تامة في الفقه والعربية وغيرهما
+- id: m2
+  kind: office
+  quote: بالشهادة
+  norm: الشهادة
+  ref: TMP-O-00050
+- id: m3
+  kind: assessment
+  quote: فحطت من رتبته لسوء المشاركين
+- id: m4
+  kind: month
+  quote: ليلة رابع المحرم
+  value:
+    m: 1
+    d: 4
+- id: m5
+  kind: year
+  quote: سنة اثنتين وستين
+  value:
+    ah: 862
+    century: assumed
+- id: m6
+  kind: person
+  quote: ابن اللبودي
+  ref: AIND-D00710
+  cert: medium
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:24:58+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled: []
+      open:
+      - m6
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

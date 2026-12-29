@@ -1,0 +1,188 @@
+schema: aind-yaml/0.1
+id: AIND-D00724
+source:
+  uid: '157181543950'
+sex: M
+name:
+  full: أحمد بن داود بن محمد شهاب الدين الدلاصي
+death:
+  id: d
+  date:
+    month_mention: m4
+    ah: 802-03
+    century: assumed
+  mention: m5
+relations:
+- id: r1
+  type: social
+  subtype: deputy
+  active: AIND-D00724
+  passive: m8
+  phrase: ناب
+- id: r2
+  type: social
+  subtype: other
+  active: AIND-D00724
+  passive: m8
+  phrase: أنس
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00724
+  passive: m8
+  phrase: ساق عنه
+  cert: low
+- id: r4
+  type: kin
+  subtype: father
+  active: AIND-D00724#p1
+  passive: AIND-D00724
+  phrase: داود بن محمد
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m1
+  orgs:
+  - ref: TMP-I-00224
+- id: s2
+  type: office
+  mention: m10
+- id: s3
+  type: office
+  mention: m11
+  holder:
+  - ref: AIND-D00724
+  - mention: m8
+assessments:
+- id: v1
+  mention: m2
+- id: v2
+  mention: m12
+  assessor: m8
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m6
+  works:
+  - mention: m7
+- id: c2
+  mention: null
+  persons:
+  - mention: m8
+  works:
+  - mention: m9
+persons:
+- id: p1
+  label: داود بن محمد
+  for:
+  - r4
+  status: heading
+mentions:
+- id: m1
+  kind: office
+  quote: شاهد الطرحي
+  ref: TMP-O-00050
+  cert: medium
+- id: m2
+  kind: assessment
+  quote: كان من الأعيان المعتبرين بالقاهرة
+  norm: كان من الاعيان المعتبرين بالقاهرة
+- id: m3
+  kind: place
+  quote: بالقاهرة
+  norm: القاهرة
+  ref: gn:360630
+- id: m4
+  kind: month
+  quote: ربيع الأول
+  norm: ربيع الاول
+  value:
+    m: 3
+- id: m5
+  kind: year
+  quote: سنة اثنتين
+  value:
+    ah: 802
+    century: assumed
+- id: m6
+  kind: person
+  quote: شيخنا
+  ref: AIND-D01068
+- id: m7
+  kind: work
+  quote: أنبائه
+  norm: انباءه
+  ref: TMP-T-00034
+- id: m8
+  kind: person
+  quote: المقريزي
+  ref: AIND-D01026
+- id: m9
+  kind: work
+  quote: عقوده
+  ref: TMP-T-00122
+- id: m10
+  kind: office
+  quote: باشر عند جماعة من الأمراء في دواوينهم
+  norm: باشر عند جماعة من الامراء في دواوينهم
+  ref: TMP-O-00390
+  cert: medium
+  speaker: quoted
+  by: m8
+- id: m11
+  kind: office
+  quote: الحسبة
+  ref: TMP-O-00055
+  speaker: quoted
+  by: m8
+- id: m12
+  kind: assessment
+  quote: وسكن في ذلك
+  cert: low
+  speaker: quoted
+  by: m8
+- id: m13
+  kind: age
+  quote: زاد على الستين
+  norm: زاد علي الستين
+  value:
+    years: 60
+  speaker: quoted
+  by: m8
+- id: m14
+  kind: person
+  quote: للظاهر برقوق
+  norm: الظاهر برقوق
+  ref: AIND-D02178
+- id: m15
+  kind: institution
+  quote: سجن الكرك
+- id: m16
+  kind: place
+  quote: الكرك
+  ref: TMP-L-00052
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:51:43+00:00'
+    commit: fdf92543bd0705948142cac758d3837c08d18df5
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m6
+      - m14
+      open:
+      - m8
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

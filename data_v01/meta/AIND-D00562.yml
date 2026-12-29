@@ -1,0 +1,180 @@
+schema: aind-yaml/0.1
+id: AIND-D00562
+source:
+  uid: '936214791362'
+sex: M
+name:
+  full: أحمد بن أويس بن عبد الله بن صلوة شهاب الدين بن شرف الدين بن أكمل الدين الجبرتي ثم القاهري الصحراوي الشافعي مدرس تربة الست بالصحراء وإمامها وابن إمامها
+death:
+  id: d
+  date:
+    month_mention: m7
+    ah: 802-03
+    century: assumed
+  mention: m8
+persons:
+- id: p1
+  label: ابن إمامها
+  for:
+  - m5
+  status: not_found
+- id: p2
+  label: وأبوه
+  for:
+  - m15
+  status: not_found
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00562
+  passive: m13
+  phrase: إجازة
+- id: r2
+  type: kin
+  subtype: father
+  active: m15
+  passive: AIND-D00562
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: m16
+  passive: m15
+  methods:
+  - TMP-S-00008
+states:
+- id: s1
+  type: office
+  mention: m1
+- id: s2
+  type: office
+  mention: m4
+- id: s3
+  type: office
+  mention: m6
+  holder:
+  - mention: m5
+events:
+- id: e1
+  type: learning
+  mention: m11
+  date:
+    ah: 793
+    mention: m12
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m9
+  works:
+  - mention: m10
+notes:
+- type: left_out
+  text: «إمامها» (item 17) is not kept as a person mention
+mentions:
+- id: m1
+  kind: office
+  quote: مدرس تربة الست
+  ref: wd:Q352842
+- id: m2
+  kind: institution
+  quote: تربة الست
+- id: m3
+  kind: place
+  quote: بالصحراء
+  norm: الصحراء
+  ref: TMP-L-00289
+- id: m4
+  kind: office
+  quote: وإمامها
+  norm: وامامها
+  ref: wd:Q125482
+- id: m5
+  kind: person
+  quote: ابن إمامها
+  norm: ابن امامها
+  ref: AIND-D00562#p1
+  cert: low
+- id: m6
+  kind: office
+  quote: إمامها
+  norm: امامها
+  ref: wd:Q125482
+  cert: medium
+- id: m7
+  kind: month
+  quote: ربيع الأول
+  norm: ربيع الاول
+  value:
+    m: 3
+- id: m8
+  kind: year
+  quote: سنة اثنتين
+  value:
+    ah: 802
+    century: assumed
+- id: m9
+  kind: person
+  quote: شيخنا
+  ref: AIND-D01068
+- id: m10
+  kind: work
+  quote: أنبائه
+  norm: انباءه
+  ref: TMP-T-00034
+- id: m11
+  kind: event
+  quote: إجازة لمن عرض عليه في سنة ثلاث وتسعين وسبعمائة
+  norm: اجازة لمن عرض عليه في سنة ثلاث وتسعين وسبعماءة
+- id: m12
+  kind: year
+  quote: سنة ثلاث وتسعين وسبعمائة
+  norm: سنة ثلاث وتسعين وسبعماءة
+  value:
+    ah: 793
+- id: m13
+  kind: person
+  quote: للزين عبد الرحمن بن أحمد بن علي بن عبيد القلعي الصمل
+  norm: الزين عبد الرحمن بن احمد بن علي بن عبيد القلعي الصمل
+  ref: AIND-D03569
+- id: m14
+  kind: year
+  quote: سنة ثمانمائة
+  norm: سنة ثمانماءة
+  value:
+    ah: 800
+- id: m15
+  kind: person
+  quote: وأبوه
+  norm: ابوه
+  ref: AIND-D00562#p2
+- id: m16
+  kind: person
+  quote: ابن القاصح
+  ref: AIND-D05281
+  cert: medium
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:25:01+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m5
+      - m9
+      - m13
+      - m15
+      - m16
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

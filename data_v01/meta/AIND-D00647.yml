@@ -1,0 +1,118 @@
+schema: aind-yaml/0.1
+id: AIND-D00647
+source:
+  uid: '857915524466'
+sex: M
+name:
+  full: أحمد أمير بن حسن السر الزردكاش
+death:
+  id: d
+  date:
+    month_mention: m5
+    weekday: sat
+    ah: 864-02-09
+    century: assumed
+  mention: m6
+  places:
+  - mention: m7
+    role: funeral
+  - mention: m8
+    role: burial
+  - mention: m11
+    role: burial
+persons:
+- id: p1
+  label: والده
+  for:
+  - m9
+  status: not_found
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: m9
+  passive: AIND-D00647
+states:
+- id: s1
+  type: office
+  mention: m1
+events:
+- id: e1
+  type: other
+  mention: m3
+assessments:
+- id: v1
+  mention: m2
+- id: v2
+  mention: m4
+mentions:
+- id: m1
+  kind: office
+  quote: الزردكاش
+  ref: TMP-O-00400
+- id: m2
+  kind: assessment
+  quote: كان متقدما في صناعته
+- id: m3
+  kind: event
+  quote: اعتزل الناس
+- id: m4
+  kind: assessment
+  quote: واعتقد
+- id: m5
+  kind: month
+  quote: يوم السبت تاسع صفر
+  value:
+    m: 2
+    d: 9
+    weekday: sat
+- id: m6
+  kind: year
+  quote: سنة أربع وستين
+  norm: سنة اربع وستين
+  value:
+    ah: 864
+    century: assumed
+- id: m7
+  kind: institution
+  quote: بالأزهر
+  norm: الازهر
+  ref: wd:Q312342
+- id: m8
+  kind: place
+  quote: بيت والده
+  cert: low
+- id: m9
+  kind: person
+  quote: والده
+  norm: الده
+  ref: AIND-D00647#p1
+- id: m10
+  kind: institution
+  quote: زاوية بني وفا
+- id: m11
+  kind: place
+  quote: بحارة عبد الباسط
+  norm: حارة عبد الباسط
+  ref: TMP-L-00422
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:25:11+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m9
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

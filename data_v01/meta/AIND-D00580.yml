@@ -1,0 +1,134 @@
+schema: aind-yaml/0.1
+id: AIND-D00580
+source:
+  uid: '980661830886'
+sex: M
+name:
+  full: أحمد بن أبي بكر بن أحمد بن موسى الأشعري اليماني نزيل مكة ويعرف بالمخدوعة
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m8
+  passive: AIND-D00580
+  methods:
+  - TMP-S-00028
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00580
+  passive: m8
+  phrase: أنشد
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00580
+  passive: m10
+  cert: low
+- id: r5
+  type: kin
+  subtype: father
+  active: AIND-D00580#p1
+  passive: AIND-D00580
+  phrase: أبي بكر بن أحمد بن موسى
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m4
+events:
+- id: e1
+  type: travel
+  mention: m1
+  places:
+  - mention: m2
+- id: e2
+  type: other
+  mention: m5
+assessments:
+- id: v1
+  mention: m3
+- id: v2
+  mention: m6
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: AIND-D00580
+  about: m11
+- id: c2
+  mention: null
+  persons:
+  - mention: m10
+persons:
+- id: p1
+  label: أبي بكر بن أحمد بن موسى
+  for:
+  - r5
+  status: heading
+mentions:
+- id: m1
+  kind: event
+  quote: نزيل مكة
+- id: m2
+  kind: place
+  quote: مكة
+  ref: gn:104515
+- id: m3
+  kind: assessment
+  quote: له فضل وتمييز في العربية والنظم
+- id: m4
+  kind: office
+  quote: بالنساخة
+  norm: النساخة
+  ref: TMP-O-00193
+- id: m5
+  kind: event
+  quote: مزيد فاقته
+- id: m6
+  kind: assessment
+  quote: وعدم موافاته في الكتابة
+- id: m7
+  kind: work
+  quote: كشرح الألفية
+  norm: شرح الالفية
+  ref: TMP-T-00033
+  cert: medium
+- id: m8
+  kind: person
+  quote: عندي
+  ref: AIND-D07578
+- id: m9
+  kind: person
+  quote: علي
+  ref: AIND-D07578
+- id: m10
+  kind: person
+  quote: النجم بن فهد
+  ref: AIND-D05979
+- id: m11
+  kind: person
+  quote: المحب محمد بن العلاء محمد بن عفيف الدين الايجي
+  ref: AIND-D09212
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:25:09+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m10
+      - m11
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

@@ -1,0 +1,185 @@
+schema: aind-yaml/0.1
+id: AIND-D00506
+source:
+  uid: '815838266451'
+sex: M
+name:
+  full: أحمد بن أحمد بن غلبك بضم المعجمة وإسكان اللام وفتح الموحدة وآخره كاف ابن عبد الله شهاب الدين بن الأمير شهاب الدين الجندي الحلبي أحد أجنادها المعتبرين
+birth:
+  id: b
+  places:
+  - mention: m4
+  date:
+    ah: 784
+  mention: m5
+death:
+  id: d
+  date:
+    ah: 850
+    century: assumed
+  mention: m18
+persons:
+- id: p1
+  label: والده
+  for:
+  - m7
+  status: not_found
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: m7
+  passive: AIND-D00506
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m11
+  passive: AIND-D00506
+  methods:
+  - TMP-S-00003
+states:
+- id: s1
+  type: office
+  mention: m1
+- id: s2
+  type: office
+  mention: m2
+  places:
+  - ref: gn:170063
+- id: s3
+  type: office
+  mention: m8
+  holder:
+  - mention: m7
+- id: s4
+  type: office
+  mention: m9
+  holder:
+  - mention: m7
+- id: s5
+  type: office
+  mention: m13
+events:
+- id: e1
+  type: learning
+  mention: m17
+assessments:
+- id: v1
+  mention: m3
+- id: v2
+  mention: m16
+  assessor: m15
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m15
+mentions:
+- id: m1
+  kind: office
+  quote: الجندي
+  ref: TMP-O-00122
+  cert: low
+- id: m2
+  kind: office
+  quote: أجنادها
+  norm: اجنادها
+  ref: TMP-O-00122
+  cert: medium
+- id: m3
+  kind: assessment
+  quote: المعتبرين
+- id: m4
+  kind: place
+  quote: بها
+  ref: gn:170063
+- id: m5
+  kind: year
+  quote: أواخر سنة أربع وثمانين وسبعمائة
+  norm: اواخر سنة اربع وثمانين وسبعماءة
+  value:
+    ah: 784
+- id: m6
+  kind: year
+  quote: تسع وخمسين
+  value:
+    ah: 759
+    century: assumed
+- id: m7
+  kind: person
+  quote: والده
+  norm: الده
+  ref: AIND-D00506#p1
+- id: m8
+  kind: office
+  quote: الحجوبية
+  ref: TMP-O-00065
+- id: m9
+  kind: office
+  quote: والاستادارية
+  norm: الاستادارية
+  ref: TMP-O-00064
+- id: m10
+  kind: place
+  quote: بحلب
+  norm: حلب
+  ref: gn:170063
+- id: m11
+  kind: person
+  quote: ابن صديق
+  ref: AIND-D00271
+- id: m12
+  kind: work
+  quote: البخاري
+  ref: wd:Q1023470
+- id: m13
+  kind: office
+  quote: نظر جامع الطنبغا
+  ref: TMP-O-00032
+- id: m14
+  kind: institution
+  quote: جامع الطنبغا
+- id: m15
+  kind: person
+  quote: البرهان الحلبي
+  ref: AIND-D00267
+  cert: medium
+- id: m16
+  kind: assessment
+  quote: بالمحافظة على وظائف العبادة وحسن السيرة والحذق في فنه
+  norm: بالمحافظة علي وظاءف العبادة وحسن السيرة والحذق في فنه
+  speaker: quoted
+  by: m15
+- id: m17
+  kind: event
+  quote: أخذ عنه بعض الطلبة
+  norm: اخذ عنه بعض الطلبة
+- id: m18
+  kind: year
+  quote: حدود سنة خمسين
+  value:
+    ah: 850
+    century: assumed
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:24:58+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m11
+      open:
+      - m7
+      - m15
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

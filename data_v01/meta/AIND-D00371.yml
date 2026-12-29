@@ -1,0 +1,80 @@
+schema: aind-yaml/0.1
+id: AIND-D00371
+source:
+  uid: '424874607395'
+sex: M
+name:
+  full: إبراهيم بن المهندس التاجر في سوق أمير الجيوش
+death:
+  id: d
+  places:
+  - mention: m3
+  date:
+    month_mention: m4
+    weekday: wed
+    ah: 871-10-22
+    century: assumed
+  mention: m5
+states:
+- id: s1
+  type: office
+  mention: m1
+persons:
+- id: p1
+  label: المهندس
+  for:
+  - r1
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: AIND-D00371#p1
+  passive: AIND-D00371
+  phrase: المهندس
+  trigger: rule
+mentions:
+- id: m1
+  kind: office
+  quote: التاجر
+  ref: wd:Q215536
+- id: m2
+  kind: place
+  quote: سوق أمير الجيوش
+  norm: سوق امير الجيوش
+  ref: TMP-L-00216
+- id: m3
+  kind: place
+  quote: بمكة
+  norm: مكة
+  ref: gn:104515
+- id: m4
+  kind: month
+  quote: يوم الأربعاء ثاني عشري شوال
+  norm: يوم الاربعاء ثاني عشري شوال
+  value:
+    m: 10
+    d: 22
+    weekday: wed
+- id: m5
+  kind: year
+  quote: سنة إحدى وسبعين
+  norm: سنة احدي وسبعين
+  value:
+    ah: 871
+    century: assumed
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:24:58+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

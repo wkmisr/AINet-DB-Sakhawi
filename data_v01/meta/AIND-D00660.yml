@@ -1,0 +1,152 @@
+schema: aind-yaml/0.1
+id: AIND-D00660
+source:
+  uid: '114366088584'
+sex: M
+name:
+  full: أحمد بن حسن بن عجلان بن رميثة واسم رميثة منجد بن أبي نمى محمد بن أبي سعد حسن بن علي بن قتادة بن إدريس بن مطاعن الشريف الحسني المكي
+death:
+  id: d
+  places:
+  - mention: m11
+  date:
+    ah: 842
+    century: assumed
+  mention: m12
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: m2
+  passive: AIND-D00660
+- id: r2
+  type: kin
+  subtype: brother
+  active: m3
+  passive: AIND-D00660
+- id: r3
+  type: social
+  subtype: patron
+  active: m2
+  passive: AIND-D00660
+  phrase: أشركه
+- id: r4
+  type: kin
+  subtype: father
+  active: m6
+  passive: m3
+states:
+- id: s1
+  type: office
+  mention: m4
+  holder:
+  - ref: AIND-D00660
+  - mention: m3
+  places:
+  - ref: gn:104515
+  dates:
+  - ah: 811
+    mention: m5
+events:
+- id: e1
+  type: travel
+  mention: m7
+  persons:
+  - mention: m10
+  places:
+  - mention: m8
+  - mention: m9
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m13
+mentions:
+- id: m1
+  kind: place
+  quote: بمكة
+  norm: مكة
+  ref: gn:104515
+- id: m2
+  kind: person
+  quote: أبوه
+  norm: ابوه
+  ref: AIND-D02560
+- id: m3
+  kind: person
+  quote: بركات
+  ref: AIND-D02180
+- id: m4
+  kind: office
+  quote: إمرتها
+  norm: امرتها
+  ref: TMP-O-00163
+- id: m5
+  kind: year
+  quote: سنة إحدى عشرة وثمانمائة
+  norm: سنة احدي عشرة وثمانماءة
+  value:
+    ah: 811
+- id: m6
+  kind: person
+  quote: أبيهما
+  norm: ابيهما
+  ref: AIND-D02560
+- id: m7
+  kind: event
+  quote: توجه إلى زبيد من اليمن مفارقا لأخيه المذكور
+  norm: توجه الي زبيد من اليمن مفارقا لاخيه المذكور
+- id: m8
+  kind: place
+  quote: زبيد
+  ref: TMP-L-00041
+- id: m9
+  kind: place
+  quote: اليمن
+  ref: TMP-L-00037
+- id: m10
+  kind: person
+  quote: لأخيه
+  norm: اخيه
+  ref: AIND-D02180
+- id: m11
+  kind: place
+  quote: هناك
+  ref: TMP-L-00041
+- id: m12
+  kind: year
+  quote: سنة اثنتين وأربعين
+  norm: سنة اثنتين واربعين
+  value:
+    ah: 842
+    century: assumed
+- id: m13
+  kind: person
+  quote: ابن فهد
+  ref: AIND-D09211
+  cert: low
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:51:43+00:00'
+    commit: fdf92543bd0705948142cac758d3837c08d18df5
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m2
+      - m3
+      - m6
+      - m10
+      - m13
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

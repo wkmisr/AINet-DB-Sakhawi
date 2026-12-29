@@ -1,0 +1,210 @@
+schema: aind-yaml/0.1
+id: AIND-D00718
+source:
+  uid: '689212229120'
+sex: M
+name:
+  full: أحمد بن خليل بن يوسف بن عبد الرحمن العنتابي الحنفي المقرئ الضرير
+death:
+  id: d
+  date:
+    ah: 803
+    century: assumed
+  mention: m19
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00718
+  passive: m13
+  methods:
+  - TMP-S-00025
+- id: r2
+  type: kin
+  subtype: father
+  active: AIND-D00718#p1
+  passive: AIND-D00718
+  phrase: خليل بن يوسف بن عبد الرحمن
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m1
+events:
+- id: e1
+  type: travel
+  mention: m9
+  places:
+  - mention: m10
+  - mention: m11
+- id: e2
+  type: learning
+  mention: m12
+assessments:
+- id: v1
+  mention: m4
+  assessor: m2
+- id: v2
+  mention: m5
+  assessor: m2
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m2
+  works:
+  - mention: m3
+- id: c2
+  mention: null
+  persons:
+  - mention: m13
+persons:
+- id: p1
+  label: خليل بن يوسف بن عبد الرحمن
+  for:
+  - r2
+  status: heading
+mentions:
+- id: m1
+  kind: office
+  quote: المقرئ
+  norm: المقرء
+  ref: wd:Q3595924
+  cert: low
+- id: m2
+  kind: person
+  quote: شيخنا
+  ref: AIND-D01068
+- id: m3
+  kind: work
+  quote: أنبائه
+  norm: انباءه
+  ref: TMP-T-00034
+- id: m4
+  kind: assessment
+  quote: كان عارفا بالقراآت
+  norm: كان عارفا بالقراات
+  speaker: quoted
+  by: m2
+- id: m5
+  kind: assessment
+  quote: له يد طولى في حل الشاطبية ونونية السخاوي ومنظومة النسفي في الفقه
+  norm: له يد طولي في حل الشاطبية ونونية السخاوي ومنظومة النسفي في الفقه
+  speaker: quoted
+  by: m2
+- id: m6
+  kind: work
+  quote: الشاطبية
+  ref: TMP-T-00015
+  speaker: quoted
+  by: m2
+- id: m7
+  kind: work
+  quote: ونونية السخاوي
+  speaker: quoted
+  by: m2
+- id: m8
+  kind: work
+  quote: ومنظومة النسفي في الفقه
+  norm: منظومة النسفي في الفقه
+  speaker: quoted
+  by: m2
+- id: m9
+  kind: event
+  quote: يسكن بحارة البساتين بعنتاب
+  speaker: quoted
+  by: m2
+- id: m10
+  kind: place
+  quote: بحارة البساتين
+  norm: حارة البساتين
+  speaker: quoted
+  by: m2
+- id: m11
+  kind: place
+  quote: بعنتاب
+  speaker: quoted
+  by: m2
+- id: m12
+  kind: event
+  quote: ويقرئ الناس
+  norm: ويقرء الناس
+  speaker: quoted
+  by: m2
+- id: m13
+  kind: person
+  quote: العيني
+  ref: AIND-D09832
+  speaker: quoted
+  by: m2
+- id: m14
+  kind: year
+  quote: سنة ست وسبعين
+  value:
+    ah: 776
+    century: assumed
+  speaker: quoted
+  by: m13
+- id: m15
+  kind: month
+  quote: صفر
+  value:
+    m: 2
+  speaker: quoted
+  by: m2
+- id: m16
+  kind: year
+  quote: سنة خمس
+  value:
+    ah: 805
+    century: assumed
+  speaker: quoted
+  by: m2
+- id: m17
+  kind: year
+  quote: قبل ذلك بسنتين
+  value:
+    ah: 803
+    century: assumed
+  speaker: quoted
+  by: m13
+- id: m18
+  kind: person
+  quote: تمرلنك
+  ref: AIND-D02324
+  speaker: quoted
+  by: m13
+- id: m19
+  kind: year
+  quote: سنة ثلاث
+  value:
+    ah: 803
+    century: assumed
+- id: m20
+  kind: person
+  quote: شيخنا
+  ref: AIND-D01068
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:51:43+00:00'
+    commit: fdf92543bd0705948142cac758d3837c08d18df5
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m2
+      - m13
+      - m18
+      - m20
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

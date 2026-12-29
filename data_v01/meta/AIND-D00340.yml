@@ -1,0 +1,184 @@
+schema: aind-yaml/0.1
+id: AIND-D00340
+source:
+  uid: '465949426410'
+sex: M
+name:
+  full: إبراهيم بن موسى سعد الدين بن الرئيس شرف الدين بن مخاطة خال البدري أبي البقاء بن الجيعان وأخوته والآتي أبوه في محله وأمه موطوءة لأبيه
+death:
+  id: d
+  date:
+    month_mention: m12
+    ah: 896-07
+    century: assumed
+  mention: m13
+  places:
+  - mention: m14
+    role: burial
+persons:
+- id: p1
+  label: أبوه
+  for:
+  - m2
+  status: not_found
+- id: p2
+  label: وأمه
+  for:
+  - m3
+  status: not_found
+- id: p3
+  label: لأبيه
+  for:
+  - m4
+  status: not_found
+relations:
+- id: r1
+  type: kin
+  subtype: maternal_uncle
+  active: AIND-D00340
+  passive: m1
+- id: r2
+  type: kin
+  subtype: father
+  active: m2
+  passive: AIND-D00340
+- id: r3
+  type: kin
+  subtype: mother
+  active: m3
+  passive: AIND-D00340
+- id: r4
+  type: social
+  subtype: other
+  active: m3
+  passive: m4
+  phrase: موطوءة
+- id: r5
+  type: kin
+  subtype: sister
+  active: m8
+  passive: AIND-D00340
+- id: r6
+  type: scholarly
+  subtype: teacher
+  active: m9
+  passive: AIND-D00340
+  methods:
+  - TMP-S-00003
+states:
+- id: s1
+  type: office
+  mention: m6
+  orgs:
+  - ref: TMP-I-00059
+events:
+- id: e1
+  type: other
+  mention: m5
+assessments:
+- id: v1
+  mention: m11
+- id: v2
+  mention: m15
+mentions:
+- id: m1
+  kind: person
+  quote: البدري أبي البقاء بن الجيعان
+  norm: البدري ابي البقاء بن الجيعان
+  ref: AIND-D10627
+- id: m2
+  kind: person
+  quote: أبوه
+  norm: ابوه
+  ref: AIND-D00340#p1
+- id: m3
+  kind: person
+  quote: وأمه
+  norm: امه
+  ref: AIND-D00340#p2
+- id: m4
+  kind: person
+  quote: لأبيه
+  norm: ابيه
+  ref: AIND-D00340#p3
+- id: m5
+  kind: event
+  quote: ممن كان في ظلهم
+  cert: low
+- id: m6
+  kind: office
+  quote: وتكلم في أوقاف الصرغتمشية
+  norm: وتكلم في اوقاف الصرغتمشية
+  ref: TMP-O-00298
+- id: m7
+  kind: institution
+  quote: الصرغتمشية
+  ref: TMP-I-00059
+- id: m8
+  kind: person
+  quote: أخته
+  norm: اخته
+  ref: AIND-D13662
+  cert: medium
+- id: m9
+  kind: person
+  quote: أم هاني الهورينية
+  norm: ام هاني الهورينية
+  ref: AIND-D13827
+- id: m10
+  kind: work
+  quote: البخاري
+  ref: wd:Q1023470
+- id: m11
+  kind: assessment
+  quote: ولم يحمد في ديانته ولا مباشرته
+- id: m12
+  kind: month
+  quote: رجب
+  value:
+    m: 7
+- id: m13
+  kind: year
+  quote: سنة ست وتسعين
+  value:
+    ah: 896
+    century: assumed
+- id: m14
+  kind: place
+  quote: بالقزافة
+  norm: القزافة
+  ref: wd:Q2066414
+  cert: medium
+- id: m15
+  kind: assessment
+  quote: وكثر ذكره بالسوء سيما من جماعة الصرغتمشية
+- id: m16
+  kind: institution
+  quote: الصرغتمشية
+  ref: TMP-I-00059
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:24:58+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m3
+      - m9
+      open:
+      - m2
+      - m4
+      - m8
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

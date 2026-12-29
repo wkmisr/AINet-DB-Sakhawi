@@ -1,0 +1,150 @@
+schema: aind-yaml/0.1
+id: AIND-D00314
+source:
+  uid: '397020234434'
+sex: M
+name:
+  full: إبراهيم بن محمد بن موسى بن السيف محمد بن أحمد بن عمر بن الشيخ أبي عمر محمد بن أحمد بن محمد بن قدامة بن مقدام بن نصر بن فتح بن محمد بن حدثة برهان الدين بن سيف الدين القرشي العمري العدوي المقدسي الصالحي الحنبلي ويعرف بالبقاعي
+persons:
+- id: p1
+  label: أبي بكر بن إسماعيل بن عثمان البيتليدي
+  for:
+  - m3
+  status: not_found
+- id: p2
+  label: محمد بن أحمد بن محمد بن أحمد بن عمر بن أبي عمر
+  for:
+  - m5
+  status: not_found
+- id: p3
+  label: محمد بن موسى بن السيف محمد بن أحمد بن عمر بن الشيخ أبي
+  for:
+  - r5
+  status: heading
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m1
+  passive: AIND-D00314
+  methods:
+  - TMP-S-00003
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m3
+  passive: AIND-D00314
+  methods:
+  - TMP-S-00003
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: m4
+  passive: AIND-D00314
+  methods:
+  - TMP-S-00003
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: m5
+  passive: AIND-D00314
+  methods:
+  - TMP-S-00003
+- id: r5
+  type: kin
+  subtype: father
+  active: AIND-D00314#p3
+  passive: AIND-D00314
+  phrase: محمد بن موسى بن السيف محمد بن أحمد بن عمر بن الشيخ أبي
+  trigger: rule
+events:
+- id: e1
+  type: learning
+  mention: m6
+- id: e2
+  type: other
+  mention: m9
+- id: e3
+  type: other
+  mention: m10
+- id: e4
+  type: other
+  mention: m11
+assessments:
+- id: v1
+  mention: m7
+- id: v2
+  mention: m8
+mentions:
+- id: m1
+  kind: person
+  quote: المحب الصامت
+  ref: TMP-P-000411
+  cert: medium
+- id: m2
+  kind: year
+  quote: سنة ثمان وسبعين وسبعمائة
+  norm: سنة ثمان وسبعين وسبعماءة
+  value:
+    ah: 778
+- id: m3
+  kind: person
+  quote: أبي بكر بن إسماعيل بن عثمان البيتليدي
+  norm: ابو بكر بن اسماعيل بن عثمان البيتليدي
+  ref: AIND-D00314#p1
+- id: m4
+  kind: person
+  quote: أبي الهول علي بن عمر الجزري
+  norm: ابو الهول علي بن عمر الجزري
+  ref: TMP-P-000388
+  cert: medium
+- id: m5
+  kind: person
+  quote: محمد بن أحمد بن محمد بن أحمد بن عمر بن أبي عمر
+  norm: محمد بن احمد بن محمد بن احمد بن عمر بن ابي عمر
+  ref: AIND-D00314#p2
+- id: m6
+  kind: event
+  quote: وحدث
+- id: m7
+  kind: assessment
+  quote: وكان خيرا دينا محافظا على الجماعات مع الورع والزهد
+  norm: وكان خيرا دينا محافظا علي الجماعات مع الورع والزهد
+- id: m8
+  kind: assessment
+  quote: فلا يأكل إلا من كسبه
+  norm: فلا ياكل الا من كسبه
+- id: m9
+  kind: event
+  quote: ضعف حاله
+- id: m10
+  kind: event
+  quote: فانقطع بمنزله
+- id: m11
+  kind: event
+  quote: وصار لا يخرج منه إلا إلى الصلاة حتى مات
+  norm: وصار لا يخرج منه الا الي الصلاة حتي مات
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:24:58+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m3
+      - m4
+      open:
+      - m5
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

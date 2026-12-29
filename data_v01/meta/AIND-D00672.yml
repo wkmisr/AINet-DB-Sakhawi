@@ -1,0 +1,216 @@
+schema: aind-yaml/0.1
+id: AIND-D00672
+source:
+  uid: '541606282648'
+sex: M
+name:
+  full: أحمد بن حسن شهاب الدين المحلى الشافعي المقرئ ويعرف بابن جليدة تصغير جلدة وهي شهرة خاله تلا عليه وعلى الشهاب الاسكندري القلقيلي للسبع وتصدر لإقراء الأطفال دهرا بل
+death:
+  id: d
+  date:
+    month_mention: m16
+    ah: 874-10
+    century: assumed
+  mention: m17
+  places:
+  - mention: m18
+persons:
+- id: p1
+  label: خاله
+  for:
+  - m2
+  status: not_found
+- id: p2
+  label: ولده
+  for:
+  - m11
+  status: undetermined
+- id: p3
+  label: حسن
+  for:
+  - r8
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: maternal_uncle
+  active: m2
+  passive: AIND-D00672
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m2
+  passive: AIND-D00672
+  phrase: تلا
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: m3
+  passive: AIND-D00672
+  phrase: تلا
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00672
+  passive: m6
+  methods:
+  - TMP-S-00008
+- id: r5
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00672
+  passive: m7
+  methods:
+  - TMP-S-00008
+- id: r6
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00672
+  passive: m11
+  phrase: أقرأ
+- id: r7
+  type: kin
+  subtype: son
+  active: m11
+  passive: AIND-D00672
+  cert: low
+- id: r8
+  type: kin
+  subtype: father
+  active: AIND-D00672#p3
+  passive: AIND-D00672
+  phrase: حسن
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m1
+- id: s2
+  type: office
+  mention: m4
+- id: s3
+  type: office
+  mention: m8
+events:
+- id: e1
+  type: travel
+  mention: m13
+- id: e2
+  type: travel
+  mention: m14
+- id: e3
+  type: travel
+  mention: m15
+assessments:
+- id: v1
+  mention: m12
+mentions:
+- id: m1
+  kind: office
+  quote: المقرئ
+  norm: المقرء
+  ref: wd:Q3595924
+- id: m2
+  kind: person
+  quote: خاله
+  ref: AIND-D00672#p1
+- id: m3
+  kind: person
+  quote: الشهاب الاسكندري القلقيلي
+  ref: AIND-D00623
+- id: m4
+  kind: office
+  quote: لإقراء الأطفال
+  norm: لاقراء الاطفال
+  ref: TMP-O-00029
+  cert: medium
+- id: m5
+  kind: work
+  quote: القرآن
+  norm: القران
+  ref: TMP-T-00095
+- id: m6
+  kind: person
+  quote: النوبي
+  ref: AIND-D09540
+  cert: medium
+- id: m7
+  kind: person
+  quote: ابن أبي عبيد
+  norm: ابن ابي عبيد
+  ref: AIND-D09066
+- id: m8
+  kind: office
+  quote: وأم
+  norm: وام
+  ref: wd:Q125482
+- id: m9
+  kind: institution
+  quote: بجامع الغمري
+  norm: جامع الغمري
+  ref: TMP-I-00156
+- id: m10
+  kind: place
+  quote: بالمحلة
+  norm: المحلة
+  ref: TMP-L-00044
+- id: m11
+  kind: person
+  quote: ولده
+  ref: AIND-D00672#p2
+  cert: low
+- id: m12
+  kind: assessment
+  quote: وكان خيرا
+- id: m13
+  kind: event
+  quote: حج مرارا
+- id: m14
+  kind: event
+  quote: وجاور
+- id: m15
+  kind: event
+  quote: وآخر الأمر توجه في البحر
+  norm: واخر الامر توجه في البحر
+- id: m16
+  kind: month
+  quote: شوال
+  value:
+    m: 10
+- id: m17
+  kind: year
+  quote: سنة أربع وسبعين
+  norm: سنة اربع وسبعين
+  value:
+    ah: 874
+    century: assumed
+- id: m18
+  kind: place
+  quote: بمكة
+  norm: مكة
+  ref: gn:104515
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:51:43+00:00'
+    commit: fdf92543bd0705948142cac758d3837c08d18df5
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m3
+      - m6
+      - m7
+      open:
+      - m2
+      - m11
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

@@ -1,0 +1,175 @@
+schema: aind-yaml/0.1
+id: AIND-D00354
+source:
+  uid: '579711533822'
+sex: M
+name:
+  full: إبراهيم بن العلامة الجمال أبي المظفر يوسف بن محمد بن مسعود السرمري ثم الدمشقي الحنبلي العطار
+birth:
+  id: b
+  date:
+    ah: 750
+  mention: m2
+death:
+  id: d
+  date:
+    month_mention: m12
+    ah: 803-09
+    century: assumed
+  mention: m13
+  places:
+  - mention: m14
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m3
+  passive: AIND-D00354
+  phrase: أسمع
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m5
+  passive: AIND-D00354
+  phrase: أسمع
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00354
+  passive: m9
+  phrase: روى
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: m9
+  passive: m8
+  phrase: روى
+- id: r5
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00354
+  passive: m10
+  methods:
+  - TMP-S-00004
+- id: r6
+  type: kin
+  subtype: father
+  active: AIND-D00354#p1
+  passive: AIND-D00354
+  phrase: العلامة
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m1
+events:
+- id: e1
+  type: learning
+  mention: m7
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m10
+persons:
+- id: p1
+  label: العلامة
+  for:
+  - r6
+  status: heading
+mentions:
+- id: m1
+  kind: office
+  quote: العطار
+  ref: TMP-O-00012
+- id: m2
+  kind: year
+  quote: حدود الخمسين وسبعمائة
+  norm: حدود الخمسين وسبعماءة
+  value:
+    ah: 750
+- id: m3
+  kind: person
+  quote: ابن الخباز
+  ref: TMP-P-000111
+  cert: medium
+- id: m5
+  kind: person
+  quote: بشر بن إبراهيم بن بشر البعلي الفامي
+  norm: بشر بن ابراهيم بن بشر البعلي الفامي
+  ref: TMP-P-001356
+  cert: medium
+- id: m6
+  kind: work
+  quote: جزء أبي سهل الصعلوكي
+  norm: جزء ابي سهل الصعلوكي
+  ref: TMP-T-00205
+- id: m7
+  kind: event
+  quote: وحدث
+- id: m8
+  kind: person
+  quote: لنا
+  ref: AIND-D07578
+- id: m9
+  kind: person
+  quote: عبد الكافي ابن الذهبي
+  ref: AIND-D04230
+- id: m10
+  kind: person
+  quote: شيخنا
+  ref: AIND-D01068
+- id: m11
+  kind: person
+  quote: لي
+  ref: AIND-D07578
+  speaker: quoted
+  by: m10
+- id: m12
+  kind: month
+  quote: أواخر رمضان
+  norm: اواخر رمضان
+  value:
+    m: 9
+  speaker: quoted
+  by: m10
+- id: m13
+  kind: year
+  quote: سنة ثلاث
+  value:
+    ah: 803
+    century: assumed
+  speaker: quoted
+  by: m10
+- id: m14
+  kind: place
+  quote: بدمشق
+  norm: دمشق
+  ref: gn:170654
+  speaker: quoted
+  by: m10
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:24:58+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m5
+      - m8
+      - m9
+      - m10
+      open:
+      - m3
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

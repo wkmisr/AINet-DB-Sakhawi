@@ -1,0 +1,208 @@
+schema: aind-yaml/0.1
+id: AIND-D00500
+source:
+  uid: '194640872501'
+sex: M
+name:
+  full: أحمد بن أحمد بن علي بن أبي بكر بن أيوب بن عبد الرحيم بن محمد بن عبد الملك بن درباس فخر الدين أبو إسحاق المازاني الكردي القاهري الحنبلي المحدث ويعرف بابن درباس وزاد بعضهم بين أبيه وعلى محمد
+death:
+  id: d
+  date:
+    month_mention: m20
+    ah: 817-01
+    century: assumed
+  mention: m21
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m5
+  passive: AIND-D00500
+  phrase: أكثر
+- id: r2
+  type: kin
+  subtype: father
+  active: AIND-D00500#p1
+  passive: AIND-D00500
+  phrase: أحمد بن علي بن أبي بكر بن أيوب بن عبد الرحيم بن محمد بن عبد الملك بن درباس
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m1
+events:
+- id: e1
+  type: learning
+  mention: m6
+  orgs:
+  - mention: m7
+- id: e2
+  type: learning
+  mention: m11
+  works:
+  - mention: m12
+- id: e3
+  type: learning
+  mention: m18
+- id: e4
+  type: other
+  mention: m23
+  polarity: negative
+assessments:
+- id: v1
+  mention: m4
+  assessor: m2
+- id: v2
+  mention: m13
+- id: v3
+  mention: m19
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m2
+  works:
+  - mention: m3
+- id: c2
+  mention: null
+  works:
+  - mention: m24
+notes:
+- type: left_out
+  text: «لابن الجوزي» (item 26) is not kept as a person mention
+persons:
+- id: p1
+  label: أحمد بن علي بن أبي بكر بن أيوب بن عبد الرحيم بن محمد بن عبد الملك بن درباس
+  for:
+  - r2
+  status: heading
+mentions:
+- id: m1
+  kind: office
+  quote: المحدث
+  ref: TMP-O-00081
+  cert: low
+- id: m2
+  kind: person
+  quote: شيخنا
+  ref: AIND-D01068
+- id: m3
+  kind: work
+  quote: معجمه
+  ref: TMP-T-00104
+- id: m4
+  kind: assessment
+  quote: شاب نبيه
+  speaker: quoted
+  by: m2
+- id: m5
+  kind: person
+  quote: عني
+  ref: AIND-D01068
+  speaker: quoted
+  by: m2
+- id: m6
+  kind: event
+  quote: وكان أحد المنزلين عنده في طلب الجمالية
+  norm: وكان احد المنزلين عنده في طلب الجمالية
+- id: m7
+  kind: institution
+  quote: الجمالية
+  ref: TMP-I-00019
+- id: m8
+  kind: work
+  quote: النخبة
+  ref: TMP-T-00061
+- id: m9
+  kind: person
+  quote: الشمني
+  ref: AIND-D08750
+  cert: medium
+- id: m10
+  kind: year
+  quote: سنة خمس عشرة
+  value:
+    ah: 815
+    century: assumed
+- id: m11
+  kind: event
+  quote: وكتب من تصانيفه تعليق التعليق
+  cert: low
+- id: m12
+  kind: work
+  quote: تعليق التعليق
+- id: m13
+  kind: assessment
+  quote: وتيقظ وجمع أشياء حسنة
+  norm: وتيقظ وجمع اشياء حسنة
+- id: m14
+  kind: work
+  quote: شرح البخاري
+  speaker: quoted
+  by: m2
+- id: m15
+  kind: person
+  quote: وسألني
+  norm: وسالني
+  ref: AIND-D01068
+  cert: low
+  speaker: quoted
+  by: m2
+- id: m18
+  kind: event
+  quote: ولم يزل مكبا على الاشتغال والطلب وكتابة الحديث
+  norm: ولم يزل مكبا علي الاشتغال والطلب وكتابة الحديث
+- id: m19
+  kind: assessment
+  quote: الدين والخير والعبادة
+- id: m20
+  kind: month
+  quote: المحرم
+  value:
+    m: 1
+- id: m21
+  kind: year
+  quote: سنة سبع عشرة
+  value:
+    ah: 817
+    century: assumed
+- id: m22
+  kind: age
+  quote: ولم يتكهل
+  cert: low
+- id: m23
+  kind: event
+  quote: ولم يتأهل
+  norm: ولم يتاهل
+- id: m24
+  kind: work
+  quote: عقود المقريزي
+  ref: TMP-T-00122
+- id: m25
+  kind: work
+  quote: التبصرة في الوعظ
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:24:58+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m2
+      - m5
+      - m15
+      - m26
+      open:
+      - m9
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

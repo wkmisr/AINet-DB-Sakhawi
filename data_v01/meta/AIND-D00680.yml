@@ -1,0 +1,170 @@
+schema: aind-yaml/0.1
+id: AIND-D00680
+source:
+  uid: '229982078376'
+sex: M
+name:
+  full: أحمد بن حسن السندبسطي القاهري المديني الشافعي الناسخ ، كتب لابن حجي المطلب وغيره
+persons:
+- id: p1
+  label: ابن حجي
+  for:
+  - m2
+  status: undetermined
+- id: p2
+  label: ابن قاسم
+  for:
+  - m10
+  status: undetermined
+- id: p3
+  label: ابن سعد الدين
+  for:
+  - m13
+  status: undetermined
+- id: p4
+  label: حسن
+  for:
+  - r7
+  status: heading
+relations:
+- id: r1
+  type: social
+  subtype: other
+  active: AIND-D00680
+  passive: m2
+  phrase: كتب
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m4
+  passive: AIND-D00680
+  methods:
+  - TMP-S-00003
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: m8
+  passive: AIND-D00680
+  phrase: اشتغل
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: m10
+  passive: AIND-D00680
+  methods:
+  - TMP-S-00025
+- id: r5
+  type: scholarly
+  subtype: teacher
+  active: m11
+  passive: AIND-D00680
+  methods:
+  - TMP-S-00028
+- id: r6
+  type: scholarly
+  subtype: teacher
+  active: m13
+  passive: AIND-D00680
+  phrase: جود
+- id: r7
+  type: kin
+  subtype: father
+  active: AIND-D00680#p4
+  passive: AIND-D00680
+  phrase: حسن
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m1
+events:
+- id: e1
+  type: learning
+  mention: m6
+  works:
+  - mention: m7
+- id: e2
+  type: travel
+  mention: m14
+mentions:
+- id: m1
+  kind: office
+  quote: الناسخ
+  ref: TMP-O-00193
+- id: m2
+  kind: person
+  quote: ابن حجي
+  ref: AIND-D00680#p1
+- id: m3
+  kind: work
+  quote: المطلب
+- id: m4
+  kind: person
+  quote: مني
+  ref: AIND-D07578
+- id: m5
+  kind: place
+  quote: بالقاهرة
+  norm: القاهرة
+  ref: gn:360630
+- id: m6
+  kind: event
+  quote: وحفظ القرآن وغيره
+  norm: وحفظ القران وغيره
+- id: m7
+  kind: work
+  quote: القرآن
+  norm: القران
+  ref: TMP-T-00095
+- id: m8
+  kind: person
+  quote: الفخر المقسي
+  ref: AIND-D04857
+- id: m9
+  kind: work
+  quote: البخاري
+  ref: wd:Q1023470
+- id: m10
+  kind: person
+  quote: ابن قاسم
+  ref: AIND-D00680#p2
+- id: m11
+  kind: person
+  quote: يحيى الدماطي
+  norm: يحيي الدماطي
+  ref: AIND-D10292
+- id: m12
+  kind: institution
+  quote: الزاوية
+- id: m13
+  kind: person
+  quote: ابن سعد الدين
+  ref: AIND-D00680#p3
+- id: m14
+  kind: event
+  quote: وحج غير مرة
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:51:43+00:00'
+    commit: fdf92543bd0705948142cac758d3837c08d18df5
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m8
+      - m11
+      open:
+      - m2
+      - m10
+      - m13
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

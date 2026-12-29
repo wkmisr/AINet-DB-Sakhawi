@@ -1,0 +1,187 @@
+schema: aind-yaml/0.1
+id: AIND-D00569
+source:
+  uid: '994905687251'
+sex: M
+name:
+  full: أحمد بن البدر بن محمد بن أويس الشهاب المغربي الأصل الطرابلسي الشافعي ويعرف بابن البدر
+death:
+  id: d
+  date:
+    month_mention: m9
+    ah: 830-11
+    century: assumed
+  mention: m10
+persons:
+- id: p1
+  label: بهادر القرمي
+  for:
+  - m1
+  status: not_found
+- id: p2
+  label: ابن الوجيه
+  for:
+  - m6
+  status: undetermined
+- id: p3
+  label: البدر بن محمد بن أويس
+  for:
+  - r6
+  status: heading
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m1
+  passive: AIND-D00569
+  phrase: روى
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00569
+  passive: m6
+  methods:
+  - TMP-S-00008
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00569
+  passive: m7
+  methods:
+  - TMP-S-00008
+- id: r4
+  type: kin
+  subtype: father
+  active: m15
+  passive: m14
+- id: r5
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00569
+  passive: m15
+  methods:
+  - TMP-S-00008
+- id: r6
+  type: kin
+  subtype: father
+  active: AIND-D00569#p3
+  passive: AIND-D00569
+  phrase: البدر بن محمد بن أويس
+  trigger: rule
+events:
+- id: e1
+  type: learning
+  mention: m4
+- id: e2
+  type: learning
+  mention: m5
+assessments:
+- id: v1
+  mention: m2
+- id: v2
+  mention: m8
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m11
+  works:
+  - mention: m12
+- id: c2
+  mention: null
+  persons:
+  - mention: m14
+mentions:
+- id: m1
+  kind: person
+  quote: بهادر القرمي
+  ref: AIND-D00569#p1
+- id: m2
+  kind: assessment
+  quote: مسند طرابلس
+- id: m3
+  kind: place
+  quote: طرابلس
+  ref: gn:266826
+  cert: medium
+- id: m4
+  kind: event
+  quote: ودرس
+- id: m5
+  kind: event
+  quote: وأفتى
+  norm: وافتي
+- id: m6
+  kind: person
+  quote: ابن الوجيه
+  ref: AIND-D00569#p2
+- id: m7
+  kind: person
+  quote: والسوبيني
+  norm: السوبيني
+  ref: AIND-D00206
+- id: m8
+  kind: assessment
+  quote: وكان فقيها نحويا دينا متواضعا وجيها
+- id: m9
+  kind: month
+  quote: ذي القعدة
+  norm: ذو القعدة
+  value:
+    m: 11
+- id: m10
+  kind: year
+  quote: سنة ثلاثين
+  value:
+    ah: 830
+    century: assumed
+- id: m11
+  kind: person
+  quote: شيخنا
+  ref: AIND-D01068
+- id: m12
+  kind: work
+  quote: أنبائه
+  norm: انباءه
+  ref: TMP-T-00034
+- id: m13
+  kind: person
+  quote: لي
+  ref: AIND-D07578
+- id: m14
+  kind: person
+  quote: الصلاح الطرابلسي الحنفي
+  ref: AIND-D09344
+- id: m15
+  kind: person
+  quote: والده
+  norm: الده
+  ref: AIND-D09569
+  speaker: quoted
+  by: m14
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:25:01+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m7
+      - m11
+      - m14
+      - m15
+      open:
+      - m6
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

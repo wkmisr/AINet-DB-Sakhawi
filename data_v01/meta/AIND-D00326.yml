@@ -1,0 +1,84 @@
+schema: aind-yaml/0.1
+id: AIND-D00326
+source:
+  uid: '626901648085'
+sex: M
+name:
+  full: إبراهيم بن محمد الرصافي
+death:
+  id: d
+  date:
+    ah: 813
+    century: assumed
+  mention: m3
+events:
+- id: e1
+  type: other
+  mention: m2
+assessments:
+- id: v1
+  mention: m1
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m4
+  works:
+  - mention: m5
+persons:
+- id: p1
+  label: محمد
+  for:
+  - r1
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: AIND-D00326#p1
+  passive: AIND-D00326
+  phrase: محمد
+  trigger: rule
+mentions:
+- id: m1
+  kind: assessment
+  quote: كان من ذوي اليسار
+- id: m2
+  kind: event
+  quote: فقطع عليه الطريق
+- id: m3
+  kind: year
+  quote: سنة ثلاث عشرة
+  value:
+    ah: 813
+    century: assumed
+- id: m4
+  kind: person
+  quote: شيخنا
+  ref: AIND-D01068
+- id: m5
+  kind: work
+  quote: أنبائه
+  norm: انباءه
+  ref: TMP-T-00034
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:24:58+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m4
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

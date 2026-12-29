@@ -1,0 +1,151 @@
+schema: aind-yaml/0.1
+id: AIND-D00628
+source:
+  uid: '744769979726'
+sex: M
+name:
+  full: أحمد بن أبي بكر البهاء الحواري الدمشقي الشافعي
+death:
+  id: d
+  date:
+    ah: 889
+    century: assumed
+  mention: m13
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m1
+  passive: AIND-D00628
+  methods:
+  - TMP-S-00008
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m2
+  passive: AIND-D00628
+  methods:
+  - TMP-S-00008
+- id: r3
+  type: kin
+  subtype: son
+  active: m2
+  passive: m1
+- id: r4
+  type: kin
+  subtype: father
+  active: AIND-D00628#p1
+  passive: AIND-D00628
+  phrase: أبي بكر
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m4
+  places:
+  - ref: gn:170654
+- id: s2
+  type: office
+  mention: m8
+events:
+- id: e1
+  type: other
+  mention: m9
+- id: e2
+  type: travel
+  mention: m10
+  places:
+  - mention: m12
+  orgs:
+  - mention: m11
+assessments:
+- id: v1
+  mention: m3
+persons:
+- id: p1
+  label: أبي بكر
+  for:
+  - r4
+  status: heading
+mentions:
+- id: m1
+  kind: person
+  quote: التقي بن قاضي شهبة
+  ref: AIND-D10669
+- id: m2
+  kind: person
+  quote: البدر
+  ref: AIND-D07166
+- id: m3
+  kind: assessment
+  quote: وتقدم في الفقه
+- id: m4
+  kind: office
+  quote: المفتين
+  ref: TMP-O-00004
+- id: m5
+  kind: place
+  quote: بدمشق
+  norm: دمشق
+  ref: gn:170654
+- id: m6
+  kind: work
+  quote: جامع المختصرات
+  ref: TMP-T-00009
+- id: m7
+  kind: work
+  quote: الإرشاد
+  norm: الارشاد
+  ref: TMP-T-00108
+- id: m8
+  kind: office
+  quote: وناب في القضاء
+  ref: TMP-O-00096
+- id: m9
+  kind: event
+  quote: وانجمع عن الناس لا سيما قبل موته
+- id: m10
+  kind: event
+  quote: وأقام بتربة يالقبيبات في ظاهر دمشق
+  norm: واقام بتربة يالقبيبات في ظاهر دمشق
+- id: m11
+  kind: institution
+  quote: بتربة يالقبيبات
+  norm: تربة يالقبيبات
+- id: m12
+  kind: place
+  quote: يالقبيبات
+  ref: TMP-L-00431
+- id: m13
+  kind: year
+  quote: سنة تسع وثمانين
+  value:
+    ah: 889
+    century: assumed
+- id: m14
+  kind: age
+  quote: وقد قارب الثمانين
+  value:
+    years: 80
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:25:05+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m2
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

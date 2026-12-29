@@ -1,0 +1,212 @@
+schema: aind-yaml/0.1
+id: AIND-D00600
+source:
+  uid: '212894483737'
+sex: M
+name:
+  full: أحمد بن أبي بكر بن علي بن سراج شهاب الدين البابي الأصل الحلبي الشافعي
+death:
+  id: d
+  date:
+    month_mention: m17
+    ah: 887-12-10
+    century: assumed
+  mention: m18
+  places:
+  - mention: m19
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m1
+  passive: AIND-D00600
+  methods:
+  - TMP-S-00032
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m3
+  passive: AIND-D00600
+  phrase: تخرج
+- id: r3
+  type: social
+  subtype: deputy
+  active: AIND-D00600
+  passive: m5
+  phrase: ناب
+- id: r4
+  type: social
+  subtype: patron
+  active: m11
+  passive: AIND-D00600
+  phrase: وقع
+  cert: low
+- id: r5
+  type: scholarly
+  subtype: teacher
+  active: m16
+  passive: AIND-D00600
+  methods:
+  - TMP-S-00008
+  cert: low
+- id: r6
+  type: kin
+  subtype: father
+  active: AIND-D00600#p1
+  passive: AIND-D00600
+  phrase: أبي بكر بن علي بن سراج
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m4
+- id: s2
+  type: office
+  mention: m9
+- id: s3
+  type: office
+  mention: m10
+  persons:
+  - mention: m11
+    role: served
+  places:
+  - ref: gn:170063
+- id: s4
+  type: office
+  mention: m12
+  holder:
+  - mention: m11
+  places:
+  - ref: gn:170063
+events:
+- id: e1
+  type: learning
+  mention: m2
+  persons:
+  - mention: m3
+- id: e2
+  type: other
+  mention: m7
+- id: e3
+  type: travel
+  mention: m14
+  places:
+  - mention: m15
+persons:
+- id: p1
+  label: أبي بكر بن علي بن سراج
+  for:
+  - r6
+  status: heading
+mentions:
+- id: m1
+  kind: person
+  quote: عبيد بن أبي المنى
+  norm: عبيد بن ابي المني
+  ref: AIND-D04711
+- id: m2
+  kind: event
+  quote: وتخرج في الكتابة بابن المجروح
+- id: m3
+  kind: person
+  quote: بابن المجروح
+  norm: ابن المجروح
+  ref: AIND-D07053
+- id: m4
+  kind: office
+  quote: وناب
+- id: m5
+  kind: person
+  quote: ابن خطيب الناصرية
+  ref: AIND-D05432
+- id: m7
+  kind: event
+  quote: انفصل عنه
+- id: m8
+  kind: place
+  quote: الباب
+- id: m9
+  kind: office
+  quote: بالشهادة
+  norm: الشهادة
+  ref: TMP-O-00050
+- id: m10
+  kind: office
+  quote: وقع
+  ref: TMP-O-00058
+  cert: medium
+- id: m11
+  kind: person
+  quote: للسيد التاج عبد الوهاب
+  norm: السيد التاج عبد الوهاب
+  ref: AIND-D04783
+- id: m12
+  kind: office
+  quote: قضائه
+  norm: قضاءه
+  ref: wd:Q217029
+- id: m13
+  kind: place
+  quote: بحلب
+  norm: حلب
+  ref: gn:170063
+- id: m14
+  kind: event
+  quote: وتردد للقاهرة غير مرة
+- id: m15
+  kind: place
+  quote: للقاهرة
+  norm: القاهرة
+  ref: gn:360630
+- id: m16
+  kind: person
+  quote: شيخنا
+  ref: AIND-D01068
+- id: m17
+  kind: month
+  quote: عيد الأضحى
+  norm: عيد الاضحي
+  value:
+    m: 12
+    d: 10
+- id: m18
+  kind: year
+  quote: سنة سبع وثمانين
+  value:
+    ah: 887
+    century: assumed
+- id: m19
+  kind: place
+  quote: بحلب
+  norm: حلب
+  ref: gn:170063
+- id: m20
+  kind: age
+  quote: جاز الستين
+  value:
+    years: 60
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:25:03+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m3
+      - m5
+      - m11
+      - m16
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

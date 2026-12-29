@@ -1,0 +1,190 @@
+schema: aind-yaml/0.1
+id: AIND-D00751
+source:
+  uid: '793272911435'
+sex: M
+name:
+  full: أحمد بن سلطان النشيلي ثم القاهري
+relations:
+- id: r1
+  type: kin
+  subtype: relative
+  active: m2
+  passive: AIND-D00751
+  phrase: صهره
+  cert: low
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m2
+  passive: AIND-D00751
+  phrase: يحضر دروسه
+- id: r3
+  type: social
+  subtype: patron
+  active: m2
+  passive: AIND-D00751
+  phrase: خدمة
+- id: r4
+  type: kin
+  subtype: father
+  active: AIND-D00751#p1
+  passive: AIND-D00751
+  phrase: سلطان
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m5
+  orgs:
+  - ref: TMP-I-00012
+- id: s2
+  type: office
+  mention: m7
+  holder:
+  - mention: m2
+- id: s3
+  type: office
+  mention: m8
+events:
+- id: e1
+  type: other
+  mention: m1
+  persons:
+  - mention: m2
+- id: e2
+  type: other
+  mention: m3
+  orgs:
+  - mention: m4
+- id: e3
+  type: other
+  mention: m9
+- id: e4
+  type: other
+  mention: m10
+- id: e5
+  type: other
+  mention: m11
+- id: e6
+  type: other
+  mention: m12
+  persons:
+  - mention: m13
+- id: e7
+  type: other
+  mention: m14
+- id: e8
+  type: other
+  mention: m15
+- id: e9
+  type: other
+  mention: m16
+- id: e10
+  type: other
+  mention: m17
+assessments:
+- id: v1
+  mention: m18
+persons:
+- id: p1
+  label: سلطان
+  for:
+  - r4
+  status: heading
+mentions:
+- id: m1
+  kind: event
+  quote: نشأ في خدمة صهره فقيرا جدا
+  norm: نشا في خدمة صهره فقيرا جدا
+- id: m2
+  kind: person
+  quote: صهره
+  ref: AIND-D03042
+  cert: medium
+- id: m3
+  kind: event
+  quote: وتنزل في سعيد السعداء وغيرها
+- id: m4
+  kind: institution
+  quote: سعيد السعداء
+  ref: TMP-I-00018
+- id: m5
+  kind: office
+  quote: أم
+  norm: ام
+  ref: wd:Q125482
+- id: m6
+  kind: institution
+  quote: بالسابقية
+  norm: السابقية
+  ref: TMP-I-00012
+- id: m7
+  kind: office
+  quote: القضاء
+  ref: wd:Q217029
+- id: m8
+  kind: office
+  quote: أحد شهود المودع
+  norm: احد شهود المودع
+  ref: TMP-O-00050
+  cert: medium
+- id: m9
+  kind: event
+  quote: وحضر الترك
+  cert: low
+- id: m10
+  kind: event
+  quote: وتعددت ثيابه النفيسة الفاخرة
+- id: m11
+  kind: event
+  quote: وكثرت جهاته
+- id: m12
+  kind: event
+  quote: امتحن القاضي وجماعته
+- id: m13
+  kind: person
+  quote: القاضي
+  ref: AIND-D03042
+  cert: medium
+- id: m14
+  kind: event
+  quote: اختفى
+  norm: اختفي
+- id: m15
+  kind: event
+  quote: فدام مدة الترسيم عليهم
+- id: m16
+  kind: event
+  quote: ظهر
+- id: m17
+  kind: event
+  quote: أنه على مال أيضا
+  norm: انه علي مال ايضا
+  cert: low
+- id: m18
+  kind: assessment
+  quote: وهو من نمطهم في إظهار الأدب مع باطن الله أعلم بحقيقته
+  norm: وهو من نمطهم في اظهار الادب مع باطن الله اعلم بحقيقته
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:51:44+00:00'
+    commit: fdf92543bd0705948142cac758d3837c08d18df5
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m2
+      - m13
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

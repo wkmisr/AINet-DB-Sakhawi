@@ -1,0 +1,204 @@
+schema: aind-yaml/0.1
+id: AIND-D00513
+source:
+  uid: '439835690080'
+sex: M
+name:
+  full: أحمد بن أحمد بن محمد بن سليمان شهاب الدين بن الشيخ أبي العباس القاهري المقسي ويعرف بابن الزاهد الماضي ولده والآتي أبوه
+birth:
+  id: b
+  date:
+    ah: 810
+  mention: m3
+  places:
+  - mention: m4
+death:
+  id: d
+  date:
+    month_mention: m17
+    weekday: mon
+    ah: 888-05-24
+    century: assumed
+  mention: m18
+  places:
+  - mention: m19
+    role: funeral
+  - mention: m20
+    role: burial
+relations:
+- id: r1
+  type: kin
+  subtype: son
+  active: m1
+  passive: AIND-D00513
+- id: r2
+  type: kin
+  subtype: father
+  active: m2
+  passive: AIND-D00513
+- id: r3
+  type: kin
+  subtype: father-in-law
+  active: m8
+  passive: AIND-D00513
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: m10
+  passive: m11
+  phrase: مريدي
+- id: r5
+  type: social
+  subtype: companion
+  active: m11
+  passive: AIND-D00513
+  phrase: حج
+states:
+- id: s1
+  type: office
+  mention: m12
+events:
+- id: e1
+  type: other
+  mention: m5
+- id: e2
+  type: learning
+  mention: m6
+  works:
+  - mention: m7
+- id: e3
+  type: travel
+  mention: m9
+  persons:
+  - mention: m10
+  - mention: m11
+assessments:
+- id: v1
+  mention: m15
+- id: v2
+  mention: m21
+mentions:
+- id: m1
+  kind: person
+  quote: ولده
+  ref: AIND-D00481
+- id: m2
+  kind: person
+  quote: أبوه
+  norm: ابوه
+  ref: AIND-D01325
+- id: m3
+  kind: year
+  quote: تقريبا سنة عشر وثمانمائة
+  norm: تقريبا سنة عشر وثمانماءة
+  value:
+    ah: 810
+- id: m4
+  kind: place
+  quote: بالقاهرة
+  norm: القاهرة
+  ref: gn:360630
+- id: m5
+  kind: event
+  quote: ونشأ يتيما
+  norm: ونشا يتيما
+  cert: low
+- id: m6
+  kind: event
+  quote: فقرأ القرآن
+  norm: فقرا القران
+- id: m7
+  kind: work
+  quote: القرآن
+  norm: القران
+  ref: TMP-T-00095
+- id: m8
+  kind: person
+  quote: الشهاب الحسيني
+  ref: AIND-D01015
+- id: m9
+  kind: event
+  quote: وحج مع أحد مريدي والده أبي عبد الله الغمري
+  norm: وحج مع احد مريدي والده ابي عبد الله الغمري
+- id: m10
+  kind: person
+  quote: والده
+  norm: الده
+  ref: AIND-D01325
+- id: m11
+  kind: person
+  quote: أبي عبد الله الغمري
+  norm: ابو عبد الله الغمري
+  ref: AIND-D08290
+- id: m12
+  kind: office
+  quote: بخدمة جامع والده
+  norm: خدمة جامع والده
+- id: m13
+  kind: institution
+  quote: جامع والده
+- id: m14
+  kind: place
+  quote: بالمقس
+  norm: المقس
+  ref: TMP-L-00084
+- id: m15
+  kind: assessment
+  quote: استعماله أوراد أبيه وتلاوته لما تيسر
+  norm: استعماله اوراد ابيه وتلاوته لما تيسر
+  cert: low
+- id: m16
+  kind: person
+  quote: أبيه
+  norm: ابيه
+  ref: AIND-D01325
+- id: m17
+  kind: month
+  quote: يوم الاثنين رابع عشري جمادى الأولى
+  norm: يوم الاثنين رابع عشري جمادي الاولي
+  value:
+    m: 5
+    d: 24
+    weekday: mon
+- id: m18
+  kind: year
+  quote: سنة ثمان وثمانين
+  value:
+    ah: 888
+    century: assumed
+- id: m19
+  kind: institution
+  quote: جامع أبيه
+  norm: جامع ابيه
+- id: m20
+  kind: institution
+  quote: ضريحه
+- id: m21
+  kind: assessment
+  quote: وكان صالحا
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:24:58+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m2
+      - m8
+      - m10
+      - m11
+      - m16
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

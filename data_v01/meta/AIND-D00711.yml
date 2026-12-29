@@ -1,0 +1,241 @@
+schema: aind-yaml/0.1
+id: AIND-D00711
+source:
+  uid: '678776800756'
+sex: M
+name:
+  full: أحمد بن خليل بن أحمد بن سليمان الكامل بن الكامل بن الأشرف الأيوبي الآتي أبوه
+death:
+  id: d
+  places:
+  - mention: m21
+persons:
+- id: p1
+  label: منصور
+  for:
+  - m23
+  status: not_found
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: m1
+  passive: AIND-D00711
+- id: r2
+  type: kin
+  subtype: siblings_child
+  active: m5
+  passive: AIND-D00711
+- id: r3
+  type: kin
+  subtype: cousin
+  active: m11
+  passive: AIND-D00711
+- id: r4
+  type: social
+  subtype: rival
+  active: m11
+  passive: AIND-D00711
+  phrase: تغلب
+- id: r5
+  type: kin
+  subtype: grandfather
+  active: m18
+  passive: AIND-D00711
+- id: r6
+  type: social
+  subtype: patron
+  active: m18
+  passive: m19
+  phrase: عتيق
+- id: r7
+  type: social
+  subtype: other
+  active: m19
+  passive: AIND-D00711
+  phrase: أكرم
+- id: r8
+  type: kin
+  subtype: father
+  active: AIND-D00711
+  passive: m23
+- id: r9
+  type: social
+  subtype: rival
+  active: m5
+  passive: AIND-D00711
+  cert: low
+states:
+- id: s1
+  type: office
+  mention: m20
+  holder:
+  - mention: m19
+events:
+- id: e1
+  type: travel
+  mention: m2
+  persons:
+  - mention: m3
+  - mention: m5
+  places:
+  - mention: m4
+- id: e2
+  type: other
+  mention: m7
+- id: e3
+  type: other
+  mention: m8
+  places:
+  - mention: m9
+- id: e4
+  type: other
+  mention: m10
+  persons:
+  - mention: m11
+- id: e5
+  type: travel
+  mention: m12
+  persons:
+  - mention: m14
+  places:
+  - mention: m13
+- id: e6
+  type: travel
+  mention: m16
+  places:
+  - mention: m17
+- id: e7
+  type: travel
+  mention: m24
+  places:
+  - mention: m25
+notes:
+- type: left_out
+  text: «ناصر» (item 6) is not kept as a person mention
+mentions:
+- id: m1
+  kind: person
+  quote: أبوه
+  norm: ابوه
+  ref: AIND-D02883
+- id: m2
+  kind: event
+  quote: فر إلى جاهنشاه بتبريز خوفا من ابن أخيه ناصر
+  norm: فر الي جاهنشاه بتبريز خوفا من ابن اخيه ناصر
+- id: m3
+  kind: person
+  quote: جاهنشاه
+  ref: AIND-D02450
+- id: m4
+  kind: place
+  quote: بتبريز
+  norm: تبريز
+  ref: TMP-L-00060
+- id: m5
+  kind: person
+  quote: ناصر
+  ref: AIND-D10115
+- id: m7
+  kind: event
+  quote: وجيء بهذا
+  norm: وجء بهذا
+- id: m8
+  kind: event
+  quote: وتمكن الحصن
+  cert: low
+- id: m9
+  kind: place
+  quote: الحصن
+  ref: TMP-L-00057
+- id: m10
+  kind: event
+  quote: تغلب عليه ابن عمه خلف ابن محمد بن سليمان
+- id: m11
+  kind: person
+  quote: خلف ابن محمد بن سليمان
+  ref: AIND-D02865
+- id: m12
+  kind: event
+  quote: وفر هذا إلى بغداد بعد تملك حسن بك الحصني
+  norm: وفر هذا الي بغداد بعد تملك حسن بك الحصني
+- id: m13
+  kind: place
+  quote: بغداد
+  ref: TMP-L-00043
+- id: m14
+  kind: person
+  quote: حسن بك
+  ref: AIND-D02585
+- id: m16
+  kind: event
+  quote: ثم إلى مصر
+  norm: ثم الي مصر
+- id: m17
+  kind: place
+  quote: مصر
+  ref: TMP-L-00238
+  cert: medium
+- id: m18
+  kind: person
+  quote: جده
+  ref: AIND-D03165
+  cert: medium
+- id: m19
+  kind: person
+  quote: مرجان العادلي
+  ref: AIND-D09899
+- id: m20
+  kind: office
+  quote: مقدم المماليك
+  ref: TMP-O-00083
+- id: m21
+  kind: place
+  quote: بها
+  ref: TMP-L-00238
+  cert: medium
+- id: m22
+  kind: person
+  quote: الظاهر خشقدم
+  ref: AIND-D02830
+- id: m23
+  kind: person
+  quote: منصور
+  ref: AIND-D00711#p1
+- id: m24
+  kind: event
+  quote: المقيم بحماة
+- id: m25
+  kind: place
+  quote: بحماة
+  norm: حماة
+  ref: gn:170017
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:51:43+00:00'
+    commit: fdf92543bd0705948142cac758d3837c08d18df5
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m5
+      - m11
+      - m14
+      - m18
+      - m19
+      - m22
+      - m23
+      open:
+      - m3
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

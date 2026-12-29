@@ -1,0 +1,186 @@
+schema: aind-yaml/0.1
+id: AIND-D00760
+source:
+  uid: '425373730398'
+sex: M
+name:
+  full: أحمد بن النجم سليمان بن محمد بن سليمان بن مروان بن علي بن منجاب بن حمايل الزملكاني الشيباني البعلي ثم الصالحي
+death:
+  id: d
+  date:
+    month_mention: m7
+    ah: 801-12
+    century: assumed
+  mention: m8
+  places:
+  - mention: m14
+persons:
+- id: p1
+  label: أبي بكر بن محمد بن عنتر
+  for:
+  - m4
+  status: not_found
+- id: p2
+  label: النجم سليمان بن محمد بن سليمان بن مروان بن علي بن منجاب بن حمايل
+  for:
+  - r5
+  status: heading
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m3
+  passive: AIND-D00760
+  methods:
+  - TMP-S-00003
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m4
+  passive: AIND-D00760
+  phrase: إجازة
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00760
+  passive: m6
+  methods:
+  - TMP-S-00003
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: m13
+  passive: AIND-D00760
+  methods:
+  - TMP-S-00004
+- id: r5
+  type: kin
+  subtype: father
+  active: AIND-D00760#p2
+  passive: AIND-D00760
+  phrase: النجم سليمان بن محمد بن سليمان بن مروان بن علي بن منجاب بن حمايل
+  trigger: rule
+events:
+- id: e1
+  type: learning
+  mention: m5
+assessments:
+- id: v1
+  mention: m1
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m9
+  works:
+  - mention: m10
+- id: c2
+  mention: null
+  persons:
+  - mention: m11
+  works:
+  - mention: m12
+mentions:
+- id: m1
+  kind: assessment
+  quote: أحد رواة الصحيح عن الحجار
+  norm: احد رواة الصحيح عن الحجار
+  cert: low
+- id: m2
+  kind: work
+  quote: الصحيح
+  ref: wd:Q1023470
+- id: m3
+  kind: person
+  quote: الحجار
+  ref: TMP-P-000275
+  cert: medium
+- id: m4
+  kind: person
+  quote: أبي بكر بن محمد بن عنتر
+  norm: ابو بكر بن محمد بن عنتر
+  ref: AIND-D00760#p1
+- id: m5
+  kind: event
+  quote: وحدث
+- id: m6
+  kind: person
+  quote: الياسوفي
+  ref: TMP-P-000835
+  cert: medium
+- id: m7
+  kind: month
+  quote: ذي الحجة
+  norm: ذو الحجة
+  value:
+    m: 12
+- id: m8
+  kind: year
+  quote: سنة إحدى
+  norm: سنة احدي
+  value:
+    ah: 801
+    century: assumed
+- id: m9
+  kind: person
+  quote: شيخنا
+  ref: AIND-D01068
+- id: m10
+  kind: work
+  quote: أنبائه
+  norm: انباءه
+  ref: TMP-T-00034
+- id: m11
+  kind: person
+  quote: المقريزي
+  ref: AIND-D01026
+- id: m12
+  kind: work
+  quote: عقوده
+  ref: TMP-T-00122
+- id: m13
+  kind: person
+  quote: التقي بن تيمية
+  ref: wd:Q491558
+  cert: medium
+  speaker: quoted
+  by: m11
+- id: m14
+  kind: place
+  quote: دمشق
+  ref: gn:170654
+  speaker: quoted
+  by: m11
+- id: m15
+  kind: age
+  quote: جاز الثمانين
+  value:
+    years: 80
+  speaker: quoted
+  by: m11
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:51:44+00:00'
+    commit: fdf92543bd0705948142cac758d3837c08d18df5
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m4
+      - m9
+      - m11
+      - m13
+      open:
+      - m3
+      - m6
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

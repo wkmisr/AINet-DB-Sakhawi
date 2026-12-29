@@ -1,0 +1,116 @@
+schema: aind-yaml/0.1
+id: AIND-D00625
+source:
+  uid: '229474567495'
+sex: M
+name:
+  full: أحمد بن أبي بكر بن الخطيب المورعي اليماني أحد العلماء المتأخرين
+death:
+  id: d
+  date: {}
+  mention: m9
+states:
+- id: s1
+  type: office
+  mention: m6
+assessments:
+- id: v1
+  mention: m1
+- id: v2
+  mention: m3
+  assessor: m2
+- id: v3
+  mention: m4
+  assessor: m2
+- id: v4
+  mention: m7
+  assessor: m2
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m2
+persons:
+- id: p1
+  label: أبي بكر بن الخطيب
+  for:
+  - r1
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: AIND-D00625#p1
+  passive: AIND-D00625
+  phrase: أبي بكر بن الخطيب
+  trigger: rule
+mentions:
+- id: m1
+  kind: assessment
+  quote: أحد العلماء المتأخرين
+  norm: احد العلماء المتاخرين
+- id: m2
+  kind: person
+  quote: الأهدل
+  norm: الاهدل
+  ref: AIND-D02702
+  cert: medium
+- id: m3
+  kind: assessment
+  quote: كان رجلا قصيرا فقيها محققا
+  speaker: quoted
+  by: m2
+- id: m4
+  kind: assessment
+  quote: يعرف الروضة ويستحضر نصوصها
+  speaker: quoted
+  by: m2
+- id: m5
+  kind: work
+  quote: الروضة
+  ref: TMP-T-00218
+  speaker: quoted
+  by: m2
+- id: m6
+  kind: office
+  quote: مفتي البلد
+  ref: TMP-O-00004
+  speaker: quoted
+  by: m2
+- id: m7
+  kind: assessment
+  quote: يذكر بالخير والدين
+  speaker: quoted
+  by: m2
+- id: m8
+  kind: place
+  quote: مورع
+  speaker: quoted
+  by: m2
+- id: m9
+  kind: year
+  quote: ببضع عشرة
+  cert: low
+  speaker: quoted
+  by: m2
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:25:05+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled: []
+      open:
+      - m2
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

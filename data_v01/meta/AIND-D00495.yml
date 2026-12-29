@@ -1,0 +1,202 @@
+schema: aind-yaml/0.1
+id: AIND-D00495
+source:
+  uid: '297397126186'
+sex: M
+name:
+  full: أحمد بن أحمد بن عبد الله الشهاب الربيعي المصري الشافعي نزيل مكة
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m4
+  passive: AIND-D00495
+  phrase: يشتغل
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m5
+  passive: AIND-D00495
+  phrase: يشتغل
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: m6
+  passive: AIND-D00495
+  methods:
+  - TMP-S-00014
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: m11
+  passive: AIND-D00495
+  phrase: يحضر
+- id: r5
+  type: social
+  subtype: other
+  active: m13
+  passive: AIND-D00495
+  phrase: التردد
+- id: r6
+  type: kin
+  subtype: father
+  active: AIND-D00495#p1
+  passive: AIND-D00495
+  phrase: أحمد بن عبد الله
+  trigger: rule
+events:
+- id: e1
+  type: travel
+  mention: m1
+  places:
+  - mention: m2
+- id: e2
+  type: travel
+  mention: m3
+- id: e3
+  type: travel
+  mention: m7
+  date:
+    ah: 888
+    century: assumed
+    mention: m9
+  places:
+  - mention: m8
+- id: e4
+  type: travel
+  mention: m15
+  places:
+  - mention: m16
+- id: e5
+  type: travel
+  mention: m17
+  places:
+  - mention: m18
+- id: e6
+  type: travel
+  mention: m19
+- id: e7
+  type: travel
+  mention: m20
+  places:
+  - mention: m21
+persons:
+- id: p1
+  label: أحمد بن عبد الله
+  for:
+  - r6
+  status: heading
+mentions:
+- id: m1
+  kind: event
+  quote: نزيل مكة
+- id: m2
+  kind: place
+  quote: مكة
+  ref: gn:104515
+- id: m3
+  kind: event
+  quote: أقام بها
+  norm: اقام بها
+- id: m4
+  kind: person
+  quote: المسيري
+  ref: AIND-D06604
+  cert: medium
+- id: m5
+  kind: person
+  quote: الشرف عبد الحق السنباطي
+  ref: AIND-D03521
+- id: m6
+  kind: person
+  quote: ولازمني
+  ref: AIND-D07578
+- id: m7
+  kind: event
+  quote: قدم القاهرة في سنة ثمان وثمانين رجاء لوفاء دينه
+- id: m8
+  kind: place
+  quote: القاهرة
+  ref: gn:360630
+- id: m9
+  kind: year
+  quote: سنة ثمان وثمانين
+  value:
+    ah: 888
+    century: assumed
+- id: m10
+  kind: person
+  quote: عندي
+  ref: AIND-D07578
+- id: m11
+  kind: person
+  quote: الجوجري
+  ref: AIND-D07896
+- id: m12
+  kind: person
+  quote: عبد الحق
+  ref: AIND-D03521
+- id: m13
+  kind: person
+  quote: للمجد القلعي
+  norm: المجد القلعي
+  ref: AIND-D01915
+- id: m14
+  kind: institution
+  quote: بجامعها
+  ref: TMP-I-00011
+  cert: medium
+- id: m15
+  kind: event
+  quote: وعاد لمكة
+- id: m16
+  kind: place
+  quote: لمكة
+  norm: مكة
+  ref: gn:104515
+- id: m17
+  kind: event
+  quote: سافر منها إلى الطائف
+  norm: سافر منها الي الطاءف
+- id: m18
+  kind: place
+  quote: الطائف
+  norm: الطاءف
+  ref: TMP-L-00056
+- id: m19
+  kind: event
+  quote: فدام به قليلا
+- id: m20
+  kind: event
+  quote: أقام بالمدينة يسيرا
+  norm: اقام بالمدينة يسيرا
+- id: m21
+  kind: place
+  quote: بالمدينة
+  norm: المدينة
+  ref: gn:109223
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:25:06+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m5
+      - m13
+      open:
+      - m4
+      - m11
+      - m12
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

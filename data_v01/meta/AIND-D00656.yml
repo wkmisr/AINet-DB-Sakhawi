@@ -1,0 +1,199 @@
+schema: aind-yaml/0.1
+id: AIND-D00656
+source:
+  uid: '612393551232'
+sex: M
+name:
+  full: أحمد بن حسن بن خليل بن محمد بن خليل بن رمضان بن الخضر بن خليل ابن أبي الحسن الشهاب بن البدر بن الغرس التنوخي الطائي العجلوني ثم الدمشقي الشافعي والد إبراهيم الماضي ويعرف بابن الغرس
+birth:
+  id: b
+  date:
+    month_mention: m2
+    ah: 771-01
+  mention: m3
+persons:
+- id: p1
+  label: الضياء
+  for:
+  - m10
+  status: undetermined
+- id: p2
+  label: التقي أبو بكر الفرعوني
+  for:
+  - m11
+  status: not_found
+- id: p3
+  label: ووالده
+  for:
+  - m14
+  status: not_found
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: AIND-D00656
+  passive: m1
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m5
+  passive: AIND-D00656
+  methods:
+  - TMP-S-00003
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: m6
+  passive: AIND-D00656
+  methods:
+  - TMP-S-00003
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00656
+  passive: m7
+  methods:
+  - TMP-S-00004
+- id: r5
+  type: scholarly
+  subtype: teacher
+  active: m9
+  passive: AIND-D00656
+  phrase: شيوخه
+- id: r6
+  type: scholarly
+  subtype: teacher
+  active: m10
+  passive: AIND-D00656
+  phrase: شيوخه
+- id: r7
+  type: scholarly
+  subtype: teacher
+  active: m11
+  passive: AIND-D00656
+  phrase: شيوخه
+- id: r8
+  type: kin
+  subtype: father
+  active: m14
+  passive: AIND-D00656
+assessments:
+- id: v1
+  mention: m13
+  assessor: m12
+- id: v2
+  mention: m15
+  assessor: m12
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m12
+- id: c2
+  mention: null
+  persons:
+  - mention: m12
+  about: m14
+mentions:
+- id: m1
+  kind: person
+  quote: إبراهيم
+  norm: ابراهيم
+  ref: AIND-D00019
+- id: m2
+  kind: month
+  quote: المحرم
+  value:
+    m: 1
+- id: m3
+  kind: year
+  quote: سنة إحدى وسبعين وسبعمائة
+  norm: سنة احدي وسبعين وسبعماءة
+  value:
+    ah: 771
+- id: m4
+  kind: person
+  quote: قرأته
+  norm: قراته
+  ref: AIND-D07578
+- id: m5
+  kind: person
+  quote: عائشة ابنة عبد الهادي
+  norm: عاءشة ابنة عبد الهادي
+  ref: AIND-D13339
+  cert: medium
+- id: m6
+  kind: person
+  quote: الجمال بن الشرائحي
+  norm: الجمال بن الشراءحي
+  ref: AIND-D04378
+- id: m7
+  kind: person
+  quote: لي
+  ref: AIND-D07578
+- id: m8
+  kind: work
+  quote: الثلاثيات
+  ref: TMP-T-00018
+- id: m9
+  kind: person
+  quote: الشمس محمد القلقشندي المقدسي
+  ref: AIND-D07109
+- id: m10
+  kind: person
+  quote: الضياء
+  ref: AIND-D00656#p1
+- id: m11
+  kind: person
+  quote: التقي أبو بكر الفرعوني
+  norm: التقي ابو بكر الفرعوني
+  ref: AIND-D00656#p2
+- id: m12
+  kind: person
+  quote: ابن ناصر الدين
+  ref: AIND-D07808
+- id: m13
+  kind: assessment
+  quote: بالشيخ المحدث
+  speaker: quoted
+  by: m12
+- id: m14
+  kind: person
+  quote: ووالده
+  norm: الده
+  ref: AIND-D00656#p3
+- id: m15
+  kind: assessment
+  quote: بالشيخ الصالح البركة المقرئ العالم
+  norm: بالشيخ الصالح البركة المقرء العالم
+  cert: low
+  speaker: quoted
+  by: m12
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:51:43+00:00'
+    commit: fdf92543bd0705948142cac758d3837c08d18df5
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m5
+      - m6
+      - m11
+      - m14
+      open:
+      - m9
+      - m10
+      - m12
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

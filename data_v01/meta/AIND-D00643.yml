@@ -1,0 +1,147 @@
+schema: aind-yaml/0.1
+id: AIND-D00643
+source:
+  uid: '994574337385'
+sex: M
+name:
+  full: أحمد بن جمعة بن عبد الله الواسطي الأصل الخراز والده والبزار هو بقيسارية الإمارة
+death:
+  id: d
+  date:
+    month_mention: m11
+    ah: 857-01
+    century: assumed
+  mention: m12
+  places:
+  - mention: m13
+persons:
+- id: p1
+  label: والده
+  for:
+  - m2
+  status: not_found
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: m2
+  passive: AIND-D00643
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m9
+  passive: AIND-D00643
+  methods:
+  - TMP-S-00003
+states:
+- id: s1
+  type: office
+  mention: m1
+  holder:
+  - mention: m2
+- id: s2
+  type: office
+  mention: m3
+- id: s3
+  type: office
+  mention: m7
+events:
+- id: e1
+  type: learning
+  mention: m5
+  works:
+  - mention: m6
+- id: e2
+  type: other
+  mention: m14
+mentions:
+- id: m1
+  kind: office
+  quote: الخراز
+  ref: TMP-O-00267
+- id: m2
+  kind: person
+  quote: والده
+  norm: الده
+  ref: AIND-D00643#p1
+- id: m3
+  kind: office
+  quote: والبزار
+  norm: البزار
+  ref: TMP-O-00138
+  cert: medium
+- id: m4
+  kind: institution
+  quote: بقيسارية الإمارة
+  norm: قيسارية الامارة
+  ref: TMP-I-00121
+- id: m5
+  kind: event
+  quote: قرأ القرآن
+  norm: قرا القران
+- id: m6
+  kind: work
+  quote: القرآن
+  norm: القران
+  ref: TMP-T-00095
+- id: m7
+  kind: office
+  quote: وتكلم في البيمارستان
+  cert: low
+- id: m8
+  kind: institution
+  quote: البيمارستان
+  ref: TMP-I-00034
+- id: m9
+  kind: person
+  quote: ابن الجزري
+  ref: AIND-D09163
+  cert: medium
+- id: m10
+  kind: year
+  quote: سنة ثمان وعشرين
+  value:
+    ah: 828
+    century: assumed
+- id: m11
+  kind: month
+  quote: المحرم
+  value:
+    m: 1
+- id: m12
+  kind: year
+  quote: سنة سبع وخمسين
+  value:
+    ah: 857
+    century: assumed
+- id: m13
+  kind: place
+  quote: بمكة
+  norm: مكة
+  ref: gn:104515
+- id: m14
+  kind: event
+  quote: وخلف بها دورا وأبناء
+  norm: وخلف بها دورا وابناء
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:25:09+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m2
+      open:
+      - m9
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []
