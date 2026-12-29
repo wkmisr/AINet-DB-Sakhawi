@@ -207,6 +207,15 @@ def month_of(it):
     return {k: it[k] for k in ('m', 'd', 'weekday') if k in it}
 
 
+def in_law(r):
+    """«صهر» of an unknown kind: a relative, and the note says that the tie is by marriage (WK 2026-12-30)."""
+    if r.get('subtype') == 'relative' and re.search('صهر|صاهر', r.get('phrase') or '') and not r.get('note'):
+        r['note'] = {'ja': IN_LAW}; r.pop('cert', None)
+
+
+IN_LAW = '姻戚。婿・岳父・義兄弟などのどれかは、本文からは決まらない'
+
+
 def final_person(rid, n, main, aside, verdicts, over):
     """(status, ref, cert, how) for person mention n. status: identified / not_found / undetermined / dropped."""
     key = f'{rid}.m{n}'
@@ -461,6 +470,7 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
             x['polarity'] = 'negative'
         if r.get('unsure'):
             x['cert'] = 'low'
+        in_law(x)
         out_rel.append(x)
     # what a person decided on the relation page; the numbers are not given again, so there can be gaps
     for r in list(out_rel) + list(out_src):
@@ -487,6 +497,7 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
         for k in ('cert', 'note', 'polarity'):
             if v.get(k):
                 r[k] = {'ja': v[k]} if k == 'note' else v[k]
+        in_law(r)
     # words left out only now: the relations have their numbers and the verdicts on them are applied, so no key moves
     out = {m['id'] for m in mentions if over.get(f"{rid}.{m['id']}", {}).get('leave_out')}
     if out:

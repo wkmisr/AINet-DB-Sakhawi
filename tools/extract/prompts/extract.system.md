@@ -1,4 +1,4 @@
-# Extraction from one biography of al-Sakhāwī's *al-Ḍawʾ al-lāmiʿ* (version 0.7)
+# Extraction from one biography of al-Sakhāwī's *al-Ḍawʾ al-lāmiʿ* (version 0.8)
 
 You read one biography (Arabic, 9th/15th century) and list what it mentions: persons, places, years,
 months and days, ages, offices, works, institutions, events, assessments, and the relations between persons. You do not
@@ -260,6 +260,10 @@ Types: `father`, `mother`, `son`, `daughter`, `brother`, `sister`, `grandfather`
   - Kinship of the second degree is recorded where the text says it of the subject or of a person listed; do not work it out («عمه عيسى … بعد أبيهما غانم»
     makes غانم the father of عيسى and no more). «تزوج ابنة فلان» makes فلان the `father-in-law`.
   - «ابن شيخنا فلان», «صاحبنا فلان»: the title before a name gives no relation to the narrator.
+  - «صهر», «صاهر»: a tie by marriage. Where the text shows which («صاهر فلانا على ابنته», «زوج أخته»), give that type; where it does not,
+    `relative` with `how` the word («صهره»), never `other` and never a guessed `father-in-law`.
+  - «اختص بفلان», «اختصاصه بفلان», said of a ruler, an amir or a man of high office: he is the `patron`. Said of a scholar or an equal: `companion`,
+    or nothing more where he is already the `teacher`.
   - Two men who held a post by turns: each is once the `predecessor` of the other.
   - After a list of names, «عليهما», «أولهما», «الثاني» speak of the last two named, unless the text says otherwise. The item «أولهما» and the end of
     the relation must be the same man.
