@@ -8,6 +8,9 @@
       run them with tools/identify/trial/run_identify.py (label J, OUT/judge/persons)
   judge.py summary   --dir OUT
       settles by two of three; writes OUT/judge/persons.json and prints what is left (counts only)
+  judge.py settle    --dir OUT [--fixes lists/NAME_fixes.json]
+      writes OUT/identify/runs/HL_S_J: the main answers with what was settled put in (assemble.py --run HL_S_J). What two of
+      three do not agree on stays without a number, unless the fixes file has it: "persons": {"<id>.m<n>": {"id", "cert", "why"}}
 """
 import os, sys, re, json, csv, glob, time, argparse, datetime
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -132,7 +135,7 @@ def cmd_open(o):
 
 def said(s):
     v = str(s or '').split(' ')
-    return 'none' if v[0] in NONE else v[1] if v[0] == 'identified' and len(v) > 1 else None
+    return 'none' if v[0] in NONE + ('none',) else v[1] if v[0] == 'identified' and len(v) > 1 else None
 
 
 def cmd_summary(o):
@@ -156,6 +159,46 @@ def cmd_summary(o):
     print(f"関係：{len(rel)} 件の伝記、読みの食い違い {sum(len(d['diff']) for d in rel)}、直し {k('errors')}、二人とも落としたもの {k('missed')}、決まりの問い {k('rule_questions')}")
 
 
+def cmd_settle(o):
+    from results import load_run, conclusions
+    fixed = (load(o.fixes) if o.fixes else {}).get('persons', {})
+    P = load(os.path.join(o.dir, 'judge', 'persons.json')); J = load_run(os.path.join(o.dir, 'judge', 'persons'))
+    src, dest = (os.path.join(o.dir, 'identify', 'runs', x) for x in ('HL_S', 'HL_S_J')); os.makedirs(dest, exist_ok=True)
+    n = {}; todo = set(fixed)
+    for f in sorted(glob.glob(os.path.join(src, '*.json'))):
+        d = load(f); rid = os.path.basename(f)[:-5]; jc = conclusions(J.get(rid)); res = (d.get('answer') or {}).get('results') or []
+        have = {r['mention'] for r in res}
+        res += [{'mention': k.split('.')[1], 'verdict': 'not_found'} for k in fixed if k.startswith(rid + '.') and k.split('.')[1] not in have]
+        for i, r in enumerate(res):
+            k = f"{rid}.{r['mention']}"; p = P.get(k); c = jc.get(r['mention']); what = 'main'
+            new = {**c['head'], 'mention': r['mention']} if c else None
+            if k in fixed:
+                x = fixed[k]; todo.discard(k); what = 'decided by W'
+                r = {'mention': r['mention'], 'verdict': 'identified', 'id': x['id'], 'certainty': x.get('cert', 'high'), 'note': x['why']} if x.get('id') and not x['id'].startswith('TMP') else \
+                    {'mention': r['mention'], 'verdict': 'not_found', 'registry_id': x['id'], 'certainty': x.get('cert', 'medium'), 'note': x['why']} if x.get('id') else \
+                    {'mention': r['mention'], 'verdict': x['verdict'], 'note': x['why']}
+            elif p and p['settled'] is None:
+                what = 'left without a number'
+                r = new if new and new['verdict'] in NONE else {'mention': r['mention'], 'verdict': 'undetermined', 'note': p.get('note')}
+            elif p and p['settled'] != said(p['main']):
+                what = 'changed'
+                if new and p['settled'] == p['judge']:
+                    r = new
+                elif p['settled'] == 'none':
+                    r = {'mention': r['mention'], 'verdict': 'not_found'}
+                else:
+                    r = {'mention': r['mention'], 'verdict': 'identified', 'id': p['settled'], 'certainty': 'medium'}
+            elif p and new and new.get('registry_id') and not r.get('registry_id') and r['verdict'] in NONE:
+                r = {**r, 'registry_id': new['registry_id'], 'certainty': new.get('certainty') or 'medium'}; what = 'registry row added'
+            n[what] = n.get(what, 0) + 1; res[i] = r
+        if d.get('answer'):
+            d['answer']['results'] = res
+        if isinstance(d.get('cascade'), dict) or rid in J:
+            d['judge'] = (J.get(rid) or {}).get('provenance', {}).get('model_reported')
+        json.dump(d, open(os.path.join(dest, rid + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print(n, 'fixes without a mention:', sorted(todo))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest='cmd', required=True)
@@ -166,6 +209,7 @@ def main():
     p.add_argument('--redo', action='store_true'); p.add_argument('--dry-run', action='store_true')
     p = sp.add_parser('open'); p.add_argument('--identify', required=True); p.add_argument('--out', required=True)
     p = sp.add_parser('summary'); p.add_argument('--dir', required=True)
+    p = sp.add_parser('settle'); p.add_argument('--dir', required=True); p.add_argument('--fixes')
     o = ap.parse_args(); globals()['cmd_' + o.cmd](o)
 
 

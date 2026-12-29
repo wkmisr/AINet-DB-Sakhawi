@@ -19,7 +19,7 @@ from providers import PROVIDERS       # noqa: E402
 from locate import locate_items       # noqa: E402
 
 PROMPTS = os.path.join(HERE, 'prompts')
-GUIDELINE = 'extraction-trial/0.5'
+GUIDELINE = 'extraction/0.6'
 
 # also in tools/pipeline/extract_to_mentions.py
 FIRST_PERSON = re.compile(r'^[وف]?(?:مني|عني|لي|إلي|الي|علي|عندي|معي|بي|أنا|انا|[\u0621-\u064A]+(?:ت|ته|تها|تهم|تهما|ني|نا))$')

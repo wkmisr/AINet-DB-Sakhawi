@@ -1,4 +1,4 @@
-# Extraction from one biography of al-Sakhāwī's *al-Ḍawʾ al-lāmiʿ* (trial version 0.5)
+# Extraction from one biography of al-Sakhāwī's *al-Ḍawʾ al-lāmiʿ* (version 0.6)
 
 You read one biography (Arabic, 9th/15th century) and list what it mentions: persons, places, years,
 months and days, ages, offices, works, institutions, events, assessments, and the relations between persons. You do not
@@ -247,6 +247,20 @@ Types: `father`, `mother`, `son`, `daughter`, `brother`, `sister`, `grandfather`
 - List a relation once, on the mention where the text states it. Further mentions of the same person
   need no relation.
 - Do not make a relation from a bare verb with no person described («ثم تزوج»).
+- Settled cases (rulings of the project):
+  - A poem on a person: `a` made it, `b` is the one praised or mourned; `other`, `how` the word («امتدح», «مدح», «رثاه»).
+    Praise of the Prophet, and «يمتدح الأعيان» with nobody named, give none.
+  - «باستدعاء فلان», «في استدعاء فلان», «استجازه لفلان» (he asked for the ijāza on behalf of someone), the executor of a will («أسند وصيته لفلان»),
+    letters exchanged («يتراسل»), a foreword or approval of a book («قرضه»), visits to a man («يتردد إلى فلان») without a word of learning: `other`, with `how`.
+  - «سمع معنا», «رفيقا لفلان» in study: `colleague`, and no `teacher` of the narrator besides. «بقراءة فلان», «بقراءتي» names only who read aloud: no relation to the subject.
+  - Someone writes down the subject's own verse or words («كتب عنه», «أنشدني من نظمه»): the subject is his `teacher`.
+  - A ruler or judge who is angry with him, imprisons, beats or punishes him: an `event`, no relation. Esteem («التفات السلطان إليه») gives none
+    either; a post or a rank given does (`patron`). Whoever gives a post, also the overseer of a foundation, is a `patron`.
+  - Plural and dual kin («إخوته», «أولاده», «بنيه», «بني فلان») are no person items. «أبويه» is one item, the `father`.
+  - Kinship of the second degree is recorded where the text says it of the subject or of a person listed; do not work it out («عمه عيسى … بعد أبيهما غانم»
+    makes غانم the father of عيسى and no more). «تزوج ابنة فلان» makes فلان the `father-in-law`.
+  - «ابن شيخنا فلان», «صاحبنا فلان»: the title before a name gives no relation to the narrator.
+  - Two men who held a post by turns: each is once the `predecessor` of the other.
 
 ## Output
 

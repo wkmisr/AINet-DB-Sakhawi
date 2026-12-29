@@ -24,3 +24,4 @@ Return one JSON object and nothing else:
 - `rule_questions`: only where the text is clear but the rules above do not say how to record it. Most lives have none.
   A place where you are merely unsure is no rule question; say in `reason_ja` that you are unsure.
 - `reason_ja`: one short sentence in plain Japanese that quotes the Arabic words that decide.
+- Two words of the text for one man («أخيه» after the heading named the brother) are no missing relation.
