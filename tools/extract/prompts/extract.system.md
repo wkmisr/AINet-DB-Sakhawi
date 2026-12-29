@@ -265,6 +265,9 @@ Types: `father`, `mother`, `son`, `daughter`, `brother`, `sister`, `grandfather`
     the relation must be the same man.
   - Kindness, respect or support («يعتني به», «يجله», «قام معه») is not `patron`: `other` with `how` where it is an act between two named men, else none.
   - One man told by a kin word and by his name («ابنة الناصري محمد … أبو زوجته»): one relation, from the item with the name.
+  - An author who did not record the man («أغفله الفاسي وشيخنا», «أهمله شيخنا في أنبائه», «ما رأيت شيخنا ذكره»): `source` with `neg: true`.
+  - People of old times in a story, a poem or a book the man wrote down or taught («رفضوا زيد بن علي … حين خرج على هشام»): no person items and no
+    relations between them. The author of a book named after it is still an item.
   - A death known only by limits («مات قبل فلان», «كان حيا في سنة …»): the year item with `ah_range`.
 
 ## Output

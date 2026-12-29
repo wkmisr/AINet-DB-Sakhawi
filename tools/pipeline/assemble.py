@@ -445,6 +445,8 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
             s['works' if kind == 'work' else 'persons'] = [{'mention': side(a)}]
             if b != 0:
                 s['about'] = side(b)
+            if r.get('neg'):                      # «وأغفله الفاسي وشيخنا»: they did not record him (WK 2026-12-29)
+                s['polarity'] = 'negative'
             out_src.append(s); continue
         x = {'id': f'r{len(out_rel) + 1}', 'type': rel_class(r['type']), 'subtype': r['type'], 'active': side(a), 'passive': side(b)}
         if r.get('how'):
@@ -482,9 +484,9 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
             if v['type'] == 'teacher' and r.get('phrase') and method_of(r['phrase']):
                 r['methods'] = [method_of(r.pop('phrase'))]
         r.pop('cert', None)
-        for k in ('cert', 'note'):
+        for k in ('cert', 'note', 'polarity'):
             if v.get(k):
-                r[k] = v[k] if k == 'cert' else {'ja': v[k]}
+                r[k] = {'ja': v[k]} if k == 'note' else v[k]
     # words left out only now: the relations have their numbers and the verdicts on them are applied, so no key moves
     out = {m['id'] for m in mentions if over.get(f"{rid}.{m['id']}", {}).get('leave_out')}
     if out:

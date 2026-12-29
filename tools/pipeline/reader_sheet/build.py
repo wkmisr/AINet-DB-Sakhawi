@@ -3,6 +3,7 @@
 
   python3 -I tools/pipeline/reader_sheet/build.py BATCH_DIR PACK_NAME TITLE OUT.html AIND-Dxxxxx [AIND-Dxxxxx ...]
 
+--records OUT_DIR: compare with the finished records (assemble.py) and not with the first reader's answer.
 Only relations with the subject are compared; sources, relations between two others and the first person's items
 stay as they are in the record. The page holds text of the edition: it is private, not for the public repository.
 """
@@ -35,7 +36,31 @@ def own_name(text, persons=()):
     return [m0.end(), end]
 
 
+def of_records(out, rid, text):
+    """The people and the relations with the subject as they stand in the finished record (after the judge and the review)."""
+    import yaml
+    y = yaml.safe_load(open(os.path.join(out, 'meta', rid + '.yml'), encoding='utf-8'))
+    body = open(os.path.join(out, 'text', rid + '.md'), encoding='utf-8').read().split('\n', 1)[1].rstrip('\n')
+    M = {m['id']: m for m in y.get('mentions') or []}; status = {p['id']: p['status'] for p in y.get('persons') or []}; at, done = {}, 0
+    tag = re.compile(r'@[A-Z]\d+\[(m\d+)\] ')
+    for m in tag.finditer(body):                       # where the tagged word begins once the tags are out
+        w = body[:m.start()]; w0 = len(tag.sub('', w)); q = M[m[1]]['quote']; a = text.find(q, w0)
+        if 0 <= a < w0 + 12:
+            at[m[1]] = [a, a + len(q)]
+    rels = []
+    for r in y.get('relations') or []:
+        n = r['active'] if r['passive'] == rid else r['passive'] if r['active'] == rid else None
+        if n not in at or r.get('polarity') == 'negative':
+            continue
+        t = FROM.get(r['subtype'], r['subtype']); t = t if r['passive'] == rid else BACK.get(t, t); ref = M[n].get('ref') or ''
+        rels.append({'s': at[n], 't': t, 'id': ref if '#' not in ref and ref else None, 'v': 'identified' if ref and '#' not in ref else status.get(ref.split('#')[-1]),
+                     'n': int(ref == NARRATOR)})
+    return [tuple(at[k]) for k, m in M.items() if m['kind'] == 'person' and k in at], rels
+
+
 def main(a):
+    records = a.pop(a.index('--records') + 1) if '--records' in a else None
+    a = [x for x in a if x != '--records']
     batch, pack, title, out, ids = a[0], a[1], a[2], a[3], a[4:]
     ix = A.Index(); lives, entries = [], {}
     run = load_run(os.path.join(batch, 'identify', 'runs', 'HL_S'))
@@ -60,6 +85,13 @@ def main(a):
                 e = re.sub(r'\s+', ' ', ix.read(pid)).strip(); e = re.sub(r'^\$+\s*(\d+\s)?', '', e)
                 d = [m.start() for m in re.finditer(r'(?<![\u0621-\u064A])و?مات(?![\u0621-\u064A])', e)]
                 entries[pid] = {'head': e[:150] + (' …' if len(e) > 150 else ''), 'died': '… ' + e[d[-1]:d[-1] + 90] + ' …' if d else '', 'text': e[:2500]}
+        if records:
+            mine, rels = of_records(records, rid, text); who += mine
+            for r in rels:
+                if r['id'] and not r['n'] and r['id'] not in entries and r['id'] in ix.pos:
+                    e = re.sub(r'^\$+\s*(\d+\s)?', '', re.sub(r'\s+', ' ', ix.read(r['id'])).strip())
+                    d = [m.start() for m in re.finditer(r'(?<![\u0621-\u064A])و?مات(?![\u0621-\u064A])', e)]
+                    entries[r['id']] = {'head': e[:150] + (' …' if len(e) > 150 else ''), 'died': '… ' + e[d[-1]:d[-1] + 90] + ' …' if d else '', 'text': e[:2500]}
         seen = set()
         for r in rels:                                  # one judgement for each person of a life; «شيخنا» alone is fixed by the conventions
             r['skip'] = int(r['id'] in seen or bool(re.fullmatch(r'[وفبل]*شيخنا', text[slice(*r['s'])]))); seen.add(r['id'] or object())
