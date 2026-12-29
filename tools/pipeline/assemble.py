@@ -714,6 +714,7 @@ def main():
                 'extraction': {k: ex['provenance'].get(k) for k in ('model_reported', 'guideline', 'date', 'commit')},
                 'identification': {'run': a.run, **({'cascade': run.get('cascade')} if run.get('cascade') else {}),
                                    **({k: run['provenance'].get(k) for k in ('model_reported', 'date') if run.get('provenance')})},
+                **({'judge': ex['provenance']['judge']} if ex['provenance'].get('judge') else {}),
                 'reviewed': {'persons': sorted(k.split('.')[1] for k in verdicts if k.startswith(rid + '.')),
                              'entities': sorted(k.split('.')[1] for k in everdicts if k.startswith(rid + '.'))}}
         rec, body, rep = build(rid, inp, ex['answer'], main_, aside.get(rid, {}), ents, verdicts, everdicts, over,
