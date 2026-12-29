@@ -7,7 +7,7 @@
 Only relations with the subject are compared; sources, relations between two others and the first person's items
 stay as they are in the record. The page holds text of the edition: it is private, not for the public repository.
 """
-import os, sys, re, json
+import os, sys, re, csv, json
 HERE = os.path.dirname(os.path.abspath(__file__))
 for p in ('../../extract', '../../identify', '../../identify/trial', '..'):
     sys.path.insert(0, os.path.join(HERE, p))
@@ -22,6 +22,10 @@ NARRATOR = 'AIND-D07578'
 # the subject's own name is marked beforehand and cannot be picked. By rule, not from the machine's answer: up to the first word of
 # kin or service («سبط», «أخو», «ربيب» …) or the end of the heading, so that people named in the heading can still be picked
 STOP = re.compile(r'(?<![\u0621-\u064A])(?:[وف]?(?:سبط|أخو|أخي|أخ|شقيق|والد|والدة|حفيد|ربيب|صهر|ختن|عتيق|مولى|زوج|زوجة|نقيب|تلميذ|خادم|صاحب|دوادار|خال|عم|قريب|أبوه|أبوها|جده|أمه|أحد|ممن|ولد|ولدت|مات|ماتت|قال|ذكره|ذكرها|سمع|سمعت|قدم|كان|كانت|وكانا|هلك|أخذ|تفقه|تخرج|أصله|أصلها|ولي|ناب|ترقى|تأمر|اشتغل|لازم|حفظ|نشأ|نشأت|تلا|قرأ|أجاز|حضر|عرض|انتقل|استقر|رأيته|لقيني|لقيته|شيخنا|تزوج|تزوجها|باشر|تكسب|حج|جاور|خدم|رقاه|عمل|صار|اتصل|سافر|طلب|برع|درس|أفتى|صحب|اختص|بيض)|ابنة? (?:أخي|أخت|عم|خال|بنت)|(?:الماضي|الآتي|المذكور)[ةه]?)(?![\u0621-\u064A])')
+
+
+csv.field_size_limit(10 ** 8)
+REG = {r['id']: r['name_ar'] for r in csv.DictReader(open(os.path.join(HERE, '..', '..', '..', 'authority', 'persons_registry.tsv'), encoding='utf-8'), delimiter='\t') if r['id'].startswith('TMP')}
 
 
 def own_name(text, persons=()):
@@ -92,6 +96,9 @@ def main(a):
                     e = re.sub(r'^\$+\s*(\d+\s)?', '', re.sub(r'\s+', ' ', ix.read(r['id'])).strip())
                     d = [m.start() for m in re.finditer(r'(?<![\u0621-\u064A])و?مات(?![\u0621-\u064A])', e)]
                     entries[r['id']] = {'head': e[:150] + (' …' if len(e) > 150 else ''), 'died': '… ' + e[d[-1]:d[-1] + 90] + ' …' if d else '', 'text': e[:2500]}
+        for r in rels:                                  # no life of his own, but a row of the registry
+            if r['id'] and r['id'] not in entries and r['id'] in REG:
+                entries[r['id']] = {'head': REG[r['id']] + '（この本に独立の伝記はない人）', 'died': '', 'text': ''}
         seen = set()
         for r in rels:                                  # one judgement for each person of a life; «شيخنا» alone is fixed by the conventions
             r['skip'] = int(r['id'] in seen or bool(re.fullmatch(r'[وفبل]*شيخنا', text[slice(*r['s'])]))); seen.add(r['id'] or object())
