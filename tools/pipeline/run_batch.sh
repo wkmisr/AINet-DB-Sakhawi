@@ -43,20 +43,25 @@ echo "=== 3. 抽出の結果 → 同定の入力 ==="
 python3 -I $P/extract_to_mentions.py --inputs "$O/inputs" --run "$O/extract/$READER" --out "$I" || exit 1
 if ! ls "$I"/inputs/*.json >/dev/null 2>&1; then echo "同定に回す言及がありません。"; exit 0; fi
 run() { python3 $T/run_identify.py --provider "$1" --model "$2" --label "$3" --out "$I/runs/$3" --workers $W "${@:4}"; }
+# 残高切れなどで断られた答えがあれば、先へ進まずに止める（本番002では検証役の残高が切れ、高いモデルが肩代わりした。2026-12-30）
+refused() { for d in "$@"; do n=$(grep -lE '"failure": "(HTTP|cannot reach)' "$d"/*.json 2>/dev/null | wc -l | tr -d " "); [ "$n" = 0 ] || { grep -hoE '"failure": "(HTTP|cannot reach).{0,260}' "$d"/*.json | head -1; echo "$d で $n 件が断られました。残高を足して、同じ命令をもう一度貼ってください。"; exit 1; }; done; }
 echo "=== 4. 同定：低位2つ ==="
 run anthropic claude-haiku-5-5 H "$I"/inputs/*.json
 run openai gpt-6-luna L "$I"/inputs/*.json
+refused "$I/runs/H" "$I/runs/L"
 echo "=== 5. 割れた言及だけ上の段 ==="
 python3 $T/cascade.py open --inputs "$I/inputs" --low H="$I/runs/H" --low L="$I/runs/L" --out "$I/inputs_open"
 ls "$I"/inputs_open/*.json >/dev/null 2>&1 && run anthropic claude-sonnet-5-5 S "$I"/inputs_open/*.json
-mkdir -p "$I/runs/S"
+mkdir -p "$I/runs/S"; refused "$I/runs/S"
 python3 $T/cascade.py merge --inputs "$I/inputs" --low H="$I/runs/H" --low L="$I/runs/L" --upper "$I/runs/S" --label "H+L>S" --out "$I/runs/HL_S"
 echo "=== 6. 検証（gpt-6.2-sol）==="
 V="$I/verify/HL_S"
 python3 $T/verify_choice.py make --inputs "$I/inputs" --run "HL_S=$I/runs/HL_S" --out "$V" ${SPARE:+--low H="$I/runs/H" --low L="$I/runs/L"}
 ls "$V"/choice/*.json >/dev/null 2>&1 && python3 $T/verify_choice.py run --provider openai --model gpt-6.2-sol --out "$V/runs/V" --workers $W "$V"/choice/*.json
+refused "$V/runs/V"
 if ls "$V"/renew/*.json >/dev/null 2>&1; then
   python3 $T/run_identify.py --provider openai --model gpt-6.2-sol --label V_renew --out "$V/runs/V_renew" --workers $W "$V"/renew/*.json
+  refused "$V/runs/V_renew"
   python3 $T/verify_choice.py compare --dir "$V" --vrun "$V/runs/V" --renew "$V/runs/V_renew"
 else
   python3 $T/verify_choice.py compare --dir "$V" --vrun "$V/runs/V"
