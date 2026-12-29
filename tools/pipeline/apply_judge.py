@@ -128,6 +128,11 @@ def put_in(life, d, fixes):
         if not skip(f'M{n}'):
             how = fixes.get('how', {}).get(f'{rid}.M{n}')
             life.add({'a': life.words(m['a']), 'type': m['type'], 'b': life.words(m['b']), **({'how': how} if how else {})}, '' if how else m.get('reason_ja'))
+    who = {i['n'] for i in life.items if i.get('who') == 'narrator'}
+    for k, r in list(life.rels.items()):            # «صاحبنا فلان» is a title, no relation to the narrator (0.6)
+        other = r['b'] if r['a'] in who else r['a'] if r['b'] in who else None
+        if r['type'] == 'companion' and other and not r.get('how') and life.span.get(other) and re.search(r'(?:أ?صحابنا|صاحبنا|صديقنا) $', life.text[:life.span[other][0]]):
+            life.log.append(f"struck by rule: {told(r, life.quote)}"); del life.rels[k]
     for k in list(life.rels):
         if f'{rid}.{k}' in fixes.get('delete', {}):
             life.log.append(f"struck by rule: {told(life.rels[k], life.quote)}"); del life.rels[k]

@@ -52,12 +52,24 @@ def main():
         elif cur:
             T[cur].append(re.sub(r'^[#~|$ ]+', '', line.rstrip('\n')))
     Y = {k: years(re.sub(r'\s+', ' ', ' '.join(v))) for k, v in T.items()}
-    lines = []
+    lines, same = [], collections.defaultdict(lambda: collections.defaultdict(list))
     for f in sorted(glob.glob(os.path.join(a.out, 'meta', '*.yml'))):
         y = yaml.load(open(f, encoding='utf-8'), Loader=yaml.CSafeLoader); i = y['id']; M = {m['id']: m for m in y.get('mentions') or []}
         ref = lambda x: M[x].get('ref') if x in M else x
         q = lambda x: f"{x} «{M[x]['quote']}»" if x in M else 'subject' if x == i else x
         lines += [(i, 'the subject himself', q(m['id'])) for m in M.values() if m.get('ref') == i]
+        for m in M.values():                        # one wording, two answers in the batch: a mistake is often among them
+            w = re.sub(r'^و(?=ا)', '', m['quote'])
+            if m['kind'] == 'person' and len(w) > 4 and not re.search(r'(?:ه|ها|هما|هم|نا|تي)$', w):
+                same[w][m['ref'] if '#' not in (m.get('ref') or '#') else 'no number'].append(f"{i[5:]}.{m['id']}")
+        t = re.sub(r'\s+', ' ', open(f.replace('/meta/', '/text/').replace('.yml', '.md'), encoding='utf-8').read())
+        for x in re.finditer(r' (?:بن|ابن) @P\d+\[(m\d+)\] ', t[:700]):
+            if x.group(1) in M and not re.search('(?:أخي|عم|خال|شيخنا)', M[x.group(1)]['quote']):
+                lines.append((i, 'a person of the text stands in the genealogy', q(x.group(1)), M[x.group(1)].get('ref')))
+        for x in re.finditer(r'\[(m\d+)\] ', t):         # «الآتي», «الماضي» promise an entry of the book
+            m = M.get(x.group(1)); rest = re.sub(r'@[A-Z]\d+\[m\d+\] ', '', t[x.end():x.end() + 200]) if m else ''
+            if m and m['kind'] == 'person' and '#' in (m.get('ref') or '') and re.match(r'\s?(?:الآتي|الاتي|الماضي)(?:ة|ان|ين)?\b(?! أبوه| أبوهما| ذكره في)', rest[len(m['quote']):]):
+                lines.append((i, 'the book has an entry of him («الآتي/الماضي»)', q(m['id']), rest[:70]))
         way, par = {}, collections.defaultdict(dict)
         for r in y.get('relations') or []:
             t, x, z = r['subtype'], r['active'], r['passive']; A, B = ref(x), ref(z)
@@ -79,6 +91,7 @@ def main():
                 elif t in ('father', 'teacher') and ba and bb and ba > bb + (-13 if t == 'father' else 25):
                     lines.append((i, f'born {ba}, the other {bb}', t, q(x), A, q(z), B))
         lines += [(i, 'two of them', *k, *v.values()) for k, v in par.items() if len(v) > 1]
+    lines += [('one wording, several answers', w, *(f"{k}: {' '.join(v)}" for k, v in d.items())) for w, d in sorted(same.items()) if len(d) > 1]
     for x in lines:
         print(*x, sep=' | ')
     print(len(lines), 'questions')

@@ -8,7 +8,7 @@ set -u
 NAME=${1:?usage: run_production.sh LIST_NAME}
 D="$(cd "$(dirname "$0")" && pwd)"; cd "$D/../.." || exit 1
 command -v caffeinate >/dev/null && caffeinate -i -w $$ &          # 走っている間は Mac を眠らせない
-# 低い段の二つが同じ人を答えた言及は、1割の抜き取りと «ابن فلان» だけ検証する。三つ目の判定は、検証役が別の答えを出したときだけ（prod_001 で確かめた。2026-12-29）
+# 低い段の二つが同じ人を答えた言及は、1割の抜き取りと «ابن فلان» だけ検証する。検証役が決めなかった言及は、すべて三つ目の判定に回す（WK 2026-12-29）
 export READER=O WORKERS=${WORKERS:-12} SPARE=1
 O=$HOME/aind_silver/batch_${NAME}_O; J=$O/judge; START=$(date +%s)
 bash "$D/run_all.sh" "$NAME" | grep -v "終わりました" || true

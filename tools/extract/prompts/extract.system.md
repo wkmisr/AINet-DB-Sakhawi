@@ -1,4 +1,4 @@
-# Extraction from one biography of al-Sakhāwī's *al-Ḍawʾ al-lāmiʿ* (version 0.6)
+# Extraction from one biography of al-Sakhāwī's *al-Ḍawʾ al-lāmiʿ* (version 0.7)
 
 You read one biography (Arabic, 9th/15th century) and list what it mentions: persons, places, years,
 months and days, ages, offices, works, institutions, events, assessments, and the relations between persons. You do not
@@ -261,6 +261,11 @@ Types: `father`, `mother`, `son`, `daughter`, `brother`, `sister`, `grandfather`
     makes غانم the father of عيسى and no more). «تزوج ابنة فلان» makes فلان the `father-in-law`.
   - «ابن شيخنا فلان», «صاحبنا فلان»: the title before a name gives no relation to the narrator.
   - Two men who held a post by turns: each is once the `predecessor` of the other.
+  - After a list of names, «عليهما», «أولهما», «الثاني» speak of the last two named, unless the text says otherwise. The item «أولهما» and the end of
+    the relation must be the same man.
+  - Kindness, respect or support («يعتني به», «يجله», «قام معه») is not `patron`: `other` with `how` where it is an act between two named men, else none.
+  - One man told by a kin word and by his name («ابنة الناصري محمد … أبو زوجته»): one relation, from the item with the name.
+  - A death known only by limits («مات قبل فلان», «كان حيا في سنة …»): the year item with `ah_range`.
 
 ## Output
 

@@ -60,12 +60,15 @@ One result for every item you were given, in the same order.
    - **«المقدم»** (also «تقدمة», «قدمه») is one row, whatever he commanded. A post with a name of its own has its own row
      («مقدم البريدية»).
 4. **Deputies.** «نائب الحكم» and «نائب كاتب السر» are rows of their own. Any other deputy of an office-holder is
-   the row of the office itself; say «deputy» in the note. The governor of a town (نائب + place) is not a deputy.
+   the row of the office itself; say «deputy» in the note. A bare «ناب عنه», «ينوب» is نائب الحكم only where the sentence speaks of
+   judging; otherwise it is the office of the man he stood in for, or `not_in_table` when that is not told. The governor of a town (نائب + place) is not a deputy.
 5. **«مصر»** is two rows. Beside the name of another region («دخل مصر والشام», «إلى اليمن وإلى ظفار وإلى مصر») it is Egypt,
    TMP-L-00238. The same row for «الديار المصرية», and for «بمصر» right after a military rank or post («أحد المقدمين بمصر»,
-   «الحاجب الصغير بمصر»). Everywhere else («مات بمصر») it stays gn:352261, also when the sentence does not decide.
+   «الحاجب الصغير بمصر»), for a post or ruler named with it («قضاء مصر», «سلطان مصر») and for the district («من أعمال مصر»). Everywhere else («مات بمصر») it stays gn:352261, also when the sentence does not decide.
    **The ruler of a town** («أمير المدينة», «أمير الينبوع», «ولي إمرة مكة», «صاحب آمد») is TMP-O-00163 with the place, not أمير
-   (TMP-O-00014). An amir posted to or living in a town («إمرة بحلب», «أحد أمراء دمشق», «أمير زبيد») is أمير with the place.
+   (TMP-O-00014). «إمرة»/«أمرته» alone tells no rank: not أمير عشرة. An amir posted to or living in a town («إمرة بحلب», «أحد أمراء دمشق», «أمير زبيد») is أمير with the place.
+   **«الرملة»** beside the Citadel, قلمطاي or another place of Cairo is الرميلة (TMP-L-00207), otherwise the town of Palestine (TMP-L-00059).
+   **«المقام الإبراهيمي»** and «المقام» of Mecca (the family of الطبري, «إمام المقام») are not the shrine of Dasūq (TMP-I-00125): `not_in_table`.
    **Citadels** are places. The Citadel of Cairo is one row whatever the text calls it («القلعة», «قلعة الجبل»).
 6. **Do not identify by nearness.** Two names are the same place only when the text or the table says so. A
    similar name, or a place in the same quarter, is not enough: answer `not_in_table`.

@@ -100,6 +100,8 @@ def link(item, index, lex=None):
     d = lookup(item['kind'], item['quote'], index, lex)
     if d.get('ref') == 'gn:352261' and item['kind'] == 'place':       # «مصر» is the town or, beside «الشام» or «اليمن», the region: the sentence decides (WK 2026-12-27)
         d['check'] = 'the town or the region: read the sentence'
+    if d.get('ref') and re.fullmatch(r'[وفبل]?(?:ال|ل)?(?:رمله|مقام الابراهيمي|ناب|ينوب|ناءب|استنابه|امره|امرته)', norm(item['quote'])):
+        d['check'] = 'these words are more than one thing: read the sentence'      # review of prod_001: D00172, D00299, D00301, D00013
     if d.get('ref') or item['kind'] != 'office':
         return d
     words = norm(item['quote']).split()

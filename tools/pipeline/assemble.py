@@ -113,10 +113,19 @@ def century(quote, d):
         d['century'] = 'assumed'
 
 
+# the words with which the life begins when no full stop stands before it («… الشافعي ممن حفظ القرآن», «… المقدسي ولد سنة ثمانين»)
+LIFE = (r'ولد (?!ال|شيخ|أخ|أخي |أخو |صاحب|ابن|بن )|مولده |مات |ماتت |و?ممن |أجاز له |[وف]?(?:سمع|سمعت|لقيته|رأيته|اشتغل|كان|قدم|أخذ|أخذت|حفظ|نشأ|استقر|سكن|ولي|'
+        r'خدم|حج|باشر|ناب|قرأ|تفقه|صحب|تنزل|اختص|جاور|توجه|سلك|تكسب|تردد|رحل|انتمى|أسلم|ارتد|لازم|عرض|أحضر|أقام|يكثر|يذكر|تعانى) |ومات |وقد |وهو (?!ابن|أخو|والد|أصغر|أكبر|بكنيته)|'
+        r'ذكره |أرخه |قاله |سقت |استجزته |رام |قال |[وف]?رأيت |وتكرر |وذكره |له ذكر ')
+
+
 def heading_of(text):
-    """The heading ends at the first full stop, or before the birth or death when only a comma stands there."""
+    """The heading ends at the first full stop, before the birth or death when only a comma stands there, or where the life begins."""
     h = text.split(' . ')[0].rstrip(' .').strip() if ' . ' in text else text.rstrip(' .')
-    return re.split(r' ?، ?(?=(?:ولد|ولدت|مات|ماتت) )', h)[0].strip()
+    h = re.split(r' ?، ?(?=(?:ولد|ولدت|مات|ماتت) )', h)[0].strip()
+    m = next((m for m in re.finditer(r'(?<= )(?:' + LIFE + ')', h)          # not in the middle of a clause: «لكونه كان», «بحيث باشر», «حتى مات»
+              if not re.search(r'(?:^| )(?:\S*لكونه|\S*كونه|فيما|بحيث|حتى|أن|أنه|كما|الذي|ممن|من|ما|قد|كأبيه|لم) $', h[:m.start()])), None)
+    return h[:m.start()].rstrip(' ،.') if m and len(h[:m.start()].split()) > 2 else h
 
 
 def join_dates(o):
@@ -144,8 +153,12 @@ def father_chain(name):
             return i
         if w[i] in ('عبد', 'أبي', 'أبو', 'ابو', 'ابي') or (i + 1 < len(w) and w[i + 1] == 'الله'):
             return i + 2
-        if w[i].startswith('ال') and i + 1 < len(w) and not w[i + 1].startswith('ال') and w[i + 1] not in ('بن', 'ابن'):
+        if i + 1 < len(w) and w[i + 1] in ('بك', 'بيك', 'باك'):
             return i + 2
+        if i + 2 < len(w) and w[i + 1] == 'الدين' and not w[i + 2].startswith('ال') and w[i + 2] not in ('بن', 'ابن') and i + 3 < len(w) and w[i + 3] in ('بن', 'ابن', 'بك'):
+            return unit(i + 2)                      # «علاء الدين علي بك»
+        if w[i].startswith('ال') and i + 1 < len(w) and not w[i + 1].startswith('ال') and w[i + 1] not in ('بن', 'ابن') and w[i + 2:i + 3] != ['الدين']:
+            return i + 2                            # «الشهاب أحمد», but «المكرم | برهان الدين»
         return i + 1
     i = unit(0)
     if i >= len(w) or w[i] != 'بن':

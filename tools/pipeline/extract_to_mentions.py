@@ -27,13 +27,27 @@ KIN = {'father', 'mother', 'son', 'daughter', 'brother', 'sister', 'grandfather'
        'paternal_uncle', 'maternal_uncle', 'siblings_child', 'cousin'}
 
 
+AFTER_KIN = r'(?<!\S)[وف]?(?:والدا?|والدة|أب[وي]|أبا|أخ[وي]|أخا|أخت|شقيق|شقيقة|جد|جدة|سبط|عم|خال|صهر|ولد|حفيد|ابن عم|ابن أخي|ابن أخت) '
+
+
+def named_after_kin(text, sp):
+    """«إبراهيم بن أحمد … والد أحمد الآتي»: the extraction lists the son, and the first «أحمد» of the text is the father.
+    An item found right after «بن» is moved to the same word after a word of kinship, when the heading has one."""
+    s, e = sp
+    if not re.search(r'(?:^| )(?:بن|ابن) $', text[max(0, s - 5):s]):
+        return sp
+    m = re.search(AFTER_KIN + '(' + re.escape(text[s:e]) + r')(?!\S)(?! بن )', text[:900])
+    return (m.start(1), m.end(1)) if m and m.start(1) > s else sp
+
+
 def raw_spans(text, items):
     """[(start, end) in `text` or None] and the flags of locate_items."""
     _, idx = norm_with_map(text)
     spans, flags = locate_items(text, items)
     out = []
-    for sp in spans:
-        out.append(None if sp is None else (idx[sp[0]], idx[sp[1] - 1] + 1))
+    for it, sp in zip(items, spans):
+        sp = None if sp is None else (idx[sp[0]], idx[sp[1] - 1] + 1)
+        out.append(named_after_kin(text, sp) if sp and it.get('kind') == 'person' else sp)
     return out, flags
 
 
