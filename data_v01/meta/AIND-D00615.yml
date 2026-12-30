@@ -13,16 +13,11 @@ death:
   mention: m20
 persons:
 - id: p1
-  label: محيي الدين بن الذهبي
-  for:
-  - m6
-  status: not_found
-- id: p2
   label: القاضي
   for:
   - m19
   status: undetermined
-- id: p3
+- id: p2
   label: أبي بكر بن محمد بن العماد
   for:
   - r7
@@ -72,7 +67,7 @@ relations:
 - id: r7
   type: kin
   subtype: father
-  active: AIND-D00615#p3
+  active: AIND-D00615#p2
   passive: AIND-D00615
   phrase: أبي بكر بن محمد بن العماد
   trigger: rule
@@ -111,6 +106,11 @@ assessments:
   mention: m14
 - id: v2
   mention: m18
+notes:
+- type: review
+  for: m6
+  lang: ja
+  text: 本伝 D04230 の敬称は «مجير الدين»。刊本の «محيي الدين» はその誤りとみる
 mentions:
 - id: m1
   kind: event
@@ -134,7 +134,8 @@ mentions:
 - id: m6
   kind: person
   quote: محيي الدين بن الذهبي
-  ref: AIND-D00615#p1
+  ref: AIND-D04230
+  cert: medium
 - id: m7
   kind: event
   quote: ومما سمعه في البخاري بالظاهرية
@@ -186,7 +187,7 @@ mentions:
 - id: m19
   kind: person
   quote: القاضي
-  ref: AIND-D00615#p2
+  ref: AIND-D00615#p1
 - id: m20
   kind: year
   quote: قريبا من سنة ثمان وثمانين

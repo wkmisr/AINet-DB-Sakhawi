@@ -38,26 +38,31 @@ persons:
   status: not_found
 relations:
 - id: r1
+  type: social
+  subtype: patron
+  active: m2
+  passive: AIND-D00542
+- id: r2
   type: kin
   subtype: grandfather
   active: m5
   passive: AIND-D00542
-- id: r2
+- id: r3
   type: kin
   subtype: father
   active: m9
-  passive: AIND-D00542
-- id: r3
-  type: social
-  subtype: patron
-  active: m10
   passive: AIND-D00542
 - id: r4
   type: social
   subtype: patron
   active: m10
-  passive: m11
+  passive: AIND-D00542
 - id: r5
+  type: social
+  subtype: patron
+  active: m10
+  passive: m11
+- id: r6
   type: social
   subtype: companion
   active: AIND-D00542
@@ -67,6 +72,8 @@ states:
 - id: s1
   type: office
   mention: m3
+  holder:
+  - mention: m2
 - id: s2
   type: office
   mention: m12
@@ -105,9 +112,16 @@ assessments:
 - id: v2
   mention: m23
 notes:
-- type: left_out
-  text: «سكة الجمالي» (item 2) is not kept as a person mention
+- type: review
+  for: m2
+  lang: ja
+  text: «سكة الجمالي» は «يشبك الجمالي» の誤りとみる
 mentions:
+- id: m2
+  kind: person
+  quote: سكة الجمالي
+  ref: AIND-D10367
+  cert: medium
 - id: m3
   kind: office
   quote: حسبته
