@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>新方式の伝記ビューアー</title>
+<meta name="claude:search" content="Read-only browser for biographies extracted by a pipeline: a searchable list, the Arabic text with coloured marks for persons, places, offices, works and dates, and a panel with relations, identified persons and events. Digital-humanities record viewer, prosopography reader.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--ar:Amiri,"Geeza Pro",serif;--bg:light-dark(#f2f2f2,#1a1a1a);--paper:light-dark(#fff,#262626);--ink:light-dark(#1a1a1a,#f2f2f2);--mute:light-dark(#4d4d4d,#ccc);--line:light-dark(#ccc,#4d4d4d);--key:light-dark(#0017c1,#9db7f9);--sel:light-dark(#e8f1fe,#1b2a6b);--warn:light-dark(#ac3e00,#ffc199);
+--person:light-dark(#0017c1,#9db7f9);--personb:light-dark(#e8f1fe,#1b2a6b);--place:light-dark(#197a4b,#9bd4b5);--placeb:light-dark(#e6f5ec,#0c472a);--office:light-dark(#5c10be,#ddc2ff);--officeb:light-dark(#f1eafa,#3c1173);--work:light-dark(#806300,#fff0b3);--workb:light-dark(#fbf5e0,#4d3c00);--year:light-dark(#ac3e00,#ffc199);--yearb:light-dark(#ffeee2,#5c2100);--institution:light-dark(#006173,#c8f8ff);--institutionb:light-dark(#e9f7f9,#004c59)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;height:100vh;display:flex;flex-direction:column;overflow-x:clip}
+button,input,select{font:inherit;color:inherit;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:6px 12px}
+:focus-visible{outline:3px solid var(--key);outline-offset:1px}h1{font-size:20px;margin:0}h2{font-size:18px;margin:26px 0 8px}h2 small{font-weight:400;color:var(--mute);font-size:14px}
+[lang=ar]{font-family:var(--ar);font-size:1.2em;unicode-bidi:isolate}.q{color:var(--mute);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;padding:10px 20px;background:var(--paper);border-bottom:1px solid var(--line)}header p{margin:0;font-size:14px;color:var(--mute)}
+main{flex:1;display:grid;grid-template-columns:300px minmax(0,1fr);min-height:0}
+#side{display:flex;flex-direction:column;border-right:1px solid var(--line);min-height:0}#find{display:grid;gap:8px;padding:12px;border-bottom:1px solid var(--line)}#n{font-size:14px;color:var(--mute)}
+#list{overflow:auto;flex:1}#list button{display:block;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;text-align:left;cursor:pointer}#list button:hover,#list .on{background:var(--sel)}#list span{display:block}#list [lang=ar]{direction:rtl;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#life{overflow:auto;padding:16px clamp(14px,3vw,40px) 240px}#life>*{max-width:1000px}
+.top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.top b{font-size:18px}.top .sp{flex:1}.top button{cursor:pointer}
+#text{direction:rtl;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:16px 22px;font:24px/2.3 var(--ar);margin:12px 0}
+#text .m{cursor:pointer;border-radius:4px;padding:2px 3px;border-bottom:2px solid currentColor;color:var(--c);background:var(--b)}
+#text .ev{text-decoration:underline dotted;text-underline-offset:12px;text-decoration-thickness:2px;cursor:pointer}
+#text .no{border-bottom-style:dashed}#text .on{outline:3px solid var(--key);outline-offset:1px}
+.k-person{--c:var(--person);--b:var(--personb)}.k-place{--c:var(--place);--b:var(--placeb)}.k-office{--c:var(--office);--b:var(--officeb)}.k-work{--c:var(--work);--b:var(--workb)}.k-year,.k-month,.k-age{--c:var(--year);--b:var(--yearb)}.k-institution{--c:var(--institution);--b:var(--institutionb)}
+.key{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:14px}.key span{padding:0 6px;border-radius:4px;color:var(--c);background:var(--b)}
+#card{position:fixed;bottom:16px;left:calc(300px + clamp(14px,3vw,40px));right:clamp(14px,3vw,40px);max-height:60vh;overflow:auto;z-index:2;background:var(--paper);border:2px solid var(--key);border-radius:8px;padding:10px 16px;box-shadow:0 4px 14px #0003}#card[hidden]{display:none}#card p{margin:4px 0}#card .hd{direction:rtl;font:18px/1.8 var(--ar);max-height:7.2em;overflow:auto}
+table{width:100%;border-collapse:collapse;background:var(--paper)}td,th{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-weight:400}th{font-size:14px;color:var(--mute)}tr[data-m]{cursor:pointer}tr[data-m]:hover{background:var(--sel)}
+.go{color:var(--key);text-decoration:underline;cursor:pointer;background:none;border:0;padding:0;min-height:0}.w{color:var(--warn);font-weight:700}
+#back{display:none}
+@media(max-width:800px){#card{left:10px;right:10px;bottom:10px}body{height:auto}main{display:block}#side{border:0}#list{max-height:none}body.open #side{display:none}body:not(.open) #life{display:none}#back{display:block}td,th{padding:6px}#text{font-size:22px;padding:12px 14px}#life{overflow:visible}}
+</style></head><body>
+<header><h1>新方式の伝記ビューアー</h1><p id="note"></p></header>
+<main><nav id="side"><div id="find"><input id="q" type="search" placeholder="番号・名前・本文で探す" aria-label="番号・名前・本文で探す">
+<select id="set" aria-label="束"><option value="">すべての束</option><option value="prod_001">本番001</option><option value="prod_002">本番002（校閲の直し前）</option><option value="trial">試行の伝記</option></select>
+<select id="sort" aria-label="並べ方"><option value="id">番号の順</option><option value="low">確度の低い人物が多い順</option><option value="long">長い順</option></select><span id="n">読み込んでいます…</span></div><div id="list"></div></nav>
+<section id="life" aria-live="polite"></section></main>
+<script>
+{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const REL={teacher:'師',companion:'仲間',colleague:'同僚',father:'父',mother:'母',son:'息子',daughter:'娘',brother:'兄弟',sister:'姉妹',spouse:'配偶者',grandfather:'祖父',grandmother:'祖母',grandson:'孫',maternal_grandfather:'母方の祖父',ancestor:'祖先',siblings_child:'甥・姪',cousin:'いとこ',paternal_uncle:'父方のおじ',maternal_uncle:'母方のおじ','father-in-law':'岳父','brother-in-law':'義兄弟',relative:'親族',patron:'主人・庇護者',predecessor:'前任者',deputy:'代理',mediator:'仲介者',rival:'対立者',killer:'殺害者',possible_identity:'同一人物の可能性',other:'その他の関係'};
+const KIND={person:'人物',place:'地名',office:'官職・生業',work:'著作',year:'年',month:'月日',age:'年齢',institution:'施設',event:'出来事',assessment:'人物評'},EV={travel:'移動',learning:'学習',other:'その他'},ST={not_found:'本伝なし',undetermined:'決めきれない',heading:'見出しの系譜から'},CERT={medium:'中',low:'低'};
+const LINE=['event','assessment'];let R=[],N={},cur,by;
+const ar=s=>`<span lang="ar" dir="rtl">${E(s)}</span>`,cert=c=>CERT[c]?` <span class="w">確度${CERT[c]}</span>`:'';
+const M=i=>cur.m.find(m=>m.id==i),local=r=>(cur.persons||[]).find(p=>cur.id+'#'+p.id==r);
+const refname=r=>{const p=local(r);if(p)return ST[p.status]||'';return r?(N[r]?.[0]?ar(N[r][0])+' ':'')+(by.has(r)?`<button class="go" data-id="${E(r)}">${E(r)}</button>`:`<span class="q">${E(r)}</span>`):''};
+const who=i=>{if(i==cur.id)return'<b>伝主</b>';const m=M(i);if(m)return ar(m.quote);const p=local(i);return p?ar(p.label):refname(i)};
+const refOf=i=>M(i)?.ref||i;
+const ah=s=>{const[y,m,d]=String(s).split('-');return`ヒジュラ暦${E(y)}年${m?+m+'月':''}${d?+d+'日':''}`};
+const val=v=>!v?'':v.ah?ah(v.ah):v.notBefore||v.notAfter?`ヒジュラ暦${E(v.notBefore??'')}〜${E(v.notAfter??'')}年`:v.years?`${E(v.years)}歳`:v.m?`${E(v.m)}月${v.d?E(v.d)+'日':''}`:'';
+const quotes=a=>(a||[]).map(x=>x.mention?ar(M(x.mention)?.quote):x.ref?refname(x.ref):E(x.label)).join('、');
+function text(){const c=cur.w.map(()=>[]);for(const m of cur.m)if(m.at)for(let i=m.at[0];i<=m.at[1];i++)c[i]?.push(m);
+ let h='',i=0;while(i<cur.w.length){const w=cur.w[i];if(w=='\n'){h+='<br>';i++;continue}
+  const inner=c[i].filter(m=>!LINE.includes(m.kind)).sort((a,b)=>(a.at[1]-a.at[0])-(b.at[1]-b.at[0]))[0],ev=c[i].find(m=>LINE.includes(m.kind));let j=i+1;
+  while(j<cur.w.length&&cur.w[j]!='\n'&&(inner?j<=inner.at[1]:!c[j].some(m=>!LINE.includes(m.kind)))&&c[j].find(m=>LINE.includes(m.kind))==ev)j++;
+  let s=E(cur.w.slice(i,j).join(' ').replaceAll('%~%',' ❖ ')),none=inner&&(!inner.ref||inner.ref.includes('#'))&&['person','place','office','work','institution'].includes(inner.kind);
+  if(inner)s=`<span class="m k-${inner.kind}${none?' no':''}" data-m="${inner.id}">${s}</span>`;if(ev)s=`<span class="ev" data-m="${ev.id}">${s}</span>`;h+=s+' ';i=j}
+ return h}
+function rels(){const r=cur.relations||[];if(!r.length)return'<p class="q">関係はありません。</p>';
+ const a=r.map(x=>{const t=REL[x.subtype]||x.subtype,A=x.active==cur.id,P=x.passive==cur.id,o=A?x.passive:x.active,sym=['relative','brother','sister','spouse','cousin','companion','colleague','rival','brother-in-law','other','possible_identity'].includes(x.subtype);
+  const say=P?`伝主の${t}`:A?(sym?`伝主と${t}`:`伝主が、この人の${t}`):`${who(x.active)} は ${who(x.passive)} の${t}`;
+  return[P||A?0:1,`<tr data-m="${E(M(o)?o:'')}"><td>${P||A?who(o):'<span class="q">ほかの人どうし</span>'}</td><td>${x.polarity=='negative'?'<span class="w">否定</span> ':''}${say}${cert(x.cert)}${x.trigger=='rule'?' <span class="q">系譜から</span>':''}${x.phrase?`<br><span class="q">本文の語</span> ${ar(x.phrase)}`:''}${x.methods?`<br><span class="q">学び方</span> ${x.methods.map(refname).join('、')}`:''}${x.note?`<br><span class="q">${E(x.note.ja||x.note.en||x.note)}</span>`:''}</td><td>${P||A?refname(refOf(o)):''}${P||A?cert(M(o)?.cert):''}</td></tr>`]});
+ return'<table><tr><th>本文での呼び名</th><th>関係</th><th>誰か</th></tr>'+a.sort((x,y)=>x[0]-y[0]).map(x=>x[1]).join('')+'</table>'}
+const vital=(k,l)=>{const v=cur[k];if(!v)return'';const d=v.date||{};return`<tr data-m="${E(v.mention||'')}"><td>${l}</td><td>${val(d)}${d.month_mention?' '+ar(M(d.month_mention)?.quote):''}${cert(d.cert)}</td><td>${quotes(v.places)}</td></tr>`};
+function show(id,push){cur=by.get(id);if(!cur)return;document.body.classList.add('open');const L=cur,ps=L.m.filter(m=>m.kind=='person');
+ const sec=(t,n,h)=>n?`<h2>${t} <small>${n}</small></h2>${h}`:'';
+ $('life').innerHTML=`<div class="top"><button id="back">一覧へ</button><b>${E(L.id)}</b><span class="q">${{prod_001:'本番001',prod_002:'本番002（校閲の直し前）',trial:'試行の伝記'}[L.set]}${L.ref?'・転送の項':''}</span><span class="sp"></span><button data-step="-1">前の伝記</button><button data-step="1">次の伝記</button></div>
+ <div id="card" hidden></div><div id="text">${text()}</div><div class="key">${['person','place','office','institution','work','year'].map(k=>`<span class="k-${k}">${k=='year'?'年・月日・年齢':KIND[k]}</span>`).join('')}<span>点線の下線：出来事・人物評</span><span>破線：番号なし</span></div>
+ ${L.tr?`<h2>訳文</h2><p>${E(L.tr.ja||L.tr.en||'')}</p>`:''}
+ <h2>関係 <small>${(L.relations||[]).length}</small></h2>${rels()}
+ ${L.birth||L.death?`<h2>生没</h2><table><tr><th></th><th>時</th><th>場所</th></tr>${vital('birth','生')}${vital('death','没')}</table>`:''}
+ ${sec('人物の言及',ps.length,'<table><tr><th>本文</th><th>誰か</th></tr>'+ps.map(m=>`<tr data-m="${m.id}"><td>${ar(m.quote)}</td><td>${m.speaker?'<span class="q">語り手</span> ':''}${m.ref==L.id?'<b>伝主</b>':refname(m.ref)}${cert(m.cert)}</td></tr>`).join('')+'</table>')}
+ ${sec('官職・生業',(L.states||[]).length,'<table><tr><th>本文</th><th>典拠表</th><th>場所・時</th></tr>'+(L.states||[]).map(s=>`<tr data-m="${s.mention}"><td>${ar(M(s.mention)?.quote)}</td><td>${refname(M(s.mention)?.ref)||'<span class="q">番号なし</span>'}${s.holder?`<br><span class="q">持ち主</span> ${quotes(s.holder)}`:''}</td><td>${[quotes(s.places),quotes(s.orgs),(s.dates||[]).map(val).filter(Boolean).join('、')].filter(Boolean).join('、')}</td></tr>`).join('')+'</table>')}
+ ${sec('出来事',(L.events||[]).length,'<table><tr><th>種類</th><th>本文</th><th>時</th></tr>'+(L.events||[]).map(s=>`<tr data-m="${s.mention}"><td>${EV[s.type]||E(s.type)}${s.polarity=='negative'?' <span class="w">否定</span>':''}</td><td>${ar(M(s.mention)?.quote)}</td><td>${val(s.date)}</td></tr>`).join('')+'</table>')}
+ ${sec('典拠への言及',(L.sources||[]).length,'<table>'+(L.sources||[]).map(s=>`<tr data-m="${E((s.persons||s.works||[])[0]?.mention||'')}"><td>${quotes(s.persons)}</td><td>${quotes(s.works)}${s.polarity=='negative'?' <span class="w">記していない</span>':''}</td></tr>`).join('')+'</table>')}
+ ${sec('注記',(L.notes||[]).filter(n=>n.type=='review').length,(L.notes||[]).filter(n=>n.type=='review').map(n=>`<p>${n.for&&M(n.for)?ar(M(n.for).quote)+'：':''}${E(n.text)}</p>`).join(''))}`;
+ $('life').scrollTop=0;if(innerWidth<=800)scrollTo(0,0);for(const b of $('list').children)b.classList.toggle('on',b.dataset.id==id);if(push!==false)history.replaceState(null,'','#'+id)}
+function pick(i){const m=M(i);if(!m)return;const c=$('card'),r=m.ref,n=N[r],p=r&&local(r);for(const x of $('text').querySelectorAll('.on'))x.classList.remove('on');for(const x of $('text').querySelectorAll(`[data-m="${CSS.escape(i)}"]`))x.classList.add('on');
+ const rs=(cur.relations||[]).filter(x=>x.active==i||x.passive==i).map(x=>`${who(x.active)} は ${who(x.passive)} の${REL[x.subtype]||E(x.subtype)}`);
+ c.innerHTML=`<p><b>${KIND[m.kind]}</b> ${ar(m.quote)}${cert(m.cert)} <button class="go" id="shut">閉じる</button></p>${m.value?`<p>${val(m.value)}</p>`:''}${r==cur.id?'<p>伝主</p>':r?`<p>${p?'番号なし：'+(ST[p.status]||''):refname(r)}${n?.[1]?' '+E(n[1]):''}</p>`:''}${rs.length?`<p>${rs.join('<br>')}</p>`:''}${n?.[2]&&r!=cur.id?`<p class="q">この人の本伝の冒頭</p><div class="hd" lang="ar">${E(n[2])}${n[2].length>=420?' …':''}</div>`:''}`;c.hidden=false}
+function list(){const q=$('q').value.trim(),s=$('set').value,o=$('sort').value,n=x=>x.replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/[ً-ْـ]/g,''),k=n(q).toLowerCase();
+ const a=R.filter(r=>(!s||r.set==s)&&(!k||r.id.toLowerCase().includes(k)||(r.t??=n(r.w.join(' '))).includes(k)));if(o!='id')a.sort((x,y)=>y[o]-x[o]);
+ $('n').textContent=`${a.length}件`;$('list').innerHTML=a.map(r=>`<button data-id="${E(r.id)}" class="${cur?.id==r.id?'on':''}"><span class="q">${E(r.id.slice(5))}　関係${(r.relations||[]).length}${r.low?`・確度中低${r.low}`:''}</span><span lang="ar">${E(r.name)}</span></button>`).join('');return a}
+document.addEventListener('click',e=>{const t=e.target,g=t.closest('[data-id]'),s=t.closest('[data-step]'),m=t.closest('[data-m]');
+ if(t.id=='shut'){$('card').hidden=true;return}if(t.id=='back'){document.body.classList.remove('open');return}if(g)return show(g.dataset.id);
+ if(s){const a=[...$('list').children].map(b=>b.dataset.id),i=a.indexOf(cur.id)+ +s.dataset.step;if(a[i]){show(a[i]);$('list').children[i].scrollIntoView({block:'nearest'})}return}if(m?.dataset.m)pick(m.dataset.m)});
+for(const i of['q','set','sort'])$(i).addEventListener('input',list);addEventListener('hashchange',()=>show(location.hash.slice(1),false));
+Promise.all(['records.json','names.json'].map(f=>fetch(f).then(r=>{if(!r.ok)throw r.status;return r.json()}))).then(([r,n])=>{R=r;by=new Map(r.map(x=>[x.id,x]));N=Object.fromEntries(n.map(([k,...v])=>[k,v]));
+ const c=s=>r.filter(x=>x.set==s).length;$('note').textContent=`本番001 ${c('prod_001')}件・本番002 ${c('prod_002')}件・試行 ${c('trial')}件。見るだけの画面で、書き込みはできません。`;const a=list(),h=location.hash.slice(1);if(by.has(h)||innerWidth>800)show(by.has(h)?h:a.find(x=>x.set=='prod_001').id,false)}).catch(e=>{$('n').textContent='データを読み込めませんでした。頁を開き直してください。'});
+}
+</script></body></html>
