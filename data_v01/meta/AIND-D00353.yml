@@ -1,0 +1,159 @@
+schema: aind-yaml/0.1
+id: AIND-D00353
+source:
+  uid: '435339395836'
+sex: M
+name:
+  full: إبراهيم بن يوسف بن عيسى الفرنوي ثم القاهري
+death:
+  id: d
+  date:
+    notBefore: 871
+    notAfter: 874
+    century: assumed
+  mention: m8
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m1
+  passive: AIND-D00353
+  phrase: كتب
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00353
+  passive: m4
+  phrase: انتفع
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00353
+  passive: m5
+  phrase: انتفع
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00353
+  passive: m6
+  phrase: انتفع
+- id: r5
+  type: kin
+  subtype: paternal_uncle
+  active: AIND-D00353
+  passive: m10
+- id: r6
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00353
+  passive: m10
+  phrase: كتب
+- id: r7
+  type: kin
+  subtype: father
+  active: AIND-D00353#p1
+  passive: AIND-D00353
+  phrase: يوسف بن عيسى
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m3
+events:
+- id: e1
+  type: other
+  mention: m9
+- id: e2
+  type: travel
+  mention: m11
+  places:
+  - mention: m12
+assessments:
+- id: v1
+  mention: m2
+- id: v2
+  mention: m7
+persons:
+- id: p1
+  label: يوسف بن عيسى
+  for:
+  - r7
+  status: heading
+mentions:
+- id: m1
+  kind: person
+  quote: الزين ابن الصائغ
+  norm: الزين ابن الصاءغ
+  ref: AIND-D03828
+- id: m2
+  kind: assessment
+  quote: وبرع
+- id: m3
+  kind: office
+  quote: للتكسب
+  norm: التكسب
+  ref: TMP-O-00299
+  cert: low
+- id: m4
+  kind: person
+  quote: يسن الجلالي
+  ref: AIND-D10200
+- id: m5
+  kind: person
+  quote: الجلال عبد الله الهيثمي
+  ref: AIND-D04506
+  cert: medium
+- id: m6
+  kind: person
+  quote: يحيى بن يشبك الفقيه
+  norm: يحيي بن يشبك الفقيه
+  ref: AIND-D10334
+- id: m7
+  kind: assessment
+  quote: وكان خيرا مبارك التعليم
+- id: m8
+  kind: year
+  quote: بعيد السبعين قبل سنة خمس وسبعين
+  value:
+    notBefore: 871
+    notAfter: 874
+    century: assumed
+- id: m9
+  kind: event
+  quote: وقد كف
+- id: m10
+  kind: person
+  quote: محمد بن علي الفرنوي
+  ref: AIND-D08246
+- id: m11
+  kind: event
+  quote: نزيل الحسينية
+- id: m12
+  kind: place
+  quote: الحسينية
+  ref: TMP-L-00007
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:24:58+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m4
+      - m6
+      - m10
+      open:
+      - m5
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

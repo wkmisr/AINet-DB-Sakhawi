@@ -1,0 +1,246 @@
+schema: aind-yaml/0.1
+id: AIND-D00542
+source:
+  uid: '168220951701'
+sex: M
+name:
+  full: أحمد بن إسماعيل بن إبراهيم بن الشيخ جمعة البحيري الأصل القاهري المصرف بباب سكة الجمالي حين حسبته وقبلها
+death:
+  id: d
+  date:
+    month_mention: m19
+    ah: 898-05
+    century: assumed
+  mention: m20
+  persons:
+  - mention: m22
+    role: buried_near
+persons:
+- id: p1
+  label: جمعة
+  for:
+  - m5
+  status: not_found
+- id: p2
+  label: أبيه
+  for:
+  - m9
+  status: not_found
+- id: p3
+  label: فأبوه
+  for:
+  - m11
+  status: not_found
+- id: p4
+  label: أبيه
+  for:
+  - m22
+  status: not_found
+relations:
+- id: r1
+  type: social
+  subtype: patron
+  active: m2
+  passive: AIND-D00542
+- id: r2
+  type: kin
+  subtype: grandfather
+  active: m5
+  passive: AIND-D00542
+- id: r3
+  type: kin
+  subtype: father
+  active: m9
+  passive: AIND-D00542
+- id: r4
+  type: social
+  subtype: patron
+  active: m10
+  passive: AIND-D00542
+- id: r5
+  type: social
+  subtype: patron
+  active: m10
+  passive: m11
+- id: r6
+  type: social
+  subtype: companion
+  active: AIND-D00542
+  passive: m10
+  phrase: سافر
+states:
+- id: s1
+  type: office
+  mention: m3
+  holder:
+  - mention: m2
+- id: s2
+  type: office
+  mention: m12
+  persons:
+  - mention: m10
+    role: served
+  holder:
+  - mention: m11
+- id: s3
+  type: office
+  mention: m13
+  persons:
+  - mention: m10
+    role: served
+- id: s4
+  type: office
+  mention: m18
+  persons:
+  - mention: m17
+    role: served
+events:
+- id: e1
+  type: other
+  mention: m8
+- id: e2
+  type: travel
+  mention: m14
+  places:
+  - mention: m15
+- id: e3
+  type: travel
+  mention: m16
+assessments:
+- id: v1
+  mention: m4
+- id: v2
+  mention: m23
+notes:
+- type: review
+  for: m2
+  lang: ja
+  text: «سكة الجمالي» は «يشبك الجمالي» の誤りとみる
+mentions:
+- id: m2
+  kind: person
+  quote: سكة الجمالي
+  ref: AIND-D10367
+  cert: medium
+- id: m3
+  kind: office
+  quote: حسبته
+  ref: TMP-O-00055
+- id: m4
+  kind: assessment
+  quote: وكان المشار إليه في الحسبة
+  norm: وكان المشار اليه في الحسبة
+- id: m5
+  kind: person
+  quote: جمعة
+  ref: AIND-D00542#p1
+- id: m6
+  kind: institution
+  quote: ضريح
+- id: m7
+  kind: place
+  quote: بدمشق
+  norm: دمشق
+  ref: gn:170654
+- id: m8
+  kind: event
+  quote: وكان أعور العين اليسرى من جدري كان عرض له وهو صغير
+  norm: وكان اعور العين اليسري من جدري كان عرض له وهو صغير
+- id: m9
+  kind: person
+  quote: أبيه
+  norm: ابيه
+  ref: AIND-D00542#p2
+- id: m10
+  kind: person
+  quote: قائم التاجر الأتابكي
+  norm: قاءم التاجر الاتابكي
+  ref: AIND-D06303
+- id: m11
+  kind: person
+  quote: فأبوه
+  norm: ابوه
+  ref: AIND-D00542#p3
+- id: m12
+  kind: office
+  quote: مهتاره
+  ref: TMP-O-00071
+- id: m13
+  kind: office
+  quote: طشتخانته
+  cert: low
+- id: m14
+  kind: event
+  quote: وسافر معه للروم
+- id: m15
+  kind: place
+  quote: للروم
+  norm: الروم
+  ref: TMP-L-00038
+- id: m16
+  kind: event
+  quote: ثم مع غيره من الأمراء وغيرهم في الثانية بحيث طاف الأماكن
+  norm: ثم مع غيره من الامراء وغيرهم في الثانية بحيث طاف الاماكن
+- id: m17
+  kind: person
+  quote: المشار إليه
+  norm: المشار اليه
+  ref: AIND-D10367
+  cert: medium
+- id: m18
+  kind: office
+  quote: بردداره
+  ref: TMP-O-00372
+- id: m19
+  kind: month
+  quote: جمادى الأولى
+  norm: جمادي الاولي
+  value:
+    m: 5
+- id: m20
+  kind: year
+  quote: سنة ثمان وتسعين
+  value:
+    ah: 898
+    century: assumed
+- id: m21
+  kind: age
+  quote: بضع وسبعين
+  cert: low
+  value:
+    years: 70
+- id: m22
+  kind: person
+  quote: أبيه
+  norm: ابيه
+  ref: AIND-D00542#p4
+- id: m23
+  kind: assessment
+  quote: وكان عاميا محضا
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:24:58+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m5
+      - m9
+      - m10
+      - m11
+      - m22
+      open:
+      - m2
+      - m17
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

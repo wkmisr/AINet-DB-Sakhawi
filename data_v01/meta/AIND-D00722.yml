@@ -1,0 +1,249 @@
+schema: aind-yaml/0.1
+id: AIND-D00722
+source:
+  uid: '915734005254'
+sex: M
+name:
+  full: أحمد بن داود بن سليمان بن صلاح بن إسماعيل الشهاب البيجوري ثم القاهري الأزهري الشافعي
+birth:
+  id: b
+  places:
+  - mention: m1
+  date:
+    ah: 845
+  mention: m2
+persons:
+- id: p1
+  label: الجوهري
+  for:
+  - m14
+  status: undetermined
+- id: p2
+  label: الشهاب العمري
+  for:
+  - m20
+  status: undetermined
+- id: p3
+  label: داود بن سليمان بن صلاح بن إسماعيل
+  for:
+  - r11
+  status: heading
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m11
+  passive: AIND-D00722
+  methods:
+  - TMP-S-00014
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m13
+  passive: AIND-D00722
+  methods:
+  - TMP-S-00014
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: m14
+  passive: AIND-D00722
+  phrase: الحضور
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: m15
+  passive: AIND-D00722
+  phrase: الحضور
+- id: r5
+  type: scholarly
+  subtype: teacher
+  active: m16
+  passive: AIND-D00722
+  phrase: الحضور
+- id: r6
+  type: scholarly
+  subtype: teacher
+  active: m17
+  passive: AIND-D00722
+  methods:
+  - TMP-S-00025
+- id: r7
+  type: scholarly
+  subtype: teacher
+  active: m18
+  passive: AIND-D00722
+  methods:
+  - TMP-S-00025
+- id: r8
+  type: scholarly
+  subtype: teacher
+  active: m19
+  passive: AIND-D00722
+  methods:
+  - TMP-S-00028
+- id: r9
+  type: scholarly
+  subtype: teacher
+  active: m20
+  passive: AIND-D00722
+  methods:
+  - TMP-S-00028
+- id: r10
+  type: scholarly
+  subtype: teacher
+  active: m21
+  passive: AIND-D00722
+  methods:
+  - TMP-S-00028
+- id: r11
+  type: kin
+  subtype: father
+  active: AIND-D00722#p3
+  passive: AIND-D00722
+  phrase: داود بن سليمان بن صلاح بن إسماعيل
+  trigger: rule
+events:
+- id: e1
+  type: travel
+  mention: m3
+  places:
+  - mention: m4
+- id: e2
+  type: learning
+  mention: m5
+  works:
+  - mention: m6
+  - mention: m7
+  - mention: m8
+  - mention: m9
+- id: e3
+  type: learning
+  mention: m10
+notes:
+- type: left_out
+  text: «وأخي» (item 12) is not kept as a person mention
+- type: left_out
+  text: «والشهاب» (item 22) is not kept as a person mention
+mentions:
+- id: m1
+  kind: place
+  quote: بالبيجور
+  norm: البيجور
+- id: m2
+  kind: year
+  quote: سنة خمس وأربعين وثمانمائة
+  norm: سنة خمس واربعين وثمانماءة
+  value:
+    ah: 845
+- id: m3
+  kind: event
+  quote: وقدم القاهرة
+- id: m4
+  kind: place
+  quote: القاهرة
+  ref: gn:360630
+- id: m5
+  kind: event
+  quote: فحفظ القرآن والمنهاجين والألفيتين ويقول العبد
+  norm: فحفظ القران والمنهاجين والالفيتين ويقول العبد
+- id: m6
+  kind: work
+  quote: القرآن
+  norm: القران
+  ref: TMP-T-00095
+- id: m7
+  kind: work
+  quote: والمنهاجين
+  norm: المنهاجين
+- id: m8
+  kind: work
+  quote: والألفيتين
+  norm: الالفيتين
+- id: m9
+  kind: work
+  quote: يقول العبد
+- id: m10
+  kind: event
+  quote: وعرض على خلق
+  norm: وعرض علي خلق
+- id: m11
+  kind: person
+  quote: الشرف عبد الحق السنباطي
+  ref: AIND-D03521
+- id: m13
+  kind: person
+  quote: أبي بكر
+  norm: ابو بكر
+  ref: AIND-D10729
+- id: m14
+  kind: person
+  quote: الجوهري
+  ref: AIND-D00722#p1
+- id: m15
+  kind: person
+  quote: والزين السنتاوي
+  norm: الزين السنتاوي
+  ref: AIND-D03745
+- id: m16
+  kind: person
+  quote: والطنتدائي الضرير
+  norm: الطنتداءي الضرير
+  ref: AIND-D08405
+  cert: medium
+- id: m17
+  kind: person
+  quote: الشرف موسى البرمكيني
+  norm: الشرف موسي البرمكيني
+  ref: AIND-D10043
+- id: m18
+  kind: person
+  quote: الزين زكريا
+  ref: AIND-D03042
+  cert: medium
+- id: m19
+  kind: person
+  quote: العبادي
+  ref: AIND-D05841
+  cert: medium
+- id: m20
+  kind: person
+  quote: الشهاب العمري
+  ref: AIND-D00722#p2
+- id: m21
+  kind: person
+  quote: والبدر المارداني
+  norm: البدر المارداني
+  ref: AIND-D08638
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:51:43+00:00'
+    commit: fdf92543bd0705948142cac758d3837c08d18df5
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m11
+      - m13
+      - m15
+      - m18
+      - m19
+      - m21
+      open:
+      - m12
+      - m14
+      - m16
+      - m17
+      - m20
+      - m22
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

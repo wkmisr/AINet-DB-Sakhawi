@@ -1,0 +1,247 @@
+schema: aind-yaml/0.1
+id: AIND-D00564
+source:
+  uid: '186566837449'
+sex: M
+name:
+  full: أحمد بن إينال العلائي الظاهري برقوق والد محمد الآتي
+birth:
+  id: b
+  date:
+    ah: 811
+  mention: m3
+death:
+  id: d
+  date:
+    month_mention: m21
+    weekday: sun
+    ah: 886-01-09
+    century: assumed
+  mention: m22
+persons:
+- id: p1
+  label: مخدومه
+  for:
+  - m16
+  status: undetermined
+- id: p2
+  label: أبيه
+  for:
+  - m17
+  status: undetermined
+relations:
+- id: r1
+  type: social
+  subtype: patron
+  active: m1
+  passive: m17
+- id: r2
+  type: kin
+  subtype: son
+  active: m2
+  passive: AIND-D00564
+- id: r3
+  type: social
+  subtype: patron
+  active: m11
+  passive: AIND-D00564
+  phrase: خدم
+- id: r4
+  type: kin
+  subtype: father
+  active: m17
+  passive: AIND-D00564
+- id: r5
+  type: social
+  subtype: colleague
+  active: m17
+  passive: m15
+  phrase: خجداشيته
+- id: r6
+  type: social
+  subtype: other
+  active: m15
+  passive: AIND-D00564
+  phrase: الإحسان
+states:
+- id: s1
+  type: office
+  mention: m12
+  persons:
+  - mention: m11
+    role: served
+events:
+- id: e1
+  type: learning
+  mention: m4
+  works:
+  - mention: m5
+- id: e2
+  type: learning
+  mention: m8
+  works:
+  - mention: m9
+- id: e3
+  type: other
+  mention: m10
+  persons:
+  - mention: m11
+- id: e4
+  type: other
+  mention: m13
+- id: e5
+  type: other
+  mention: m14
+  polarity: negative
+  persons:
+  - mention: m15
+  - mention: m16
+  - mention: m17
+- id: e6
+  type: travel
+  mention: m18
+- id: e7
+  type: other
+  mention: m19
+assessments:
+- id: v1
+  mention: m20
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m7
+mentions:
+- id: m1
+  kind: person
+  quote: برقوق
+  ref: AIND-D02178
+- id: m2
+  kind: person
+  quote: محمد
+  ref: AIND-D06621
+- id: m3
+  kind: year
+  quote: سنة إحدى عشرة وثمانمائة
+  norm: سنة احدي عشرة وثمانماءة
+  value:
+    ah: 811
+- id: m4
+  kind: event
+  quote: وقرأ في القرآن
+  norm: وقرا في القران
+- id: m5
+  kind: work
+  quote: القرآن
+  norm: القران
+  ref: TMP-T-00095
+- id: m6
+  kind: person
+  quote: لي
+  ref: AIND-D07578
+- id: m7
+  kind: person
+  quote: ولده
+  ref: AIND-D06621
+- id: m8
+  kind: event
+  quote: يحفظ تحفة الملوك
+  speaker: quoted
+  by: m7
+- id: m9
+  kind: work
+  quote: تحفة الملوك
+  speaker: quoted
+  by: m7
+- id: m10
+  kind: event
+  quote: وخدم عند قايتباي الجركسي وأدارا
+  norm: وخدم عند قايتباي الجركسي وادارا
+- id: m11
+  kind: person
+  quote: قايتباي الجركسي
+  ref: AIND-D06305
+- id: m12
+  kind: office
+  quote: وأدارا
+  norm: وادارا
+  cert: low
+- id: m13
+  kind: event
+  quote: فحصل
+  cert: low
+- id: m14
+  kind: event
+  quote: ولم يتعرض الأشرف إينال له بعد انقضاء دولة مخدومه لكون أبيه من خجداشيته
+  norm: ولم يتعرض الاشرف اينال له بعد انقضاء دولة مخدومه لكون ابيه من خجداشيته
+- id: m15
+  kind: person
+  quote: الأشرف إينال
+  norm: الاشرف اينال
+  ref: AIND-D02110
+- id: m16
+  kind: person
+  quote: مخدومه
+  ref: AIND-D00564#p1
+- id: m17
+  kind: person
+  quote: أبيه
+  norm: ابيه
+  ref: AIND-D00564#p2
+- id: m18
+  kind: event
+  quote: وحج
+- id: m19
+  kind: event
+  quote: وانعزل ببيته
+- id: m20
+  kind: assessment
+  quote: على خير وستر وبر للفقراء
+  norm: علي خير وستر وبر للفقراء
+- id: m21
+  kind: month
+  quote: يوم الأحد تاسع المحرم
+  norm: يوم الاحد تاسع المحرم
+  value:
+    m: 1
+    d: 9
+    weekday: sun
+- id: m22
+  kind: year
+  quote: سنة ست وثمانين
+  value:
+    ah: 886
+    century: assumed
+- id: m23
+  kind: month
+  quote: يوم عاشوراء
+  value:
+    m: 1
+    d: 10
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:25:01+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m2
+      - m7
+      - m11
+      - m15
+      open:
+      - m16
+      - m17
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

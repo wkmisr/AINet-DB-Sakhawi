@@ -1,0 +1,142 @@
+schema: aind-yaml/0.1
+id: AIND-D00519
+source:
+  uid: '476661679200'
+sex: M
+name:
+  full: أحمد بن أحمد بن محمد بن هلال الشهاب الأزدي الشنوي المزي الشافعي
+birth:
+  id: b
+  date:
+    month_mention: m1
+    ah: 775-07-01
+  mention: m2
+death:
+  id: d
+  date:
+    ah: 858
+    century: assumed
+  mention: m8
+persons:
+- id: p1
+  label: فأبوه
+  for:
+  - m10
+  status: not_found
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m3
+  passive: AIND-D00519
+  methods:
+  - TMP-S-00003
+  note:
+    ja: 伝主の言い分。著者は信じていない（«ويقال أنه سمع … ولكن لم نقف على ما نعتمده في ذلك»）
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m5
+  passive: AIND-D00519
+  methods:
+  - TMP-S-00003
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00519
+  passive: m6
+  methods:
+  - TMP-S-00004
+- id: r4
+  type: kin
+  subtype: father
+  active: m10
+  passive: AIND-D00519
+mentions:
+- id: m1
+  kind: month
+  quote: ليلة مستهل رجب
+  value:
+    m: 7
+    d: 1
+- id: m2
+  kind: year
+  quote: سنة خمس وسبعين وسبعمائة
+  norm: سنة خمس وسبعين وسبعماءة
+  value:
+    ah: 775
+- id: m3
+  kind: person
+  quote: ابن أميلة
+  norm: ابن اميلة
+  ref: TMP-P-000125
+  cert: medium
+- id: m4
+  kind: place
+  quote: بمكة
+  norm: مكة
+  ref: gn:104515
+- id: m5
+  kind: person
+  quote: الزين المراغي
+  ref: AIND-D10690
+- id: m6
+  kind: person
+  quote: ابني
+  ref: AIND-D01348
+  cert: medium
+- id: m7
+  kind: year
+  quote: بسنة ست وخمسين
+  value:
+    ah: 856
+    century: assumed
+- id: m8
+  kind: year
+  quote: سنة ثمان وخمسين
+  value:
+    ah: 858
+    century: assumed
+- id: m9
+  kind: person
+  quote: أحمد بن هلال الحلبي
+  norm: احمد بن هلال الحلبي
+  ref: AIND-D01684
+- id: m10
+  kind: person
+  quote: فأبوه
+  norm: ابوه
+  ref: AIND-D00519#p1
+- id: m11
+  kind: year
+  quote: المائة الثامنة
+  norm: الماءة الثامنة
+  cert: low
+  value:
+    notBefore: 701
+    notAfter: 800
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:24:58+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m3
+      - m9
+      - m10
+      open:
+      - m5
+      - m6
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

@@ -1,0 +1,227 @@
+schema: aind-yaml/0.1
+id: AIND-D00615
+source:
+  uid: '306972722482'
+sex: M
+name:
+  full: أحمد بن أبي بكر بن محمد بن العماد الشهاب الحموي الحنبلي
+death:
+  id: d
+  date:
+    ah: 888
+    century: assumed
+  mention: m20
+persons:
+- id: p1
+  label: القاضي
+  for:
+  - m19
+  status: undetermined
+- id: p2
+  label: أبي بكر بن محمد بن العماد
+  for:
+  - r7
+  status: heading
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m4
+  passive: AIND-D00615
+  methods:
+  - TMP-S-00008
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m5
+  passive: AIND-D00615
+  methods:
+  - TMP-S-00008
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: m6
+  passive: AIND-D00615
+  methods:
+  - TMP-S-00003
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: m12
+  passive: AIND-D00615
+  methods:
+  - TMP-S-00008
+- id: r5
+  type: scholarly
+  subtype: teacher
+  active: m13
+  passive: AIND-D00615
+  methods:
+  - TMP-S-00008
+- id: r6
+  type: social
+  subtype: rival
+  active: m19
+  passive: AIND-D00615
+  phrase: نافر
+- id: r7
+  type: kin
+  subtype: father
+  active: AIND-D00615#p2
+  passive: AIND-D00615
+  phrase: أبي بكر بن محمد بن العماد
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m17
+events:
+- id: e1
+  type: travel
+  mention: m1
+  places:
+  - mention: m2
+- id: e2
+  type: learning
+  mention: m3
+- id: e3
+  type: learning
+  mention: m7
+  orgs:
+  - mention: m9
+  works:
+  - mention: m8
+- id: e4
+  type: travel
+  mention: m10
+  places:
+  - mention: m11
+- id: e5
+  type: travel
+  mention: m15
+  places:
+  - mention: m16
+assessments:
+- id: v1
+  mention: m14
+- id: v2
+  mention: m18
+notes:
+- type: review
+  for: m6
+  lang: ja
+  text: 本伝 D04230 の敬称は «مجير الدين»。刊本の «محيي الدين» はその誤りとみる
+mentions:
+- id: m1
+  kind: event
+  quote: قدم القاهرة شابا
+- id: m2
+  kind: place
+  quote: القاهرة
+  ref: gn:360630
+- id: m3
+  kind: event
+  quote: فعرض كتبه
+- id: m4
+  kind: person
+  quote: الجمال بن هشام
+  ref: AIND-D04594
+- id: m5
+  kind: person
+  quote: العز الحنبلي
+  ref: AIND-D00462
+  cert: medium
+- id: m6
+  kind: person
+  quote: محيي الدين بن الذهبي
+  ref: AIND-D04230
+  cert: medium
+- id: m7
+  kind: event
+  quote: ومما سمعه في البخاري بالظاهرية
+- id: m8
+  kind: work
+  quote: البخاري
+  ref: wd:Q1023470
+- id: m9
+  kind: institution
+  quote: بالظاهرية
+  norm: الظاهرية
+  ref: wd:Q23975647
+- id: m10
+  kind: event
+  quote: ودخل دمشق
+- id: m11
+  kind: place
+  quote: دمشق
+  ref: gn:170654
+- id: m12
+  kind: person
+  quote: البرهان بن مفلح
+  ref: AIND-D00281
+- id: m13
+  kind: person
+  quote: التقي بن قندس
+  ref: AIND-D10643
+  cert: medium
+- id: m14
+  kind: assessment
+  quote: وتميز في الحفظ يسيرا
+- id: m15
+  kind: event
+  quote: وقدم القاهرة الأيام السعدية
+  norm: وقدم القاهرة الايام السعدية
+- id: m16
+  kind: place
+  quote: القاهرة
+  ref: gn:360630
+- id: m17
+  kind: office
+  quote: بالشهادة
+  norm: الشهادة
+  ref: TMP-O-00050
+- id: m18
+  kind: assessment
+  quote: وكان مع يبسه وجموده عديم التدبير بل هو إلى الحمق أقرب
+  norm: وكان مع يبسه وجموده عديم التدبير بل هو الي الحمق اقرب
+- id: m19
+  kind: person
+  quote: القاضي
+  ref: AIND-D00615#p1
+- id: m20
+  kind: year
+  quote: قريبا من سنة ثمان وثمانين
+  value:
+    ah: 888
+    century: assumed
+- id: m21
+  kind: age
+  quote: قارب الخمسين
+  value:
+    years: 50
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:25:12+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m4
+      - m6
+      - m12
+      - m13
+      open:
+      - m5
+      - m19
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

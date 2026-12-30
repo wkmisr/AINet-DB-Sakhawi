@@ -1,0 +1,155 @@
+schema: aind-yaml/0.1
+id: AIND-D00333
+source:
+  uid: '521146467040'
+sex: M
+name:
+  full: إبراهيم بن مخاطة سعد الدين أخو الشرف موسى وعم إبراهيم الآتيين
+death:
+  id: d
+  date:
+    month_mention: m7
+    ah: 877-12
+    century: assumed
+  mention: m8
+persons:
+- id: p1
+  label: الشرف موسى
+  for:
+  - m1
+  status: not_found
+- id: p2
+  label: مخاطة
+  for:
+  - r7
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: brother
+  active: m1
+  passive: AIND-D00333
+- id: r2
+  type: kin
+  subtype: paternal_uncle
+  active: AIND-D00333
+  passive: m2
+- id: r3
+  type: kin
+  subtype: father-in-law
+  active: m5
+  passive: AIND-D00333
+- id: r4
+  type: kin
+  subtype: spouse
+  active: m6
+  passive: AIND-D00333
+- id: r5
+  type: kin
+  subtype: daughter
+  active: m6
+  passive: m5
+- id: r6
+  type: kin
+  subtype: son
+  active: m10
+  passive: AIND-D00333
+- id: r7
+  type: kin
+  subtype: father
+  active: AIND-D00333#p2
+  passive: AIND-D00333
+  phrase: مخاطة
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m3
+- id: s2
+  type: office
+  mention: m4
+events:
+- id: e1
+  type: other
+  mention: m9
+  persons:
+  - mention: m10
+notes:
+- type: review
+  for: m1
+  lang: ja
+  text: 兄弟二人をまとめた索引の項 AIND-D12718 の一人目
+mentions:
+- id: m1
+  kind: person
+  quote: الشرف موسى
+  norm: الشرف موسي
+  ref: AIND-D00333#p1
+- id: m2
+  kind: person
+  quote: إبراهيم
+  norm: ابراهيم
+  ref: AIND-D00340
+- id: m3
+  kind: office
+  quote: كتاب المماليك
+  ref: TMP-O-00028
+- id: m4
+  kind: office
+  quote: مباشرات
+- id: m5
+  kind: person
+  quote: سعد الدين إبراهيم بن الجيعان
+  norm: سعد الدين ابراهيم بن الجيعان
+  ref: AIND-D00151
+- id: m6
+  kind: person
+  quote: ابنته
+  ref: AIND-D13194
+  cert: medium
+- id: m7
+  kind: month
+  quote: ذي الحجة
+  norm: ذو الحجة
+  value:
+    m: 12
+- id: m8
+  kind: year
+  quote: سنة سبع وسبعين
+  value:
+    ah: 877
+    century: assumed
+- id: m9
+  kind: event
+  quote: أثكل ولده أحمد الآتي
+  norm: اثكل ولده احمد الاتي
+- id: m10
+  kind: person
+  quote: أحمد
+  norm: احمد
+  ref: AIND-D00459
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:24:58+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m5
+      - m6
+      - m10
+      open:
+      - m1
+      - m2
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

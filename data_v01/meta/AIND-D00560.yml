@@ -1,0 +1,204 @@
+schema: aind-yaml/0.1
+id: AIND-D00560
+source:
+  uid: '506596426935'
+sex: M
+name:
+  full: أحمد بن إسماعيل الشهاب الأبشيطي القاهري الشافعي الواعظ
+birth:
+  id: b
+  date:
+    ah: 760
+  mention: m2
+death:
+  id: d
+  date:
+    month_mention: m16
+    ah: 835-10
+    century: assumed
+  mention: m17
+relations:
+- id: r1
+  type: kin
+  subtype: relative
+  active: m4
+  passive: AIND-D00560
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m4
+  passive: AIND-D00560
+  phrase: لزم
+- id: r3
+  type: kin
+  subtype: father
+  active: AIND-D00560#p1
+  passive: AIND-D00560
+  phrase: إسماعيل
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m1
+- id: s2
+  type: office
+  mention: m5
+events:
+- id: e1
+  type: learning
+  mention: m3
+- id: e2
+  type: learning
+  mention: m6
+- id: e3
+  type: learning
+  mention: m14
+  orgs:
+  - mention: m15
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m19
+  works:
+  - mention: m20
+- id: c2
+  mention: null
+  persons:
+  - mention: m22
+  works:
+  - mention: m23
+notes:
+- type: left_out
+  text: «السهيلي» (item 9) is not kept as a person mention
+- type: left_out
+  text: «للعماد بن كثير» (item 11) is not kept as a person mention
+- type: left_out
+  text: «للواقدي» (item 13) is not kept as a person mention
+persons:
+- id: p1
+  label: إسماعيل
+  for:
+  - r3
+  status: heading
+mentions:
+- id: m1
+  kind: office
+  quote: الواعظ
+  ref: TMP-O-00080
+- id: m2
+  kind: year
+  quote: سنة ستين وسبعمائة تقريبا
+  norm: سنة ستين وسبعماءة تقريبا
+  value:
+    ah: 760
+- id: m3
+  kind: event
+  quote: تفقه قليلا
+- id: m4
+  kind: person
+  quote: الصدر الأبشيطي
+  norm: الصدر الابشيطي
+  ref: AIND-D03155
+- id: m5
+  kind: office
+  quote: وأدب
+  norm: وادب
+  ref: TMP-O-00029
+  cert: medium
+- id: m6
+  kind: event
+  quote: ولهج بالسيرة النبوية
+- id: m8
+  kind: work
+  quote: سيرة ابن إسحاق
+  norm: سيرة ابن اسحاق
+  ref: wd:Q112671686
+- id: m10
+  kind: work
+  quote: البداية
+  ref: TMP-T-00073
+- id: m12
+  kind: work
+  quote: المغازي
+- id: m14
+  kind: event
+  quote: وكان يتكلم على الناس في الجامع الأزهر
+  norm: وكان يتكلم علي الناس في الجامع الازهر
+- id: m15
+  kind: institution
+  quote: الجامع الأزهر
+  norm: الجامع الازهر
+  ref: wd:Q312342
+- id: m16
+  kind: month
+  quote: سلخ شوال
+  value:
+    m: 10
+- id: m17
+  kind: year
+  quote: سنة خمس وثلاثين
+  value:
+    ah: 835
+    century: assumed
+- id: m18
+  kind: age
+  quote: وقد جاز السبعين
+  value:
+    years: 70
+- id: m19
+  kind: person
+  quote: شيخنا
+  ref: AIND-D01068
+- id: m20
+  kind: work
+  quote: الأنباء
+  norm: الانباء
+  ref: TMP-T-00034
+- id: m21
+  kind: work
+  quote: والمعجم
+  norm: المعجم
+  ref: TMP-T-00104
+  cert: medium
+- id: m22
+  kind: person
+  quote: والمقريزي
+  norm: المقريزي
+  ref: AIND-D01026
+- id: m23
+  kind: work
+  quote: عقوده
+  ref: TMP-T-00122
+- id: m24
+  kind: person
+  quote: الشهاب الأبشيطي
+  norm: الشهاب الابشيطي
+  ref: AIND-D00546
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:25:01+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m4
+      - m9
+      - m11
+      - m13
+      - m19
+      - m22
+      - m24
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

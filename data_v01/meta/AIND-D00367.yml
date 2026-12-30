@@ -1,0 +1,66 @@
+schema: aind-yaml/0.1
+id: AIND-D00367
+source:
+  uid: '408068031253'
+sex: M
+name:
+  full: إبراهيم بن الجندي أحد مؤذني الركاب
+death:
+  id: d
+  date:
+    ah: 875
+    century: assumed
+  mention: m2
+states:
+- id: s1
+  type: office
+  mention: m1
+events:
+- id: e1
+  type: travel
+  mention: m3
+persons:
+- id: p1
+  label: الجندي أحد
+  for:
+  - r1
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: AIND-D00367#p1
+  passive: AIND-D00367
+  phrase: الجندي أحد
+  trigger: rule
+mentions:
+- id: m1
+  kind: office
+  quote: مؤذني الركاب
+  norm: مءذني الركاب
+  ref: wd:Q239718
+  cert: medium
+- id: m2
+  kind: year
+  quote: سنة خمس وسبعين
+  value:
+    ah: 875
+    century: assumed
+- id: m3
+  kind: event
+  quote: وكان صحبة العسكر
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:24:58+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

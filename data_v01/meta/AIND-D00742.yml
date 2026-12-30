@@ -1,0 +1,238 @@
+schema: aind-yaml/0.1
+id: AIND-D00742
+source:
+  uid: '769986135604'
+sex: M
+name:
+  full: أحمد بن سعد بن أحمد الشهاب الخيفي بالمعجمة ثم تحتانية بعدها فاء المكي
+death:
+  id: d
+  date:
+    month_mention: m19
+    weekday: sun
+    ah: 837-08-09
+    century: assumed
+  mention: m20
+  places:
+  - mention: m21
+persons:
+- id: p1
+  label: القطب الحلبي
+  for:
+  - m8
+  status: not_found
+- id: p2
+  label: سعد بن أحمد
+  for:
+  - r8
+  status: heading
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m6
+  passive: AIND-D00742
+  methods:
+  - TMP-S-00004
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m7
+  passive: AIND-D00742
+  methods:
+  - TMP-S-00004
+- id: r3
+  type: kin
+  subtype: grandson
+  active: m7
+  passive: m8
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: m9
+  passive: AIND-D00742
+  methods:
+  - TMP-S-00004
+- id: r5
+  type: scholarly
+  subtype: teacher
+  active: m10
+  passive: AIND-D00742
+  methods:
+  - TMP-S-00004
+- id: r6
+  type: scholarly
+  subtype: teacher
+  active: m13
+  passive: AIND-D00742
+  methods:
+  - TMP-S-00003
+- id: r7
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00742
+  passive: m18
+  phrase: كتب
+- id: r8
+  type: kin
+  subtype: father
+  active: AIND-D00742#p2
+  passive: AIND-D00742
+  phrase: سعد بن أحمد
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m3
+events:
+- id: e1
+  type: learning
+  mention: m1
+  works:
+  - mention: m2
+assessments:
+- id: v1
+  mention: m16
+- id: v2
+  mention: m17
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m18
+mentions:
+- id: m1
+  kind: event
+  quote: حفظ القرآن
+  norm: حفظ القران
+- id: m2
+  kind: work
+  quote: القرآن
+  norm: القران
+  ref: TMP-T-00095
+- id: m3
+  kind: office
+  quote: قراء سبع سودون الطياري
+  cert: low
+- id: m4
+  kind: institution
+  quote: سبع سودون الطياري
+  cert: low
+- id: m5
+  kind: year
+  quote: سنة سبع وثمانمائة
+  norm: سنة سبع وثمانماءة
+  value:
+    ah: 807
+- id: m6
+  kind: person
+  quote: الجوهري
+  ref: AIND-D01126
+  cert: medium
+- id: m7
+  kind: person
+  quote: عبد الكريم
+  ref: AIND-D04282
+- id: m8
+  kind: person
+  quote: القطب الحلبي
+  ref: AIND-D00742#p1
+- id: m9
+  kind: person
+  quote: أبو اليمن الطبري
+  norm: ابو اليمن الطبري
+  ref: AIND-D06599
+  cert: medium
+- id: m10
+  kind: person
+  quote: عائشة ابنة عبد الهادي
+  norm: عاءشة ابنة عبد الهادي
+  ref: AIND-D13339
+  cert: medium
+- id: m11
+  kind: place
+  quote: بمكة
+  norm: مكة
+  ref: gn:104515
+- id: m12
+  kind: year
+  quote: سنة أربع عشرة
+  norm: سنة اربع عشرة
+  value:
+    ah: 814
+    century: assumed
+- id: m13
+  kind: person
+  quote: الزين المراغي
+  ref: AIND-D10690
+- id: m14
+  kind: work
+  quote: المسلسل بالأولية
+  norm: المسلسل بالاولية
+  ref: TMP-T-00107
+- id: m15
+  kind: work
+  quote: البخاري
+  ref: wd:Q1023470
+- id: m16
+  kind: assessment
+  quote: وكان مباركا
+- id: m17
+  kind: assessment
+  quote: له نظم
+- id: m18
+  kind: person
+  quote: النجم بن فهد
+  ref: AIND-D05979
+- id: m19
+  kind: month
+  quote: ليلة الأحد تاسع شعبان
+  norm: ليلة الاحد تاسع شعبان
+  value:
+    m: 8
+    d: 9
+    weekday: sun
+  speaker: quoted
+  by: m18
+- id: m20
+  kind: year
+  quote: سنة سبع وثلاثين
+  value:
+    ah: 837
+    century: assumed
+  speaker: quoted
+  by: m18
+- id: m21
+  kind: place
+  quote: بمكة
+  norm: مكة
+  ref: gn:104515
+  speaker: quoted
+  by: m18
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:51:44+00:00'
+    commit: fdf92543bd0705948142cac758d3837c08d18df5
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m7
+      - m9
+      - m10
+      - m18
+      open:
+      - m6
+      - m8
+      - m13
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

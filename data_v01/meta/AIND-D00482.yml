@@ -1,0 +1,255 @@
+schema: aind-yaml/0.1
+id: AIND-D00482
+source:
+  uid: '174680179732'
+sex: M
+name:
+  full: أحمد بن أحمد بن أحمد بن موسى بن إبراهيم بن طرخان الشهاب بن الشهاب أبي العباس بن الشيخ شهاب الدين القاهري البحري الحنبلي الآتي أبوه وجده والد أبي الوفاء محمد ويعرف كسلفه بابن الضباء
+death:
+  id: d
+  date:
+    month_mention: m19
+    weekday: mon
+    ah: 874-04-02
+    century: assumed
+  mention: m20
+persons:
+- id: p1
+  label: أبي الوفاء محمد
+  for:
+  - m3
+  status: not_found
+- id: p2
+  label: بزوجة
+  for:
+  - m4
+  status: not_found
+- id: p3
+  label: ولده
+  for:
+  - m6
+  status: not_found
+- id: p4
+  label: الولد
+  for:
+  - m12
+  status: not_found
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: m1
+  passive: AIND-D00482
+- id: r2
+  type: kin
+  subtype: grandfather
+  active: m2
+  passive: AIND-D00482
+- id: r3
+  type: kin
+  subtype: father
+  active: AIND-D00482
+  passive: m3
+- id: r4
+  type: kin
+  subtype: spouse
+  active: m4
+  passive: AIND-D00482
+  phrase: اتصل
+- id: r5
+  type: kin
+  subtype: spouse
+  active: m4
+  passive: m5
+- id: r6
+  type: kin
+  subtype: mother
+  active: m4
+  passive: m6
+- id: r7
+  type: kin
+  subtype: father
+  active: m7
+  passive: m6
+- id: r8
+  type: social
+  subtype: predecessor
+  active: m7
+  passive: m6
+- id: r9
+  type: kin
+  subtype: father
+  active: m9
+  passive: m4
+- id: r10
+  type: social
+  subtype: predecessor
+  active: m12
+  passive: AIND-D00482
+- id: r11
+  type: social
+  subtype: patron
+  active: m14
+  passive: AIND-D00482
+  phrase: أذن
+states:
+- id: s1
+  type: office
+  mention: m8
+  holder:
+  - mention: m6
+  - mention: m7
+- id: s2
+  type: office
+  mention: m10
+  holder:
+  - mention: m9
+- id: s3
+  type: office
+  mention: m15
+- id: s4
+  type: office
+  mention: m16
+  holder:
+  - mention: m14
+events:
+- id: e1
+  type: other
+  mention: m17
+assessments:
+- id: v1
+  mention: m18
+mentions:
+- id: m1
+  kind: person
+  quote: أبوه
+  norm: ابوه
+  ref: AIND-D00524
+- id: m2
+  kind: person
+  quote: وجده
+  norm: جده
+  ref: AIND-D01657
+- id: m3
+  kind: person
+  quote: أبي الوفاء محمد
+  norm: ابو الوفاء محمد
+  ref: AIND-D00482#p1
+- id: m4
+  kind: person
+  quote: بزوجة
+  ref: AIND-D00482#p2
+- id: m5
+  kind: person
+  quote: شمس الدين سبط ابن الميلق
+  ref: AIND-D09607
+  cert: medium
+- id: m6
+  kind: person
+  quote: ولده
+  ref: AIND-D00482#p3
+- id: m7
+  kind: person
+  quote: أبيه
+  norm: ابيه
+  ref: AIND-D09607
+  cert: medium
+- id: m8
+  kind: office
+  quote: مباشرة
+  ref: TMP-O-00390
+  cert: medium
+- id: m9
+  kind: person
+  quote: الشمس بن خليل
+  ref: TMP-P-000718
+  cert: medium
+- id: m10
+  kind: office
+  quote: شاهد وقف الأشرفية
+  norm: شاهد وقف الاشرفية
+  ref: TMP-O-00050
+  cert: medium
+- id: m11
+  kind: institution
+  quote: الأشرفية
+  norm: الاشرفية
+  ref: wd:Q12241647
+- id: m12
+  kind: person
+  quote: الولد
+  ref: AIND-D00482#p4
+- id: m14
+  kind: person
+  quote: العز الحنبلي
+  ref: AIND-D00462
+  cert: medium
+- id: m15
+  kind: office
+  quote: مباشرة الأوقاف
+  norm: مباشرة الاوقاف
+  ref: TMP-O-00390
+  cert: medium
+- id: m16
+  kind: office
+  quote: نظره
+  ref: TMP-O-00113
+  cert: low
+- id: m17
+  kind: event
+  quote: رفع يده لسوء أمره
+  norm: رفع يده لسوء امره
+- id: m18
+  kind: assessment
+  quote: لسوء أمره
+  norm: لسوء امره
+- id: m19
+  kind: month
+  quote: يوم الاثنين ثاني ربيع الآخر
+  norm: يوم الاثنين ثاني ربيع الاخر
+  value:
+    m: 4
+    d: 2
+    weekday: mon
+- id: m20
+  kind: year
+  quote: سنة أربع وسبعين
+  norm: سنة اربع وسبعين
+  value:
+    ah: 874
+    century: assumed
+- id: m21
+  kind: age
+  quote: وجاز الخمسين
+  value:
+    years: 50
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:24:58+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m2
+      - m3
+      - m4
+      - m5
+      - m6
+      - m9
+      - m12
+      - m14
+      open:
+      - m7
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

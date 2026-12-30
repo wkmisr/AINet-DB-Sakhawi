@@ -1,0 +1,215 @@
+schema: aind-yaml/0.1
+id: AIND-D00595
+source:
+  uid: '293525783825'
+sex: M
+name:
+  full: أحمد بن أبي بكر بن عبد الله بن أيوب جلال الدين أبو الفضل الطولوني الغزولي الشافعي الآتي أبوه ويعرف بابن أخي الريس
+death:
+  id: d
+  date:
+    ah: 874
+    century: assumed
+  mention: m20
+persons:
+- id: p1
+  label: السبكي
+  for:
+  - m17
+  status: undetermined
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: m1
+  passive: AIND-D00595
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m4
+  passive: AIND-D00595
+  methods:
+  - TMP-S-00008
+- id: r3
+  type: kin
+  subtype: paternal_uncle
+  active: m5
+  passive: AIND-D00595
+- id: r4
+  type: social
+  subtype: predecessor
+  active: m5
+  passive: AIND-D00595
+  phrase: تلقى
+- id: r5
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00595
+  passive: m16
+  phrase: روى
+- id: r6
+  type: scholarly
+  subtype: teacher
+  active: m17
+  passive: m16
+  phrase: شيخه
+  cert: low
+- id: r7
+  type: social
+  subtype: other
+  active: m16
+  passive: m19
+  phrase: طعنه
+- id: r8
+  type: social
+  subtype: patron
+  active: m10
+  passive: AIND-D00595
+  cert: low
+states:
+- id: s1
+  type: office
+  mention: m6
+- id: s2
+  type: office
+  mention: m9
+  persons:
+  - mention: m10
+    role: served
+- id: s3
+  type: office
+  mention: m11
+  holder:
+  - mention: m10
+  places:
+  - ref: gn:170654
+- id: s4
+  type: office
+  mention: m13
+events:
+- id: e1
+  type: learning
+  mention: m2
+  works:
+  - mention: m3
+assessments:
+- id: v1
+  mention: m14
+- id: v2
+  mention: m15
+- id: v3
+  mention: m18
+  assessor: m16
+mentions:
+- id: m1
+  kind: person
+  quote: أبوه
+  norm: ابوه
+  ref: AIND-D10711
+- id: m2
+  kind: event
+  quote: حفظ القرآن وغيره
+  norm: حفظ القران وغيره
+- id: m3
+  kind: work
+  quote: القرآن
+  norm: القران
+  ref: TMP-T-00095
+- id: m4
+  kind: person
+  quote: الشرف السبكي
+  ref: AIND-D10048
+- id: m5
+  kind: person
+  quote: الشمس محمد بن الجمال عبد الله
+  ref: AIND-D07757
+  cert: medium
+- id: m6
+  kind: office
+  quote: الرياسة
+- id: m8
+  kind: institution
+  quote: بالجامع الطولوني
+  norm: الجامع الطولوني
+  ref: wd:Q915413
+- id: m9
+  kind: office
+  quote: النقابة
+  ref: TMP-O-00067
+- id: m10
+  kind: person
+  quote: الونائي
+  norm: الوناءي
+  ref: AIND-D07116
+  cert: medium
+- id: m11
+  kind: office
+  quote: ولايته الثالثة لدمشق
+  ref: TMP-O-00053
+  cert: medium
+- id: m12
+  kind: place
+  quote: لدمشق
+  norm: دمشق
+  ref: gn:170654
+- id: m13
+  kind: office
+  quote: سمسارا في الغزل
+- id: m14
+  kind: assessment
+  quote: ذا حظ تام فيها بحيث لا يدانيه في قبول كلمة عند البائع والمشرتي غيره
+  norm: ذو حظ تام فيها بحيث لا يدانيه في قبول كلمة عند الباءع والمشرتي غيره
+- id: m15
+  kind: assessment
+  quote: خير وكرم
+- id: m16
+  kind: person
+  quote: البقاعي
+  ref: AIND-D00207
+- id: m17
+  kind: person
+  quote: السبكي
+  ref: AIND-D00595#p1
+- id: m18
+  kind: assessment
+  quote: ووثقه
+  speaker: quoted
+  by: m16
+- id: m19
+  kind: person
+  quote: العز عبد السلام البغدادي
+  ref: AIND-D03922
+- id: m20
+  kind: year
+  quote: سنة أربع وسبعين
+  norm: سنة اربع وسبعين
+  value:
+    ah: 874
+    century: assumed
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:25:03+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m4
+      - m5
+      - m10
+      - m16
+      - m19
+      open:
+      - m17
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

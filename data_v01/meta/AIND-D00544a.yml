@@ -1,0 +1,114 @@
+schema: aind-yaml/0.1
+id: AIND-D00544a
+source:
+  uid: '927492113634'
+sex: M
+name:
+  full: أحمد بن إسماعيل بن إبراهيم الصدر أبو البركات بن المجد المكراني الشافعي نزيل مكة وأخو محمد الآتي
+relations:
+- id: r1
+  type: kin
+  subtype: brother
+  active: m3
+  passive: AIND-D00544a
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m5
+  passive: AIND-D00544a
+  methods:
+  - TMP-S-00014
+- id: r4
+  type: kin
+  subtype: father
+  active: m10
+  passive: AIND-D00544a
+events:
+- id: e1
+  type: travel
+  mention: m1
+  places:
+  - mention: m2
+- id: e2
+  type: learning
+  mention: m4
+assessments:
+- id: v1
+  mention: m9
+mentions:
+- id: m1
+  kind: event
+  quote: نزيل مكة
+- id: m2
+  kind: place
+  quote: مكة
+  ref: gn:104515
+- id: m3
+  kind: person
+  quote: محمد
+  ref: AIND-D07099
+- id: m4
+  kind: event
+  quote: اشتغل في الفقه والعربية والصرف ونحوها يسيرا
+- id: m5
+  kind: person
+  quote: ولازمني
+  ref: AIND-D07578
+- id: m6
+  kind: place
+  quote: بمكة
+  norm: مكة
+  ref: gn:104515
+- id: m7
+  kind: work
+  quote: شرحي للألفية
+  norm: شرحي للالفية
+  ref: TMP-T-00033
+- id: m8
+  kind: person
+  quote: وكتبت
+  ref: AIND-D07578
+- id: m9
+  kind: assessment
+  quote: ساكن جامد
+- id: m10
+  kind: person
+  quote: أبيه
+  norm: ابيه
+  ref: TMP-P-001143
+  cert: medium
+- id: m11
+  kind: person
+  quote: عبد القادر
+  ref: TMP-P-001143
+  cert: low
+- id: m12
+  kind: person
+  quote: إسماعيل
+  norm: اسماعيل
+  ref: TMP-P-001143
+  cert: medium
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:25:04+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m3
+      - m10
+      - m11
+      - m12
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

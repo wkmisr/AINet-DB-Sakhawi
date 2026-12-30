@@ -1,0 +1,146 @@
+schema: aind-yaml/0.1
+id: AIND-D00499
+source:
+  uid: '235254318130'
+sex: M
+name:
+  full: أحمد بن أحمد بن عليك البعلي ثم المدني أخو إبراهيم بن أحمد بن غنائم الماضي
+birth:
+  id: b
+  date:
+    ah: 754
+  mention: m2
+persons:
+- id: p1
+  label: جده
+  for:
+  - m8
+  status: not_found
+- id: p2
+  label: غنائم
+  for:
+  - m9
+  status: not_found
+- id: p3
+  label: أحمد بن عليك
+  for:
+  - r6
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: brother
+  active: AIND-D00499
+  passive: m1
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m3
+  passive: AIND-D00499
+  methods:
+  - TMP-S-00003
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00499
+  passive: m5
+  phrase: استدعاء
+- id: r4
+  type: kin
+  subtype: grandfather
+  active: m8
+  passive: m7
+- id: r5
+  type: kin
+  subtype: grandfather
+  active: m9
+  passive: AIND-D00499
+- id: r6
+  type: kin
+  subtype: father
+  active: AIND-D00499#p3
+  passive: AIND-D00499
+  phrase: أحمد بن عليك
+  trigger: rule
+events:
+- id: e1
+  type: learning
+  mention: m4
+  date:
+    ah: 821
+    century: assumed
+    mention: m6
+  persons:
+  - mention: m5
+mentions:
+- id: m1
+  kind: person
+  quote: إبراهيم بن أحمد بن غنائم
+  norm: ابراهيم بن احمد بن غناءم
+  ref: AIND-D00037
+- id: m2
+  kind: year
+  quote: أواخر سنة أربع وخمسين وسبعمائة
+  norm: اواخر سنة اربع وخمسين وسبعماءة
+  value:
+    ah: 754
+- id: m3
+  kind: person
+  quote: ابن صديق
+  ref: AIND-D00271
+  cert: medium
+- id: m4
+  kind: event
+  quote: وأجاز في استدعاء فيه شيخنا سنة إحدى وعشرين
+  norm: واجاز في استدعاء فيه شيخنا سنة احدي وعشرين
+- id: m5
+  kind: person
+  quote: شيخنا
+  ref: AIND-D01068
+- id: m6
+  kind: year
+  quote: سنة إحدى وعشرين
+  norm: سنة احدي وعشرين
+  value:
+    ah: 821
+    century: assumed
+- id: m7
+  kind: person
+  quote: أحمد بن أحمد بن علبك
+  norm: احمد بن احمد بن علبك
+  ref: AIND-D00506
+- id: m8
+  kind: person
+  quote: جده
+  ref: AIND-D00499#p1
+- id: m9
+  kind: person
+  quote: غنائم
+  norm: غناءم
+  ref: AIND-D00499#p2
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:24:58+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m3
+      - m5
+      - m9
+      open:
+      - m1
+      - m7
+      - m8
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

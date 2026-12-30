@@ -1,0 +1,116 @@
+schema: aind-yaml/0.1
+id: AIND-D00613
+source:
+  uid: '545179829549'
+sex: M
+name:
+  full: أحمد بن أبي بكر بن محمد بن علي بن أحمد بن داود الحسيني المقدسي الشافعي الآتي أبوه ويعرف كهوبابن أبي الوفاء أخو أبي الوفاء محمد الآتي ، وأجاز له جماعة باستدعاء ابن أبي شريف وبلغني أنه توفي بالروم قريب الثمانين بعد أن تحنف وأنه أصغر من أخيه أبي الوفاء وأنه
+death:
+  id: d
+  places:
+  - mention: m5
+  date:
+    ah: 880
+    century: assumed
+  mention: m6
+persons:
+- id: p1
+  label: ابن أبي شريف
+  for:
+  - m4
+  status: undetermined
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: m1
+  passive: AIND-D00613
+- id: r2
+  type: kin
+  subtype: brother
+  active: m2
+  passive: AIND-D00613
+- id: r3
+  type: social
+  subtype: other
+  active: m4
+  passive: AIND-D00613
+  phrase: باستدعاء
+events:
+- id: e1
+  type: learning
+  mention: m3
+  persons:
+  - mention: m4
+- id: e2
+  type: other
+  mention: m7
+assessments:
+- id: v1
+  mention: m9
+mentions:
+- id: m1
+  kind: person
+  quote: أبوه
+  norm: ابوه
+  ref: AIND-D10839
+- id: m2
+  kind: person
+  quote: أبي الوفاء محمد
+  norm: ابو الوفاء محمد
+  ref: AIND-D07244
+- id: m3
+  kind: event
+  quote: وأجاز له جماعة باستدعاء ابن أبي شريف
+  norm: واجاز له جماعة باستدعاء ابن ابي شريف
+- id: m4
+  kind: person
+  quote: ابن أبي شريف
+  norm: ابن ابي شريف
+  ref: AIND-D00613#p1
+- id: m5
+  kind: place
+  quote: بالروم
+  norm: الروم
+  ref: TMP-L-00038
+- id: m6
+  kind: year
+  quote: قريب الثمانين
+  value:
+    ah: 880
+    century: assumed
+- id: m7
+  kind: event
+  quote: تحنف
+- id: m8
+  kind: person
+  quote: أبي الوفاء
+  norm: ابو الوفاء
+  ref: AIND-D07244
+- id: m9
+  kind: assessment
+  quote: كان ينظم الشعر الحسن
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:25:03+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m2
+      - m8
+      open:
+      - m4
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

@@ -1,0 +1,135 @@
+schema: aind-yaml/0.1
+id: AIND-D00467
+source:
+  uid: '647952860159'
+sex: M
+name:
+  full: أحمد بن إبراهيم بن الكردي
+persons:
+- id: p1
+  label: لأبي المكارم بن ظهيرة
+  for:
+  - m8
+  status: undetermined
+- id: p2
+  label: ابنه
+  for:
+  - m9
+  status: undetermined
+- id: p3
+  label: إبراهيم بن الكردي
+  for:
+  - r3
+  status: heading
+relations:
+- id: r1
+  type: social
+  subtype: other
+  active: AIND-D00467
+  passive: m8
+  phrase: كتب
+- id: r2
+  type: kin
+  subtype: son
+  active: m9
+  passive: m8
+- id: r3
+  type: kin
+  subtype: father
+  active: AIND-D00467#p3
+  passive: AIND-D00467
+  phrase: إبراهيم بن الكردي
+  trigger: rule
+events:
+- id: e1
+  type: other
+  mention: m2
+  places:
+  - mention: m3
+  - mention: m4
+- id: e2
+  type: other
+  mention: m5
+  places:
+  - mention: m6
+assessments:
+- id: v1
+  mention: m1
+notes:
+- type: left_out
+  text: «الرافعي» (item 12) is not kept as a person mention
+mentions:
+- id: m1
+  kind: assessment
+  quote: يذكرونه بأشياء
+  norm: يذكرونه باشياء
+  cert: low
+- id: m2
+  kind: event
+  quote: اتهامه بدكنوة من بنادر الحبشة بجحد وديعة مع معاقبته عليها
+- id: m3
+  kind: place
+  quote: بدكنوة
+- id: m4
+  kind: place
+  quote: الحبشة
+  ref: TMP-L-00054
+- id: m5
+  kind: event
+  quote: باعها أو بعضها بمكة
+  norm: باعها او بعضها بمكة
+- id: m6
+  kind: place
+  quote: بمكة
+  norm: مكة
+  ref: gn:104515
+- id: m7
+  kind: person
+  quote: ورأيته
+  norm: ورايته
+  ref: AIND-D07578
+  cert: low
+- id: m8
+  kind: person
+  quote: لأبي المكارم بن ظهيرة
+  norm: لابي المكارم بن ظهيرة
+  ref: AIND-D00467#p1
+- id: m9
+  kind: person
+  quote: ابنه
+  ref: AIND-D00467#p2
+- id: m10
+  kind: work
+  quote: القرآن
+  norm: القران
+  ref: TMP-T-00095
+- id: m11
+  kind: work
+  quote: بالمحرر
+  norm: المحرر
+  ref: TMP-T-00237
+  cert: medium
+  speaker: quoted
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:24:58+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled: []
+      open:
+      - m8
+      - m9
+      - m12
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

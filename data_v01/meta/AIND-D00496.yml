@@ -1,0 +1,286 @@
+schema: aind-yaml/0.1
+id: AIND-D00496
+source:
+  uid: '444898214952'
+sex: M
+name:
+  full: أحمد بن أحمد بن عبد الله الزهوري العجمي نزيل دمشق
+death:
+  id: d
+  date:
+    ah: 801-02-01
+    century: assumed
+    month_mention: m23
+    weekday: sun
+  mention: m15
+  places:
+  - mention: m24
+    role: burial
+  persons:
+  - mention: m25
+    role: buried_near
+  - mention: m26
+    role: buried_near
+persons:
+- id: p1
+  label: طلحة
+  for:
+  - m25
+  status: not_found
+- id: p2
+  label: أبي بكر البخاوي
+  for:
+  - m26
+  status: not_found
+- id: p3
+  label: جده
+  for:
+  - m29
+  status: not_found
+- id: p4
+  label: أحمد بن عبد الله
+  for:
+  - r3
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: grandfather
+  active: m29
+  passive: AIND-D00496
+- id: r2
+  type: social
+  subtype: other
+  active: m8
+  passive: AIND-D00496
+  phrase: عظمه
+- id: r3
+  type: kin
+  subtype: father
+  active: AIND-D00496#p4
+  passive: AIND-D00496
+  phrase: أحمد بن عبد الله
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m9
+  holder:
+  - mention: m8
+- id: s2
+  type: office
+  mention: m11
+  holder:
+  - mention: m8
+- id: s3
+  type: office
+  mention: m21
+  holder:
+  - mention: m20
+events:
+- id: e1
+  type: travel
+  mention: m1
+  places:
+  - mention: m2
+- id: e2
+  type: other
+  mention: m4
+- id: e3
+  type: other
+  mention: m5
+- id: e4
+  type: other
+  mention: m12
+- id: e5
+  type: other
+  mention: m13
+assessments:
+- id: v1
+  mention: m3
+- id: v2
+  mention: m6
+- id: v3
+  mention: m14
+- id: v4
+  mention: m19
+  assessor: m18
+- id: v5
+  mention: m22
+  assessor: m18
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m16
+  works:
+  - mention: m17
+- id: c2
+  mention: null
+  persons:
+  - mention: m18
+- id: c3
+  mention: null
+  persons:
+  - mention: m27
+  works:
+  - mention: m28
+mentions:
+- id: m1
+  kind: event
+  quote: نزيل دمشق
+- id: m2
+  kind: place
+  quote: دمشق
+  ref: gn:170654
+- id: m3
+  kind: assessment
+  quote: كان بزي الفقراء
+- id: m4
+  kind: event
+  quote: وحصلت له جذبة
+- id: m5
+  kind: event
+  quote: فصار يهذي في كلامه ويخلط
+- id: m6
+  kind: assessment
+  quote: وتقع له مكاشفات
+- id: m7
+  kind: place
+  quote: بدمشق
+  norm: دمشق
+  ref: gn:170654
+- id: m8
+  kind: person
+  quote: الظاهر برقوق
+  ref: AIND-D02178
+- id: m9
+  kind: office
+  quote: جنديا
+  ref: TMP-O-00122
+- id: m10
+  kind: person
+  quote: برقوق
+  ref: AIND-D02178
+- id: m11
+  kind: office
+  quote: السلطنة
+  ref: wd:Q43292
+- id: m12
+  kind: event
+  quote: وصار يشفع عنده
+  cert: low
+- id: m13
+  kind: event
+  quote: كان يحضر مجلسه العام
+  cert: low
+- id: m14
+  kind: assessment
+  quote: وكان للناس فيه اعتقاد كبير
+- id: m15
+  kind: year
+  quote: سنة إحدى
+  norm: سنة احدي
+  value:
+    ah: 801
+    century: assumed
+- id: m16
+  kind: person
+  quote: شيخنا
+  ref: AIND-D01068
+- id: m17
+  kind: work
+  quote: أنبائه
+  norm: انباءه
+  ref: TMP-T-00034
+- id: m18
+  kind: person
+  quote: العيني
+  ref: AIND-D09832
+  cert: medium
+- id: m19
+  kind: assessment
+  quote: كان السلطان يعتقده إلى الغاية
+  norm: كان السلطان يعتقده الي الغاية
+  speaker: quoted
+  by: m18
+- id: m20
+  kind: person
+  quote: السلطان
+  ref: AIND-D02178
+  cert: medium
+  speaker: quoted
+  by: m18
+- id: m21
+  kind: office
+  quote: بالسلطنة
+  norm: السلطنة
+  ref: wd:Q43292
+  speaker: quoted
+  by: m18
+- id: m22
+  kind: assessment
+  quote: كان مغلوب العقل يتكلم تارة بكلام العقلاء وتارة يخلط
+  speaker: quoted
+  by: m18
+- id: m23
+  kind: month
+  quote: يوم الأحد مستهل صفر
+  norm: يوم الاحد مستهل صفر
+  value:
+    m: 2
+    d: 1
+    weekday: sun
+- id: m24
+  kind: institution
+  quote: تربة السلطان
+- id: m25
+  kind: person
+  quote: طلحة
+  ref: AIND-D00496#p1
+- id: m26
+  kind: person
+  quote: أبي بكر البخاوي
+  norm: ابو بكر البخاوي
+  ref: AIND-D00496#p2
+- id: m27
+  kind: person
+  quote: المقريزي
+  ref: AIND-D01026
+- id: m28
+  kind: work
+  quote: عقوده
+  ref: TMP-T-00122
+- id: m29
+  kind: person
+  quote: جده
+  ref: AIND-D00496#p3
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:24:58+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m8
+      - m10
+      - m16
+      - m18
+      - m20
+      - m25
+      - m26
+      - m29
+      open:
+      - m27
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

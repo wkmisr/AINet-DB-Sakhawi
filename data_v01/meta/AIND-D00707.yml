@@ -1,0 +1,151 @@
+schema: aind-yaml/0.1
+id: AIND-D00707
+source:
+  uid: '201418868203'
+sex: M
+name:
+  full: أحمد بن خضر المقسي الفران السطوحي ويعرف بخروف
+death:
+  id: d
+  date:
+    month_mention: m6
+    weekday: sat
+    ah: 865-12-07
+    century: assumed
+  mention: m7
+  places:
+  - mention: m12
+    role: burial
+states:
+- id: s1
+  type: office
+  mention: m1
+events:
+- id: e1
+  type: travel
+  mention: m8
+  places:
+  - mention: m10
+  orgs:
+  - mention: m9
+- id: e2
+  type: other
+  mention: m11
+  orgs:
+  - mention: m12
+    role: burial
+assessments:
+- id: v1
+  mention: m2
+- id: v2
+  mention: m3
+- id: v3
+  mention: m4
+- id: v4
+  mention: m5
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m13
+- id: c2
+  mention: null
+  persons:
+  - mention: m14
+persons:
+- id: p1
+  label: خضر
+  for:
+  - r1
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: AIND-D00707#p1
+  passive: AIND-D00707
+  phrase: خضر
+  trigger: rule
+mentions:
+- id: m1
+  kind: office
+  quote: الفران
+  ref: TMP-O-00236
+- id: m2
+  kind: assessment
+  quote: شيخ معتقد
+- id: m3
+  kind: assessment
+  quote: ممن يذكر بالجذب
+- id: m4
+  kind: assessment
+  quote: ويقصد للزيارة والتبرك به
+- id: m5
+  kind: assessment
+  quote: ويتكلم في حال صحوه بما يدل على فضل في الجملة
+  norm: ويتكلم في حال صحوه بما يدل علي فضل في الجملة
+- id: m6
+  kind: month
+  quote: يوم السبت سابع ذي الحجة
+  value:
+    m: 12
+    d: 7
+    weekday: sat
+- id: m7
+  kind: year
+  quote: سنة خمس وستين
+  value:
+    ah: 865
+    century: assumed
+- id: m8
+  kind: event
+  quote: وكان بأخرة قد استوطن قرب جامع بلكتمر الشيخوني المعروف بالجامع الأخضر بطريق بولاق
+  norm: وكان باخرة قد استوطن قرب جامع بلكتمر الشيخوني المعروف بالجامع الاخضر بطريق بولاق
+- id: m9
+  kind: institution
+  quote: جامع بلكتمر الشيخوني المعروف بالجامع الأخضر
+  norm: جامع بلكتمر الشيخوني المعروف بالجامع الاخضر
+- id: m10
+  kind: place
+  quote: بطريق بولاق
+  ref: TMP-L-00061
+  cert: medium
+- id: m11
+  kind: event
+  quote: وعمرت له زاوية هناك
+- id: m12
+  kind: institution
+  quote: زاوية
+- id: m13
+  kind: person
+  quote: المنير
+  ref: TMP-P-000342
+  cert: medium
+- id: m14
+  kind: person
+  quote: وابن تغري بردي
+  norm: ابن تغري بردي
+  ref: AIND-D10460
+  cert: medium
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:51:43+00:00'
+    commit: fdf92543bd0705948142cac758d3837c08d18df5
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m14
+      open:
+      - m13
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

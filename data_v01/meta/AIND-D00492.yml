@@ -1,0 +1,129 @@
+schema: aind-yaml/0.1
+id: AIND-D00492
+source:
+  uid: '903121732644'
+sex: M
+name:
+  full: أحمد بن أحمد بن عبد الرحمن بن أحمد بن عبد الرحمن الشهاب القمصي الأصل القاهري الشافعي أخو عبد الرحمن الآتي وهو أصغر أخوته
+birth:
+  id: b
+  date:
+    ah: 820
+  mention: m2
+death:
+  id: d
+  date:
+    month_mention: m10
+    ah: 875-06
+    century: assumed
+  mention: m11
+relations:
+- id: r1
+  type: kin
+  subtype: brother
+  active: m1
+  passive: AIND-D00492
+- id: r2
+  type: kin
+  subtype: father
+  active: AIND-D00492#p1
+  passive: AIND-D00492
+  phrase: أحمد بن عبد الرحمن بن أحمد بن عبد الرحمن
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m5
+events:
+- id: e1
+  type: learning
+  mention: m3
+  works:
+  - mention: m4
+- id: e2
+  type: travel
+  mention: m9
+assessments:
+- id: v1
+  mention: m8
+persons:
+- id: p1
+  label: أحمد بن عبد الرحمن بن أحمد بن عبد الرحمن
+  for:
+  - r2
+  status: heading
+mentions:
+- id: m1
+  kind: person
+  quote: عبد الرحمن الآتي
+  norm: عبد الرحمن الاتي
+  ref: AIND-D03560
+  cert: low
+- id: m2
+  kind: year
+  quote: قريبا من سنة عشرين وثمانمائة
+  norm: قريبا من سنة عشرين وثمانماءة
+  value:
+    ah: 820
+- id: m3
+  kind: event
+  quote: وحفظ القرآن وغيره
+  norm: وحفظ القران وغيره
+- id: m4
+  kind: work
+  quote: القرآن
+  norm: القران
+  ref: TMP-T-00095
+- id: m5
+  kind: office
+  quote: بالشهادة
+  norm: الشهادة
+  ref: TMP-O-00050
+- id: m6
+  kind: institution
+  quote: بحانوت قنطرة الموسكي
+  norm: حانوت قنطرة الموسكي
+- id: m7
+  kind: place
+  quote: قنطرة الموسكي
+  ref: TMP-L-00213
+- id: m8
+  kind: assessment
+  quote: مديما للتلاوة على طريقة مرضية
+  norm: مديما للتلاوة علي طريقة مرضية
+- id: m9
+  kind: event
+  quote: حج مع الرجبية
+- id: m10
+  kind: month
+  quote: أوائل جمادى الآخرة
+  norm: اواءل جمادي الاخرة
+  value:
+    m: 6
+- id: m11
+  kind: year
+  quote: سنة خمس وسبعين
+  value:
+    ah: 875
+    century: assumed
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:24:58+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

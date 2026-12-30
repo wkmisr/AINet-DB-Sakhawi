@@ -1,0 +1,155 @@
+schema: aind-yaml/0.1
+id: AIND-D00555
+source:
+  uid: '757982037166'
+sex: M
+name:
+  full: أحمد بن إسماعيل بن عمر بن كثير الشهاب بن الحافظ العماد البصروي ثم الدمشقي أخو عبد الوهاب الآتي ويعرف كأبيه بابن كثير
+birth:
+  id: b
+  date:
+    ah: 765
+  mention: m3
+death:
+  id: d
+  date:
+    month_mention: m10
+    ah: 801-03
+    century: assumed
+  mention: m11
+relations:
+- id: r1
+  type: kin
+  subtype: brother
+  active: m1
+  passive: AIND-D00555
+- id: r2
+  type: kin
+  subtype: father
+  active: m2
+  passive: AIND-D00555
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: m4
+  passive: AIND-D00555
+  phrase: أحضر
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: m5
+  passive: m4
+  phrase: أصحاب
+events:
+- id: e1
+  type: other
+  mention: m6
+- id: e2
+  type: other
+  mention: m7
+assessments:
+- id: v1
+  mention: m9
+  assessor: m8
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m8
+- id: c2
+  mention: null
+  persons:
+  - mention: m12
+  works:
+  - mention: m13
+mentions:
+- id: m1
+  kind: person
+  quote: عبد الوهاب
+  ref: AIND-D04760
+- id: m2
+  kind: person
+  quote: كأبيه
+  norm: ابيه
+  ref: TMP-P-000109
+- id: m3
+  kind: year
+  quote: سنة خمس وستين وسبعمائة
+  norm: سنة خمس وستين وسبعماءة
+  value:
+    ah: 765
+- id: m4
+  kind: person
+  quote: ابن الشيرجي
+  ref: TMP-P-001646
+  cert: medium
+- id: m5
+  kind: person
+  quote: الفخر بن البخاري
+  ref: wd:Q124768304
+  cert: medium
+- id: m6
+  kind: event
+  quote: وتزيا بزي الجند
+- id: m7
+  kind: event
+  quote: وحصل له إقطاع
+  norm: وحصل له اقطاع
+- id: m8
+  kind: person
+  quote: الشهاب بن حجي
+  ref: AIND-D00646
+- id: m9
+  kind: assessment
+  quote: أحسن أخوته سمتا عارفا بالأمور
+  norm: احسن اخوته سمتا عارفا بالامور
+  speaker: quoted
+  by: m8
+- id: m10
+  kind: month
+  quote: ربيع الأول
+  norm: ربيع الاول
+  value:
+    m: 3
+- id: m11
+  kind: year
+  quote: سنة إحدى
+  norm: سنة احدي
+  value:
+    ah: 801
+    century: assumed
+- id: m12
+  kind: person
+  quote: شيخنا
+  ref: AIND-D01068
+- id: m13
+  kind: work
+  quote: أنبائه
+  norm: انباءه
+  ref: TMP-T-00034
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:25:01+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m2
+      - m5
+      - m8
+      - m12
+      open:
+      - m4
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

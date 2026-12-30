@@ -1,0 +1,131 @@
+schema: aind-yaml/0.1
+id: AIND-D00525
+source:
+  uid: '640927401070'
+sex: M
+name:
+  full: أحمد بن أحمد بن محمد شهاب الدين الحنفي سبط الجاي اليوسفي صاحب المدرسة الجليلة بسويقة العز وناظرها أمه فرج بن قرنطاي بن الجاي
+birth:
+  id: b
+  date:
+    month_mention: m6
+    ah: 833-07
+  mention: m7
+  places:
+  - mention: m8
+persons:
+- id: p1
+  label: فرج بن قرنطاي بن الجاي
+  for:
+  - m5
+  status: not_found
+- id: p2
+  label: أحمد بن محمد
+  for:
+  - r4
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: relative
+  active: m1
+  passive: AIND-D00525
+  phrase: سبط
+- id: r2
+  type: kin
+  subtype: mother
+  active: m5
+  passive: AIND-D00525
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: m9
+  passive: AIND-D00525
+  methods:
+  - TMP-S-00003
+- id: r4
+  type: kin
+  subtype: father
+  active: AIND-D00525#p2
+  passive: AIND-D00525
+  phrase: أحمد بن محمد
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m4
+assessments:
+- id: v1
+  mention: m11
+mentions:
+- id: m1
+  kind: person
+  quote: الجاي اليوسفي
+  ref: TMP-P-000963
+  cert: medium
+- id: m2
+  kind: institution
+  quote: المدرسة الجليلة
+- id: m3
+  kind: place
+  quote: بسويقة العز
+  norm: سويقة العز
+- id: m4
+  kind: office
+  quote: وناظرها
+  ref: TMP-O-00032
+  cert: low
+- id: m5
+  kind: person
+  quote: فرج بن قرنطاي بن الجاي
+  ref: AIND-D00525#p1
+- id: m6
+  kind: month
+  quote: رجب
+  value:
+    m: 7
+- id: m7
+  kind: year
+  quote: سنة ثلاث وثلاثين وثمانمائة
+  norm: سنة ثلاث وثلاثين وثمانماءة
+  value:
+    ah: 833
+- id: m8
+  kind: place
+  quote: بالقاهرة
+  norm: القاهرة
+  ref: gn:360630
+- id: m9
+  kind: person
+  quote: مني
+  ref: AIND-D07578
+- id: m10
+  kind: work
+  quote: الأمالي
+  norm: الامالي
+  ref: TMP-T-00030
+- id: m11
+  kind: assessment
+  quote: ولم يحسن تصرفه
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:24:58+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m5
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

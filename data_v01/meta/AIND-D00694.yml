@@ -1,0 +1,239 @@
+schema: aind-yaml/0.1
+id: AIND-D00694
+source:
+  uid: '790290761160'
+sex: M
+name:
+  full: أحمد بن حسين بن علي العراقي الطائفي ثم القاهري الشافعي
+birth:
+  id: b
+  places:
+  - mention: m1
+death:
+  id: d
+  date:
+    month_mention: m19
+    weekday: tue
+    ah: 889-11-15
+    century: assumed
+  mention: m20
+  places:
+  - mention: m21
+    role: burial
+  - mention: m22
+    role: burial
+persons:
+- id: p1
+  label: علي العراقي
+  for:
+  - m26
+  status: not_found
+- id: p2
+  label: حسين بن علي
+  for:
+  - r5
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: brother
+  active: m5
+  passive: AIND-D00694
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m18
+  passive: AIND-D00694
+  methods:
+  - TMP-S-00003
+- id: r3
+  type: kin
+  subtype: relative
+  active: m26
+  passive: AIND-D00694
+  phrase: جد أعلى
+- id: r4
+  type: social
+  subtype: companion
+  active: m5
+  passive: AIND-D00694
+- id: r5
+  type: kin
+  subtype: father
+  active: AIND-D00694#p2
+  passive: AIND-D00694
+  phrase: حسين بن علي
+  trigger: rule
+events:
+- id: e1
+  type: travel
+  mention: m3
+  persons:
+  - mention: m5
+  places:
+  - mention: m4
+- id: e2
+  type: learning
+  mention: m6
+  orgs:
+  - mention: m8
+  works:
+  - mention: m7
+  - mention: m9
+- id: e3
+  type: travel
+  mention: m10
+  places:
+  - mention: m11
+- id: e4
+  type: travel
+  mention: m12
+- id: e5
+  type: other
+  mention: m13
+  orgs:
+  - mention: m14
+- id: e6
+  type: learning
+  mention: m15
+  persons:
+  - mention: m16
+assessments:
+- id: v1
+  mention: m17
+mentions:
+- id: m1
+  kind: place
+  quote: بالطائفة
+  norm: الطاءفة
+- id: m2
+  kind: place
+  quote: سخا
+  ref: TMP-L-00083
+- id: m3
+  kind: event
+  quote: وتحول إلى المحلة مع أخيه
+  norm: وتحول الي المحلة مع اخيه
+- id: m4
+  kind: place
+  quote: المحلة
+  ref: TMP-L-00044
+- id: m5
+  kind: person
+  quote: أخيه
+  norm: اخيه
+  ref: AIND-D04118
+- id: m6
+  kind: event
+  quote: فحفظ القرآن بجامع الغمري ومختصر أبي شجاع
+  norm: فحفظ القران بجامع الغمري ومختصر ابي شجاع
+- id: m7
+  kind: work
+  quote: القرآن
+  norm: القران
+  ref: TMP-T-00095
+- id: m8
+  kind: institution
+  quote: بجامع الغمري
+  norm: جامع الغمري
+  ref: TMP-I-00156
+  cert: medium
+- id: m9
+  kind: work
+  quote: ومختصر أبي شجاع
+  norm: مختصر ابي شجاع
+  ref: TMP-T-00022
+- id: m10
+  kind: event
+  quote: قدم القاهرة
+- id: m11
+  kind: place
+  quote: القاهرة
+  ref: gn:360630
+- id: m12
+  kind: event
+  quote: فقطنها
+- id: m13
+  kind: event
+  quote: ونزل في سعيد السعداء
+  cert: low
+- id: m14
+  kind: institution
+  quote: سعيد السعداء
+  ref: TMP-I-00018
+- id: m15
+  kind: event
+  quote: واقرأ بني البدر بن عليبة
+  norm: واقرا بني البدر بن عليبة
+- id: m16
+  kind: person
+  quote: البدر بن عليبة
+  ref: AIND-D02507
+  cert: medium
+- id: m17
+  kind: assessment
+  quote: وكان خيرا ساكنا
+- id: m18
+  kind: person
+  quote: مني
+  ref: AIND-D07578
+- id: m19
+  kind: month
+  quote: ليلة الثلاثاء خامس عشر ذي القعدة
+  value:
+    m: 11
+    d: 15
+    weekday: tue
+- id: m20
+  kind: year
+  quote: سنة تسع وثمانين
+  value:
+    ah: 889
+    century: assumed
+- id: m21
+  kind: institution
+  quote: تربة ابن عليبة
+- id: m22
+  kind: place
+  quote: باب النصر
+  norm: اب النصر
+  ref: TMP-L-00211
+- id: m23
+  kind: age
+  quote: جاز الثلاثين
+  value:
+    years: 30
+- id: m24
+  kind: place
+  quote: بالطائفة
+  norm: الطاءفة
+- id: m25
+  kind: institution
+  quote: ضريح الشيخ علي العراقي
+- id: m26
+  kind: person
+  quote: علي العراقي
+  ref: AIND-D00694#p1
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:51:43+00:00'
+    commit: fdf92543bd0705948142cac758d3837c08d18df5
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m5
+      - m16
+      - m26
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

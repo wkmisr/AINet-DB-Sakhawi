@@ -1,0 +1,117 @@
+schema: aind-yaml/0.1
+id: AIND-D00518
+source:
+  uid: '933454939237'
+sex: M
+name:
+  full: 'أحمد بن أحمد بن محمد بن محمد بن علي بن عبد الكريم بن يوسف بن سالم ابن دليم القرشي الزبيري البصري المكي الآتي ابن أخيه أحمد بن يوسف ويعرف بالشهاب دليم بضم الدال المهملة ثم لام وآخره ميم صغر أكثر من النظم ومدح النبي صلى الله عليه وسلم بقصائد وكتب عنه صاحبنا ابن فهد قوله : %~% ألا ليت شعري هل أرى لي عودة %~% إلى المصطفى فهو البشير محمد %~% %~% أقبل مثواه وألثم تربه %~% وأشكر ربي عند ذاك وأحمد %~%'
+death:
+  id: d
+  places:
+  - mention: m5
+  - mention: m8
+    role: burial
+  date:
+    month_mention: m6
+    weekday: tue
+    ah: 856-11-15
+    century: assumed
+  mention: m7
+relations:
+- id: r1
+  type: kin
+  subtype: siblings_child
+  active: m1
+  passive: AIND-D00518
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00518
+  passive: m3
+  phrase: كتب
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00518
+  passive: m4
+  methods:
+  - TMP-S-00003
+- id: r4
+  type: kin
+  subtype: father
+  active: AIND-D00518#p1
+  passive: AIND-D00518
+  phrase: أحمد بن محمد بن محمد بن علي بن عبد الكريم بن يوسف بن سالم ابن دليم
+  trigger: rule
+assessments:
+- id: v1
+  mention: m2
+persons:
+- id: p1
+  label: أحمد بن محمد بن محمد بن علي بن عبد الكريم بن يوسف بن سالم ابن دليم
+  for:
+  - r4
+  status: heading
+mentions:
+- id: m1
+  kind: person
+  quote: أحمد بن يوسف
+  norm: احمد بن يوسف
+  ref: AIND-D01704
+- id: m2
+  kind: assessment
+  quote: أكثر من النظم
+  norm: اكثر من النظم
+- id: m3
+  kind: person
+  quote: ابن فهد
+  ref: AIND-D05979
+- id: m4
+  kind: person
+  quote: لقيته
+  ref: AIND-D07578
+- id: m5
+  kind: place
+  quote: بمكة
+  norm: مكة
+  ref: gn:104515
+- id: m6
+  kind: month
+  quote: ليلة الثلاثاء خامس عشر ذي القعدة
+  value:
+    m: 11
+    d: 15
+    weekday: tue
+- id: m7
+  kind: year
+  quote: سنة ست وخمسين
+  value:
+    ah: 856
+    century: assumed
+- id: m8
+  kind: place
+  quote: بالمعلاة
+  norm: المعلاة
+  ref: wd:Q42004
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:24:58+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m3
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

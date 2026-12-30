@@ -1,0 +1,169 @@
+schema: aind-yaml/0.1
+id: AIND-D00622
+source:
+  uid: '653556450626'
+sex: M
+name:
+  full: أحمد بن أبي بكر بن معدان الشهاب أبو العباس اليماني الأديب صاحب الخط البديع والخلق الوسيع والمنصب الرفيع والعرض الوافر المنيع
+death:
+  id: d
+  date:
+    notBefore: 800
+    notAfter: 809
+  mention: m13
+persons:
+- id: p1
+  label: السلطان
+  for:
+  - m6
+  status: undetermined
+- id: p2
+  label: أبي بكر بن معدان
+  for:
+  - r2
+  status: heading
+relations:
+- id: r1
+  type: social
+  subtype: patron
+  active: m6
+  passive: AIND-D00622
+  phrase: استقربه
+- id: r2
+  type: kin
+  subtype: father
+  active: AIND-D00622#p2
+  passive: AIND-D00622
+  phrase: أبي بكر بن معدان
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m7
+  persons:
+  - mention: m6
+    role: served
+- id: s2
+  type: office
+  mention: m8
+  persons:
+  - mention: m6
+    role: served
+- id: s3
+  type: office
+  mention: m12
+events:
+- id: e1
+  type: learning
+  mention: m2
+- id: e2
+  type: learning
+  mention: m3
+- id: e3
+  type: learning
+  mention: m4
+- id: e4
+  type: other
+  mention: m10
+- id: e5
+  type: other
+  mention: m11
+assessments:
+- id: v1
+  mention: m1
+- id: v2
+  mention: m5
+- id: v3
+  mention: m9
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m14
+  works:
+  - mention: m15
+mentions:
+- id: m1
+  kind: assessment
+  quote: صاحب الخط البديع والخلق الوسيع والمنصب الرفيع والعرض الوافر المنيع
+- id: m2
+  kind: event
+  quote: اشتغل بفنون الأدب
+  norm: اشتغل بفنون الادب
+- id: m3
+  kind: event
+  quote: واعتنى بمعرفة أنساب العرب
+  norm: واعتني بمعرفة انساب العرب
+- id: m4
+  kind: event
+  quote: وشارك في كثير من العلوم
+- id: m5
+  kind: assessment
+  quote: وبرز في المنثور والمنظوم
+- id: m6
+  kind: person
+  quote: السلطان
+  ref: AIND-D00622#p1
+- id: m7
+  kind: office
+  quote: كاتب إنشاآته
+  norm: كاتب انشااته
+  ref: TMP-O-00010
+  cert: medium
+- id: m8
+  kind: office
+  quote: أوحد جلسائه
+  norm: اوحد جلساءه
+  ref: TMP-O-00023
+  cert: low
+- id: m9
+  kind: assessment
+  quote: شرف النفس وعلو الهمة والكرم والحلم
+- id: m10
+  kind: event
+  quote: انعزل
+- id: m11
+  kind: event
+  quote: وتقنع
+  cert: low
+- id: m12
+  kind: office
+  quote: بالحرث والزراعة
+  norm: الحرث والزراعة
+- id: m13
+  kind: year
+  quote: سنة ثمانمائة
+  norm: سنة ثمانماءة
+  cert: low
+  value:
+    notBefore: 800
+    notAfter: 809
+- id: m14
+  kind: person
+  quote: الخزرجي
+  ref: AIND-D05108
+- id: m15
+  kind: work
+  quote: تاريخ اليمن
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:25:05+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m14
+      open:
+      - m6
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

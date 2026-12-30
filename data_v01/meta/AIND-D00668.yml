@@ -1,0 +1,191 @@
+schema: aind-yaml/0.1
+id: AIND-D00668
+source:
+  uid: '670287529363'
+sex: M
+name:
+  full: أحمد بن حسن بن أبي عبد الله محمد بن حسن بن الزين محمد بن الأمين محمد بن القطب محمد بن أحمد بن علي القيسي القسطلاني أمه آمنة ابنة أحمد بن يوسف المدني
+persons:
+- id: p1
+  label: آمنة ابنة أحمد بن يوسف المدني
+  for:
+  - m1
+  status: not_found
+- id: p2
+  label: وابن سبع
+  for:
+  - m7
+  status: undetermined
+- id: p3
+  label: حسن بن أبي عبد
+  for:
+  - r10
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: mother
+  active: m1
+  passive: AIND-D00668
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m3
+  passive: AIND-D00668
+  methods:
+  - TMP-S-00004
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: m4
+  passive: AIND-D00668
+  methods:
+  - TMP-S-00004
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: m5
+  passive: AIND-D00668
+  methods:
+  - TMP-S-00004
+- id: r5
+  type: scholarly
+  subtype: teacher
+  active: m6
+  passive: AIND-D00668
+  methods:
+  - TMP-S-00004
+- id: r6
+  type: scholarly
+  subtype: teacher
+  active: m7
+  passive: AIND-D00668
+  methods:
+  - TMP-S-00004
+- id: r7
+  type: scholarly
+  subtype: teacher
+  active: m8
+  passive: AIND-D00668
+  methods:
+  - TMP-S-00004
+- id: r8
+  type: scholarly
+  subtype: teacher
+  active: m10
+  passive: AIND-D00668
+  methods:
+  - TMP-S-00004
+- id: r9
+  type: scholarly
+  subtype: teacher
+  active: m11
+  passive: AIND-D00668
+  methods:
+  - TMP-S-00004
+- id: r10
+  type: kin
+  subtype: father
+  active: AIND-D00668#p3
+  passive: AIND-D00668
+  phrase: حسن بن أبي عبد
+  trigger: rule
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m12
+notes:
+- type: left_out
+  text: «وابنتا ابن عبد الهادي» (item 9) is not kept as a person mention
+mentions:
+- id: m1
+  kind: person
+  quote: آمنة ابنة أحمد بن يوسف المدني
+  norm: امنة ابنة احمد بن يوسف المدني
+  ref: AIND-D00668#p1
+- id: m2
+  kind: year
+  quote: سنة اثنتين وثمانمائة
+  norm: سنة اثنتين وثمانماءة
+  value:
+    ah: 802
+- id: m3
+  kind: person
+  quote: العراقي
+  ref: AIND-D03861
+  cert: medium
+- id: m4
+  kind: person
+  quote: والهيثمي
+  norm: الهيثمي
+  ref: AIND-D05078
+  cert: medium
+- id: m5
+  kind: person
+  quote: والحلاوي
+  norm: الحلاوي
+  ref: AIND-D04525
+  cert: medium
+- id: m6
+  kind: person
+  quote: والسويداوي
+  norm: السويداوي
+  ref: AIND-D00670
+  cert: medium
+- id: m7
+  kind: person
+  quote: وابن سبع
+  norm: ابن سبع
+  ref: AIND-D00668#p2
+- id: m8
+  kind: person
+  quote: وابن قوام
+  norm: ابن قوام
+  ref: AIND-D09167
+  cert: medium
+- id: m10
+  kind: person
+  quote: وابنة ابن المنجا
+  ref: AIND-D13481
+  cert: medium
+- id: m11
+  kind: person
+  quote: وعمر البالسي
+  ref: AIND-D05934
+- id: m12
+  kind: person
+  quote: ابن فهد
+  ref: AIND-D09211
+  cert: low
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:51:43+00:00'
+    commit: fdf92543bd0705948142cac758d3837c08d18df5
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m3
+      - m4
+      - m11
+      - m12
+      open:
+      - m5
+      - m6
+      - m7
+      - m8
+      - m9
+      - m10
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

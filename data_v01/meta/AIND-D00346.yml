@@ -1,0 +1,211 @@
+schema: aind-yaml/0.1
+id: AIND-D00346
+source:
+  uid: '611017818868'
+sex: M
+name:
+  full: إبراهيم بن يحيى بن سعد الدين أبي الفرج عبد الله سعد الدين بن شرف الدين ابن بنت الملكي سبط منكلي وشقيق الجمالي يوسف الآتي وهذا أصغرهما
+birth:
+  id: b
+  date:
+    ah: 839
+  mention: m3
+death:
+  id: d
+  date:
+    month_mention: m15
+    ah: 895-05-07
+    century: assumed
+  mention: m16
+  places:
+  - mention: m17
+    role: funeral
+  - mention: m18
+    role: burial
+persons:
+- id: p1
+  label: منكلي
+  for:
+  - m1
+  status: undetermined
+- id: p2
+  label: يحيى بن سعد
+  for:
+  - r9
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: grandfather
+  active: m1
+  passive: AIND-D00346
+- id: r2
+  type: kin
+  subtype: brother
+  active: m2
+  passive: AIND-D00346
+- id: r3
+  type: kin
+  subtype: father-in-law
+  active: m8
+  passive: AIND-D00346
+  phrase: صاهر
+- id: r4
+  type: kin
+  subtype: daughter
+  active: m9
+  passive: m8
+- id: r5
+  type: kin
+  subtype: spouse
+  active: m9
+  passive: AIND-D00346
+- id: r6
+  type: kin
+  subtype: brother-in-law
+  active: m10
+  passive: AIND-D00346
+- id: r7
+  type: kin
+  subtype: spouse
+  active: m10
+  passive: m11
+- id: r8
+  type: kin
+  subtype: sister
+  active: m11
+  passive: AIND-D00346
+- id: r9
+  type: kin
+  subtype: father
+  active: AIND-D00346#p2
+  passive: AIND-D00346
+  phrase: يحيى بن سعد
+  trigger: rule
+events:
+- id: e1
+  type: learning
+  mention: m4
+  works:
+  - mention: m5
+- id: e2
+  type: learning
+  mention: m7
+- id: e3
+  type: other
+  mention: m12
+- id: e4
+  type: travel
+  mention: m13
+assessments:
+- id: v1
+  mention: m14
+mentions:
+- id: m1
+  kind: person
+  quote: منكلي
+  ref: AIND-D00346#p1
+- id: m2
+  kind: person
+  quote: الجمالي يوسف
+  ref: AIND-D10552
+- id: m3
+  kind: year
+  quote: سنة تسع وثلاثين وثمانمائة تقريبا
+  norm: سنة تسع وثلاثين وثمانماءة تقريبا
+  value:
+    ah: 839
+- id: m4
+  kind: event
+  quote: فقرأ عند جماعة القرآن
+  norm: فقرا عند جماعة القران
+- id: m5
+  kind: work
+  quote: القرآن
+  norm: القران
+  ref: TMP-T-00095
+- id: m7
+  kind: event
+  quote: وربما اشتغل يسيرا
+- id: m8
+  kind: person
+  quote: الشرف الأنصاري
+  norm: الشرف الانصاري
+  ref: AIND-D10072
+- id: m9
+  kind: person
+  quote: ابنة
+  ref: TMP-P-001344
+  cert: medium
+- id: m10
+  kind: person
+  quote: الشرف
+  ref: AIND-D10072
+- id: m11
+  kind: person
+  quote: أخته
+  norm: اخته
+  ref: AIND-D13527
+- id: m12
+  kind: event
+  quote: كان ممن كلف بعد موته
+- id: m13
+  kind: event
+  quote: وحج
+- id: m14
+  kind: assessment
+  quote: كان كيسا
+- id: m15
+  kind: month
+  quote: ليلة سابع جمادى الأولى
+  norm: ليلة سابع جمادي الاولي
+  value:
+    m: 5
+    d: 7
+- id: m16
+  kind: year
+  quote: سنة خمس وتسعين
+  value:
+    ah: 895
+    century: assumed
+- id: m17
+  kind: institution
+  quote: بالأزهر
+  norm: الازهر
+  ref: wd:Q312342
+- id: m18
+  kind: place
+  quote: بالقرافة
+  norm: القرافة
+  ref: wd:Q2066414
+- id: m19
+  kind: person
+  quote: عبد الغني بن عبد الله
+  ref: AIND-D04065
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:24:58+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m2
+      - m8
+      - m9
+      - m10
+      - m11
+      - m19
+      open:
+      - m1
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

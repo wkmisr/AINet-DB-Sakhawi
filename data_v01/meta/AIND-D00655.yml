@@ -1,0 +1,130 @@
+schema: aind-yaml/0.1
+id: AIND-D00655
+source:
+  uid: '730937165183'
+sex: M
+name:
+  full: أحمد بن حسن بن إسماعيل بن يعقوب بن إسماعيل الشهاب العنتابي ثم القاهري الحنفي والد الشمس محمد ومحمود المعروف كل منهما بالأمشاطي
+death:
+  id: d
+  date:
+    ah: 819
+    century: assumed
+  mention: m11
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: AIND-D00655
+  passive: m1
+- id: r2
+  type: kin
+  subtype: father
+  active: AIND-D00655
+  passive: m2
+- id: r3
+  type: social
+  subtype: colleague
+  active: m6
+  passive: AIND-D00655
+  phrase: رافق
+- id: r4
+  type: kin
+  subtype: father
+  active: AIND-D00655#p1
+  passive: AIND-D00655
+  phrase: حسن بن إسماعيل بن يعقوب بن إسماعيل
+  trigger: rule
+events:
+- id: e1
+  type: learning
+  mention: m3
+- id: e2
+  type: learning
+  mention: m10
+assessments:
+- id: v1
+  mention: m4
+- id: v2
+  mention: m5
+- id: v3
+  mention: m9
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m6
+persons:
+- id: p1
+  label: حسن بن إسماعيل بن يعقوب بن إسماعيل
+  for:
+  - r4
+  status: heading
+mentions:
+- id: m1
+  kind: person
+  quote: الشمس محمد
+  ref: AIND-D06643
+- id: m2
+  kind: person
+  quote: ومحمود
+  ref: AIND-D09828
+- id: m3
+  kind: event
+  quote: اشتغل
+- id: m4
+  kind: assessment
+  quote: وفضل
+- id: m5
+  kind: assessment
+  quote: وذكر بالخير
+- id: m6
+  kind: person
+  quote: شيخنا
+  ref: AIND-D01068
+- id: m7
+  kind: year
+  quote: قبل القرن
+  cert: low
+  value:
+    notBefore: 791
+    notAfter: 800
+- id: m8
+  kind: work
+  quote: المستخرج
+- id: m9
+  kind: assessment
+  quote: وشيخه
+  cert: low
+- id: m10
+  kind: event
+  quote: وكذا سمع بعد ذلك
+- id: m11
+  kind: year
+  quote: سنة تسع عشرة
+  value:
+    ah: 819
+    century: assumed
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:51:43+00:00'
+    commit: fdf92543bd0705948142cac758d3837c08d18df5
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m2
+      - m6
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

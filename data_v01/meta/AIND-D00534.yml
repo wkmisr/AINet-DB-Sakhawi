@@ -1,0 +1,220 @@
+schema: aind-yaml/0.1
+id: AIND-D00534
+source:
+  uid: '508353840257'
+sex: M
+name:
+  full: أحمد بن أبي أحمد شهاب الدين الصفدي الشامي نزيل القاهرة
+death:
+  id: d
+  date:
+    month_mention: m14
+    ah: 819-03
+    century: assumed
+  mention: m15
+relations:
+- id: r1
+  type: social
+  subtype: patron
+  active: m4
+  passive: AIND-D00534
+- id: r2
+  type: social
+  subtype: companion
+  active: AIND-D00534
+  passive: m4
+  phrase: قدم
+- id: r3
+  type: social
+  subtype: predecessor
+  active: AIND-D00534
+  passive: m18
+- id: r4
+  type: social
+  subtype: predecessor
+  active: AIND-D00534
+  passive: m19
+- id: r5
+  type: social
+  subtype: patron
+  active: m10
+  passive: m9
+  phrase: اختص
+- id: r6
+  type: kin
+  subtype: father
+  active: AIND-D00534#p1
+  passive: AIND-D00534
+  phrase: أبي أحمد
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m3
+  persons:
+  - mention: m4
+    role: served
+- id: s2
+  type: office
+  mention: m5
+  holder:
+  - mention: m4
+- id: s3
+  type: office
+  mention: m12
+events:
+- id: e1
+  type: travel
+  mention: m1
+  places:
+  - mention: m2
+- id: e2
+  type: travel
+  mention: m6
+  places:
+  - mention: m7
+- id: e3
+  type: other
+  mention: m8
+- id: e4
+  type: other
+  mention: m11
+assessments:
+- id: v1
+  mention: m16
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m20
+  works:
+  - mention: m21
+persons:
+- id: p1
+  label: أبي أحمد
+  for:
+  - r6
+  status: heading
+mentions:
+- id: m1
+  kind: event
+  quote: نزيل القاهرة
+- id: m2
+  kind: place
+  quote: القاهرة
+  ref: gn:360630
+- id: m3
+  kind: office
+  quote: التوقيع
+  ref: TMP-O-00058
+  cert: medium
+- id: m4
+  kind: person
+  quote: المؤيد شيخ
+  norm: المءيد شيخ
+  ref: AIND-D03345
+- id: m5
+  kind: office
+  quote: نائبا
+  norm: ناءبا
+  ref: TMP-O-00053
+  cert: medium
+- id: m6
+  kind: event
+  quote: قدم معه القاهرة
+- id: m7
+  kind: place
+  quote: القاهرة
+  ref: gn:360630
+- id: m8
+  kind: event
+  quote: وظن أنه يلي كتابة السر
+  norm: وظن انه يلي كتابة السر
+  cert: low
+- id: m9
+  kind: person
+  quote: ناصر الدين بن البارزي
+  ref: AIND-D08903
+- id: m10
+  kind: person
+  quote: بالسلطان
+  norm: السلطان
+  ref: AIND-D03345
+  cert: medium
+- id: m11
+  kind: event
+  quote: لطرش فيه
+- id: m12
+  kind: office
+  quote: نظر المرستان والأحباس
+  norm: نظر المرستان والاحباس
+  ref: TMP-O-00032
+  cert: medium
+- id: m13
+  kind: institution
+  quote: المرستان
+  ref: TMP-I-00034
+  cert: medium
+- id: m14
+  kind: month
+  quote: ربيع الأول
+  norm: ربيع الاول
+  value:
+    m: 3
+- id: m15
+  kind: year
+  quote: سنة تسع عشرة
+  value:
+    ah: 819
+    century: assumed
+- id: m16
+  kind: assessment
+  quote: ولم يكن محمودا
+- id: m17
+  kind: institution
+  quote: المرستان
+  ref: TMP-I-00034
+  cert: medium
+- id: m18
+  kind: person
+  quote: التقي الكرماني
+  ref: AIND-D10320
+- id: m19
+  kind: person
+  quote: البدر العيني
+  ref: AIND-D09832
+- id: m20
+  kind: person
+  quote: شيخنا
+  ref: AIND-D01068
+- id: m21
+  kind: work
+  quote: أنبائه
+  norm: انباءه
+  ref: TMP-T-00034
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:24:58+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m4
+      - m9
+      - m10
+      - m18
+      - m19
+      - m20
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

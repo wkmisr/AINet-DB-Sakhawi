@@ -1,0 +1,186 @@
+schema: aind-yaml/0.1
+id: AIND-D00329
+source:
+  uid: '395636114139'
+sex: M
+name:
+  full: إبراهيم بن محمود بن إبراهيم العز بن النجم بن العز التستري الأصل الهرمزي الشافعي
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: m2
+  passive: AIND-D00329
+  phrase: لقي
+  cert: low
+- id: r2
+  type: kin
+  subtype: grandson
+  active: m14
+  passive: m11
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: m14
+  passive: AIND-D00329
+  methods:
+  - TMP-S-00004
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: m16
+  passive: AIND-D00329
+  methods:
+  - TMP-S-00003
+- id: r5
+  type: kin
+  subtype: father
+  active: AIND-D00329#p1
+  passive: AIND-D00329
+  phrase: محمود بن إبراهيم
+  trigger: rule
+events:
+- id: e1
+  type: learning
+  mention: m1
+- id: e2
+  type: travel
+  mention: m4
+  places:
+  - mention: m5
+- id: e3
+  type: travel
+  mention: m6
+- id: e4
+  type: travel
+  mention: m7
+  date:
+    ah: 890
+    century: assumed
+    mention: m9
+  places:
+  - mention: m8
+- id: e5
+  type: travel
+  mention: m10
+  persons:
+  - mention: m11
+  places:
+  - mention: m13
+  orgs:
+  - mention: m12
+assessments:
+- id: v1
+  mention: m3
+- id: v2
+  mention: m20
+persons:
+- id: p1
+  label: محمود بن إبراهيم
+  for:
+  - r5
+  status: heading
+mentions:
+- id: m1
+  kind: event
+  quote: اشتغل
+- id: m2
+  kind: person
+  quote: كالسيد معين الدين بن صفي الدين
+  norm: السيد معين الدين بن صفي الدين
+  ref: AIND-D07594
+- id: m3
+  kind: assessment
+  quote: وبرع
+- id: m4
+  kind: event
+  quote: وقدم مكة
+- id: m5
+  kind: place
+  quote: مكة
+  ref: gn:104515
+- id: m6
+  kind: event
+  quote: فحج
+- id: m7
+  kind: event
+  quote: وصل القاهرة مع الموسم في أول سنة تسعين متجردا قاصدا التسليك
+  norm: وصل القاهرة مع الموسم في اول سنة تسعين متجردا قاصدا التسليك
+- id: m8
+  kind: place
+  quote: القاهرة
+  ref: gn:360630
+- id: m9
+  kind: year
+  quote: سنة تسعين
+  value:
+    ah: 890
+    century: assumed
+- id: m10
+  kind: event
+  quote: فقطن عند الجمال يوسف العجمي في زاويته بالقرافة
+- id: m11
+  kind: person
+  quote: الجمال يوسف العجمي
+  ref: TMP-P-001270
+  cert: medium
+- id: m12
+  kind: institution
+  quote: زاويته
+  ref: TMP-I-00192
+- id: m13
+  kind: place
+  quote: بالقرافة
+  norm: القرافة
+  ref: wd:Q2066414
+- id: m14
+  kind: person
+  quote: علي
+  ref: AIND-D05593
+- id: m15
+  kind: person
+  quote: قصدني
+  ref: AIND-D07578
+- id: m16
+  kind: person
+  quote: مني
+  ref: AIND-D07578
+- id: m17
+  kind: work
+  quote: المسلسل
+  ref: TMP-T-00019
+- id: m18
+  kind: work
+  quote: البخاري
+  ref: wd:Q1023470
+- id: m19
+  kind: person
+  quote: وكتبت
+  ref: AIND-D07578
+- id: m20
+  kind: assessment
+  quote: وأعجبني سمته وهديه
+  norm: واعجبني سمته وهديه
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:25:05+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m2
+      - m11
+      - m14
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

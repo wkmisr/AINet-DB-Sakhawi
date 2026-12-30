@@ -1,0 +1,121 @@
+schema: aind-yaml/0.1
+id: AIND-D00341
+source:
+  uid: '795697218283'
+sex: M
+name:
+  full: إبراهيم بن موسى الصيرفي أحد الكتاب ويعرف بابن فريعين
+persons:
+- id: p1
+  label: التقي بن الرسام
+  for:
+  - m5
+  status: undetermined
+- id: p2
+  label: ابنته
+  for:
+  - m6
+  status: not_found
+- id: p3
+  label: موسى
+  for:
+  - r4
+  status: heading
+relations:
+- id: r1
+  type: kin
+  subtype: daughter
+  active: m6
+  passive: AIND-D00341
+- id: r2
+  type: kin
+  subtype: spouse
+  active: m5
+  passive: m6
+  phrase: تزوج
+- id: r3
+  type: kin
+  subtype: father-in-law
+  active: AIND-D00341
+  passive: m5
+- id: r4
+  type: kin
+  subtype: father
+  active: AIND-D00341#p3
+  passive: AIND-D00341
+  phrase: موسى
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m1
+- id: s2
+  type: office
+  mention: m2
+events:
+- id: e1
+  type: learning
+  mention: m3
+- id: e2
+  type: other
+  mention: m7
+  persons:
+  - mention: m8
+assessments:
+- id: v1
+  mention: m4
+mentions:
+- id: m1
+  kind: office
+  quote: الصيرفي
+  cert: low
+- id: m2
+  kind: office
+  quote: الكتاب
+  ref: TMP-O-00010
+- id: m3
+  kind: event
+  quote: يحضر بعض المواعيد
+- id: m4
+  kind: assessment
+  quote: ويتباله
+- id: m5
+  kind: person
+  quote: التقي بن الرسام
+  ref: AIND-D00341#p1
+- id: m6
+  kind: person
+  quote: ابنته
+  ref: AIND-D00341#p2
+- id: m7
+  kind: event
+  quote: وقطع الأشرف قايتباي يده لاقتضاء ذلك عنده
+  norm: وقطع الاشرف قايتباي يده لاقتضاء ذلك عنده
+- id: m8
+  kind: person
+  quote: الأشرف قايتباي
+  norm: الاشرف قايتباي
+  ref: AIND-D06305
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:24:58+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m8
+      open:
+      - m5
+      - m6
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

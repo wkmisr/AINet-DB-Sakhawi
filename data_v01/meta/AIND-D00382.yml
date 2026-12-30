@@ -1,0 +1,96 @@
+schema: aind-yaml/0.1
+id: AIND-D00382
+source:
+  uid: '282893222719'
+sex: M
+name:
+  full: إبراهيم صارم الدين الشهابي والي ثغر أسوان قتله أولاد الكبير في سنة إحدى
+death:
+  id: d
+  places:
+  - mention: m2
+  date:
+    ah: 801
+    century: assumed
+  mention: m4
+persons:
+- id: p1
+  label: مقبل
+  for:
+  - m5
+  status: not_found
+relations:
+- id: r1
+  type: social
+  subtype: predecessor
+  active: AIND-D00382
+  passive: m5
+states:
+- id: s1
+  type: office
+  mention: m1
+  places:
+  - ref: TMP-L-00120
+- id: s2
+  type: office
+  mention: m6
+  holder:
+  - mention: m5
+events:
+- id: e1
+  type: other
+  mention: m3
+mentions:
+- id: m1
+  kind: office
+  quote: والي ثغر أسوان
+  norm: الي ثغر اسوان
+  ref: TMP-O-00069
+- id: m2
+  kind: place
+  quote: أسوان
+  norm: اسوان
+  ref: TMP-L-00120
+  cert: low
+- id: m3
+  kind: event
+  quote: قتله أولاد الكبير في سنة إحدى
+  norm: قتله اولاد الكبير في سنة احدي
+  cert: low
+- id: m4
+  kind: year
+  quote: سنة إحدى
+  norm: سنة احدي
+  value:
+    ah: 801
+    century: assumed
+- id: m5
+  kind: person
+  quote: مقبل
+  ref: AIND-D00382#p1
+- id: m6
+  kind: office
+  quote: أحد المماليك السلطانية
+  norm: احد المماليك السلطانية
+  cert: low
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:24:58+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled: []
+      open:
+      - m5
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

@@ -1,0 +1,202 @@
+schema: aind-yaml/0.1
+id: AIND-D00538
+source:
+  uid: '905814475914'
+sex: M
+name:
+  full: أحمد بن أرغون شاه الأشرفي شعبان بن قلاون
+death:
+  id: d
+  date:
+    ah: 833
+    century: assumed
+  mention: m13
+  places:
+  - mention: m17
+    role: burial
+  - mention: m18
+    role: burial
+persons:
+- id: p1
+  label: أبوه
+  for:
+  - m2
+  status: not_found
+- id: p2
+  label: أمه
+  for:
+  - m10
+  status: not_found
+relations:
+- id: r1
+  type: social
+  subtype: patron
+  active: m1
+  passive: m2
+- id: r2
+  type: kin
+  subtype: father
+  active: m2
+  passive: AIND-D00538
+- id: r3
+  type: social
+  subtype: companion
+  active: m2
+  passive: m4
+  phrase: سافر
+- id: r4
+  type: kin
+  subtype: mother
+  active: m10
+  passive: AIND-D00538
+- id: r5
+  type: kin
+  subtype: son
+  active: m15
+  passive: AIND-D00538
+- id: r6
+  type: kin
+  subtype: daughter
+  active: m16
+  passive: AIND-D00538
+states:
+- id: s1
+  type: rank
+  mention: m3
+  holder:
+  - mention: m2
+- id: s2
+  type: office
+  mention: m5
+  persons:
+  - mention: m4
+    role: served
+  holder:
+  - mention: m2
+- id: s3
+  type: rank
+  mention: m11
+- id: s4
+  type: office
+  mention: m12
+events:
+- id: e1
+  type: travel
+  mention: m6
+- id: e2
+  type: travel
+  mention: m7
+mentions:
+- id: m1
+  kind: person
+  quote: شعبان بن قلاون
+  ref: wd:Q286592
+  cert: medium
+- id: m2
+  kind: person
+  quote: أبوه
+  norm: ابوه
+  ref: AIND-D00538#p1
+- id: m3
+  kind: office
+  quote: أحد المقدمين
+  norm: احد المقدمين
+  ref: TMP-O-00083
+- id: m4
+  kind: person
+  quote: الأشرف
+  norm: الاشرف
+  ref: wd:Q286592
+  cert: medium
+- id: m5
+  kind: office
+  quote: أتابكه
+  norm: اتابكه
+  ref: TMP-O-00062
+- id: m6
+  kind: event
+  quote: فسافر معه للحج
+- id: m7
+  kind: event
+  quote: كان ممن رجع معه
+- id: m8
+  kind: month
+  quote: ذي العقدة
+  norm: ذو العقدة
+  value:
+    m: 11
+- id: m9
+  kind: year
+  quote: سنة ثمان وسبعين
+  value:
+    ah: 778
+    century: assumed
+- id: m10
+  kind: person
+  quote: أمه
+  norm: امه
+  ref: AIND-D00538#p2
+- id: m11
+  kind: office
+  quote: أحد العشرات
+  norm: احد العشرات
+  ref: TMP-O-00101
+- id: m12
+  kind: office
+  quote: نظر الأوقاف
+  norm: نظر الاوقاف
+  ref: TMP-O-00113
+- id: m13
+  kind: year
+  quote: سنة ثلاث وثلاثين
+  value:
+    ah: 833
+    century: assumed
+- id: m14
+  kind: age
+  quote: نحو السبعين
+  value:
+    years: 70
+- id: m15
+  kind: person
+  quote: خليلا
+  ref: AIND-D02878
+- id: m16
+  kind: person
+  quote: وفاطمة
+  ref: AIND-D13376
+- id: m17
+  kind: institution
+  quote: بتربة أبيه
+  norm: تربة ابيه
+- id: m18
+  kind: place
+  quote: بالصحراء
+  norm: الصحراء
+  ref: TMP-L-00289
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:24:58+00:00'
+    commit: 03007bf79693e8303a87663a7c707c652e424ccb
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m1
+      - m2
+      - m4
+      - m10
+      - m15
+      - m16
+      open: []
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

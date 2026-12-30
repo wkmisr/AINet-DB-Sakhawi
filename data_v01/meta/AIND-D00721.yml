@@ -1,0 +1,224 @@
+schema: aind-yaml/0.1
+id: AIND-D00721
+source:
+  uid: '435591054854'
+sex: M
+name:
+  full: أحمد بن داود بن إبراهيم بن داود الصالحي القطان أبوه المؤذن هو
+birth:
+  id: b
+  date:
+    ah: 727
+  mention: m4
+death:
+  id: d
+  date:
+    month_mention: m14
+    ah: 806-07
+    century: assumed
+  mention: m15
+persons:
+- id: p1
+  label: أبوه
+  for:
+  - m2
+  status: not_found
+- id: p2
+  label: والعز محمد بن إبراهيم ابن أبي عمر
+  for:
+  - m7
+  status: not_found
+relations:
+- id: r1
+  type: kin
+  subtype: father
+  active: m2
+  passive: AIND-D00721
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m5
+  passive: AIND-D00721
+  methods:
+  - TMP-S-00003
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: m6
+  passive: AIND-D00721
+  methods:
+  - TMP-S-00003
+- id: r4
+  type: scholarly
+  subtype: teacher
+  active: m7
+  passive: AIND-D00721
+  methods:
+  - TMP-S-00003
+- id: r5
+  type: scholarly
+  subtype: teacher
+  active: m8
+  passive: AIND-D00721
+  methods:
+  - TMP-S-00003
+- id: r6
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00721
+  passive: m10
+  methods:
+  - TMP-S-00025
+- id: r7
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00721
+  passive: m13
+  methods:
+  - TMP-S-00003
+states:
+- id: s1
+  type: office
+  mention: m1
+  holder:
+  - mention: m2
+- id: s2
+  type: office
+  mention: m3
+events:
+- id: e1
+  type: learning
+  mention: m9
+assessments:
+- id: v1
+  mention: m12
+  assessor: m10
+sources:
+- id: c1
+  mention: null
+  persons:
+  - mention: m10
+  works:
+  - mention: m11
+- id: c2
+  mention: null
+  works:
+  - mention: m16
+- id: c3
+  mention: null
+  works:
+  - mention: m17
+mentions:
+- id: m1
+  kind: office
+  quote: القطان
+  ref: TMP-O-00311
+  cert: medium
+- id: m2
+  kind: person
+  quote: أبوه
+  norm: ابوه
+  ref: AIND-D00721#p1
+- id: m3
+  kind: office
+  quote: المؤذن
+  norm: المءذن
+  ref: wd:Q239718
+- id: m4
+  kind: year
+  quote: سنة سبع وعشرين وسبعمائة
+  norm: سنة سبع وعشرين وسبعماءة
+  value:
+    ah: 727
+- id: m5
+  kind: person
+  quote: المزي
+  ref: TMP-P-000376
+  cert: medium
+- id: m6
+  kind: person
+  quote: والبرزالي
+  norm: البرزالي
+  ref: TMP-P-000377
+  cert: medium
+- id: m7
+  kind: person
+  quote: والعز محمد بن إبراهيم ابن أبي عمر
+  norm: العز محمد بن ابراهيم ابن ابي عمر
+  ref: AIND-D00721#p2
+- id: m8
+  kind: person
+  quote: وعبد الرحيم بن إبراهيم بن أبي اليسر
+  norm: وعبد الرحيم بن ابراهيم بن ابي اليسر
+  ref: TMP-P-001407
+  cert: medium
+- id: m9
+  kind: event
+  quote: وحدث
+- id: m10
+  kind: person
+  quote: شيخنا
+  ref: AIND-D01068
+- id: m11
+  kind: work
+  quote: معجمه
+  ref: TMP-T-00104
+  cert: medium
+- id: m12
+  kind: assessment
+  quote: لم أجد له سماعا على قدر سنه
+  norm: لم اجد له سماعا علي قدر سنه
+  cert: low
+  speaker: quoted
+  by: m10
+- id: m13
+  kind: person
+  quote: العز عبد السلام المقدسي
+  ref: AIND-D03924
+- id: m14
+  kind: month
+  quote: رجب
+  value:
+    m: 7
+- id: m15
+  kind: year
+  quote: سنة ست
+  value:
+    ah: 806
+    century: assumed
+- id: m16
+  kind: work
+  quote: الأنباء
+  norm: الانباء
+  ref: TMP-T-00034
+- id: m17
+  kind: work
+  quote: عقود المقريزي
+  ref: TMP-T-00122
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:51:43+00:00'
+    commit: fdf92543bd0705948142cac758d3837c08d18df5
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m5
+      - m8
+      - m10
+      - m13
+      open:
+      - m2
+      - m6
+      - m7
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

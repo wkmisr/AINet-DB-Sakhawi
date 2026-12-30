@@ -1,0 +1,198 @@
+schema: aind-yaml/0.1
+id: AIND-D00664
+source:
+  uid: '123140572557'
+sex: M
+name:
+  full: أحمد بن حسن بن علي بن عبد الله الشهاب النشوي القاهري الحنفي
+relations:
+- id: r1
+  type: social
+  subtype: companion
+  active: AIND-D00664
+  passive: m8
+  phrase: صحبة
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m10
+  passive: AIND-D00664
+  methods:
+  - TMP-S-00014
+- id: r3
+  type: social
+  subtype: companion
+  active: AIND-D00664
+  passive: m15
+  phrase: صحبة
+- id: r4
+  type: kin
+  subtype: father
+  active: AIND-D00664#p1
+  passive: AIND-D00664
+  phrase: حسن بن علي بن عبد الله
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m7
+  holder:
+  - mention: m8
+  places:
+  - ref: gn:109223
+events:
+- id: e1
+  type: learning
+  mention: m1
+- id: e2
+  type: travel
+  mention: m6
+  persons:
+  - mention: m8
+- id: e3
+  type: travel
+  mention: m11
+  date:
+    ah: 891
+    century: assumed
+    mention: m13
+  places:
+  - mention: m12
+- id: e4
+  type: travel
+  mention: m14
+  persons:
+  - mention: m15
+- id: e5
+  type: travel
+  mention: m19
+  places:
+  - mention: m20
+assessments:
+- id: v1
+  mention: m2
+- id: v2
+  mention: m3
+- id: v3
+  mention: m4
+- id: v4
+  mention: m21
+persons:
+- id: p1
+  label: حسن بن علي بن عبد الله
+  for:
+  - r4
+  status: heading
+mentions:
+- id: m1
+  kind: event
+  quote: اشتغل
+- id: m2
+  kind: assessment
+  quote: وتميز في الكتابة
+- id: m3
+  kind: assessment
+  quote: وشارك في الجملة
+- id: m4
+  kind: assessment
+  quote: مع لطف وحسن عشرة
+- id: m5
+  kind: place
+  quote: بالمدينة النبوية
+  norm: المدينة النبوية
+  ref: gn:109223
+- id: m6
+  kind: event
+  quote: وكان قاطنا بها صحبة شيخ الخدام بها قائم
+  norm: وكان قاطنا بها صحبة شيخ الخدام بها قاءم
+- id: m7
+  kind: office
+  quote: شيخ الخدام
+  ref: TMP-O-00093
+- id: m8
+  kind: person
+  quote: قائم
+  norm: قاءم
+  ref: AIND-D06302
+  cert: medium
+- id: m9
+  kind: work
+  quote: الشفا
+  ref: wd:Q4120006
+- id: m10
+  kind: person
+  quote: ولازمني
+  ref: AIND-D07578
+- id: m11
+  kind: event
+  quote: قدم القاهرة في أول سنة إحدى وتسعين
+  norm: قدم القاهرة في اول سنة احدي وتسعين
+- id: m12
+  kind: place
+  quote: القاهرة
+  ref: gn:360630
+- id: m13
+  kind: year
+  quote: سنة إحدى وتسعين
+  norm: سنة احدي وتسعين
+  value:
+    ah: 891
+    century: assumed
+- id: m14
+  kind: event
+  quote: عاد إليها صحبة شاهين
+  norm: عاد اليها صحبة شاهين
+- id: m15
+  kind: person
+  quote: شاهين
+  ref: AIND-D03276
+  cert: medium
+- id: m16
+  kind: person
+  quote: رأيته
+  norm: رايته
+  ref: AIND-D07578
+- id: m17
+  kind: place
+  quote: بمكة
+  norm: مكة
+  ref: gn:104515
+- id: m18
+  kind: year
+  quote: سنة ثمان وتسعين
+  value:
+    ah: 898
+    century: assumed
+- id: m19
+  kind: event
+  quote: ورجع إلى المدينة
+  norm: ورجع الي المدينة
+- id: m20
+  kind: place
+  quote: المدينة
+  ref: gn:109223
+- id: m21
+  kind: assessment
+  quote: ونعم الرجل توددا
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:51:54+00:00'
+    commit: fdf92543bd0705948142cac758d3837c08d18df5
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m8
+      open:
+      - m15
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []

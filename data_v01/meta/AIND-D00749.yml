@@ -1,0 +1,149 @@
+schema: aind-yaml/0.1
+id: AIND-D00749
+source:
+  uid: '263154828873'
+sex: M
+name:
+  full: أحمد بن سعيد ويكنى أبا نافع
+death:
+  id: d
+  date:
+    notBefore: 841
+    notAfter: 849
+    century: assumed
+  mention: m13
+persons:
+- id: p1
+  label: وشيخه
+  for:
+  - m11
+  status: undetermined
+- id: p2
+  label: سعيد
+  for:
+  - r4
+  status: heading
+relations:
+- id: r1
+  type: scholarly
+  subtype: teacher
+  active: AIND-D00749
+  passive: m5
+  methods:
+  - TMP-S-00003
+  cert: low
+- id: r2
+  type: scholarly
+  subtype: teacher
+  active: m8
+  passive: AIND-D00749
+  methods:
+  - TMP-S-00003
+- id: r3
+  type: scholarly
+  subtype: teacher
+  active: m11
+  passive: AIND-D00749
+  cert: low
+- id: r4
+  type: kin
+  subtype: father
+  active: AIND-D00749#p2
+  passive: AIND-D00749
+  phrase: سعيد
+  trigger: rule
+states:
+- id: s1
+  type: office
+  mention: m1
+  orgs:
+  - ref: wd:Q6400398
+- id: s2
+  type: office
+  mention: m7
+assessments:
+- id: v1
+  mention: m3
+- id: v2
+  mention: m4
+mentions:
+- id: m1
+  kind: office
+  quote: صوفية البيبرسية
+  ref: wd:Q2892720
+- id: m2
+  kind: institution
+  quote: البيبرسية
+  ref: wd:Q6400398
+- id: m3
+  kind: assessment
+  quote: كان حكويا ضخم الشكالة طلق العبارة كثير المماجنة والدعابة
+- id: m4
+  kind: assessment
+  quote: غير متحرز في ألفاظه وحكاياته
+  norm: غير متحرز في الفاظه وحكاياته
+- id: m5
+  kind: person
+  quote: سمعت
+  ref: AIND-D07578
+- id: m6
+  kind: institution
+  quote: بباب البيبرسية
+  norm: باب البيبرسية
+  ref: wd:Q6400398
+  cert: medium
+- id: m7
+  kind: office
+  quote: صوفيتها
+  ref: wd:Q2892720
+- id: m8
+  kind: person
+  quote: النور علي بن سيف الأبياري
+  norm: النور علي بن سيف الابياري
+  ref: AIND-D05174
+- id: m9
+  kind: work
+  quote: سنن ابن ماجه
+  ref: wd:Q1187931
+- id: m10
+  kind: year
+  quote: سنة ثلاث عشرة
+  value:
+    ah: 813
+    century: assumed
+- id: m11
+  kind: person
+  quote: وشيخه
+  norm: شيخه
+  ref: AIND-D00749#p1
+  cert: low
+- id: m13
+  kind: year
+  quote: بعد سنة أربعين
+  norm: بعد سنة اربعين
+  value:
+    notBefore: 841
+    notAfter: 849
+    century: assumed
+provenance:
+  created_by: tools/pipeline/assemble.py
+  extraction:
+    model_reported: claude-opus-5-6
+    guideline: extraction/0.7
+    date: '2026-12-29T13:51:44+00:00'
+    commit: fdf92543bd0705948142cac758d3837c08d18df5
+  identification:
+    run: HL_S_J
+    cascade:
+      settled:
+      - m8
+      open:
+      - m11
+    model_reported: null
+    date: null
+  judge:
+    model_reported: claude-fable-5-2
+    date: '2026-12-29T14:48:54+00:00'
+  reviewed:
+    persons: []
+    entities: []
