@@ -17,6 +17,7 @@ if [ -f "$P/lists/$NAME.blind" ]; then export AIND_HIDE="$PWD/$P/lists/$NAME.txt
 W=${WORKERS:-4}
 [ -d "$O/extract/$READER" ] || { echo "抽出の結果がありません: $O/extract/$READER  先に run_batch.sh を走らせてください。"; exit 1; }
 START=$(date +%s)
+. $P/refused.sh
 echo "=== 1. 辞書で番号付け ==="
 python3 -I $P/link_entities.py --inputs "$O/inputs" --run "$O/extract/$READER" --out "$O/entities" || exit 1
 echo "=== 2. モデルに回す分 ==="
@@ -28,6 +29,7 @@ if ls "$O"/entities_open/*.json >/dev/null 2>&1; then
   python3 $P/resolve_entities.py run --provider anthropic --model claude-haiku-5-5 --label H --out "$O/entities_runs/H" --workers $W "$O"/entities_open/*.json
 fi
 mkdir -p "$O/entities_runs/S" "$O/entities_runs/H"
+refused "$O/entities_runs/S" "$O/entities_runs/H"
 echo "=== 5. まとめ ==="
 python3 -I $P/resolve_entities.py merge --entities "$O/entities" --run S="$O/entities_runs/S" --run H="$O/entities_runs/H" --out "$O/entities_final"
 echo "=== 終わり：$(( ($(date +%s) - START) / 60 )) 分。結果は $O/entities_final ==="

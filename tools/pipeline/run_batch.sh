@@ -23,6 +23,7 @@ P=tools/pipeline; E=tools/extract; T=tools/identify/trial
 W=${WORKERS:-4}
 I=$O/identify
 mkdir -p "$O/extract" "$I/runs" "$I/verify"
+. $P/refused.sh
 START=$(date +%s)
 echo "=== 1. 入力（コーパスから本文）==="
 python3 -I $P/make_inputs.py "$LIST" "$O" || exit 1
@@ -36,6 +37,7 @@ case $READER in
      read_ anthropic claude-opus-5-6 O --options '{"max_tokens": 32000}' ;;
   *) echo "READER は H か O です。"; exit 1 ;;
 esac
+refused "$O/extract/$READER"
 # 読めていない伝記が残ったまま先へ進まない（本番002の1回目は1件の壊れた答えで60件が抜けた。2026-12-29）
 N=$(ls "$O"/inputs/AIND-*.json | wc -l | tr -d " "); G=$(ls "$O/extract/$READER"/AIND-*.json 2>/dev/null | wc -l | tr -d " ")
 [ "$N" = "$G" ] || { echo "抽出が $N 件のうち $G 件しかできていません。ここで止めます。"; exit 1; }
@@ -43,8 +45,6 @@ echo "=== 3. 抽出の結果 → 同定の入力 ==="
 python3 -I $P/extract_to_mentions.py --inputs "$O/inputs" --run "$O/extract/$READER" --out "$I" || exit 1
 if ! ls "$I"/inputs/*.json >/dev/null 2>&1; then echo "同定に回す言及がありません。"; exit 0; fi
 run() { python3 $T/run_identify.py --provider "$1" --model "$2" --label "$3" --out "$I/runs/$3" --workers $W "${@:4}"; }
-# 残高切れなどで断られた答えがあれば、先へ進まずに止める（本番002では検証役の残高が切れ、高いモデルが肩代わりした。2026-12-30）
-refused() { for d in "$@"; do n=$(grep -lE '"failure": "(HTTP|cannot reach)' "$d"/*.json 2>/dev/null | wc -l | tr -d " "); [ "$n" = 0 ] || { grep -hoE '"failure": "(HTTP|cannot reach).{0,260}' "$d"/*.json | head -1; echo "$d で $n 件が断られました。残高を足して、同じ命令をもう一度貼ってください。"; exit 1; }; done; }
 echo "=== 4. 同定：低位2つ ==="
 run anthropic claude-haiku-5-5 H "$I"/inputs/*.json
 run openai gpt-6-luna L "$I"/inputs/*.json
@@ -67,6 +67,7 @@ else
   python3 $T/verify_choice.py compare --dir "$V" --vrun "$V/runs/V"
 fi
 wait
+[ "$READER" = O ] && refused "$O/extract/K"
 [ "$READER" = O ] && echo "二人目の読み手：$(ls "$O/extract/K"/AIND-*.json 2>/dev/null | wc -l | tr -d " ") 件、失敗 $(grep -c FAILED "$O/second_reader.log") 件"
 echo "=== 終わり：$(( ($(date +%s) - START) / 60 )) 分。結果は $O ==="
 echo "Claude に「終わりました」と伝えてください（Claude が端末連携で $O を読みます）。"
