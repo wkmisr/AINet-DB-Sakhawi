@@ -84,7 +84,7 @@ class Life:
             s.log.append('NOT FOUND in the second reading: ' + line); return None
         I = {i['n']: i for i in s.b['items']}
         end = lambda n: 0 if n == 0 else s.at(s.bspan[n], I[n]['quote'], I[n])
-        return {**{k: v for k, v in r.items() if k in ('how', 'neg', 'unsure')}, 'a': end(r['a']), 'type': r['type'], 'b': end(r['b'])}
+        return {**{k: v for k, v in r.items() if k in ('how', 'neg', 'unsure', 'claimed')}, 'a': end(r['a']), 'type': r['type'], 'b': end(r['b'])}
 
     def key_of(s, line):
         return next((k for k, r in s.rels.items() if r['type'] != 'source' and told(r, s.quote) == line), None)

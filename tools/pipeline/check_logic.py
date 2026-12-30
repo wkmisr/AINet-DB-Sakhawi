@@ -44,14 +44,17 @@ def years(text):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument('out')
     ap.add_argument('--corpus', default=os.path.join(HERE, '..', '..', '0__DawForAIND_renumbered_B54_split20260905.txt')); a = ap.parse_args()
-    T, cur = {}, None
+    T, top, cur = {}, {}, None
     for line in open(a.corpus, encoding='utf-8'):
         m = re.match(r'###\$(AIND-D\d+[a-z]?) \|', line)
         if m:
-            cur = m.group(1); T[cur] = []
+            cur = m.group(1); T[cur] = []; top[cur] = line[m.end():]
         elif cur:
             T[cur].append(re.sub(r'^[#~|$ ]+', '', line.rstrip('\n')))
     Y = {k: years(re.sub(r'\s+', ' ', ' '.join(v))) for k, v in T.items()}
+    H = {k: re.sub(r'\s+', ' ', re.sub(r'^[^#]*#\$?', '', top[k], count=1) + ' ' + ' '.join(v)).strip('$# ')[:300] for k, v in T.items()}
+    first = lambda w: (re.sub(r'^(?:(?:العلامة|الشيخ|القاضي|الحافظ|الإمام|الأمير) )+', '', w.strip()).split() or [''])[0]
+    even = lambda w: {'أبو': 'أبي'}.get(w, re.sub('^ال', '', w.replace('إبرهيم', 'إبراهيم')))
     lines, same = [], collections.defaultdict(lambda: collections.defaultdict(list))
     for f in sorted(glob.glob(os.path.join(a.out, 'meta', '*.yml'))):
         y = yaml.load(open(f, encoding='utf-8'), Loader=yaml.CSafeLoader); i = y['id']; M = {m['id']: m for m in y.get('mentions') or []}
@@ -80,6 +83,11 @@ def main():
             if t in ('father', 'mother', 'grandfather', 'predecessor') and way.get((t, B, A)) and t != 'predecessor':
                 lines.append((i, 'both ways', t, q(x), q(z), A, B))
             way[(t, A, B)] = 1
+            if t == 'father' and r.get('trigger') != 'rule' and all((k or '').startswith('AIND-D') and '#' not in k and k in H for k in (A, B)):
+                son, dad = H[B], H[A]                    # «father» against the genealogy of the son's own heading
+                up = re.split(r' (?:بن|ابن) ', son[:160])[1:2]
+                if up and even(first(up[0])) not in [even(w) for w in dad[:160].split()]:
+                    lines.append((i, "the son's heading names another father", q(x), A, q(z), B, son[:60]))
             if t in ('father', 'mother'):
                 par[(t, B)][A] = q(x)
             if t in ('father', 'teacher', 'patron', 'companion', 'colleague', 'rival', 'spouse') and r.get('polarity') != 'negative':

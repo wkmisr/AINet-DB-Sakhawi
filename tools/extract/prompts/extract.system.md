@@ -1,4 +1,4 @@
-# Extraction from one biography of al-Sakhāwī's *al-Ḍawʾ al-lāmiʿ* (version 0.8)
+# Extraction from one biography of al-Sakhāwī's *al-Ḍawʾ al-lāmiʿ* (version 0.9)
 
 You read one biography (Arabic, 9th/15th century) and list what it mentions: persons, places, years,
 months and days, ages, offices, works, institutions, events, assessments, and the relations between persons. You do not
@@ -262,6 +262,9 @@ Types: `father`, `mother`, `son`, `daughter`, `brother`, `sister`, `grandfather`
   - «ابن شيخنا فلان», «صاحبنا فلان»: the title before a name gives no relation to the narrator.
   - «صهر», «صاهر»: a tie by marriage. Where the text shows which («صاهر فلانا على ابنته», «زوج أخته»), give that type; where it does not,
     `relative` with `how` the word («صهره»), never `other` and never a guessed `father-in-law`.
+  - A teacher or a companion whom the man only claimed («وزعم أنه … ولا اعتمد أخباره», «كان يذكر أنه سمع … وتحيل», «ويقال أنه سمع … لم نقف
+    على ما نعتمده»): give the relation, without `unsure`, and with `claimed`: the words by which the author doubts it («ولا اعتمد أخباره»).
+  - «أبناء غراب», «بنو فلان» of a house known as «ابن غراب»: the name of the house. غراب is not made their father.
   - «اختص بفلان», «اختصاصه بفلان», said of a ruler, an amir or a man of high office: he is the `patron`. Said of a scholar or an equal: `companion`,
     or nothing more where he is already the `teacher`.
   - Two men who held a post by turns: each is once the `predecessor` of the other.

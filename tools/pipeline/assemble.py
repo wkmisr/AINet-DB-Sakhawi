@@ -37,7 +37,7 @@ import argparse, csv, glob, json, os, re, sys, unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from extract_to_mentions import raw_spans   # noqa: E402
+from extract_to_mentions import raw_spans, FIRST_PERSON, NARRATOR   # noqa: E402
 
 NO_FATHERS = False          # --no-fathers: leave out the fathers that the rule sets from the heading
 KIN = {'father', 'mother', 'son', 'daughter', 'brother', 'sister', 'grandfather', 'grandmother', 'grandson',
@@ -216,6 +216,9 @@ def in_law(r):
 IN_LAW = '姻戚。婿・岳父・義兄弟などのどれかは、本文からは決まらない'
 
 
+CLAIM = '伝主の言い分。著者は信じていない'
+
+
 def final_person(rid, n, main, aside, verdicts, over):
     """(status, ref, cert, how) for person mention n. status: identified / not_found / undetermined / dropped."""
     key = f'{rid}.m{n}'
@@ -281,6 +284,8 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
             p = text.find(w)
             if p < 0:
                 raise SystemExit(f"{rid}.m{it['n']}: «{w}» is not in the text")
+            if it['quote'].strip() not in w and w not in it['quote'] and not over[f"{rid}.m{it['n']}"].get('quote'):
+                raise SystemExit(f"{rid}.m{it['n']}: «{w}» is widened from «{it['quote']}»: another item?")
             span[it['n']] = (p, p + len(w))
         if it['kind'] == 'year' and it['n'] in span:            # the tag of a year begins at «سنة», not at «في»
             s, e = span[it['n']]
@@ -470,6 +475,8 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
             x['polarity'] = 'negative'
         if r.get('unsure'):
             x['cert'] = 'low'
+        if r.get('claimed'):                      # «وزعم أنه … ولا اعتمد أخباره»: no certainty, a note (WK 2026-12-30)
+            x['note'] = {'ja': f"{CLAIM}（{r['claimed']}）"}
         in_law(x)
         out_rel.append(x)
     # what a person decided on the relation page; the numbers are not given again, so there can be gaps
@@ -510,10 +517,15 @@ def build(rid, inp, ext, main, aside, ents, verdicts, everdicts, over, known, kl
         if not persons:
             rec.pop('persons', None)
     # one relation told by two words («أبوه … وأبوه») is one relation; the methods are put together
+    for m in mentions:                      # «قال شيخنا … اجتمعت به»: the first person inside a quotation is the man quoted
+        q = next((x for x in mentions if x['id'] == f"m{by_n[m['_n']].get('by')}" and x['kind'] == 'person' and x.get('ref')), None) if m.get('speaker') == 'quoted' else None
+        if q and m.get('ref') == NARRATOR and m['kind'] == 'person' and FIRST_PERSON.match(m['quote']):
+            m['ref'] = q['ref']
     ends = {m['id']: m.get('ref') or m.get('same_as') or m['id'] for m in mentions}
     once = {}
     for r in list(out_rel):
-        k = (r['subtype'], ends.get(r['active'], r['active']), ends.get(r['passive'], r['passive']), r.get('polarity'))
+        k = (r['subtype'], ends.get(r['active'], r['active']), ends.get(r['passive'], r['passive']), r.get('polarity'),
+             r.get('phrase') if r['subtype'] == 'other' else None)          # «رثى» and «امتدح» for one man are two
         if k in once:
             for x in r.get('methods') or []:
                 if x not in once[k].setdefault('methods', []):

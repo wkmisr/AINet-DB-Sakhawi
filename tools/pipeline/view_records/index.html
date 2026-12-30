@@ -33,7 +33,7 @@ table{width:100%;border-collapse:collapse;background:var(--paper)}td,th{padding:
 </style></head><body>
 <header><h1>新方式の伝記ビューアー</h1><p id="note"></p></header>
 <main><nav id="side"><div id="find"><input id="q" type="search" placeholder="番号・名前・本文で探す" aria-label="番号・名前・本文で探す">
-<select id="set" aria-label="束"><option value="">すべての束</option><option value="prod_001">本番001</option><option value="prod_002">本番002（校閲の直し前）</option><option value="trial">試行の伝記</option></select>
+<select id="set" aria-label="束"><option value="">すべての束</option><option value="prod_001">本番001</option><option value="prod_002">本番002</option><option value="trial">試行の伝記</option></select>
 <select id="sort" aria-label="並べ方"><option value="id">番号の順</option><option value="low">確度の低い人物が多い順</option><option value="long">長い順</option></select><span id="n">読み込んでいます…</span></div><div id="list"></div></nav>
 <section id="life" aria-live="polite"></section></main>
 <script>
@@ -65,7 +65,7 @@ function rels(){const r=cur.relations||[];if(!r.length)return'<p class="q">関�
 const vital=(k,l)=>{const v=cur[k];if(!v)return'';const d=v.date||{};return`<tr data-m="${E(v.mention||'')}"><td>${l}</td><td>${val(d)}${d.month_mention?' '+ar(M(d.month_mention)?.quote):''}${cert(d.cert)}</td><td>${quotes(v.places)}</td></tr>`};
 function show(id,push){cur=by.get(id);if(!cur)return;document.body.classList.add('open');const L=cur,ps=L.m.filter(m=>m.kind=='person');
  const sec=(t,n,h)=>n?`<h2>${t} <small>${n}</small></h2>${h}`:'';
- $('life').innerHTML=`<div class="top"><button id="back">一覧へ</button><b>${E(L.id)}</b><span class="q">${{prod_001:'本番001',prod_002:'本番002（校閲の直し前）',trial:'試行の伝記'}[L.set]}${L.ref?'・転送の項':''}</span><span class="sp"></span><button data-step="-1">前の伝記</button><button data-step="1">次の伝記</button></div>
+ $('life').innerHTML=`<div class="top"><button id="back">一覧へ</button><b>${E(L.id)}</b><span class="q">${{prod_001:'本番001',prod_002:'本番002',trial:'試行の伝記'}[L.set]}${L.ref?'・転送の項':''}</span><span class="sp"></span><button data-step="-1">前の伝記</button><button data-step="1">次の伝記</button></div>
  <div id="card" hidden></div><div id="text">${text()}</div><div class="key">${['person','place','office','institution','work','year'].map(k=>`<span class="k-${k}">${k=='year'?'年・月日・年齢':KIND[k]}</span>`).join('')}<span>点線の下線：出来事・人物評</span><span>破線：番号なし</span></div>
  ${L.tr?`<h2>訳文</h2><p>${E(L.tr.ja||L.tr.en||'')}</p>`:''}
  <h2>関係 <small>${(L.relations||[]).length}</small></h2>${rels()}
