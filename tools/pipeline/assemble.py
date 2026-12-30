@@ -216,7 +216,7 @@ def in_law(r):
 IN_LAW = '姻戚。婿・岳父・義兄弟などのどれかは、本文からは決まらない'
 
 
-CLAIM = '伝主の言い分。著者は信じていない'
+CLAIM = '被伝者の言い分。著者は信じていない'
 
 
 def final_person(rid, n, main, aside, verdicts, over):
